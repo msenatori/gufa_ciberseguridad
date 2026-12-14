@@ -1,0 +1,77 @@
+name: Laboratorios
+
+# Los pull requests pueden venir de forks y corren código ajeno: por eso
+# pull_request y no pull_request_target, sin secretos y con permiso de solo lectura.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  contenido:
+    name: JSON y lista de laboratorios
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      pruebas: ${{ steps.buscar.outputs.pruebas }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Leer todos los JSON
+        run: |
+          git ls-files -z '*.json' | xargs -0 -r node -e '
+            let fallas = 0
+            for (const archivo of process.argv.slice(1)) {
+              try {
+                JSON.parse(require("fs").readFileSync(archivo, "utf8"))
+                console.log("bien  " + archivo)
+              } catch (e) {
+                fallas++
+                console.log("MAL   " + archivo + ": " + e.message)
+              }
+            }
+            process.exit(fallas ? 1 : 0)
+          ' --
+
+      - name: Buscar laboratorios
+        id: buscar
+        if: ${{ !cancelled() }}
+        run: |
+          shopt -s nullglob
+          pruebas='[]'
+          for lab in materias/*/labs/*/; do
+            lab=${lab%/}
+            modos=(linux)
+            if [[ -f "$lab/Dockerfile" ]]; then modos+=(docker); fi
+            for modo in "${modos[@]}"; do
+              pruebas=$(jq -c --arg lab "$lab" --arg modo "$modo" '. + [{lab: $lab, modo: $modo}]' <<< "$pruebas")
+            done
+          done
+          echo "pruebas=$pruebas" | tee -a "$GITHUB_OUTPUT"
+
+  laboratorio:
+    name: ${{ matrix.prueba.lab }} (${{ matrix.prueba.modo }})
+    needs: contenido
+    # Corre aunque falle un JSON; sin laboratorios se saltea y el workflow termina bien.
+    if: ${{ !cancelled() && needs.contenido.outputs.pruebas != '' && needs.contenido.outputs.pruebas != '[]' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        prueba: ${{ fromJSON(needs.contenido.outputs.pruebas || '[]') }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Probar el laboratorio
+        env:
+          LAB: ${{ matrix.prueba.lab }}
+          MODO: ${{ matrix.prueba.modo }}
+        run: .github/probar-lab.sh "$LAB" "$MODO"
