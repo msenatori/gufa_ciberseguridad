@@ -20,6 +20,15 @@ if bash preparar.sh >/dev/null 2>&1; then exit 1; fi
 bash check.sh >/dev/null
 
 cp trabajo/respuestas.txt validas.txt
+awk -F= '{printf " \t%s \t= \t%s \t\r\n", $1, $2}' validas.txt > trabajo/respuestas.txt
+bash check.sh
+printf ' copia \t= \r\n' >> trabajo/respuestas.txt
+if bash check.sh >/dev/null; then echo 'Aceptó un rótulo duplicado con espacios.' >&2; exit 1; fi
+
+sed 's/^integridad=.*/integridad= otro.csv /' validas.txt > trabajo/respuestas.txt
+if bash check.sh >/dev/null; then echo 'Aceptó un nombre incorrecto.' >&2; exit 1; fi
+
+cp validas.txt trabajo/respuestas.txt
 printf 'copia=\n' >> trabajo/respuestas.txt
 if bash check.sh >/dev/null; then echo 'Aceptó un rótulo duplicado.' >&2; exit 1; fi
 

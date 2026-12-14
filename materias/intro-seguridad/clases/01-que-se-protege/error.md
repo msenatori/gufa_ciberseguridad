@@ -5,7 +5,7 @@
 | Fila | Medida y objetivo | Propiedad |
 |---|---|---|
 | 1 | Ocultar los domicilios a quienes no hacen repartos | Confidencialidad |
-| 2 | Mantener una agenda de respaldo para continuar si falla la principal | Confidencialidad |
+| 2 | Imprimir la agenda cada mañana para consultar los turnos cuando no hay conexión | Integridad |
 | 3 | Pedir aprobación para impedir cambios indebidos de tarifas | Integridad |
 | 4 | Instalar una batería para atender durante cortes de luz | Disponibilidad |
 | 5 | Cotejar el importe de la factura con el pedido aprobado para detectar alteraciones | Integridad |
