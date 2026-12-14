@@ -2,7 +2,20 @@
 
 Carrera abierta y gratuita de GUFA (global university for all). Este repo guarda todo su material: el plan, las materias, las clases y los laboratorios.
 
-Está en construcción.
+Está en construcción. Por ahora están el plan de la carrera y el de la primera materia; todavía no hay clases escritas.
+
+## Qué hay
+
+- `carrera.json`: las 27 materias y el proyecto final, con su orden sugerido y sus correlativas.
+- `materias/<id>/`: una carpeta por materia, con su plan (`materia.json`), sus recursos externos (`recursos.json`), sus clases y sus laboratorios. La primera es `materias/intro-seguridad/`.
+- [COMO-ARMAR-UNA-CLASE.md](COMO-ARMAR-UNA-CLASE.md): las reglas para sumar o mejorar una clase. Cualquiera puede proponer una por pull request.
+
+## Reglas de la carrera
+
+- Solo se ataca lo propio o lo que tiene autorización escrita.
+- Lo primero se hace a mano y sin IA. Los agentes entran después, para escalar lo que ya sabés hacer.
+- Todo resultado lleva su evidencia.
+- El material se arma con fuentes que existen y se citan. Lo que no tiene fuente no va.
 
 ## Licencia
 
