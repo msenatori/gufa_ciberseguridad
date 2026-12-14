@@ -1,5 +1,7 @@
 # Taller de bicicletas: investigar una carpeta
 
+**Necesitás Linux o macOS, con o sin Docker.**
+
 **Simulación ficticia local.** Todos los registros son de prueba. Las tres CBU del generador son ficticias, con ambos verificadores inválidos; no las uses para operar. [BCRA, Comunicación A 8303](https://www.bcra.gob.ar/archivos/Pdfs/comytexord/A8303.pdf): consultá la estructura en la sección 1.
 
 ## Preparación
@@ -29,6 +31,8 @@ docker build -t taller-cia .
 docker run --rm -it --network none --user "$(id -u):$(id -g)" -v "$PWD/trabajo:/taller/trabajo" taller-cia
 ```
 
+Si usás [Docker rootless](https://docs.docker.com/engine/security/rootless/uid-gid-mapping/) o [Podman sin root](https://docs.podman.io/en/latest/markdown/podman-run.1.html) con el mapeo predeterminado en Linux, omití `--user "$(id -u):$(id -g)"` al ejecutar la imagen. En ese caso, el usuario 0 del contenedor corresponde a tu usuario en la máquina. Pasar los identificadores de la máquina puede provocar `Permission denied` al escribir en `trabajo/`.
+
 Seguí en la terminal del contenedor. Para consultar los manuales enlazados, usá el navegador de tu computadora. [Docker, controlador none](https://docs.docker.com/engine/network/drivers/none/): verificá qué conexión interna queda.
 
 ### Sin Docker
@@ -49,17 +53,19 @@ Antes de avanzar, predecí qué mostraría `pwd` si entraras en `copias`. Probal
 
 > **Fuente:** adaptación de [The Unix Shell: Navigating Files and Directories](https://swcarpentry.github.io/shell-novice/02-filedir.html), de The Carpentries, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es). Cambios: traducción y reducción del recorrido a dos carpetas del taller; material educativo © [The Carpentries](https://carpentries.org/).
 
+Cada archivo CSV del taller es una tabla guardada como texto: cada línea es una fila y las comas separan las columnas.
+
 Una huella SHA-256 es un valor calculado a partir del contenido de un archivo. Si cambia la huella, el contenido no coincide con el de referencia. Al cierre se guardaron las huellas en `SHA256SUMS` y copias en `copias/`. Para este ejercicio confiá en la lista de huellas. Nadie autorizó cambios posteriores.
 
 1. **Cambio.** Ejecutá `cat SHA256SUMS` para ver la lista. Buscá la opción de [sha256sum](https://man7.org/linux/man-pages/man1/sha256sum.1.html) para comprobar una lista. Si usás `shasum -a 256`, agregá la misma opción. Registrá el nombre que no coincide.
 2. **Exposición.** Los tres CSV son internos. Solo su dueño debería poder leerlos y escribirlos (`-rw-------`). Buscá lectura también para grupo y otros (`-rw-r--r--`). El horario es público. Considerá los primeros diez caracteres, no los sufijos. [chmod](https://man7.org/linux/man-pages/man1/chmod.1.html): contrastá los permisos. Evaluamos el modo del archivo, no si alguien pudo atravesar el directorio ni si lo leyó.
-3. **Recuperación.** Probá `tar -tzf copias/costos.tar.gz` y repetí con cada copia por separado. [tar](https://man7.org/linux/man-pages/man1/tar.1.html): consultá cómo listar el contenido. Registrá el error de lectura de una copia. Si la copia del CSV modificado es legible, buscá en ese manual cómo extraer su contenido a la salida estándar (la terminal) y comparalo con `cat nombre.csv`, usando el nombre real. No sobrescribas el original. Listar otra copia sin errores no garantiza una restauración completa.
+3. **Recuperación.** Probá `tar -tzf copias/costos.tar.gz` y repetí con cada copia por separado. [tar](https://man7.org/linux/man-pages/man1/tar.1.html): consultá cómo listar el contenido. Registrá el error de lectura de una copia. Si la copia del CSV modificado es legible, buscá en ese manual cómo combinar la operación de extraer (`--extract`) con `--to-stdout` para ver el contenido en la terminal. Comparalo con `cat nombre.csv`, usando el nombre real. No sobrescribas el original. Listar otra copia sin errores no garantiza una restauración completa.
 
 Si los tres CSV muestran permisos idénticos, frená y revisá el sistema de archivos. No cambies los permisos para forzar el resultado.
 
 ## Comprobar
 
-En tu computadora, abrí `trabajo/respuestas.txt` con un editor de texto, sin cambiar los rótulos. Después de `integridad=` y `exposicion=` escribí sendos nombres con extensión `.csv` (pueden coincidir); después de `copia=`, un nombre terminado en `.tar.gz`. Guardá. Desde `trabajo/archivos`:
+En tu computadora, abrí `trabajo/respuestas.txt` con un editor de texto, sin cambiar los rótulos. Después de `integridad=` y `exposicion=` escribí un nombre con extensión `.csv` en cada línea (pueden coincidir); después de `copia=`, un nombre terminado en `.tar.gz`. Guardá. Desde `trabajo/archivos`:
 
 ```sh
 cd ../..

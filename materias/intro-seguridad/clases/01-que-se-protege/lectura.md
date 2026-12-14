@@ -40,11 +40,9 @@ Elegí una preocupación de la pregunta inicial. Intentá explicarla desde cada 
 
 > **Fuente:** adaptación de [Seguridad de la información](https://es.wikipedia.org/wiki/Seguridad_de_la_informaci%C3%B3n), de Colaboradores de Wikipedia, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). Cambios: se reformularon las tres propiedades como preguntas y se agregaron ejemplos ficticios.
 
-> **Solo consulta:** [FIPS 199: Standards for Security Categorization of Federal Information and Information Systems](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.199.pdf), NIST. Contrastá las escalas de impacto y el ejemplo público en las páginas 1 a 3.
-
 > **Solo consulta:** [Business Email Compromise: The $55 Billion Scam](https://www.ic3.gov/PSA/2024/PSA240911), FBI IC3. Buscá cómo verificar un cambio en el destino de un pago.
 
-**Otro caso ficticio.** Un programa malicioso cifra sin autorización los archivos de una agenda y pide dinero para desbloquearlos. A este tipo de extorsión se lo conoce como *ransomware*. Separá el cambio en los archivos de la imposibilidad de consultarlos a tiempo. ¿Qué prueba tendrías sobre una posible divulgación?
+**Otro caso ficticio.** Un programa malicioso cifra sin autorización los archivos de una agenda y pide dinero para desbloquearlos. A este tipo de extorsión se lo conoce como *ransomware*. El cifrado altera los archivos sin permiso: afecta la **integridad**. Si el personal no puede leer los turnos cuando los necesita, también afecta la **disponibilidad**. ¿Qué prueba tendrías sobre una posible divulgación?
 
 > **Solo consulta:** [NIST SP 1800-25A, Jennifer Cawthra y equipo](https://www.nccoe.nist.gov/publication/1800-25/VolA/index.html). Contrastá los efectos del cifrado sobre la integridad y el acceso.
 
@@ -58,7 +56,7 @@ Supongamos que la lista de precios se usa para presupuestar reparaciones grandes
 
 **Pausa: consultorio ficticio.** Alguien publica los turnos, alguien cambia una fecha o el personal no puede ver la agenda. Elegí qué atenderías primero y explicá por qué. Ahora agregá una copia en papel actualizada y repetí la decisión. ¿Qué cambió? Podés defender prioridades distintas si explicitás tus supuestos.
 
-> **Solo consulta:** [FIPS 199: Standards for Security Categorization of Federal Information and Information Systems](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.199.pdf), NIST. Contrastá las escalas de impacto y el ejemplo público en las páginas 1 a 3.
+> **Fuente:** adaptación de [FIPS 199, págs. 1 a 3](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.199.pdf), del National Institute of Standards and Technology (NIST), [dominio público en EE. UU.](https://www.nist.gov/open/license#techpubs). Cambios: traducción de los niveles de impacto, resumen de los efectos adversos y adaptación del ejemplo de información pública al taller ficticio. Republished courtesy of the National Institute of Standards and Technology.
 
 ## 4. Dibujar el camino de vuelta
 
@@ -69,7 +67,9 @@ Dibujá una flecha desde lo que querés recuperar hacia lo que necesitás. Disti
 - Agenda → correo **o** código de respaldo de la agenda.
 - Correo → contraseña **y** aplicación del teléfono.
 
-Tapá el teléfono en el dibujo. Si Inés recuerda la contraseña, ¿alcanza para abrir el correo en esa computadora? ¿Puede volver a la agenda por otra vía? El código de la agenda no es el del correo.
+Tapá el teléfono en el dibujo. Si Inés recuerda la contraseña, ¿alcanza para abrir el correo en esa computadora? ¿Puede volver a la agenda por otra vía? Probá cada camino antes de seguir.
+
+La contraseña sola no alcanza: falta el código de la aplicación para abrir el correo en esa computadora. En cambio, Inés puede recuperar la agenda con el código de respaldo que guardó por separado.
 
 En este ejercicio llamamos **llave maestra** a un recurso del que dependen varios accesos. Una flecha no significa control total. Revisá las vías que ofrece cada servicio y marcá las que desconocés. Si dos cuentas solo se recuperan entre sí y ambas están bloqueadas, dibujaste un ciclo sin salida independiente.
 
@@ -98,7 +98,7 @@ Un correo podría contener instrucciones que el asistente confunda con un pedido
 | Vulnerabilidad: debilidad que lo facilita | Reutilizar la contraseña expuesta. |
 | Control: medida para reducir el riesgo | Usar una clave exclusiva y activar un segundo factor. |
 
-Para explicar el **riesgo**, combiná la posibilidad de que suceda con el impacto que tendría. No inventes porcentajes. ¿Qué cambiaría si la cuenta solo recibiera boletines? ¿Y si sirviera para recuperar la agenda y autorizar pedidos? Una medida puede reducir la posibilidad de acceso sin resolver qué hacer si se pierde el teléfono.
+En *Su plan de seguridad*, la Electronic Frontier Foundation (EFF) llama **riesgo** a la probabilidad de que una amenaza se concrete y pregunta por las consecuencias por separado. En esta clase seguimos el [glosario del NIST](https://csrc.nist.gov/glossary/term/risk): para evaluar el **riesgo**, combiná esa probabilidad con el impacto que tendría. No inventes porcentajes. ¿Qué cambiaría si la cuenta solo recibiera boletines? ¿Y si sirviera para recuperar la agenda y autorizar pedidos? Una medida puede reducir la posibilidad de acceso sin resolver qué hacer si se pierde el teléfono.
 
 Volvé a tus columnas iniciales. En ese relato no sabemos si alguien entró al correo. ¿Cómo redactarías una advertencia que distinga la sospecha de los hechos?
 

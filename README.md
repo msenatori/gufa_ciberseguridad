@@ -2,7 +2,7 @@
 
 Carrera abierta y gratuita de GUFA (global university for all). Este repo guarda todo su material: el plan, las materias, las clases y los laboratorios.
 
-Está en construcción. Por ahora están el plan de la carrera y el de la primera materia; todavía no hay clases escritas.
+Está en construcción. Ya están el plan de la carrera, el de la primera materia y la [primera clase en borrador](materias/intro-seguridad/clases/01-que-se-protege/).
 
 ## Qué hay
 

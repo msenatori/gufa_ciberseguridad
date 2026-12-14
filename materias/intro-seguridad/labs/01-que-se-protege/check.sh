@@ -4,9 +4,15 @@ cd "$(dirname "$0")/trabajo"
 if ! command -v sha256sum >/dev/null; then sha256sum() { shasum -a 256 "$@"; }; fi
 values=()
 for field in integridad exposicion copia; do
-    count=$(awk -F= -v field="$field" '$1 == field && NF > 1 { n++ } END { print n+0 }' respuestas.txt)
-    [[ "$count" == 1 ]] || { echo "Se necesita una sola línea $field="; exit 1; }
-    value=$(sed -n "s/^$field=//p" respuestas.txt | tr -d '\r')
+    value=$(awk -v field="$field" '
+        $0 ~ "^[[:blank:]]*" field "[[:blank:]]*=" {
+            sub(/^[^=]*=[[:blank:]]*/, "")
+            sub(/[[:blank:]\r]+$/, "")
+            print
+            n++
+        }
+        END { if (n != 1) exit 1 }
+    ' respuestas.txt) || { echo "Se necesita una sola línea $field="; exit 1; }
     [[ -n "$value" && "$value" != *$'\n'* ]] || { echo "Revisá la línea $field"; exit 1; }
     values+=("${value##*/}")
 done
