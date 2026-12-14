@@ -2,6 +2,7 @@
   "id": "ciberseguridad",
   "titulo": "Ciberseguridad para un mundo de agentes",
   "version": "0.1.0",
+  "repo": "msenatori/gufa_ciberseguridad",
   "descripcion": "Forma a alguien que defiende, ataca con permiso e investiga sistemas donde ya trabajan agentes de IA, y que verifica lo que hacen esos agentes en vez de creerles. 27 materias y un proyecto final, sin cuatrimestres: se avanza cuando se demuestra lo que se sabe.",
   "materias": [
     {
