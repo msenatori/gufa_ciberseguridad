@@ -1,0 +1,68 @@
+{
+  "id": "intro-seguridad/01",
+  "titulo": "Qué se protege: confidencialidad, integridad, disponibilidad y activos",
+  "version": "0.4.0",
+  "estado": "borrador",
+  "objetivos": [
+    "Clasificar consecuencias por propiedad de seguridad",
+    "Inventariar activos y representar vías de recuperación",
+    "Distinguir amenaza, vulnerabilidad, control y riesgo",
+    "Justificar los permisos necesarios para una tarea",
+    "Documentar tres hallazgos locales y sus límites"
+  ],
+  "requiere": [],
+  "minutos": 300,
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "texto": "Caso ficticio: dejaste el celular en un colectivo. Anotá tres preocupaciones concretas y por qué te importa cada una. No incluyas datos personales.",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura.md"
+    },
+    {
+      "id": "impacto",
+      "tipo": "recurso",
+      "ref": "impacto",
+      "para_que": "Contrastá las escalas de impacto y el ejemplo público en las páginas 1 a 3."
+    },
+    {
+      "id": "plan",
+      "tipo": "recurso",
+      "ref": "plan",
+      "para_que": "Elegí qué proteger y compará probabilidad con impacto."
+    },
+    {
+      "id": "inventario",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "lab": "labs/01-que-se-protege",
+      "verifica": "labs/01-que-se-protege/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Leé el objetivo explícito de cada medida, no todos sus efectos posibles."
+    },
+    {
+      "id": "autoevaluacion",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

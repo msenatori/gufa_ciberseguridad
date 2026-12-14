@@ -1,0 +1,37 @@
+# ¿De qué depende tu inventario?
+
+Trabajá a mano, sin IA. Usá un perfil ficticio o nombres genéricos. No pegues secretos, números de cuenta, datos de terceros ni capturas de tus cuentas. Estimación: 160 minutos sin instalación.
+
+## 1. Ubicá doce activos (40 min)
+
+Anotá al menos doce activos. Recorré las cinco familias de la lectura. Incluí la conexión del asistente ficticio de la sección 5. Justificá qué permiso necesita para resumir y cuál retirarías. Separá original de duplicados.
+
+> **Fuente:** adaptación de [Su plan de seguridad](https://ssd.eff.org/es/module/avaliando-seus-riscos), de Electronic Frontier Foundation, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es). Cambios: se fijó una cantidad para practicar y se agregó el alcance de conexiones.
+
+> **Fuente:** adaptación de [Realiza copias de seguridad y recupérate de las pérdidas de información](https://securityinabox.org/es/files/backup/), de Security-in-a-Box, Front Line Defenders, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). Cambios: se incorporó la ubicación al inventario de activos.
+
+## 2. Estimá el impacto por propiedad (40 min)
+
+Usá bajo, moderado y alto según las consecuencias de la lectura. Justificá cada nivel en pocas palabras; si no sabés algo, dejalo como incógnita. Ejemplo ficticio:
+
+| Activo y familia | Ubicación | C | I | A | Recuperación |
+|---|---|---|---|---|---|
+| Tarifario público, información | Pantalla | No aplica: se publica | Moderado: genera presupuestos a pérdida | Bajo: hay una hoja vigente | Reponer desde la hoja |
+
+> **Solo consulta:** [FIPS 199: Standards for Security Categorization of Federal Information and Information Systems](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.199.pdf), NIST. Contrastá las escalas de impacto y el ejemplo público en las páginas 1 a 3.
+
+## 3. Seguí las flechas (20 min)
+
+Dibujá las dependencias, marcando requisitos simultáneos y alternativas. Elegí hasta tres llaves maestras y justificá su alcance. Tachá una: ¿qué queda inaccesible? Buscá un ciclo y un activo sin recuperación conocida. Si no hay, explicá cómo lo comprobaste.
+
+## 4. Elegí un cambio (20 min)
+
+Escribí un escenario de daño, una debilidad y una medida concreta. Explicá cuál es la propiedad que buscás proteger, cómo comprobarías la mejora y qué riesgo queda. No modifiques cuentas reales.
+
+## 5. Auditá el taller ficticio (40 min)
+
+Si todavía no tenés la carrera, ejecutá `git clone https://github.com/msenatori/gufa_ciberseguridad.git` y después `cd gufa_ciberseguridad`. Desde la raíz, seguí el [instructivo del laboratorio](https://github.com/msenatori/gufa_ciberseguridad/tree/main/materias/intro-seguridad/labs/01-que-se-protege) en `materias/intro-seguridad/labs/01-que-se-protege/README.md`. El archivo `SHA256SUMS` contiene las huellas de antes del incidente.
+
+Identificá un cambio no autorizado, un permiso excesivo y una copia ilegible. Un mismo CSV puede aparecer dos veces. Editá `trabajo/respuestas.txt` desde tu máquina. Registrá el comando, la salida relevante y qué permite concluir para cada hallazgo. Si la copia correspondiente se abre, compará su contenido con el actual. Si no, explicá qué no podés reconstruir.
+
+Entregá el inventario resumido, las flechas, la decisión y las evidencias, sin datos personales.
