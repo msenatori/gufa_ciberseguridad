@@ -1,0 +1,147 @@
+{
+  "recursos": [
+    {
+      "id": "plan",
+      "titulo": "Su plan de seguridad",
+      "autor": "Electronic Frontier Foundation",
+      "url": "https://ssd.eff.org/es/module/avaliando-seus-riscos",
+      "licencia": "CC-BY-4.0",
+      "idioma": "es",
+      "por_que": "Elegí qué proteger y compará probabilidad con impacto.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "triada",
+      "titulo": "Seguridad de la información",
+      "autor": "Colaboradores de Wikipedia",
+      "url": "https://es.wikipedia.org/wiki/Seguridad_de_la_informaci%C3%B3n",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "es",
+      "por_que": "Compará las tres propiedades con los ejemplos del taller.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "copias",
+      "titulo": "Realiza copias de seguridad y recupérate de las pérdidas de información",
+      "autor": "Security-in-a-Box, Front Line Defenders",
+      "url": "https://securityinabox.org/es/files/backup/",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "es",
+      "por_que": "Distinguí originales de duplicados y ensayá la recuperación.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "factor",
+      "titulo": "Utiliza la autenticación de dos factores",
+      "autor": "Security-in-a-Box, Front Line Defenders",
+      "url": "https://securityinabox.org/es/passwords/2fa/",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "es",
+      "por_que": "Revisá cómo separar los códigos de respaldo del dispositivo.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "claves",
+      "titulo": "Crear y mantener contraseñas seguras",
+      "autor": "Security-in-a-Box, Front Line Defenders",
+      "url": "https://securityinabox.org/es/passwords/passwords/",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "es",
+      "por_que": "Identificá qué implica reutilizar una contraseña.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "agencia",
+      "titulo": "LLM03:2026 Excessive Agency",
+      "autor": "OWASP GenAI Security Project",
+      "url": "https://genai.owasp.org/llm2026/llm032026-excessive-agency/",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "en",
+      "por_que": "Compará lectura y envío en el primer escenario de correo.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "shell",
+      "titulo": "The Unix Shell: Navigating Files and Directories",
+      "autor": "The Carpentries",
+      "url": "https://swcarpentry.github.io/shell-novice/02-filedir.html",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Practicá cómo ubicarte y recorrer carpetas.",
+      "tipo": "practica",
+      "revisado": null
+    },
+    {
+      "id": "impacto",
+      "titulo": "FIPS 199: Standards for Security Categorization of Federal Information and Information Systems",
+      "autor": "NIST",
+      "url": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.199.pdf",
+      "licencia": "dominio-publico-eeuu",
+      "idioma": "en",
+      "por_que": "Contrastá las escalas de impacto y el ejemplo público en las páginas 1 a 3.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "riesgo",
+      "titulo": "An Introduction to Information Security, SP 800-12 Rev. 1",
+      "autor": "Michael Nieles, Kelley Dempsey y Victoria Yan Pillitteri, NIST",
+      "url": "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-12r1.pdf",
+      "licencia": "dominio-publico-eeuu",
+      "idioma": "en",
+      "por_que": "Consultá el glosario y la sección sobre riesgo.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "cifrado",
+      "titulo": "Data Integrity: Identifying and Protecting Assets Against Ransomware and Other Destructive Events, SP 1800-25A",
+      "autor": "Jennifer Cawthra y otros, NCCoE/NIST y MITRE",
+      "url": "https://www.nccoe.nist.gov/publication/1800-25/VolA/index.html",
+      "licencia": "sin-licencia-abierta-verificada",
+      "idioma": "en",
+      "por_que": "Contrastá las dos consecuencias de cifrar sin permiso.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "linea",
+      "titulo": "Criminals Increasing SIM Swap Schemes to Steal Millions of Dollars from US Public",
+      "autor": "FBI IC3",
+      "url": "https://www.ic3.gov/PSA/2022/PSA220208",
+      "licencia": "sin-licencia-abierta-verificada",
+      "idioma": "en",
+      "por_que": "Leé qué puede ocurrir cuando la recuperación depende de SMS.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "factura",
+      "titulo": "Business Email Compromise: The $55 Billion Scam",
+      "autor": "FBI IC3",
+      "url": "https://www.ic3.gov/PSA/2024/PSA240911",
+      "licencia": "sin-licencia-abierta-verificada",
+      "idioma": "en",
+      "por_que": "Buscá cómo verificar un cambio en el destino de un pago.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "banco",
+      "titulo": "Comunicación A 8303",
+      "autor": "BCRA",
+      "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/A8303.pdf",
+      "licencia": "sin-licencia-abierta-verificada",
+      "idioma": "es",
+      "por_que": "Contrastá los dos bloques de la CBU en la sección 1.",
+      "tipo": "documento",
+      "revisado": null
+    }
+  ]
+}
