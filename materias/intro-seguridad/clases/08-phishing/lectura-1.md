@@ -1,4 +1,4 @@
-# De la radio al archivo
+# Del boletín al correo
 
 ## Faltan diez minutos (4 min)
 

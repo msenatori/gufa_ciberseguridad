@@ -5,7 +5,7 @@
       "tipo": "abierta",
       "enunciado": "Caso ficticio. Un correo de una supuesta mensajería cita la fecha correcta de una visita. Quien escribe dice que estuvo en la reunión. Solo tenés la invitación con la fecha. ¿Qué registrarías como comprobado y qué queda abierto?",
       "respuesta_modelo": "Coinciden las fechas. No se verificaron la asistencia ni la identidad de quien escribe.",
-      "explicacion": "Coinciden las fechas. No se verificaron la asistencia ni la identidad de quien escribe. Una invitación describe el plan, no la asistencia. Otro lector pudo conocer la fecha. En la próxima clase, aplicalo a quien conoce la hora de llegada de un archivo."
+      "explicacion": "Coinciden las fechas. No se verificaron la asistencia ni la identidad de quien escribe. Una invitación describe el plan, no la asistencia. Otro lector pudo conocer la fecha. En el próximo repaso, probá con alguien que conoce la hora de llegada de un archivo."
     },
     {
       "id": "c1-2",
@@ -24,7 +24,7 @@
       "tipo": "abierta",
       "enunciado": "Caso ficticio. La administración de un edificio recibió una nota con el logotipo habitual y una corrección de expensas. Escribí dos explicaciones compatibles con la imagen.",
       "respuesta_modelo": "Pudo emitirla la administración o pudo usar la imagen alguien con una copia anterior.",
-      "explicacion": "Pudo emitirla la administración o pudo usar la imagen alguien con una copia anterior. La coincidencia visual admite ambos orígenes. No resuelve el importe. Al estudiar suplantación con STRIDE, distinguí un signo conocido de una identidad comprobada."
+      "explicacion": "Pudo emitirla la administración o pudo usar la imagen alguien con una copia anterior. La coincidencia visual admite ambos orígenes. No resuelve el importe. Cuando compares identificaciones, preguntate qué rasgos se pueden copiar."
     }
   ]
 }

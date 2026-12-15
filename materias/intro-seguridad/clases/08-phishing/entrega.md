@@ -10,7 +10,7 @@
 
 Entregá un párrafo sobre F y otro sobre N con tus palabras. Indicá la fuente, dos observaciones, una explicación alternativa, el riesgo y lo que no consta. Explicá qué frenarías, por qué vía independiente verificarías el pedido, qué registro buscarías y qué informarías si no hubiera confirmación.
 
-Incluí las tres filas de tu parte ficticio A–C. Mostrá una diferencia entre reconocer al remitente, proteger una credencial y tener permiso para actuar. Citá la constancia que te hizo cambiar o sostener una decisión.
+Incluí las cuatro filas de tu parte ficticio (A, B, C y E). Mostrá una diferencia entre reconocer al remitente, proteger una credencial y tener permiso para actuar. Citá la constancia que te hizo cambiar o sostener una decisión.
 
 ## Informe de verificación (8 min)
 

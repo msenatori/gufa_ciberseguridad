@@ -1,4 +1,4 @@
-# Un pedido del archivo de becas (8 min)
+# El pedido de becas (8 min)
 
 **Simulación C · Instituto Brezal.** La mesa de becas publica la cantidad de plazas libres. El reglamento reserva los nombres al comité. La mesa registra pedidos y deriva al comité los que exceden su permiso. El directorio vigente del instituto incluye las dos oficinas de este recuadro bajo `brezal.example.org`.
 

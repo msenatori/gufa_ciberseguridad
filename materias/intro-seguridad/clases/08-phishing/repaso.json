@@ -5,21 +5,21 @@
       "tipo": "abierta",
       "enunciado": "Caso ficticio. Un servicio permite a la encargada ver el inventario de su local. Ella tiene la sesión abierta y quiere borrar una entrada de otra sede. ¿Qué compararías con el permiso antes de decidir?",
       "respuesta_modelo": "La acción de borrar y el registro de la otra sede con el permiso de consulta local.",
-      "explicacion": "La acción de borrar y el registro de la otra sede con el permiso de consulta local. Cambian la operación y el objeto. Tener una sesión no amplía lo que permite el servicio. Cuando dibujes los flujos de datos, marcá en cada flecha qué operación está permitida."
+      "explicacion": "La acción de borrar y el registro de la otra sede con el permiso de consulta local. Cambian la operación y el objeto. Tener una sesión no amplía lo que permite el servicio. Cuando dibujes el recorrido de un pedido, marcá qué puede hacer cada persona."
     },
     {
       "id": "rep-2",
       "tipo": "abierta",
       "enunciado": "Caso ficticio. Un canal TLS con un comercio protege el viaje de una orden. Se discute si el comercio la despachó. ¿Qué constancia buscarías y por qué?",
       "respuesta_modelo": "El registro de salida de esa orden. El canal protege el tránsito, no acredita el despacho.",
-      "explicacion": "El registro de salida de esa orden. El canal protege el tránsito, no acredita el despacho. Confundir el transporte con el cumplimiento saltea una etapa: la salida ocurre en el comercio. Al reconstruir un incidente en la próxima clase, separá recepción de ejecución."
+      "explicacion": "El registro de salida de esa orden. El canal protege el tránsito, no acredita el despacho. Confundir el transporte con el cumplimiento saltea una etapa: la salida ocurre en el comercio. En el próximo repaso, distinguí la llegada de un archivo de su ejecución."
     },
     {
       "id": "rep-3",
       "tipo": "abierta",
       "enunciado": "Caso ficticio. Una asociación te autoriza por escrito a clasificar asuntos de avisos dudosos. Un correo urgente pide revisar legajos. ¿Qué hacés hoy y por qué?",
       "respuesta_modelo": "Clasifico el asunto y elevo la urgencia por la vía acordada. Examinar legajos requiere otro permiso.",
-      "explicacion": "Clasifico el asunto y elevo la urgencia por la vía acordada. Examinar legajos requiere otro permiso. El plazo no modifica el alcance escrito. Clasificar un asunto no habilita a mirar su documentación. Al dibujar límites de confianza, distinguí quién recibe un pedido de quién puede autorizarlo."
+      "explicacion": "Clasifico el asunto y elevo la urgencia por la vía acordada. Examinar legajos requiere otro permiso. El plazo no modifica el alcance escrito. Clasificar un asunto no habilita a mirar su documentación. Cuando dibujes el recorrido de un pedido, separá a quien lo recibe de quien puede autorizarlo."
     }
   ]
 }

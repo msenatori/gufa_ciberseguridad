@@ -1,7 +1,7 @@
 {
   "id": "intro-seguridad/08",
   "titulo": "Ingeniería social y phishing",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "estado": "borrador",
   "objetivos": [
     "Reconocer indicios de phishing en los campos de un correo y explicar qué no demuestran",
@@ -119,7 +119,7 @@
     {
       "id": "prevision",
       "tipo": "practica",
-      "titulo": "Tres pedidos distintos · 36 min",
+      "titulo": "Cuatro pedidos distintos · 36 min",
       "archivo": "prevision.md",
       "entrega": true,
       "solucion": "constancias.md"

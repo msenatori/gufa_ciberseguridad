@@ -12,14 +12,14 @@
       "tipo": "abierta",
       "enunciado": "Caso ficticio. Una peña recibe un cambio de recorrido. Una compañera lo reenvía y otra lo imprime. ¿Cuántas fuentes distintas respaldan el cambio? ¿Qué sumarías?",
       "respuesta_modelo": "Una. Sumaría el recorrido que la organización aprobó para esa fecha, obtenido por el circuito habitual.",
-      "explicacion": "Una. Sumaría el recorrido que la organización aprobó para esa fecha, obtenido por el circuito habitual. Hay tres ejemplares pero un origen. Una impresión no constituye corroboración separada. Cuando dibujes flujos de datos, remontá las copias hasta su fuente."
+      "explicacion": "Una. Sumaría el recorrido que la organización aprobó para esa fecha, obtenido por el circuito habitual. Hay tres ejemplares pero un origen. Una impresión no constituye corroboración separada. Cuando dibujes el recorrido de un dato, seguí cada copia hasta su fuente."
     },
     {
       "id": "c2-3",
       "tipo": "abierta",
       "enunciado": "Caso ficticio. Un puesto sanitario cambió de sede. Conservás un directorio oficial vencido y una copia vigente en el archivo municipal. ¿Cuál usarías para consultar sobre los turnos de mañana y por qué?",
       "respuesta_modelo": "El directorio municipal vigente porque se obtuvo aparte y corresponde a la sede actual.",
-      "explicacion": "El directorio municipal vigente porque se obtuvo aparte y corresponde a la sede actual. Un contacto previo puede quedar desactualizado. Hay que comprobar tanto procedencia como vigencia. Cuando traces límites de confianza, marcá qué directorio sigue vigente."
+      "explicacion": "El directorio municipal vigente porque se obtuvo aparte y corresponde a la sede actual. Un contacto previo puede quedar desactualizado. Hay que comprobar tanto procedencia como vigencia. Cuando dibujes el recorrido de un pedido, marcá qué directorio sigue vigente."
     }
   ]
 }

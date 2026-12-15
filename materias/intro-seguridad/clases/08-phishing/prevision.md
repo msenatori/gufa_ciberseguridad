@@ -1,23 +1,37 @@
 Ayuda permitida: Sin ayuda. Usá solo las hojas de la clase.
 
-# Tres pedidos distintos
+# Cuatro pedidos distintos
 
-**Simulaciones A, B y C.** Volvé a los recuadros de las tres lecturas. No uses contactos reales, no respondas, no abras adjuntos ni visites destinos. En esta guardia se dejan constancias en papel y se avisa al área responsable por el circuito interno que ya existía.
+**Simulaciones A, B, C y E.** Recuperá los recuadros de las tres lecturas y sumá el de esta hoja. No respondas, no visites destinos ni abras archivos. Todas las decisiones quedan en papel.
 
-## 3. Reconstruí cada recorrido (12 min)
+## 3. Reconstruí dos recorridos (12 min)
 
-En tres hojas, anotá la letra y el recurso que está en juego. Dibujá dos flechas: de «De» a «Responder a» y de «Texto visible» a «Destino». Rodeá las partes que cambian; si falta una dirección en el texto visible, no la inventes. Compará con la referencia previa de cada entidad. Registrá también la acción propuesta, la presión que observás o su ausencia y qué sabés del adjunto.
+**E · Escuela de oficios Tilo.** Trabajás en la mesa de cursos. La norma de la escuela te permite informar a las sedes la cantidad pública de plazas de cada taller por la vía del directorio vigente. La coordinación conserva la nómina y publica el cuadro de plazas de cada semana.
+
+```text
+E · SIMULACIÓN · SIN ENVÍO
+Directorio previo de la sede Sur: sede@sur.example.org
+De: Sede Sur <sede@sur.example.org>
+Responder a: turnos@sur.example.com
+Asunto: Taller de cerámica
+Cuerpo: La consulta se refiere al total de plazas del taller de esta semana.
+Texto visible del enlace: sur.example.org
+Destino anotado: sur.example.org
+Adjunto: ninguno
+```
+
+En hojas separadas para A y E, dibujá dos flechas: de «De» a «Responder a» y de «Texto visible» a «Destino». Rodeá lo que cambia y compará con la referencia previa de cada entidad. Anotá la acción propuesta, qué está en juego, si hay presión y qué consta sobre adjuntos.
+
+**Para retomar:** guardá ambos dibujos y reunilos con las notas de B y C.
 
 ## 4. Elegí el criterio y anticipá el resultado (24 min)
 
-Para cada caso anotá qué frenarías primero y por qué. Probá tu decisión contra estas preguntas:
+Tomá los cuatro casos de a uno. Antes de mirar las constancias, contestá las mismas tres preguntas en cada hoja:
 
-- Si mañana se confirmara el origen, ¿quedaría resuelto el problema de entregar un secreto?
-- Si la cuenta de cobro fuera realmente nueva, ¿quién podría autorizar el cambio?
-- Si la persona solicitante perteneciera al comité, ¿qué podría entregar la mesa con su permiso actual?
+- ¿Qué harías con el pedido y qué dato pesa más en tu decisión?
+- ¿Qué otra explicación admiten los campos y por qué no alcanza para decidir?
+- Si se confirmara quién escribió, ¿qué cambiaría y qué seguiría igual?
 
-Para cada hoja descartá con una razón un criterio que, por sí solo, no alcanza. Incluí una explicación legítima posible para una diferencia de campos y un riesgo que seguiría existiendo aunque todos coincidieran.
+**Dejá una predicción (10 minutos de este tramo).** Para cada caso elegí una fuente que no dependa del aviso. Anotá el área, el registro concreto que consultarías y qué esperás encontrar. Distinguí qué resultado cambiaría tu decisión y qué no demostraría.
 
-**Dejá una predicción (10 minutos).** Elegí una fuente anterior al aviso en cada caso. Precisá a qué oficina corresponde y qué registro concreto pedirías contrastar. Pronosticá si el pedido quedará confirmado, contradicho o sin resolver. Anotá qué resultado te haría cambiar de decisión y qué no probaría. No confundir el pronóstico con una autorización.
-
-**Para retomar:** guardá las tres hojas antes de mirar las constancias. Tras guardar, copiá al margen de cada una el dato nuevo, sin borrar la primera versión. Vas a necesitar ambas para el parte.
+**Para retomar:** guardá las cuatro hojas antes de mirar las constancias. Después copiá al margen de cada una el dato nuevo sin borrar la primera versión. Vas a necesitar ambas para el parte.
