@@ -3,7 +3,7 @@
   "recursos": {
     "python": {
       "titulo": "El tutorial de Python (The Python Tutorial, 3.14)",
-      "por_que": "Consult types and control flow in chapters 3 and 4, functions in 4 and data structures in 5. To read files and handle errors, follow chapters 7 and 8."
+      "por_que": "In Spanish (the card opens the Spanish edition; there is an official English edition, The Python Tutorial). Consult types and control flow in chapters 3 and 4, functions in 4 and data structures in 5. To read files and handle errors, follow chapters 7 and 8."
     },
     "cs50p": {
       "titulo": "CS50’s Introduction to Programming with Python (no edition stated)",
@@ -15,7 +15,7 @@
     },
     "git": {
       "titulo": "Pro Git (2nd edition)",
-      "por_que": "In chapter 2, review how to record changes in Git and look up the history to locate the version that passed the tests."
+      "por_que": "In Spanish (the card opens the Spanish edition; there is an official English edition of Pro Git). In chapter 2, review how to record changes in Git and look up the history to locate the version that passed the tests."
     },
     "cs50x": {
       "titulo": "CS50’s Introduction to Computer Science (CS50x 2026)",
