@@ -24,7 +24,7 @@
       "tipo": "abierta",
       "enunciado": "Caso ficticio. Un informe mide 49 bytes en total y detalla dos cabeceras de 20 bytes cada una, sin otras partes salvo la carga. ¿Cuánto anotarías como carga y cómo lo comprobás?",
       "respuesta_modelo": "Nueve bytes: 49 menos 40. Vuelvo a sumar 20, 20 y 9.",
-      "explicacion": "La carga mide 49 − 20 − 20 = 9 bytes. Comprobalo sumando las dos cabeceras y la carga: 20 + 20 + 9 = 49. Repaso previsto: clase 07."
+      "explicacion": "Si anotaste 29, restaste una sola cabecera: la carga mide 49 − 20 − 20 = 9 bytes. Comprobalo sumando las dos cabeceras y la carga: 20 + 20 + 9 = 49. Repaso previsto: clase 07."
     }
   ]
 }

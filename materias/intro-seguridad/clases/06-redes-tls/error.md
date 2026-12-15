@@ -23,3 +23,4 @@ Hay **tres errores** en el parte. Antes de comprobar, elegí los renglones que d
 6. Comparando longitud y prefijo de A y F podemos adjudicar la marca LUNA a esta última.
 7. Comparando C y E podemos proponer LUNA para ambas pese al orden diferente de partida.
 8. Los cuatro grupos visibles en A coinciden con los de F hasta el límite de la muestra.
+9. Un filtro que pida más de cuatro bytes deja a la vista solo A y F, las dos de 26.

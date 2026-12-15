@@ -1,0 +1,68 @@
+{
+  "original": "fa48fc67d142",
+  "titulo": "Networks in one class: what travels and what TLS is for",
+  "objetivos": [
+    "Distinguish the content of a transmission from the data that make it possible to follow it",
+    "Compare the bytes on a stretch of the path with what the destination received",
+    "Pin down what TLS protects and justify a decision from the position of each observer"
+  ],
+  "bibliografia": {
+    "cifrado-eff": {
+      "para_que": "In Spanish (the card opens the Spanish edition; there is an official English edition, What Should I Know About Encryption?). Follow a message to where transport encryption ends."
+    },
+    "metadatos-eff": {
+      "para_que": "In Spanish (the card opens the Spanish edition; there is an official English edition, Why Metadata Matters). Separate what is communicated from the clues the communication leaves."
+    },
+    "tcp-rfc": {
+      "para_que": "In English, §3.1. Find the ports before the data."
+    },
+    "tls-rfc": {
+      "para_que": "In English, §§1, 5.2, 5.4 and E.3. Contrast the response to a tampered record with the clues that size leaves."
+    },
+    "wireshark-guia": {
+      "para_que": "In English, §§5.2, 6.3 and 7.9. Open local files, tell hiding apart from deleting and avoid external lookups."
+    },
+    "wireshark-tcp": {
+      "para_que": "In English, look up tcp.len and tcp.srcport to tell payload length apart from source port."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The complaint · 8 min",
+      "texto": "Fictional case. A print shop receives a confidential order through its website. The network manager guesses the time and the kind of job. The customer wants to suspend her orders: she thinks he read the form. Decide what you would do today. Write down a rival explanation and what fact would lead you to change the measure. Use only the case."
+    },
+    "repaso": {
+      "titulo": "Review · 5 min"
+    },
+    "lectura": {
+      "titulo": "The second copy · opening and reading · 12 min"
+    },
+    "chequeo-1": {
+      "titulo": "Where you look from · 6 min"
+    },
+    "lectura-2": {
+      "titulo": "The trace of a transmission · 8 min"
+    },
+    "chequeo-2": {
+      "titulo": "What to write down · 6 min"
+    },
+    "lectura-3": {
+      "titulo": "The limit of the channel · 8 min"
+    },
+    "chequeo-3": {
+      "titulo": "How far it reaches · 6 min"
+    },
+    "envios": {
+      "titulo": "Six transmissions · 166 min"
+    },
+    "error": {
+      "titulo": "The archive's report · 20 min"
+    },
+    "autoevaluacion": {
+      "titulo": "New cases · 25 min"
+    },
+    "entrega": {
+      "titulo": "Revised decision · 30 min"
+    }
+  }
+}

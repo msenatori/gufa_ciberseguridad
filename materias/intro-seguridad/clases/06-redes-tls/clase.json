@@ -1,7 +1,7 @@
 {
   "id": "intro-seguridad/06",
   "titulo": "Redes en una clase: qué viaja y para qué sirve TLS",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "estado": "borrador",
   "objetivos": [
     "Distinguir el contenido de un envío de los datos que permiten seguirlo",
