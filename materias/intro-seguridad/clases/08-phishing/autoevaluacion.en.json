@@ -1,0 +1,43 @@
+{
+  "original": "54335d9243e5",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. In a hospital, the agreement allows on-call staff to book a room in their own unit during their shift. The request arrives over a protected channel. The on-call head is identified and asks to book a room in her unit from 15:00 to 16:00. Her shift runs from 8:00 to 16:00 and has no extension. Would you authorize the booking? Justify which fact decides it and what would change if the booking were from 16:00 to 17:00.",
+      "respuesta_modelo": "Yes, the 15:00 to 16:00 booking falls within the requester's unit and shift. To start at 16:00 she would need another permission covering that period.",
+      "explicacion": "Yes, the 15:00 to 16:00 booking falls within the requester's unit and shift. To start at 16:00 she would need another permission covering that period. What matters is the operation, the unit and the authorized interval. Identity and transport stay the same even if the time changes. The position alone does not extend the shift. When you review a permission with a schedule, check whether it is still in force when acting."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A production company receives a payment link by email. The invoice number in the subject already appears as paid in its ledger, but the amount in the notice is different. Before choosing, write down what you would do with the link and the payment. Which comparison would clarify whether another payment is owed?",
+      "opciones": [
+        "Contrast the invoice with the issuer's adjustments",
+        "Contrast the invoice with payments of the same amount",
+        "Contrast the invoice with the receipt already filed"
+      ],
+      "explicacion": "I would contrast that invoice with the issuer's corrections through a previous, independent contact, without using the link or paying while it is being clarified. The same number with a different amount deserves a review. Copies of the earlier payment and other similar amounts do not prove a new debt. I would report the discrepancy, not a confirmed fraud. When you draw the path of a payment, look for the record that explains the difference."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A printing house receives a correction to the print run of a book. Its rules require comparing the address declared in From with the publisher's before changing the order.\n\n```text\nSIMULATION · NOT SENT\nPrevious directory entry: editorial@lino.example.org\nFrom: \"editorial@lino.example.org\" <notices@tinta.example.com>\nSubject: April print run\nBody: A different number of copies is given.\n```\n\nWhich part of the box decides the comparison, and why? What would you do with the order, how would you check the correction and what does the result of the comparison not prove?",
+      "respuesta_modelo": "The address between angle brackets ends in `.com` and does not match the directory's, which ends in `.org`. I would leave the change pending and ask the publisher through the previous directory to cross-check the corrected order. The difference neither proves fraud nor identifies the author.",
+      "explicacion": "The address between angle brackets ends in `.com` and does not match the directory's, which ends in `.org`. I would leave the change pending and ask the publisher through the previous directory to cross-check the corrected order. The difference neither proves fraud nor identifies the author. What is between quotation marks takes the place of the display name, even though it looks like an address. Only a correction approved for that print run would justify changing the order. When comparing identifications, cover the display name and repeat the comparison with the address that is left."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A scholarship ends when the withdrawal takes effect. A notice gives the 9th. The record signed on the 8th orders the withdrawal from the 12th and is filed on the 14th. Which date should be contrasted with the 9th?",
+      "opciones": [
+        "The 8th, for the signing of the resolution",
+        "The 12th, for when the measure takes effect",
+        "The 14th, for the filing of the measure"
+      ],
+      "explicacion": "The 12th is the date it takes effect. The signature gives the date of the decision and the filing gives the date of the record. Neither of those two dates sets the end of the scholarship. When you reconstruct what happened, keep the date of the record apart from the date on which the situation changed."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. In a plant, a circular changes the evacuation route. The circular says whom to consult. The plant already had a current directory for the safety department. The previous plan has just expired. Write a documentary decision, to whom you would escalate it and what you cannot claim. There is no emergency under way.",
+      "respuesta_modelo": "I leave the update pending and escalate it to safety through the previous institutional directory. I do not claim that the previous route is still in force or that the circular is false.",
+      "explicacion": "I leave the update pending and escalate it to safety through the previous institutional directory. I do not claim that the previous route is still in force or that the circular is false. The expired document does not settle the change. The proposed contact does not provide an independent check; the right step is to ask the responsible department for the current plan. When you review an expired permission, find whom to consult through another channel."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A museum received a note about a transfer. The log records that someone consulted the record for the work. What can you claim with that evidence? What additional record would allow you to conclude that the work reached its destination?",
+      "respuesta_modelo": "Only the consultation is on record. A receipt from the destination venue, obtained from its archive and identified with the work and the date, would allow the receipt to be attested.",
+      "explicacion": "Only the consultation is on record. A receipt from the destination venue, obtained from its archive and identified with the work and the date, would allow the receipt to be attested. Consulting a record leaves evidence of a reading, not of the physical delivery. Nor does it show that the work is still at its origin. When you reconstruct a transfer, look for what evidence tells a consultation apart from a movement."
+    }
+  }
+}

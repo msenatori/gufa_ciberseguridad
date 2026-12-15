@@ -1,0 +1,24 @@
+{
+  "original": "89a7f2ff8794",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. An email from a supposed courier service quotes the correct date of a visit. The writer says they were at the meeting. All you have is the invitation with the date. What would you record as checked, and what remains open?",
+      "respuesta_modelo": "The dates match. Neither the attendance nor the identity of the writer was verified.",
+      "explicacion": "The dates match. Neither the attendance nor the identity of the writer was verified. An invitation describes the plan, not who attended. Another reader could have known the date. In the next review, try it with someone who knows the time a file arrived."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A manufacturer issued a warranty for a boiler. A notice attributed to that manufacturer reports a service as done. Both papers carry the same serial number. What does that piece of data identify when you compare them?",
+      "opciones": [
+        "The serial number identifies who issued the notice",
+        "The serial number identifies the registered equipment",
+        "The serial number identifies the work carried out"
+      ],
+      "explicacion": "The equipment mentioned is the same. The number is assigned to the boiler and can be copied: it certifies neither who issued the notice nor that any work was done on it. In the next review, try this distinction with the name of a bank in an email."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A building's management office received a note with the usual logo and a correction to the service charges. Write two explanations compatible with the image.",
+      "respuesta_modelo": "The management office could have issued it, or someone with an earlier copy could have used the image.",
+      "explicacion": "The management office could have issued it, or someone with an earlier copy could have used the image. The visual match admits both origins. It does not settle the amount. When you compare identifications, ask yourself which features can be copied."
+    }
+  }
+}

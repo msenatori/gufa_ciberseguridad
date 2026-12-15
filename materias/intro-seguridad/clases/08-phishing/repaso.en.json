@@ -1,0 +1,20 @@
+{
+  "original": "c3a552f9bfff",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A service lets the manager see her store's inventory. She has her session open and wants to delete an entry belonging to another branch. What would you compare with the permission before deciding?",
+      "respuesta_modelo": "The action of deleting and the other branch's record, against the permission to consult the local store.",
+      "explicacion": "The action of deleting and the other branch's record, against the permission to consult the local store. Both the operation and the object change. Having a session does not widen what the service allows. When you draw the path of a request, mark what each person can do."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A TLS channel with a shop protects the journey of an order. There is a dispute about whether the shop dispatched it. What record would you look for, and why?",
+      "respuesta_modelo": "The dispatch record for that order. The channel protects the transit; it does not attest to the dispatch.",
+      "explicacion": "The dispatch record for that order. The channel protects the transit; it does not attest to the dispatch. Mistaking transport for fulfillment skips a stage: the dispatch happens at the shop. In the next review, tell the arrival of a file apart from its execution."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. An association authorizes you in writing to classify the subject lines of dubious notices. An urgent email asks you to review personnel files. What do you do today, and why?",
+      "respuesta_modelo": "I classify the subject and escalate the urgency through the agreed channel. Examining files requires a different permission.",
+      "explicacion": "I classify the subject and escalate the urgency through the agreed channel. Examining files requires a different permission. The deadline does not change the written scope. Classifying a subject does not entitle you to look at its documents. When you draw the path of a request, keep whoever receives it apart from whoever can authorize it."
+    }
+  }
+}

@@ -1,6 +1,30 @@
 {
-  "original": "0afc099c25e9",
+  "original": "e32ba94007d3",
   "recursos": {
+    "campos-correo": {
+      "titulo": "Internet Message Format (RFC 5322)",
+      "por_que": "Read sections 3.4 and 3.6.2 to tell the declared address apart from the destination of a reply. Rights at the end of the document."
+    },
+    "dominios-documentacion": {
+      "titulo": "Example Domains",
+      "por_que": "Tell a documentation example apart from a service you would have to visit."
+    },
+    "phishing-arg": {
+      "titulo": "¿Qué es el phishing? (What is phishing?)",
+      "por_que": "Tell the purpose of the request apart from its appearance. License of the text unless otherwise stated: https://www.argentina.gob.ar/terminos-y-condiciones"
+    },
+    "phishing-ftc": {
+      "titulo": "Cómo reconocer y evitar las estafas de phishing (How To Recognize and Avoid Phishing Scams)",
+      "por_que": "The card opens the FTC's official Spanish translation; the original is the English edition, How To Recognize and Avoid Phishing Scams (https://consumer.ftc.gov/articles/how-recognize-and-avoid-phishing-scams). The example shows what to review before contacting the organization. The general rule that federal works are in the public domain does not necessarily cover third-party graphics: https://www.ftc.gov/policy-notices/website-policy"
+    },
+    "fraude-fincas": {
+      "titulo": "Ciberseguridad en el sector de los administradores de fincas (Cybersecurity for property managers)",
+      "por_que": "Contrast the payroll fraud with the banking fraud. Permission is conditional on integrity and non-commercial use; we do not reproduce or transform screenshots. https://www.incibe.es/incibe/aviso-legal"
+    },
+    "alerta-afip": {
+      "titulo": "Phishing: La AFIP alerta por estafas con correos falsos y redes sociales (Phishing: AFIP warns about scams using fake emails and social media)",
+      "por_que": "Compare the channel declared in 2024 with the one a message proposes. Do not use historical contacts. Text unless otherwise stated: https://www.argentina.gob.ar/terminos-y-condiciones"
+    },
     "consulta-python": {
       "titulo": "sqlite3 — DB-API 2.0 interfaz para bases de datos SQLite (sqlite3 — DB-API 2.0 interface for SQLite databases)",
       "por_que": "In Cursor.execute, tell the statement apart from the parameters the database receives."

@@ -1,0 +1,20 @@
+{
+  "original": "01a16f4f65eb",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. At Junco, From matches the current contract, but replies would go to another domain. Complete “I would ask through the contract contact because…”. What would you ask, and who approves?",
+      "respuesta_modelo": "I would ask through the contract contact because it was chosen before the email. I would ask whether the workshop requested that change for the next settlement. The payments office approves.",
+      "explicacion": "I would ask through the contract contact because it was chosen before the email. I would ask whether the workshop requested that change for the next settlement. The payments office approves. Replying to the email would leave the choice of destination in the hands of whoever wrote it. Confirming the request does not replace the approval. In the next review, try the same criterion with the contact proposed by an outage notice."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A folk club receives a change of route. One member forwards it and another prints it. How many different sources back the change? What would you add?",
+      "respuesta_modelo": "One. I would add the route the organization approved for that date, obtained through the usual procedure.",
+      "explicacion": "One. I would add the route the organization approved for that date, obtained through the usual procedure. There are three copies but one origin. A printout is not separate corroboration. When you draw the path of a piece of data, follow each copy back to its source."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A health post moved to a new site. You keep an expired official directory and a current copy in the municipal archive. Which one would you use to ask about tomorrow's appointments, and why?",
+      "respuesta_modelo": "The current municipal directory, because it was obtained separately and corresponds to the current site.",
+      "explicacion": "The current municipal directory, because it was obtained separately and corresponds to the current site. A previous contact can become outdated. Both provenance and currency have to be checked. When you draw the path of a request, mark which directory is still current."
+    }
+  }
+}
