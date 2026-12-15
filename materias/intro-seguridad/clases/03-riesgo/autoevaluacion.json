@@ -1,0 +1,75 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un museo pierde el lector de pases. El archivo necesita el lector y un sello. La sala usa el archivo o el sello. La tienda usa la sala. El sello es independiente. ¿Qué más cae? Justificá y nombrá un dato que cambiaría tu respuesta.",
+      "respuesta_modelo": "Solo el archivo. La sala conserva el sello y la tienda conserva la sala. Si se retiró la vía del sello para la sala, caen también sala y tienda.",
+      "explicacion": "El mismo sello no suple al lector en la vía conjunta, pero alcanza en una vía alternativa."
+    },
+    {
+      "id": "final-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En una veterinaria, el grupo de guardia necesita editar turnos. El modo es -rw-rw-r--. Nadie más debe consultar la lista salvo su dueña. ¿Qué ajuste conserva el trabajo?",
+      "opciones": [
+        "Quitar escritura al grupo",
+        "Quitar lectura a otros",
+        "Quitar lectura al grupo y a otros"
+      ],
+      "correcta": 1,
+      "explicacion": "Hay que conservar lectura y escritura para la guardia. La exposición está en la última terna."
+    },
+    {
+      "id": "final-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un festival no puede perder la única función. Los cortes de sonido son raros; los errores de color del programa son diarios y no impiden el ingreso. Hay una hora para ensayar. ¿Qué priorizás y qué comprobarías?",
+      "respuesta_modelo": "Probaría el equipo de sonido alternativo durante el ensayo y mediría el tiempo hasta que vuelve a escucharse.",
+      "explicacion": "La función fija el daño intolerable. Una prueba acota el impacto en esas condiciones, no la frecuencia de los cortes."
+    },
+    {
+      "id": "final-4",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una editorial extrae un capítulo cuya huella coincide con la aprobada, pero el comando termina con error. ¿Cómo sigue?",
+      "opciones": [
+        "Restaura todo el libro desde el mismo paquete",
+        "Publica el capítulo porque coincide la huella",
+        "Conserva el original y repite la extracción"
+      ],
+      "correcta": 2,
+      "explicacion": "El cotejo describe esos bytes, no el estado del paquete. El ensayo pide tanto una extracción satisfactoria como la versión correcta."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una cooperativa contrata el reintegro de gastos de traslado si falla su cámara de frío. ¿Qué queda por resolver antes del próximo reparto?",
+      "respuesta_modelo": "Acordar un destino frío disponible y ensayar el traslado a tiempo.",
+      "explicacion": "El reintegro desplaza parte del costo. No mueve la carga ni evita el desperfecto."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En una radio cambió la grilla con autorización, pero también cambió una tanda sin registro. Un paquete anterior trae ambas versiones de cierre. ¿Cómo probarías la reparación sin borrar trabajo válido?",
+      "respuesta_modelo": "Conservaría la grilla aprobada. Extraería solo la tanda a un archivo nuevo, comprobaría éxito y huella de cierre antes de copiarla y volvería a medir ambas.",
+      "explicacion": "El paquete sirve para una ruta. En la otra, una coincidencia con el cierre significaría perder la edición aprobada."
+    },
+    {
+      "id": "final-7",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un vivero perdió una venta ayer. Es el primer día que lleva registro. ¿Qué probabilidad asignarías para el mes siguiente?",
+      "opciones": [
+        "Incierta, falta un período comparable",
+        "Baja, solo ocurrió una vez",
+        "Alta, ocurrió cada día observado"
+      ],
+      "correcta": 0,
+      "explicacion": "Un día no cubre el mes de referencia. Las otras respuestas ocultan esa limitación."
+    },
+    {
+      "id": "final-8",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una biblioteca ensayó una vía de recuperación independiente y ahora abre aunque falte el teléfono. ¿Qué revisarías si mañana cambian el procedimiento?",
+      "respuesta_modelo": "Probaría de nuevo en una simulación autorizada que la segunda vía funciona sin el teléfono y mediría si llegan a abrir.",
+      "explicacion": "El ensayo anterior respalda un impacto menor bajo el procedimiento viejo. No demuestra que se pierdan menos teléfonos ni que siga vigente la alternativa."
+    }
+  ]
+}

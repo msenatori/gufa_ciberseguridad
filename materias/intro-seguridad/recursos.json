@@ -90,6 +90,51 @@
       "revisado": null
     },
     {
+      "id": "apagon-comercios",
+      "titulo": "Acopio de agua, comida y papel higiénico",
+      "autor": "RTVE, Especiales informativos",
+      "url": "https://www.rtve.es/play/videos/especiales-informativos/acopio-agua-comida-papel-higienico/16558874/",
+      "licencia": "sin-licencia-abierta-verificada",
+      "idioma": "es",
+      "por_que": "Contrastá el cierre de algunos comercios con la venta a cuenta.",
+      "tipo": "video",
+      "embebible": false,
+      "revisado": null
+    },
+    {
+      "id": "respuestas-riesgo",
+      "titulo": "Managing Information Security Risk: Organization, Mission, and Information System View, SP 800-39",
+      "autor": "Joint Task Force Transformation Initiative, NIST",
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-39.pdf",
+      "licencia": "dominio-publico-eeuu",
+      "idioma": "en",
+      "por_que": "Distinguí qué cambia cuando un comercio acepta, evita, reduce o comparte un riesgo.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "tar",
+      "titulo": "tar(1)",
+      "autor": "Free Software Foundation, GNU tar",
+      "url": "https://man7.org/linux/man-pages/man1/tar.1.html",
+      "licencia": "GPL-3.0-or-later (aviso de la ficha; solo enlace)",
+      "idioma": "en",
+      "por_que": "Ubicá la opción que dirige la extracción a la salida estándar.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "redireccion",
+      "titulo": "The Unix Shell: Pipes and Filters",
+      "autor": "The Carpentries",
+      "url": "https://swcarpentry.github.io/shell-novice/04-pipefilter.html",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Compará escribir en un archivo nuevo con reemplazar el contenido de uno existente.",
+      "tipo": "practica",
+      "revisado": null
+    },
+    {
       "id": "impacto",
       "titulo": "FIPS 199: Standards for Security Categorization of Federal Information and Information Systems",
       "autor": "NIST",

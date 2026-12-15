@@ -47,7 +47,7 @@ Las pruebas te dicen qué propiedad no se cumple, no cómo arreglarla. Para empe
 
 ## La solución
 
-Se resuelve completo sin pagar nada ni crear cuentas, y la solución comentada está en `solucion/`. Intentalo antes de mirarla: leerla antes te saca justo la práctica que vino a darte el desafío. Si te trabás, volvé a la clase 1 (huellas, permisos, copias y mapa de recuperación) antes de abrirla. Antes de correr `--verificar`, anotá qué esperás que pase y compará.
+Se resuelve completo sin pagar nada ni crear cuentas, y la solución comentada está en `solucion/`. Intentalo antes de mirarla: leerla antes te saca justo la práctica que vino a darte el desafío. Si te trabás, repasá primero el tema que necesites: la clase 1 presenta las huellas y el mapa de recuperación; la clase 2 trabaja los permisos de grupo y de otros y el cotejo con el registro de cambios; la clase 3 enseña a extraer un archivo de una copia y a contar pérdidas en cascada con vías alternativas. Antes de correr `--verificar`, anotá qué esperás que pase y compará.
 
 ## Parte escrita (sin IA, hasta 400 palabras)
 
