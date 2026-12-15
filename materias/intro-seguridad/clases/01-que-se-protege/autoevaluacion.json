@@ -58,14 +58,14 @@
     {
       "id": "final-6",
       "tipo": "opcion",
-      "enunciado": "Caso ficticio. Una socia ve en la pantalla de la biblioteca el historial privado de otra persona sin autorización. Nadie lo modificó. ¿Qué propiedad falló?",
+      "enunciado": "Caso ficticio. Al cerrar la biblioteca, encontrás una planilla de préstamos privados sobre el mostrador, al alcance de los visitantes. No sabés desde cuándo está ahí ni quién pasó. ¿Qué podés afirmar en el informe?",
       "opciones": [
-        "Disponibilidad",
-        "Integridad",
-        "Confidencialidad"
+        "La planilla quedó expuesta; no consta que alguien ajeno la haya leído",
+        "Al menos un visitante leyó la planilla porque estaba a su alcance",
+        "Nadie ajeno leyó la planilla porque no se registraron lecturas"
       ],
-      "correcta": 2,
-      "explicacion": "A diferencia de una mera exposición, hay una lectura confirmada por alguien sin permiso. No hace falta alterar el historial para divulgarlo."
+      "correcta": 0,
+      "explicacion": "La ubicación muestra una posibilidad de acceso, no una lectura. Tampoco podés descartarla por falta de pruebas. Para confirmar una lectura haría falta otra evidencia, por ejemplo, el testimonio de quien leyó la planilla."
     },
     {
       "id": "final-7",

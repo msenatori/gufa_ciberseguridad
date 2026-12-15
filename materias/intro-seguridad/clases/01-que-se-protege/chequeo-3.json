@@ -10,14 +10,15 @@
     {
       "id": "c3-2",
       "tipo": "opcion",
-      "enunciado": "Caso ficticio. En el taller, el correo exige contraseña y aplicación del teléfono. La agenda admite correo o código independiente. Sin el teléfono, pero con contraseña y código de agenda, ¿qué recuperás?",
+      "enunciado": "Caso ficticio. Para recuperar el acceso a la caja necesitás una tarjeta y una clave. Para recuperar el acceso al inventario hay dos vías: tarjeta y firma de la encargada, o tarjeta y código de respaldo. Perdiste la tarjeta, pero tenés la clave, la firma y el código. ¿Qué accesos recuperás?",
       "opciones": [
-        "Solo la agenda",
-        "Ambos accesos",
+        "Solo la caja",
+        "Solo el inventario",
+        "Ambos",
         "Ninguno"
       ],
-      "correcta": 0,
-      "explicacion": "La contraseña no sustituye la aplicación. Seguí la alternativa de la agenda: su código no depende del correo."
+      "correcta": 3,
+      "explicacion": "Tachá la tarjeta en cada camino. En caja, la clave sola no alcanza. En el inventario, podés elegir entre firma y código, pero las dos vías exigen la misma tarjeta. Tener dos alternativas no las vuelve independientes."
     },
     {
       "id": "c3-3",

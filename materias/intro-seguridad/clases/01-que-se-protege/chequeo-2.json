@@ -22,14 +22,14 @@
     {
       "id": "c2-3",
       "tipo": "opcion",
-      "enunciado": "Caso ficticio. Una instrucción extraña aparece en un correo del taller. El asistente tiene permiso de envío. ¿Qué registrarías sin ver un historial de acciones?",
+      "enunciado": "Caso ficticio. En el taller se entregan bicicletas sin comprobar quién las retira. Alguien podría llevarse una ajena. Inés propone cotejar el comprobante de retiro con la orden de reparación antes de entregar cada bicicleta. ¿Cómo clasificás el cotejo propuesto?",
       "opciones": [
-        "El asistente ya envió un mensaje",
-        "Hay una acción posible, no un envío demostrado",
-        "La instrucción le dio permiso para borrar"
+        "Amenaza",
+        "Control",
+        "Vulnerabilidad"
       ],
       "correcta": 1,
-      "explicacion": "Una instrucción no equivale a una autorización ni a una acción ejecutada. Para confirmar un envío buscarías el registro correspondiente."
+      "explicacion": "El cotejo es una medida para reducir el riesgo de entregar una bicicleta a la persona equivocada. No lo confundas con la debilidad actual (entregar sin verificar) ni con la amenaza (que alguien retire una bicicleta ajena)."
     }
   ]
 }

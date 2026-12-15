@@ -7,7 +7,7 @@
 | 1 | Imprimir la agenda aprobada para detectar cambios indebidos al cotejar turnos | Integridad |
 | 2 | Imprimir la agenda aprobada para consultar turnos durante cortes de conexión | Integridad |
 | 3 | Pedir aprobación para impedir cambios indebidos de tarifas | Integridad |
-| 4 | Instalar una batería para atender durante cortes de luz | Disponibilidad |
+| 4 | Pedir aprobación para impedir que se borren pedidos sin autorización | Integridad |
 | 5 | Guardar el disco bajo llave para impedir que terceros lean los pedidos | Disponibilidad |
 | 6 | Guardar un segundo disco en otro local para recuperar los pedidos si falla el primero | Disponibilidad |
 | 7 | Habilitar un canal alternativo para seguir recibiendo encargos si falla el principal | Integridad |
