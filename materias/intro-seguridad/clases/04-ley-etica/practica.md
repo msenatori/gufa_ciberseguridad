@@ -1,6 +1,6 @@
 **Ayuda permitida:** sin ayuda. Usá solo la clase y su laboratorio. Escribí a mano tu decisión antes de comprobarla. No abras la solución ni los programas de mantenimiento.
 
-# ¿Qué le encargó Mesa al equipo? (191 min)
+# ¿Qué le encargó Mesa al equipo? (183 min)
 
 **Caso ficticio.** En una feria se mezclaron las planillas de dos puestos. Mesa es el rol responsable de ambos cuadros y puede autorizar la revisión. Quiere saber cuántas filas tiene uno de ellos. Tu trabajo termina en el papel: redactá una autorización de prueba ficticia y clasificá pedidos. No hay planillas que abrir, filas que contar ni mensajes que enviar. No uses nombres, firmas, cuentas ni datos reales.
 
@@ -14,7 +14,7 @@ Seguí el README del laboratorio `materias/intro-seguridad/labs/04-ley-etica` ha
 
 Armá dos columnas: lo que Mesa permite y lo que deja afuera. Por cada límite anotá un cambio mínimo que obligaría a consultar. Separá lo que surge de la nota de estas condiciones del ejercicio: guardar solo el total en una hoja local, entregarla únicamente a Mesa dentro de la ficción y descartarla al cierre.
 
-## 3. Redactá la autorización (45 min)
+## 3. Redactá la autorización (37 min)
 
 Encabezala «Ficticia, solo para el ejercicio». Escribí desde el rol de Mesa. Incluí objetivo, facultad del rol, equipo, cuadro, tarea, exclusiones, jornada y horario con sus dos extremos. Aclará el destino del resultado, cuándo detenerse y a quién consultar. Exigí una nueva confirmación escrita de Mesa antes de reconsiderar cualquier cambio. No agregues permisos por conveniencia.
 

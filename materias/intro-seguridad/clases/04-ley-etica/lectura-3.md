@@ -1,4 +1,4 @@
-# Un relevo a mitad del trabajo (6 min)
+# Un relevo a mitad del trabajo (9 min)
 
 **Caso ficticio.** En una feria, Mesa Azul se retira a mitad del turno y Mesa Verde se ofrece a terminar el trabajo. Ambas dependen de Coordinación. El turno sigue vigente. Sobre el escritorio hay tres papeles.
 
