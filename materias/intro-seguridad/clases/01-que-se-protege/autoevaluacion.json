@@ -1,90 +1,78 @@
 {
   "preguntas": [
     {
-      "id": "cbu-factura",
+      "id": "final-1",
       "tipo": "opcion",
-      "enunciado": "Caso ficticio. Alguien reemplazó sin permiso la CBU de una factura. ¿Qué propiedad de la factura afecta ese cambio?",
+      "enunciado": "Caso ficticio. En una biblioteca, alguien cambió sin permiso la fecha de devolución de un préstamo. El registro sigue visible para el personal. ¿Qué se perdió con el cambio?",
       "opciones": [
         "Confidencialidad",
         "Integridad",
         "Disponibilidad"
       ],
       "correcta": 1,
-      "explicacion": "Se modificó sin permiso el destino de un pago. Eso afecta la integridad de la factura. No sabemos si alguien accedió al correo ni qué ocurrió primero."
+      "explicacion": "El personal puede consultar un dato incorrecto. Que el registro siga accesible no protege contra una modificación indebida."
     },
     {
-      "id": "ransomware-clinica",
+      "id": "final-2",
       "tipo": "opcion",
-      "enunciado": "Caso ficticio. Un programa malicioso cifra sin permiso la agenda de una clínica y exige dinero para desbloquearla. ¿Qué propiedad describe que recepción no pueda consultar los turnos a tiempo?",
+      "enunciado": "Caso ficticio. La biblioteca quiere contar préstamos por género literario. Una herramienta recibe totales por género y además puede cancelar reservas. ¿Qué decisión defendés?",
       "opciones": [
-        "Confidencialidad",
-        "Integridad",
-        "Disponibilidad"
+        "Conservar ambos permisos porque los datos son de la misma biblioteca",
+        "Quitar el acceso a totales y conservar la cancelación",
+        "Conservar el acceso a totales y quitar la cancelación"
       ],
       "correcta": 2,
-      "explicacion": "La consulta quedó interrumpida. El cifrado no autorizado también alteró los datos y afecta su integridad. No sabemos si alguien obtuvo una copia. Contrastá el caso con el resumen de NIST SP 1800-25A enlazado en la sección 2 de la lectura."
+      "explicacion": "Los totales alcanzan para el informe. La pertenencia a una misma institución no justifica una acción sobre reservas."
     },
     {
-      "id": "precios-vitrina",
+      "id": "final-3",
       "tipo": "opcion",
-      "enunciado": "Caso ficticio. El taller decide hacer público su tarifario. ¿Qué propiedad no exige para los precios ya publicados?",
+      "enunciado": "Caso ficticio. El catálogo público de la biblioteca muestra títulos y autores. Un visitante consulta esos datos. ¿Qué incidente demuestra esa consulta?",
       "opciones": [
-        "Confidencialidad",
-        "Integridad",
-        "Disponibilidad"
+        "Ninguno: esos datos están destinados al público",
+        "Una pérdida de confidencialidad de los préstamos",
+        "Una modificación del catálogo"
       ],
       "correcta": 0,
-      "explicacion": "Difundir esos precios es intencional. Siguen importando su exactitud y el acceso cuando se necesitan."
+      "explicacion": "No confundas el catálogo con el historial privado. Consultar títulos públicos no demuestra acceso a fichas personales ni cambios."
     },
     {
-      "id": "copias-fotos",
+      "id": "final-4",
       "tipo": "opcion",
-      "enunciado": "Caso ficticio. Guardaste una copia de las fotos en otro dispositivo. ¿Qué podés concluir?",
-      "opciones": [
-        "La copia ya garantiza recuperación",
-        "Alguien ajeno ya pudo ver las fotos",
-        "Hay que revisar acceso y recuperación"
-      ],
-      "correcta": 2,
-      "explicacion": "Hay una ubicación adicional que revisar. Falta saber quién accede y si la copia se puede restaurar."
-    },
-    {
-      "id": "amenaza-vulnerabilidad",
-      "tipo": "opcion",
-      "enunciado": "Caso ficticio. Una cuenta reutiliza una contraseña expuesta en otro servicio. ¿Cómo clasificás la reutilización?",
+      "enunciado": "Caso ficticio. En la biblioteca cualquier socio puede corregir las multas de otros por un permiso mal asignado. ¿Cómo clasificás ese permiso?",
       "opciones": [
         "Amenaza",
         "Vulnerabilidad",
-        "Control"
+        "Control correctivo"
       ],
       "correcta": 1,
-      "explicacion": "Es la debilidad que facilita el ingreso indebido. El ingreso potencial es la amenaza y usar una clave exclusiva es un control."
+      "explicacion": "El permiso es la debilidad. Que alguien lo aproveche para eliminar deudas ajenas es una amenaza; restringirlo sería una medida de control."
     },
     {
-      "id": "asistente-mail",
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. La biblioteca usa una misma tarjeta para recuperar el archivo digital y el sistema de socios. Solo el archivo acepta también una clave independiente. Se pierde la tarjeta. ¿Es una llave maestra? Explicá qué acceso podrías recuperar.",
+      "respuesta_modelo": "Sí, es una vía compartida para dos accesos. Recuperaría el archivo con su clave; para el sistema de socios no consta otra vía.",
+      "explicacion": "Una dependencia compartida no implica que todo quede bloqueado. Revisá las alternativas de cada servicio sin inventar las que faltan."
+    },
+    {
+      "id": "final-6",
       "tipo": "opcion",
-      "enunciado": "Caso ficticio. Un asistente resume mensajes de una carpeta. Tiene permisos para leerla y enviar correo. ¿Qué anotarías?",
+      "enunciado": "Caso ficticio. Al cerrar la biblioteca, encontrás una planilla de préstamos privados sobre el mostrador, al alcance de los visitantes. No sabés desde cuándo está ahí ni quién pasó. ¿Qué podés afirmar en el informe?",
       "opciones": [
-        "Control total del buzón",
-        "Lectura de esa carpeta y envío; el envío sobra",
-        "Solo lectura, porque eso pidió la persona"
+        "La planilla quedó expuesta; no consta que alguien ajeno la haya leído",
+        "Al menos un visitante leyó la planilla porque estaba a su alcance",
+        "Nadie ajeno leyó la planilla porque no se registraron lecturas"
       ],
-      "correcta": 1,
-      "explicacion": "La lectura sirve al resumen. Enviar es una facultad adicional que conviene retirar; ninguna indica por sí misma que pueda borrar mensajes."
+      "correcta": 0,
+      "explicacion": "La ubicación muestra una posibilidad de acceso, no una lectura. Tampoco podés descartarla por falta de pruebas. Para confirmar una lectura haría falta otra evidencia, por ejemplo, el testimonio de quien leyó la planilla."
     },
     {
-      "id": "llave-maestra",
+      "id": "final-7",
       "tipo": "abierta",
-      "enunciado": "Explicá qué es una llave maestra y da un ejemplo ficticio distinto del correo.",
-      "respuesta_modelo": "Una llave maestra es un recurso del que dependen varios accesos. Ejemplo ficticio: dos cuentas piden un código en la misma aplicación. Si pierdo el dispositivo, ambas dependen de los métodos alternativos que tenga.",
-      "explicacion": "Mostrá una dependencia compartida. No hace falta suponer que el dispositivo por sí solo permite entrar."
-    },
-    {
-      "id": "hospital-orden",
-      "tipo": "abierta",
-      "enunciado": "Consultorio ficticio: la agenda está caída y hay una copia impresa actualizada. Compará las tres propiedades y defendé una prioridad.",
-      "respuesta_modelo": "Caso ficticio: priorizaría la integridad si se sospecha que se alteraron turnos antes de imprimir. El papel mantiene la disponibilidad para recepción, pero dejarlo a la vista expondría los turnos de pacientes y afectaría la confidencialidad.",
-      "explicacion": "Se aceptan otras prioridades. Explicá a quién afecta cada pérdida y qué supuesto cambia tu decisión."
+      "enunciado": "Caso ficticio. El índice digital de una biblioteca no responde y faltan minutos para cerrar. Una voluntaria propone publicar el padrón privado para que cada socio busque su número. Ese padrón no indica dónde están los libros. ¿Qué harías primero? Compará las tres propiedades y nombrá una prueba que cambiaría tu prioridad.",
+      "respuesta_modelo": "No publicaría el padrón: expondría datos sin resolver la búsqueda. Priorizaría recuperar la consulta del índice para ubicar libros a tiempo. No hay evidencia de cambios indebidos. Si al volver el índice encuentro ubicaciones alteradas sin permiso frente al inventario aprobado, verificaría su integridad antes de usarlo.",
+      "explicacion": "Separá el problema observado de los daños posibles. La interrupción está confirmada; la divulgación es una propuesta y la alteración requiere evidencia. Podés defender otra prioridad si la justificás."
     }
   ]
 }

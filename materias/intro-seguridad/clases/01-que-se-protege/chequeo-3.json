@@ -1,0 +1,36 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. La computadora del taller dejó de funcionar tras recibir pedidos esta mañana. Queda una copia de ayer en disco. ¿Prometés el reparto completo? Defendé tu decisión y explicá cómo la comprobarías.",
+      "respuesta_modelo": "No. Intentaría restaurar la copia aparte y cotejaría los pedidos con un registro independiente de esta mañana. Sin ese registro no puedo confirmar que estén todos.",
+      "explicacion": "Poder abrir el disco no alcanza. La fecha deja fuera del respaldo los pedidos posteriores y hace falta otra evidencia para reconstruirlos."
+    },
+    {
+      "id": "c3-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Para recuperar el acceso a la caja necesitás una tarjeta y una clave. Para recuperar el acceso al inventario hay dos vías: tarjeta y firma de la encargada, o tarjeta y código de respaldo. Perdiste la tarjeta, pero tenés la clave, la firma y el código. ¿Qué accesos recuperás?",
+      "opciones": [
+        "Solo la caja",
+        "Solo el inventario",
+        "Ambos",
+        "Ninguno"
+      ],
+      "correcta": 3,
+      "explicacion": "Tachá la tarjeta en cada camino. En caja, la clave sola no alcanza. En el inventario, podés elegir entre firma y código, pero las dos vías exigen la misma tarjeta. Tener dos alternativas no las vuelve independientes."
+    },
+    {
+      "id": "c3-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Dos cuentas bloqueadas del taller solo se recuperan entre sí. ¿Qué buscarías para salir del bloqueo?",
+      "opciones": [
+        "El orden correcto para probar las dos",
+        "Una vía habilitada que no dependa de ninguna de las dos",
+        "Un enlace de recuperación enviado a la otra cuenta bloqueada"
+      ],
+      "correcta": 1,
+      "explicacion": "Cambiar el orden no elimina la dependencia circular. Haría falta una entrada independiente y comprobar que esté habilitada."
+    }
+  ]
+}

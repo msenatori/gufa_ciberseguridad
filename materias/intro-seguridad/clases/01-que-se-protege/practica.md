@@ -6,7 +6,7 @@ Trabajá a mano, sin IA. Usá un perfil ficticio o nombres genéricos. No pegues
 
 ## 1. Ubicá doce activos (40 min)
 
-Anotá al menos doce activos. Recorré las cinco familias de la lectura. Incluí la conexión del asistente ficticio de la sección 5. Justificá qué permiso necesita para resumir y cuál retirarías. Separá original de duplicados.
+Anotá al menos doce activos. Recorré las cinco familias de la lectura. Incluí la conexión del asistente ficticio del segundo bloque. Justificá qué permiso necesita para resumir y cuál retirarías. Separá original de duplicados.
 
 > **Fuente:** adaptación de [Su plan de seguridad](https://ssd.eff.org/es/module/avaliando-seus-riscos), de Electronic Frontier Foundation, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es). Cambios: se fijó una cantidad para practicar y se agregó el alcance de conexiones.
 
@@ -24,7 +24,7 @@ Usá bajo, moderado y alto según las consecuencias de la lectura. Justificá ca
 
 ## 3. Seguí las flechas (20 min)
 
-Dibujá las dependencias, marcando requisitos simultáneos y alternativas. Elegí hasta tres llaves maestras y justificá su alcance. Tachá una: ¿qué queda inaccesible? Buscá un ciclo y un activo sin recuperación conocida. Si no hay, explicá cómo lo comprobaste.
+Dibujá las dependencias, marcando requisitos simultáneos y alternativas. Elegí hasta tres llaves maestras y justificá su alcance. Elegí una relación «A permite recuperar B» (en el dibujo, B → A). Antes de probarla, anotá qué esperás perder. Tachá A y recorré cada alternativa para B: ¿sigue disponible a tiempo o también dependía de A? Compará con tu predicción. Buscá un ciclo y un activo sin recuperación conocida. Si no hay, explicá cómo lo comprobaste.
 
 ## 4. Elegí un cambio (20 min)
 
@@ -34,6 +34,8 @@ Escribí un escenario de daño, una debilidad y una medida concreta. Explicá cu
 
 Si todavía no tenés la carrera, ejecutá `git clone https://github.com/msenatori/gufa_ciberseguridad.git` y después `cd gufa_ciberseguridad`. Desde la raíz, seguí el [instructivo del laboratorio](https://github.com/msenatori/gufa_ciberseguridad/tree/main/materias/intro-seguridad/labs/01-que-se-protege) en `materias/intro-seguridad/labs/01-que-se-protege/README.md`. El archivo `SHA256SUMS` contiene las huellas de antes del incidente.
 
-Identificá un cambio no autorizado, un permiso excesivo y una copia ilegible. Un mismo CSV puede aparecer dos veces. Editá `trabajo/respuestas.txt` desde tu máquina. Registrá el comando, la salida relevante y qué permite concluir para cada hallazgo. Si la copia correspondiente se abre, compará su contenido con el actual. Si no, explicá qué no podés reconstruir.
+Identificá un cambio no autorizado, un permiso excesivo y una copia ilegible. Un mismo CSV puede aparecer dos veces. Editá `trabajo/respuestas.txt` desde tu máquina. Antes de mirar cada salida, anotá qué esperás ver. Por cada hallazgo registrá el comando, la salida relevante, qué demuestra, qué no demuestra y cualquier diferencia con tu predicción. Si la copia correspondiente se abre, compará su contenido con el actual. Si no, explicá qué no podés reconstruir.
+
+Antes de correr `bash check.sh`, escribí qué resultado esperás y en qué pruebas te basás. Compará la salida con tu predicción y explicá las diferencias. Antes de abrir la solución, anotá qué decisión esperás que coincida; después contrastá los motivos.
 
 Entregá el inventario resumido, las flechas, la decisión y las evidencias, sin datos personales.

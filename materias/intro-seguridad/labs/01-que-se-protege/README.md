@@ -41,6 +41,8 @@ Desde la carpeta del laboratorio usá Bash, tar, gzip, awk, sed y sha256sum (o `
 
 ## Investigar
 
+Trabajá a mano, sin IA. Antes de mirar cada salida, anotá qué esperás encontrar; después compará y explicá las diferencias. Para cada hallazgo guardá archivo, comando, salida relevante, qué demuestra y qué **no** demuestra.
+
 ```sh
 bash preparar.sh
 cd trabajo/archivos
@@ -65,11 +67,11 @@ Si los tres CSV muestran permisos idénticos, frená y revisá el sistema de arc
 
 ## Comprobar
 
-En tu computadora, abrí `trabajo/respuestas.txt` con un editor de texto, sin cambiar los rótulos. Después de `integridad=` y `exposicion=` escribí un nombre con extensión `.csv` en cada línea (pueden coincidir); después de `copia=`, un nombre terminado en `.tar.gz`. Guardá. Desde `trabajo/archivos`:
+En tu computadora, abrí `trabajo/respuestas.txt` con un editor de texto, sin cambiar los rótulos. Después de `integridad=` y `exposicion=` escribí un nombre con extensión `.csv` en cada línea (pueden coincidir); después de `copia=`, un nombre terminado en `.tar.gz`. Guardá. **Antes de correr `check.sh`**, escribí si esperás que acepte el conjunto y qué evidencia sostiene cada nombre. Desde `trabajo/archivos`:
 
 ```sh
 cd ../..
 bash check.sh
 ```
 
-Conservá los comandos y las líneas relevantes de salida. Si usaste Docker, salí con `exit`. Los resultados quedan en `trabajo/`. Para mantenimiento, `bash probar.sh` prueba un intento temporal independiente.
+Compará el mensaje con tu predicción. Si difiere, explicá qué revisarías antes de volver a probar. El verificador compara nombres, no evalúa tu razonamiento. Si usaste Docker, salí con `exit`. Los resultados quedan en `trabajo/`. Para mantenimiento, `bash probar.sh` prueba un intento temporal independiente.

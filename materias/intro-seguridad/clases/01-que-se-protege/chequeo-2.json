@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. La lista correcta llega tarde al taller. Hay una impresión de ayer y hoy cambió un domicilio. Completá: «Antes de salir cotejaría el domicilio impreso con el cambio autorizado de hoy porque ___».",
+      "respuesta_modelo": "Antes de salir cotejaría el domicilio impreso con el cambio autorizado de hoy porque una dirección anterior podría llevar el pedido a otra casa.",
+      "explicacion": "El error es confundir tener algo a mano con tener la versión necesaria. La demora impide usar la lista vigente a tiempo; no prueba una alteración indebida."
+    },
+    {
+      "id": "c2-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. El asistente del taller debe resumir en pantalla una carpeta de correo. Puede leerla y enviar mensajes. ¿Qué conservarías?",
+      "opciones": [
+        "Ambos permisos para poder mostrar el resumen",
+        "Solo el envío para devolver el resultado",
+        "Solo la lectura de esa carpeta"
+      ],
+      "correcta": 2,
+      "explicacion": "Mostrar el resumen no exige enviar correo. Revisá la acción pedida, no todas las funciones que ofrece el asistente."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En el taller se entregan bicicletas sin comprobar quién las retira. Alguien podría llevarse una ajena. Inés propone cotejar el comprobante de retiro con la orden de reparación antes de entregar cada bicicleta. ¿Cómo clasificás el cotejo propuesto?",
+      "opciones": [
+        "Amenaza",
+        "Control",
+        "Vulnerabilidad"
+      ],
+      "correcta": 1,
+      "explicacion": "El cotejo es una medida para reducir el riesgo de entregar una bicicleta a la persona equivocada. No lo confundas con la debilidad actual (entregar sin verificar) ni con la amenaza (que alguien retire una bicicleta ajena)."
+    }
+  ]
+}

@@ -4,11 +4,12 @@
 
 | Fila | Medida y objetivo | Propiedad |
 |---|---|---|
-| 1 | Ocultar los domicilios a quienes no hacen repartos | Confidencialidad |
-| 2 | Imprimir la agenda cada mañana para consultar los turnos cuando no hay conexión | Integridad |
+| 1 | Imprimir la agenda aprobada para detectar cambios indebidos al cotejar turnos | Integridad |
+| 2 | Imprimir la agenda aprobada para consultar turnos durante cortes de conexión | Integridad |
 | 3 | Pedir aprobación para impedir cambios indebidos de tarifas | Integridad |
-| 4 | Instalar una batería para atender durante cortes de luz | Disponibilidad |
-| 5 | Cotejar el importe de la factura con el pedido aprobado para detectar alteraciones | Integridad |
-| 6 | Cifrar el disco para que quien lo encuentre apagado no pueda leer los pedidos sin la clave | Disponibilidad |
-| 7 | Limitar quién puede consultar la lista de costos | Confidencialidad |
-| 8 | Habilitar una conexión alternativa para seguir recibiendo encargos si falla la principal | Integridad |
+| 4 | Pedir aprobación para impedir que se borren pedidos sin autorización | Integridad |
+| 5 | Guardar el disco bajo llave para impedir que terceros lean los pedidos | Disponibilidad |
+| 6 | Guardar un segundo disco en otro local para recuperar los pedidos si falla el primero | Disponibilidad |
+| 7 | Habilitar un canal alternativo para seguir recibiendo encargos si falla el principal | Integridad |
+| 8 | Habilitar un canal alternativo para cotejar encargos con el cliente y detectar cambios indebidos | Integridad |
+| 9 | Limitar quién puede consultar la lista de costos | Confidencialidad |

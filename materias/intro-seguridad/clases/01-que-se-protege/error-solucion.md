@@ -2,8 +2,8 @@
 
 **Taller ficticio.** Las tres correcciones son:
 
-- **2 → Disponibilidad.** La impresión permite consultar los turnos sin conexión. No se propone cotejarla con la agenda para detectar cambios indebidos.
-- **6 → Confidencialidad.** El objetivo es restringir la lectura del disco. Quien lo encuentre sin la clave no debería ver los pedidos. No se ofreció ningún modo de recuperar los pedidos si el disco falla.
-- **8 → Disponibilidad.** La alternativa sostiene la recepción de encargos. Un corte de la primera conexión no obliga a suspender los pedidos. No compara ni autentica sus datos.
+- **2 → Disponibilidad.** El papel permite consultar turnos durante un corte. En la fila 1 se usa el mismo papel para detectar alteraciones: ahí sí importa la integridad.
+- **5 → Confidencialidad.** La llave restringe quién puede leer los pedidos. No recupera los datos de un disco roto. La fila 6 prevé otra copia para continuar trabajando.
+- **7 → Disponibilidad.** El canal mantiene la recepción de encargos durante una interrupción. La fila 8 también propone otra vía, pero para contrastar datos y detectar alteraciones.
 
-Las filas 1 y 7 restringen lectores; 3 y 5 buscan prevenir o detectar cambios indebidos; 4 mantiene el servicio. La clave para resolverlo es separar el objetivo declarado de otros efectos posibles.
+Las filas 3 y 4 protegen la integridad: la aprobación busca evitar tanto cambios indebidos de tarifas como borrados no autorizados de pedidos. La fila 9 limita quién puede leer los costos. Fijate en la tarea que cada medida sostiene, no solo en el objeto que se usa.
