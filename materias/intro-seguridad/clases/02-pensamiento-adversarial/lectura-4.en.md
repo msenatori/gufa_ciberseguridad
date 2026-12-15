@@ -25,10 +25,10 @@ turnos.csv: OK
 
 **Same fictional pool.** Management keeps a complete record of decisions separately. Read these columns as a table, not as a manifest for `-c`. To fit on the page, the table shows only the beginning of the hash; the comparison uses all 64 characters.
 
-| file | new_hash | status | authorized_by |
+| archivo (file) | huella_nueva (new hash) | estado (status) | autorizo (authorized by) |
 |---|---|---|---|
-| turnos.csv | 480df381… | applied | management |
-| cupos.csv | | rejected | management |
+| turnos.csv | 480df381… | aplicado (applied) | dirección (management) |
+| cupos.csv | | rechazado (rejected) | dirección (management) |
 
 In the first row, management approved a specific version. In the second, it decided to **reject** the request. That is why there is an authority in both rows, but only one has a new hash. The rejection does not explain how the list of places came to change either.
 

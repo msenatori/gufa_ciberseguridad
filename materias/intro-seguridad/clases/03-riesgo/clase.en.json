@@ -9,7 +9,7 @@
   ],
   "bibliografia": {
     "apagon-comercios": {
-      "para_que": "Listen to how they handled purchases when cash was short."
+      "para_que": "In Spanish. Listen to how they handled purchases when cash was short."
     },
     "riesgo": {
       "para_que": "In English, chapter 6, page 34. Separate the possibility of the event from the severity of the harm."
@@ -18,7 +18,7 @@
       "para_que": "In English, pages 51 and 52 of the PDF. Compare avoiding an activity with transferring part of its cost."
     },
     "copias": {
-      "para_que": "Look for the recommendation to reopen and use the files after copying them."
+      "para_que": "In Spanish (the card opens the Spanish edition; there is an official English edition, Back up and recover from information loss). Look for the recommendation to reopen and use the files after copying them."
     },
     "tar": {
       "para_que": "In English, options -t, -x and -O. Distinguish listing a package from reading the content of a file."
@@ -27,7 +27,7 @@
       "para_que": "In English, the testfile01.txt example. Predict what happens when you repeat a redirection."
     },
     "plan": {
-      "para_que": "Contrast the use of «risk» as likelihood in the fourth question with the two-component definition used in the class."
+      "para_que": "In Spanish (the card opens the Spanish edition; there is an official English edition, Your Security Plan). Contrast the use of «risk» as likelihood in the fourth question with the two-component definition used in the class."
     }
   },
   "pasos": {
@@ -40,7 +40,7 @@
     },
     "apertura": {
       "titulo": "How do you take payment without power?",
-      "para_que": "Compare what the shops did during the blackout. Write down which part of the purchase was left pending when cash ran short.\nText alternative: according to RTVE's description, many supermarket chains closed during the blackout. At neighborhood shops, some customers took their purchases to pay for them later."
+      "para_que": "In Spanish. Compare what the shops did during the blackout. Write down which part of the purchase was left pending when cash ran short.\nText alternative: according to RTVE's description, many supermarket chains closed during the blackout. At neighborhood shops, some customers took their purchases to pay for them later."
     },
     "chequeo-1": {
       "titulo": "The pending sale"

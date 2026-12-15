@@ -4,9 +4,9 @@
     "c4-1": {
       "enunciado": "Fictional theater. These are the per-file lines from two checks. funcion.txt contains the closing hashes and revisiones.txt the approved updates.\n\n```text\n$ sha256sum -c funcion.txt\nluces.csv: OK\nsonido.csv: FAILED\n\n$ sha256sum -c revisiones.txt\nsonido.csv: OK\n```\n\nWhat was verified about luces.csv?",
       "opciones": [
-        "It matched the closing and the later revision.",
-        "It matched the closing and was left out of the second comparison.",
-        "It matched the closing and failed the later revision."
+        "It matched both the closing and the later revision.",
+        "It matched the closing and was not in the second check.",
+        "It matched the closing but failed the later revision."
       ],
       "explicacion": "It only appears in the first output. The second check compared sonido.csv; it gave no result about luces.csv."
     },

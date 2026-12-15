@@ -26,8 +26,8 @@ Do not move on to the next triplet if the chosen one has dashes. Write down on p
 
 ## The warehouse's task
 
-**Same fictional case.** To dispatch to the north, mesa must read and correct the list; ruta only needs to read it and visita has no task. In your copy, `chmod` changes the permissions. The letter `g` refers to the group, `o` to others. The `-` sign removes the indicated permission: for example, `chmod o-w ejemplo.csv` removes write permission from others without touching the other positions.
+**Same fictional case.** To dispatch to the north, mesa must read and correct `norte.csv`; ruta only needs to read it and visita has no task. In your copy, `chmod` changes the permissions. The letter `g` refers to the group, `o` to others. The `-` sign removes the indicated permission: for example, `chmod o-w ejemplo.csv` removes write permission from others without touching the other positions.
 
-Decide on your own what minimal change the north list needs. Draw what the mode would look like and what task ruta could still do. Keep the south list to test your criterion in the check.
+Decide on your own what minimal change `norte.csv` needs. Draw what the mode would look like and what task ruta could still do. Keep `sur.csv` to test your criterion in the check.
 
 > **Reference only:** [chmod(1)](https://man7.org/linux/man-pages/man1/chmod.1.html), David MacKenzie and Jim Meyering, GNU Coreutils. Compare the operators of the symbolic mode with the fictional example.

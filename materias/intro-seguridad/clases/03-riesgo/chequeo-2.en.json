@@ -18,9 +18,9 @@
     "c2-3": {
       "enunciado": "Fictional case. A store has seven accounts with no alternative path to the phone. What can you estimate with that map alone?",
       "opciones": [
-        "How often it gets lost",
+        "How often the phone gets lost",
         "The reach if the phone is lost",
-        "The exact recovery time"
+        "The exact time it takes to recover"
       ],
       "explicacion": "The map describes dependencies under one condition. It does not record incidents or times."
     }
