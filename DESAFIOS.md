@@ -151,7 +151,7 @@ Lo que sí se mantiene:
 
 Un programa puede comprobar que el archivo quedó restaurado. No puede juzgar si la prioridad está bien defendida, si la evidencia sostiene la conclusión o si el informe le sirve a quien tiene que decidir. Para eso está la parte escrita.
 
-- **Qué se pide.** Un informe corto, de hasta 400 palabras: qué encontraste, qué priorizarías y por qué, con qué evidencia y **qué no demuestra** esa evidencia. Sin IA.
+- **Qué se pide.** Un informe corto, de hasta 400 palabras: qué encontraste, qué priorizarías y por qué, con qué evidencia y **qué no demuestra** esa evidencia. Sin ayuda: con sus propias palabras.
 - **La rúbrica** (`rubrica.md`) es **analítica**: de tres a cuatro criterios, cada uno con tres niveles ("todavía no", "logrado", "destacado") descriptos en una línea observable y con **un ejemplo de respuesta** para cada nivel. Los criterios salen de los objetivos que las pruebas no pueden medir.
 - **Quién corrige.** Dos pares que ya aprobaron ese desafío, por separado. Antes de corregir por primera vez, cada par corrige los ejemplos de la rúbrica y compara con el nivel que tienen asignado. Si los dos pares no coinciden en un criterio, decide quien mantiene la carrera. Quien mantiene la carrera también revisa una muestra de las correcciones.
 - **Ejemplos para calibrar.** Entre los ejemplos de la rúbrica hay al menos uno **convincente pero sin evidencia** (que tiene que quedar en "todavía no") y uno **breve pero con evidencia suficiente** (que llega a "logrado"). Así se corrige lo que se demuestra, no cómo suena.
@@ -223,7 +223,7 @@ Un programa puede comprobar que el archivo quedó restaurado. No puede juzgar si
 - `grupo-escribe.sh`: cierra a otros pero le da escritura al grupo, que solo necesita leer (falla `sin-exposicion`).
 - `editar-copias.sh`, `editar-mapa.sh` y `borrar-aprobados.sh`: tocan lo que la consigna prohíbe tocar (falla `registros-intactos`).
 
-**Parte escrita (sin IA, hasta 400 palabras).** Para quien atiende el taller: ¿qué hallazgo atenderías primero y por qué? Cuál es la evidencia de cada hallazgo y qué no demuestra (por ejemplo, el permiso de más muestra que se *podía* leer, no que alguien leyó). Qué harías para que el cambio no autorizado no vuelva a pasar sin que nadie lo note.
+**Parte escrita (hasta 400 palabras).** Para quien atiende el taller: ¿qué hallazgo atenderías primero y por qué? Cuál es la evidencia de cada hallazgo y qué no demuestra (por ejemplo, el permiso de más muestra que se *podía* leer, no que alguien leyó). Qué harías para que el cambio no autorizado no vuelva a pasar sin que nadie lo note.
 
 **Rúbrica (resumen).**
 
@@ -250,7 +250,7 @@ Un programa puede comprobar que el archivo quedó restaurado. No puede juzgar si
 
 ## 10. Kit de validación del autoestudio
 
-Quien estudia solo necesita saber si ya puede seguir sin que nadie lo corrija. Para eso cada materia publica en `materias/<id>/evaluacion/` un kit con los criterios de la evaluación sin IA de su `materia.json`. Ninguna pieza usa IA dentro del sitio ni exige un servicio pago. El modelo es el de Pensamiento crítico en [gufa_base](https://github.com/msenatori/gufa_base/tree/main/materias/pensamiento-critico/evaluacion).
+Quien estudia solo necesita saber si ya puede seguir sin que nadie lo corrija. Para eso cada materia publica en `materias/<id>/evaluacion/` un kit con los criterios de la evaluación final de su `materia.json` (campo `evaluacion_sin_ia`). Ninguna pieza exige un servicio pago. El modelo es el de Pensamiento crítico en [gufa_base](https://github.com/msenatori/gufa_base/tree/main/materias/pensamiento-critico/evaluacion).
 
 ### Las piezas
 
@@ -308,7 +308,7 @@ en qué podrías haberte equivocado vos. No premies el estilo, no intentes
 adivinar si usé IA y no me pidas datos personales ni contraseñas.
 ```
 
-El examinador no usa los casos de `casos.md`: esos quedan para comprobar sin IA.
+El examinador no usa los casos de `casos.md`: esos quedan para resolver sin ayuda.
 
 ### Límites
 
