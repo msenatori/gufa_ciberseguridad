@@ -193,8 +193,18 @@ Una clase empieza con una cara y una voz que plantean el problema, y con una lis
 - Ejemplos cotidianos y cercanos: un comercio de barrio, un consultorio, tu celular.
 - Cerrá con "Para llevarte" (tres o cuatro ideas).
 
+**Qué ayuda vale en cada paso.**
+- La consigna de cada práctica empieza con una línea **"Ayuda permitida:"** que dice cuál de estos niveles vale:
+  - **Sin ayuda**: solo lo que la clase te dio.
+  - **Documentación**: manuales, la ayuda de un comando, la referencia de una herramienta. Sirve para buscar cómo se usa algo, no para que te den la respuesta.
+  - **Asistente permitido**: un asistente de IA puede proponer, pero la persona decide, comprueba y anota qué aceptó y qué descartó.
+- La pregunta previa, los chequeos, la autoevaluación y la primera vez que se hace algo son siempre **sin ayuda**.
+- Toda práctica se puede hacer completa **sin pagar nada ni crear cuentas**. Un asistente nunca es requisito.
+- Una regla de "sin ayuda" en casa ordena la práctica; no prueba que se cumplió. Lo que demuestra que alguien sabe hacerlo solo es la variante sin ayuda del cierre (abajo) y, para aprobar, los desafíos y el oral ([DESAFIOS.md](DESAFIOS.md)). Nunca se usa un detector de texto generado para acusar a nadie.
+
 **Práctica.**
 - La primera vez que se hace algo, se hace **a mano y sin IA**. El agente aparece en clases posteriores, cuando la persona ya sabe hacerlo y puede detectar sus errores.
+- **Si una práctica permite asistente**, la clase cierra con una **variante sin ayuda**: un caso nuevo y corto, en la autoevaluación final, donde hay que predecir el resultado, justificarlo y decir qué evidencia lo contradiría. La variante cambia la relación entre las piezas (otro rol, otra dependencia), no solo los nombres.
 - Tiene que producir **evidencia**: un comando y su salida, un archivo, un diagrama. La práctica pide anotar cómo se comprobó cada resultado.
 - Antes de comprobar algo (correr el verificador, abrir la solución, mirar una salida), la consigna pide **anotar qué se espera ver**. Después, comparar y explicar la diferencia.
 - Cada hallazgo se escribe con lo que la evidencia **no** demuestra.
@@ -207,6 +217,8 @@ Una clase empieza con una cara y una voz que plantean el problema, y con una lis
 - El enunciado dice cuántos errores hay.
 - La solución explica por qué está mal y qué hacía falta para darse cuenta.
 - Poné al lado de cada error algo correcto que se le parezca, para que haya que distinguirlos y no solo detectar lo raro.
+- Para cada error, la consigna pide la **evidencia que lo refuta** y, si hay laboratorio, **la prueba mínima** que lo muestra. La solución explica también por qué la alternativa correcta no tiene el mismo defecto.
+- Si el error sale de una respuesta real de un asistente, se guarda ya escrito en `error.md`, con la fecha en que se obtuvo. La clase no depende de que un asistente vuelva a equivocarse igual.
 
 **Autoevaluación.**
 - Al menos tres preguntas. Mezclá opción múltiple con alguna abierta.
@@ -217,6 +229,7 @@ Una clase empieza con una cara y una voz que plantean el problema, y con una lis
 
 **Entrega.**
 - La plantilla siempre incluye la comparación con la pregunta previa y un **informe de verificación**: qué hizo la persona sola, qué consultó, si usó IA para qué y cómo comprobó cada resultado.
+- Si usó un asistente, el informe registra solo tres cosas: **qué le pidió, qué sugerencia descartó y por qué, y cómo comprobó lo que aceptó**. No se piden conversaciones completas, ni datos de terceros, ni capturas de cuentas. El informe sirve para pensar el propio proceso; no prueba quién hizo qué.
 - En la comparación con la pregunta previa pide **una decisión que haya cambiado y la prueba que la cambió**, no solo "qué aprendí".
 
 ## 6. Recursos externos
@@ -278,6 +291,9 @@ Quien mantiene la carrera revisa con esta lista:
 - [ ] Hay repaso de clases anteriores al principio y al menos una pregunta de una clase anterior en la autoevaluación final (salvo en la primera clase).
 - [ ] La autoevaluación final tiene casos nuevos y no repite preguntas de los chequeos.
 - [ ] La práctica pide anotar qué se espera antes de comprobar.
+- [ ] Cada práctica dice qué ayuda está permitida, y se puede hacer completa sin pagar ni crear cuentas.
+- [ ] Si una práctica permite asistente, la autoevaluación final trae una variante sin ayuda que cambia la relación entre las piezas.
+- [ ] El error plantado pide la evidencia que refuta cada error.
 - [ ] Hay apertura con un video corto que plantea el problema y bibliografía de la clase (base y para profundizar), cada obra con su ficha.
 - [ ] Cada video dura hasta 6 minutos o se marca el tramo, dice qué observar, muestra algo que el texto no puede y el chequeo siguiente pregunta por él.
 - [ ] Los tiempos suman los `minutos` de la clase: si se agregó algo, se dice qué se recortó.
