@@ -20,7 +20,7 @@
       "opciones": [
         "The length of the sentence and the position of whoever gave permission",
         "The ownership of the system and the position of whoever asked for access",
-        "The condition of harm and the situation in the first paragraph"
+        "The condition of harm and the situation described in the first paragraph"
       ],
       "explicacion": "Identifying the entity does not describe what happened. Compare both paragraphs of Article 153 bis, incorporated by Article 5 of Law 26.388."
     }
