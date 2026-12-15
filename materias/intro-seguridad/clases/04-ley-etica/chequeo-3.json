@@ -8,16 +8,16 @@
       "explicacion": "Depender de la misma coordinación no vuelve intercambiables a las mesas."
     },
     {
-      "id": "c3-2",
+      "id": "c3-4",
       "tipo": "opcion",
-      "enunciado": "Caso ficticio. Un equipo recibe una nota que cubre el pedido. Luego recibe una revocación del mismo responsable. ¿Qué registra?",
+      "enunciado": "Caso ficticio. Un depósito recibe una caja con un sello de ingreso. El remito dice «Recibida a las 9:00». El casillero de inspección está vacío. ¿Qué podés registrar con esa evidencia?",
       "opciones": [
-        "Que sigue hasta el fin del plazo original",
-        "Que frena y pide aclaración por escrito",
-        "Que completa la tarea que ya había iniciado"
+        "La caja ingresó y se desconoce si se inspeccionó.",
+        "La caja ingresó y quedó pendiente la inspección prevista.",
+        "La caja ingresó y se inspeccionó en ese momento."
       ],
-      "correcta": 1,
-      "explicacion": "El plazo original no anula la revocación. Empezar antes tampoco permite continuar después."
+      "correcta": 0,
+      "explicacion": "El sello y el remito acreditan la recepción. La inspección no consta: dejar el casillero vacío no prueba que se haya omitido."
     },
     {
       "id": "c3-3",
