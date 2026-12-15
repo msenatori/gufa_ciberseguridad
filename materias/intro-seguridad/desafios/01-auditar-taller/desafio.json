@@ -1,0 +1,26 @@
+{
+  "id": "intro-seguridad/desafio-01",
+  "titulo": "Auditar el servidor de un taller",
+  "version": "0.1.0",
+  "estado": "borrador",
+  "clases": ["intro-seguridad/01", "intro-seguridad/02", "intro-seguridad/03"],
+  "objetivos": [
+    "Encontrar un cambio no autorizado y restaurar la versión aprobada",
+    "Reducir un permiso excesivo sin cortar el trabajo de quien lo necesita",
+    "Identificar la llave maestra de un mapa de recuperación"
+  ],
+  "pruebas": [
+    { "id": "restaurado", "objetivos": [1] },
+    { "id": "autorizados-intactos", "objetivos": [1] },
+    { "id": "registros-intactos", "objetivos": [1] },
+    { "id": "sin-exposicion", "objetivos": [2] },
+    { "id": "trabajo-posible", "objetivos": [2] },
+    { "id": "resto-sin-cambios", "objetivos": [2] },
+    { "id": "llave-maestra", "objetivos": [3] },
+    { "id": "hallazgos", "objetivos": [1, 2] }
+  ],
+  "minutos": 120,
+  "red": false,
+  "semillas_ci": 5,
+  "escrita": { "rubrica": "rubrica.md", "palabras_max": 400, "sin_ia": true }
+}

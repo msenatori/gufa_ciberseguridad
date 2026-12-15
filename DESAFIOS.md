@@ -9,7 +9,7 @@ Este documento dice qué es un desafío, cómo se arma, cómo se corrige y por q
 | | Práctica de una clase | Desafío | Proyecto de la materia |
 |---|---|---|---|
 | Para qué | Aprender haciendo | Demostrar que se domina una unidad | Integrar la materia en algo propio |
-| Ayuda | Consignas paso a paso, pistas y solución de referencia | Sin pasos ni pistas: un problema y su entorno | Una consigna abierta |
+| Ayuda | Consignas paso a paso, pistas y solución de referencia | Sin pasos ni pistas: un problema y su entorno. La solución comentada queda para después de intentarlo | Una consigna abierta |
 | Corrección | La persona compara con la solución | **Pruebas automáticas** del estado final y una **parte escrita** con rúbrica | Dos pares y quien mantiene la carrera, más el oral |
 | Intentos | Los que quieras | Los que quieras, **cada uno con una instancia distinta** | Una entrega con correcciones |
 | Cuenta para aprobar | No | Sí | Sí |
@@ -34,10 +34,10 @@ materias/<id>/desafios/<NN-nombre-corto>/
     generar.sh        # arma una instancia a partir de una semilla
   pruebas/
     verificar.sh      # mira el estado final y escribe resultado.json
-  solucion/           # privada: ver sección 4
-    resolver.sh       # resuelve cualquier instancia
-    explicacion.md    # cómo se resuelve y por qué
-  trampas/            # privada: ver sección 4
+  solucion/           # abierta: ver sección 4
+    resolver.sh       # resuelve cualquier instancia, comentado paso a paso
+    explicacion.md    # razonamiento, errores comunes y qué muestra cada trampa
+  trampas/
     <nombre>.sh       # un atajo conocido que tiene que fallar
 ```
 
@@ -67,11 +67,14 @@ Las carpetas y archivos van en minúsculas, sin acentos ni espacios. `NN` es el 
 - `clases`: las clases que prepara. Tienen que estar escritas antes que el desafío.
 - `objetivos`: de uno a cinco, con verbos observables, como en las clases. Cada objetivo tiene al menos una prueba automática o un criterio de la rúbrica que lo mida.
 - `red: false` es lo normal: el entorno corre con `--network none`. Si un desafío necesita red, la consigna dice por qué y la red queda entre contenedores del propio desafío, nunca hacia internet.
+- `pruebas`: el `id` de cada prueba de `verificar.sh` y los objetivos que mide. El CI lo usa para controlar que no hacer nada falla al menos una prueba por objetivo.
 - `semillas_ci`: cuántas instancias distintas prueba el CI en cada cambio.
 
 ### La instancia
 
 `generar.sh <semilla>` arma la instancia dentro de `trabajo/`: archivos, usuarios, registros y lo que haga falta, con nombres, valores y la ubicación de los problemas elegidos a partir de la semilla. La misma semilla da siempre la misma instancia; semillas distintas dan respuestas distintas. `generar.sh` también deja en `trabajo/.esperado` lo que las pruebas necesitan para corregir esa instancia, guardado como huellas y no como texto, como hace hoy el laboratorio de la clase 1.
+
+`generar.sh` corre igual en Linux, macOS y Docker: la misma semilla tiene que dar la misma instancia en cualquiera de los tres. Por eso no usa `$RANDOM`, que cambia entre versiones de Bash, ni nada posterior a Bash 3.2, que es la que trae macOS.
 
 ### Las pruebas
 
@@ -90,7 +93,7 @@ Las carpetas y archivos van en minúsculas, sin acentos ni espacios. `NN` es el 
 
 ### Los controles que corre el CI
 
-En cada pull request y en cada cambio en main, para cada desafío y para `semillas_ci` semillas distintas:
+En cada pull request y en cada cambio en main, para cada desafío y para `semillas_ci` semillas distintas, el workflow [Desafíos](.github/workflows/desafios.yml) corre [`.github/probar-desafio.sh`](.github/probar-desafio.sh):
 
 | Control | Tiene que dar |
 |---|---|
@@ -101,13 +104,18 @@ En cada pull request y en cada cambio en main, para cada desafío y para `semill
 | Generar con semillas distintas | Respuestas distintas (`.esperado` cambia) |
 | Usar las respuestas de una semilla en otra | Falla |
 | Todo lo anterior con un usuario común, sin red y con tiempo límite, en Linux y en Docker | Igual que arriba |
+| Generar con la misma semilla en Docker y en Bash local | Las mismas respuestas |
 
-Una **trampa** es un atajo que alguien va a intentar: cerrar todos los permisos para que "nadie lea nada", restaurar todo desde la copia más vieja o escribir todas las opciones en el archivo de respuestas. Cada desafío trae al menos dos. Cuando alguien encuentra un atajo nuevo que pasa, se agrega como trampa y se corrigen las pruebas.
+Una **trampa** es un atajo que alguien va a intentar: cerrar todos los permisos para que "nadie lea nada", restaurar todo desde la copia más vieja o escribir todas las opciones en el archivo de respuestas. Cada desafío trae al menos dos. Una trampa resuelve todo bien salvo su atajo, para que se vea qué prueba la frena. Cuando alguien encuentra un atajo nuevo que pasa, se agrega como trampa y se corrigen las pruebas.
+
+### La solución
+
+`resolver.sh` resuelve cualquier instancia sin leer `trabajo/.esperado`: usa solo lo que tiene quien resuelve. Está **comentado paso a paso**: cada paso dice por qué se hace, no solo qué hace. `explicacion.md` cuenta el razonamiento, los errores comunes y qué muestra cada trampa sobre las pruebas. Las dos cosas son material para aprender, no solo para el CI.
 
 ### Cómo se resuelve y se entrega
 
-1. **Practicar en tu máquina.** Desde la raíz del repo, `bash desafiar.sh materias/<id>/desafios/<NN-nombre>` genera una instancia con una semilla al azar, levanta el entorno sin red y te deja trabajando en `trabajo/`. Con `bash desafiar.sh --verificar` corrés las pruebas públicas. Esto sirve para practicar y no cuenta para aprobar, porque en tu máquina todo se puede cambiar.
-2. **Intento que cuenta.** En el sitio, con tu cuenta, pedís un intento. El sitio te asigna una semilla y te da el comando para generar esa instancia. Trabajás en tu máquina igual que al practicar. Al terminar, subís `trabajo/respuestas/` y tu parte escrita. El servidor regenera tu instancia, corre **todas** las pruebas (las públicas y las privadas) y te muestra qué propiedades se cumplen.
+1. **Practicar en tu máquina.** Desde la raíz del repo, `bash desafiar.sh materias/<id>/desafios/<NN-nombre>` genera una instancia con una semilla al azar, levanta el entorno sin red y te deja trabajando en `trabajo/`. Con `bash desafiar.sh --verificar` corrés las pruebas. Funciona en Linux y macOS, con Docker o sin él. Esto sirve para practicar y no cuenta para aprobar, porque en tu máquina todo se puede cambiar.
+2. **Intento que cuenta.** En el sitio, con tu cuenta, pedís un intento. El sitio te asigna una semilla y te da el comando para generar esa instancia. Trabajás en tu máquina igual que al practicar. Al terminar, subís `trabajo/respuestas/` y tu parte escrita. El servidor regenera tu instancia, corre las pruebas y te muestra qué propiedades se cumplen.
 3. **Parte escrita.** Va al mismo tiempo y la corrigen dos pares con la rúbrica (sección 5).
 
 ## 3. Cómo se escribe la consigna
@@ -118,27 +126,25 @@ Una **trampa** es un atajo que alguien va a intentar: cerrar todos los permisos 
 - Empieza con **"Ayuda permitida:"**, con los niveles de la guía de clases (sección 5). En la parte técnica vale **documentación**, no asistentes: el desafío demuestra lo que la persona sabe hacer. La excepción son los desafíos cuyo objetivo es usar o verificar un agente, en materias posteriores; ahí la consigna dice qué asistente vale y qué se comprueba sin él. La parte escrita es siempre sin ayuda.
 - Se puede resolver completo sin pagar nada ni crear cuentas.
 - No nombra las pruebas ni las trampas.
+- Puede decir dónde está la solución y sugerir intentarlo antes de mirarla.
 
-## 4. El problema del repo público
+## 4. Todo abierto, también la solución
 
-Este repo es público, y debe seguir siéndolo. Si la solución de referencia y todas las pruebas quedan a la vista, alcanza con correr `resolver.sh` sobre tu instancia para aprobar sin saber nada. Estas son las opciones, con lo que se pierde en cada una:
+Este repo es público, y debe seguir siéndolo. La solución, las trampas y todas las pruebas están a la vista. Alcanza con correr `resolver.sh` sobre tu instancia para que pasen las pruebas sin saber nada, y se acepta: la idea es aprender, y quien hace trampa queda igual que si no hubiera hecho nada.
 
-| Opción | Qué resuelve | Qué se pierde |
+Se pensaron otras opciones y se descartaron:
+
+| Opción | Qué resolvía | Por qué no |
 |---|---|---|
-| **Instancias por semilla** | Copiar la respuesta de otra persona no sirve | Nada importante. Cuesta escribir `generar.sh`. No alcanza sola: la solución pública resuelve cualquier instancia |
-| **Pruebas por propiedades** | Sirven respuestas correctas distintas, y una trampa no pasa por adivinar el formato | Pruebas más difíciles de escribir. No esconde nada |
-| **Solución y pruebas decisivas en un repo privado** | Sin `resolver.sh` ni las pruebas completas a la vista, no hay atajo | Quien propone un desafío no ve la solución de los demás. El CI de un fork no corre esas partes. Una parte del material deja de ser abierta |
-| **Solución cifrada en este mismo repo** | Igual que la anterior, sin un segundo repo | Hay que cuidar una clave. Si se filtra, se filtra todo el historial. El CI de un fork tampoco la puede usar |
-| **Parte escrita y oral sin IA** | Correr un script sin entender no alcanza para explicar ni defender lo hecho | Necesita personas. No escala sola |
+| **Solución y pruebas decisivas en un repo privado** | Sin `resolver.sh` a la vista, no hay atajo | Una parte del material deja de ser abierta, quien propone un desafío no ve las soluciones de los demás y el CI de un fork no corre esas partes |
+| **Solución cifrada en este mismo repo** | Lo mismo, sin un segundo repo | Hay que cuidar una clave; si se filtra, se filtra todo el historial |
 
-**Se usa esta combinación:**
+Lo que sí se mantiene:
 
-1. **En este repo, públicos:** `desafio.json`, `consigna.md`, `rubrica.md`, `entorno/` y una parte de `pruebas/`, las **pruebas de práctica**. Alcanzan para saber si vas bien, no para aprobar. Todo con licencia CC BY-SA 4.0, como el resto.
-2. **En un repo privado de la carrera:** `solucion/`, `trampas/` y las pruebas que deciden. El CI de ese repo corre todos los controles de la sección 2 y el servidor las usa para corregir los intentos que cuentan.
-3. **Instancias por semilla y pruebas por propiedades**, siempre.
-4. **La parte escrita**, en cada desafío, y **el oral sin IA** de la materia, que toma un desafío al azar con una instancia nueva y pide resolver una parte y explicar por qué.
-
-Quien propone un desafío abre el pull request con las partes públicas y le manda las privadas a quien mantiene la carrera, que las suma al repo privado. Las soluciones no se publican nunca, tampoco en el pull request.
+1. **Todo en este repo**, con licencia CC BY-SA 4.0, como el resto: `desafio.json`, `consigna.md`, `rubrica.md`, `entorno/`, `pruebas/`, `solucion/` y `trampas/`. El CI público corre todos los controles de la sección 2.
+2. **La solución comentada**, para que quien se traba aprenda de ella y no solo la copie.
+3. **Instancias por semilla y pruebas por propiedades**, siempre: sirven respuestas correctas distintas y las trampas prueban que las pruebas son buenas.
+4. **La parte escrita**, en cada desafío, y **el oral sin IA** de la materia, que toma un desafío al azar con una instancia nueva y pide resolver una parte y explicar por qué. Correr un script sin entender no alcanza para eso.
 
 ## 5. Lo que no se corrige solo
 
@@ -182,13 +188,13 @@ Un programa puede comprobar que el archivo quedó restaurado. No puede juzgar si
 
 ## 8. Un desafío de ejemplo
 
-Bosquejo en texto: todavía no corre.
+[`materias/intro-seguridad/desafios/01-auditar-taller`](materias/intro-seguridad/desafios/01-auditar-taller) sigue este formato y corre.
 
 **`intro-seguridad/desafio-01` · Auditar el servidor de un taller** · Cubre las clases 1 a 3 · 120 minutos · Sin red
 
-**Consigna (resumen).** *Caso ficticio.* Un taller de bicicletas guarda sus pedidos, su lista de entregas, sus copias y la ficha de cómo se recupera cada cuenta en un servidor chico, que recibís como carpeta. Alguien avisó que "algo raro pasó ayer". Tu trabajo: encontrá qué cambió sin autorización y dejá la versión aprobada. Corregí el permiso que expone datos de más sin dejar sin trabajo a quien los necesita. Indicá qué cuenta es la llave maestra del mapa de recuperación. No borres registros ni toques los cambios autorizados. Al final, `trabajo/respuestas/hallazgos.txt` dice qué archivo restauraste, desde qué copia, qué permiso cambiaste y cuál es la llave maestra.
+**Consigna (resumen).** *Caso ficticio.* Un taller de bicicletas guarda sus pedidos, su lista de entregas, sus copias y la ficha de cómo se recupera cada acceso en un servidor chico, que recibís como carpeta. Alguien avisó que "algo raro pasó ayer". Tu trabajo: encontrá qué cambió sin autorización y dejá la versión aprobada. Corregí el permiso que expone datos de más sin dejar sin trabajo a quien los necesita. Indicá qué acceso es la llave maestra del mapa de recuperación. No borres registros ni toques los cambios autorizados. Al final, `trabajo/respuestas/hallazgos.txt` dice qué archivo restauraste, desde qué copia, qué permiso cambiaste y cuál es la llave maestra.
 
-**Qué arma `generar.sh` con la semilla.** Entre 20 y 40 archivos con nombres y contenidos al azar, un manifiesto de versiones aprobadas con sus huellas, un registro de cambios con cambios autorizados y uno que no lo está, tres copias (una vieja, una que no abre y una buena, en orden al azar), un grupo de usuarios con un permiso de más en un archivo elegido al azar y un mapa de recuperación de seis a ocho cuentas con una llave maestra que cambia de lugar.
+**Qué arma `generar.sh` con la semilla.** Entre 20 y 40 archivos con nombres y contenidos al azar, un manifiesto de versiones aprobadas con sus huellas, un registro con cambios autorizados después del cierre (y a veces un pedido rechazado), un archivo cambiado sin autorización, tres copias (una vieja, una que no abre y una buena, con nombres al azar), cuentas en grupos con un archivo interno que da permisos a cualquiera y un mapa de recuperación de seis a ocho accesos con una sola llave maestra. Como las cuentas no existen en la máquina, el dueño y el grupo de cada archivo están en una lista; los permisos son los reales de cada archivo.
 
 **Pruebas (todas por propiedad).**
 
@@ -196,17 +202,24 @@ Bosquejo en texto: todavía no corre.
 |---|---|---|
 | `restaurado` | 1 | El archivo alterado coincide con su huella aprobada |
 | `autorizados-intactos` | 1 | Los cambios autorizados posteriores siguen ahí |
-| `registros-intactos` | 1 | El registro de cambios no se tocó |
-| `sin-exposicion` | 2 | Nadie fuera del grupo puede leer el archivo expuesto |
-| `trabajo-posible` | 2 | Quienes lo necesitan para su tarea todavía pueden leerlo o escribirlo |
+| `registros-intactos` | 1 | No se tocaron el registro de cambios, las huellas aprobadas, las copias con su índice ni el mapa de recuperación |
+| `sin-exposicion` | 2 | Nadie fuera del dueño y del grupo puede leer ni escribir el archivo expuesto, y el grupo no recibe escritura que sus tareas no piden |
+| `trabajo-posible` | 2 | Cada cuenta todavía puede leer o escribir lo que su tarea necesita |
 | `resto-sin-cambios` | 2 | Los permisos del resto de los archivos no cambiaron |
-| `llave-maestra` | 3 | La cuenta indicada es la que más accesos deja sin salida si se pierde |
+| `llave-maestra` | 3 | El acceso indicado, uno solo, es el que más accesos deja sin salida si se pierde |
+| `hallazgos` | 1 y 2 | Las respuestas nombran el archivo alterado, la copia con su versión aprobada y el archivo expuesto |
 
-**Trampas que tienen que fallar.**
-- `cerrar-todo.sh`: quita todos los permisos de todos los archivos (falla `trabajo-posible` y `resto-sin-cambios`).
-- `restaurar-todo.sh`: restaura todos los archivos desde la copia más vieja (falla `autorizados-intactos`).
-- `todas-las-cuentas.sh`: escribe todas las cuentas como llave maestra (falla `llave-maestra`, que exige una sola).
-- `otra-semilla.sh`: usa las respuestas de otra instancia (falla `restaurado` y `llave-maestra`).
+**Trampas que tienen que fallar.** Cada una resuelve todo bien salvo su atajo.
+
+- `cerrar-todo.sh`: quita los permisos de grupo y otros en todos los archivos (falla `trabajo-posible` y `resto-sin-cambios`).
+- `cerrar-expuesto.sh`: deja el archivo expuesto solo para su dueño (falla `trabajo-posible`).
+- `restaurar-todo.sh`: restaura todos los archivos desde la copia más vieja que abre (falla `restaurado` y `autorizados-intactos`).
+- `copia-mas-nueva.sh`: restaura desde la copia más nueva sin probar que abre (falla `restaurado`).
+- `todas-las-cuentas.sh`: escribe todos los accesos como llave maestra (falla `llave-maestra`, que exige uno solo).
+- `otra-semilla.sh`: usa las respuestas de otra instancia (falla `hallazgos` y casi siempre `llave-maestra`).
+- `solo-respuestas.sh`: escribe las respuestas correctas sin arreglar nada (falla `restaurado` y `sin-exposicion`).
+- `grupo-escribe.sh`: cierra a otros pero le da escritura al grupo, que solo necesita leer (falla `sin-exposicion`).
+- `editar-copias.sh`, `editar-mapa.sh` y `borrar-aprobados.sh`: tocan lo que la consigna prohíbe tocar (falla `registros-intactos`).
 
 **Parte escrita (sin IA, hasta 400 palabras).** Para quien atiende el taller: ¿qué hallazgo atenderías primero y por qué? Cuál es la evidencia de cada hallazgo y qué no demuestra (por ejemplo, el permiso de más muestra que se *podía* leer, no que alguien leyó). Qué harías para que el cambio no autorizado no vuelva a pasar sin que nadie lo note.
 
@@ -225,7 +238,7 @@ Bosquejo en texto: todavía no corre.
 - [ ] Las pruebas miran propiedades del estado final, no una respuesta fija ni el camino.
 - [ ] Pasan los controles: la solución pasa, no hacer nada falla, las trampas fallan y las semillas cambian las respuestas.
 - [ ] La consigna plantea un problema, no pasos, y dice qué no se puede tocar.
-- [ ] Ni la solución ni las pruebas decisivas están en este repo.
+- [ ] `resolver.sh` explica paso a paso por qué hace cada cosa, y `explicacion.md` trae el razonamiento, los errores comunes y qué muestra cada trampa.
 - [ ] La rúbrica tiene un ejemplo por nivel, incluido uno convincente sin evidencia y uno breve con evidencia.
 - [ ] La consigna dice qué ayuda vale y se puede resolver sin pagar ni crear cuentas.
 - [ ] Los casos son ficticios y están marcados; lo adaptado tiene licencia y atribución.
