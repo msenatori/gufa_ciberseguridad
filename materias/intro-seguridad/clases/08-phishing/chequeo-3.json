@@ -1,0 +1,30 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En la cooperativa el calendario confirma la asamblea. La guardia publica horarios y deriva pedidos de documentos a secretaría. Escribí el parte ante un pedido de padrón por correo.",
+      "respuesta_modelo": "Asamblea confirmada por calendario. Derivo a secretaría la solicitud de padrón sin entregar la lista. No consta quién la hizo.",
+      "explicacion": "La constancia se refiere al evento y no habilita entregar documentos. La derivación respeta el encargo sin atribuir fraude. Repaso previsto: clase 11."
+    },
+    {
+      "id": "c3-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un taller recibe una corrección de turno. El registro semanal todavía no cubre la fecha en discusión. ¿Qué estado pondrías en el parte?",
+      "opciones": [
+        "Cambio descartado por la oficina",
+        "Cambio aprobado por la dirección",
+        "Cambio en espera de confirmación"
+      ],
+      "correcta": 2,
+      "explicacion": "Cambio en espera de confirmación. Un registro que no llega a esa fecha no acredita ninguna de las dos decisiones. Repaso previsto: clase 09."
+    },
+    {
+      "id": "c3-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una academia confirma por su registro una baja. En el borrador del parte se atribuye al estudiante la decisión de irse. ¿Qué corregirías?",
+      "respuesta_modelo": "Conservo la baja registrada y dejo sin determinar quién la pidió.",
+      "explicacion": "Conocer el resultado no identifica al solicitante. Falta una constancia de origen. Repaso previsto: clase 12."
+    }
+  ]
+}

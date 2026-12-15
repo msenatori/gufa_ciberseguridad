@@ -1,0 +1,25 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En el teatro, el contacto del puesto figura en el plano oficial vigente, aprobado antes del aviso. Completá la razón para usarlo y precisá qué le consultarías.",
+      "respuesta_modelo": "El puesto se ubica sin usar el aviso. Consultaría el acceso habilitado para esa delegación hoy.",
+      "explicacion": "La ventaja es el origen del contacto, no que el plano sea de papel. Otra copia del aviso conservaría la dependencia. Repaso previsto: clase 09."
+    },
+    {
+      "id": "c2-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una peña recibe un cambio de recorrido. Una compañera lo reenvía y otra lo imprime. ¿Cuántas fuentes distintas respaldan el cambio? ¿Qué sumarías?",
+      "respuesta_modelo": "Una. Sumaría el recorrido que la organización aprobó para esa fecha, obtenido por el circuito habitual.",
+      "explicacion": "Hay tres ejemplares pero un origen. Una impresión no constituye corroboración separada. Repaso previsto: clase 10."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un puesto sanitario cambió de sede. Conservás un directorio oficial vencido y una copia vigente en el archivo municipal. ¿Cuál usarías para consultar sobre los turnos de mañana y por qué?",
+      "respuesta_modelo": "El directorio municipal vigente porque se obtuvo aparte y corresponde a la sede actual.",
+      "explicacion": "Un contacto previo puede quedar desactualizado. Hay que comprobar tanto procedencia como vigencia. Repaso previsto: clase 10."
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "id": "intro-seguridad/08",
+  "titulo": "Ingeniería social y phishing",
+  "version": "1.0.0",
+  "estado": "borrador",
+  "objetivos": [
+    "Distinguir lo que muestra un correo de lo que afirma quien lo envía",
+    "Elegir una vía independiente para comprobar una solicitud sin exponerse",
+    "Escribir un reporte que explique los indicios, la decisión y lo que falta confirmar"
+  ],
+  "requiere": [
+    "intro-seguridad/01",
+    "intro-seguridad/02",
+    "intro-seguridad/03",
+    "intro-seguridad/04",
+    "intro-seguridad/05",
+    "intro-seguridad/06",
+    "intro-seguridad/07"
+  ],
+  "minutos": 300,
+  "bibliografia": [
+    {
+      "ref": "phishing-arg",
+      "grupo": "base",
+      "para_que": "Reconocé qué decisión intenta provocar un mensaje y dónde pedir orientación."
+    },
+    {
+      "ref": "phishing-ftc",
+      "grupo": "base",
+      "para_que": "Después de la práctica, cotejá tu explicación con el ejemplo real y el apartado sobre sospechas."
+    },
+    {
+      "ref": "fraude-fincas",
+      "grupo": "base",
+      "para_que": "Después de la práctica, compará la ilustración 15 de la página 26 con las de las páginas 12 y 13."
+    },
+    {
+      "ref": "alerta-afip",
+      "grupo": "profundizar",
+      "para_que": "Leé el aviso del 1 de julio de 2024 como documento histórico. Identificá qué podía cotejarse por separado."
+    }
+  ],
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Antes de salir al aire · 8 min",
+      "sin_ia": true,
+      "texto": "Caso ficticio. Trabajás en una radio barrial. Un correo atribuido al club cambia la hora de una feria que anunciás hoy. ¿Qué harías con el anuncio y con el correo antes del boletín? Anotá una razón y qué prueba cambiaría tu decisión."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Repaso · 5 min",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "La radio · apertura y lectura · 12 min",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "Una coincidencia · 6 min",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "El origen de la consulta · 8 min",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "Dos recorridos · 6 min",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "La decisión de la guardia · 8 min",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Lo que queda en el parte · 6 min",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "fichas",
+      "tipo": "practica",
+      "titulo": "Dos correos públicos · 42 min",
+      "archivo": "fichas.md",
+      "entrega": true
+    },
+    {
+      "id": "prevision",
+      "tipo": "practica",
+      "titulo": "El tablero de la radio · 34 min",
+      "archivo": "prevision.md",
+      "entrega": true
+    },
+    {
+      "id": "contraste",
+      "tipo": "practica",
+      "titulo": "El archivo del turno · 50 min",
+      "archivo": "contraste.md",
+      "entrega": true,
+      "lab": "labs/08-phishing",
+      "verifica": "labs/08-phishing/check.sh"
+    },
+    {
+      "id": "dictamen",
+      "tipo": "practica",
+      "titulo": "Cambio de turno · 40 min",
+      "archivo": "dictamen.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El resumen del festival · 20 min",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md"
+    },
+    {
+      "id": "autoevaluacion",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos · 25 min",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Decisión revisada · 30 min",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

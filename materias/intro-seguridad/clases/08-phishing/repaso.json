@@ -1,0 +1,25 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un servicio permite a la encargada ver el inventario de su local. Ella tiene la sesión abierta y quiere borrar una entrada de otra sede. ¿Qué compararías con el permiso antes de decidir?",
+      "respuesta_modelo": "La acción de borrar y el registro de la otra sede con el permiso de consulta local.",
+      "explicacion": "Cambian la operación y el objeto. Tener una sesión no amplía lo que permite el servicio. Repaso previsto: clase 10."
+    },
+    {
+      "id": "rep-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un canal TLS con un comercio protege el viaje de una orden. Se discute si el comercio la despachó. ¿Qué constancia buscarías y por qué?",
+      "respuesta_modelo": "El registro de salida de esa orden. El canal protege el tránsito, no acredita el despacho.",
+      "explicacion": "Confundir el transporte con el cumplimiento saltea una etapa: la salida ocurre en el comercio. Repaso previsto: clase 09."
+    },
+    {
+      "id": "rep-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una asociación te autoriza por escrito a clasificar asuntos de avisos dudosos. Un correo urgente pide revisar legajos. ¿Qué hacés hoy y por qué?",
+      "respuesta_modelo": "Clasifico el asunto y elevo la urgencia por la vía acordada. Examinar legajos requiere otro permiso.",
+      "explicacion": "El plazo no modifica el alcance escrito. Clasificar un asunto no habilita a mirar su documentación. Repaso previsto: clase 10."
+    }
+  ]
+}
