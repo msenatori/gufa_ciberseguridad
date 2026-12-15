@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "tipo": "abierta",
+      "enunciado": "Según el video o su alternativa, si el cliente se lleva la compra a cuenta, ¿qué falta para cerrar esa venta y qué dato pedirías para estimar el daño?",
+      "respuesta_modelo": "Falta cobrar. Pediría el importe pendiente y qué parte se recuperó.",
+      "explicacion": "Una deuda no es todavía una pérdida definitiva. La ficha tampoco permite estimar la frecuencia de los apagones."
+    },
+    {
+      "id": "c1-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En una librería, cada semana se borra una etiqueta que reponen en un minuto. Una falla inédita podría frenar todos los cobros. ¿Qué respalda el registro?",
+      "opciones": [
+        "La etiqueta causa el peor daño.",
+        "La falla de cobros es imposible.",
+        "La pérdida de etiquetas se repite."
+      ],
+      "correcta": 2,
+      "explicacion": "La frecuencia observada no mide el costo de una interrupción ni excluye un hecho nuevo."
+    },
+    {
+      "id": "c1-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un cine deja de ofrecer reservas telefónicas para no equivocarse al transcribirlas. ¿Cómo trató ese riesgo?",
+      "opciones": [
+        "Lo evitó",
+        "Lo compartió",
+        "Lo aceptó"
+      ],
+      "correcta": 0,
+      "explicacion": "Retiró la actividad que originaba ese error. Perder ventas por teléfono es otro riesgo."
+    }
+  ]
+}

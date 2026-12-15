@@ -1,0 +1,30 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una feria cambió el catálogo. La huella difiere del cierre y coincide con la actualización aprobada. Llega un pedido de dinero para arreglarlo. ¿Qué conservarías y qué dirías del remitente?",
+      "respuesta_modelo": "Conservaría la actualización. Hay un indicio económico, pero no puedo atribuirle la edición.",
+      "explicacion": "La autorización explica la diferencia. El mensaje no relaciona al remitente con el cambio."
+    },
+    {
+      "id": "rep-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En una panadería, el grupo solo consulta la lista y los demás no deben leerla. Partís de -rw-rw-r--. ¿Qué quitarías y cómo lo verificarías?",
+      "respuesta_modelo": "En la copia propia, chmod g-w,o-r lista. Esperaría -rw-r----- en ls -l y la misma huella.",
+      "explicacion": "El grupo conserva lectura. El listado no dice quién pudo leer antes."
+    },
+    {
+      "id": "rep-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una boletería conserva los horarios correctos, pero el personal autorizado no puede consultarlos. ¿Qué perdió?",
+      "opciones": [
+        "Integridad",
+        "Disponibilidad",
+        "Confidencialidad"
+      ],
+      "correcta": 1,
+      "explicacion": "Que el dato siga intacto no sirve para vender pasajes si no está disponible a tiempo."
+    }
+  ]
+}

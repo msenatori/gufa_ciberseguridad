@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En el ejemplo del club, completá tu razón: si se pierde la ficha, ¿qué pasa con las entradas?",
+      "respuesta_modelo": "Se conservan porque la vía de la oficina sigue completa.",
+      "explicacion": "Perder un requisito invalida la primera vía, no la alternativa independiente."
+    },
+    {
+      "id": "c2-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. El correo sostiene el padrón y la agenda. La caja necesita padrón o agenda. Nadie tiene otra vía. Si se pierde el correo, ¿cuántos accesos más caen?",
+      "opciones": [
+        "Dos",
+        "Cuatro",
+        "Tres"
+      ],
+      "correcta": 2,
+      "explicacion": "Primero caen padrón y agenda. Después cae una sola caja, aunque se hayan roto sus dos vías."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una tienda tiene siete cuentas sin vía alternativa al celular. ¿Qué podés estimar solo con ese mapa?",
+      "opciones": [
+        "La frecuencia de los extravíos",
+        "El alcance si se pierde el celular",
+        "El tiempo exacto de recuperación"
+      ],
+      "correcta": 1,
+      "explicacion": "El mapa describe dependencias bajo una condición. No registra incidentes ni tiempos."
+    }
+  ]
+}

@@ -1,0 +1,148 @@
+{
+  "id": "intro-seguridad/03",
+  "titulo": "Riesgo: probabilidad, impacto y qué hacer con cada riesgo",
+  "version": "0.1.0",
+  "estado": "borrador",
+  "objetivos": [
+    "Justificar la prioridad de tres riesgos con indicios de probabilidad e impacto",
+    "Elegir una respuesta y comprobar qué riesgo queda",
+    "Contar accesos perdidos en cascada sin duplicar los que tienen varias vías",
+    "Restaurar un archivo aprobado sin perder las actualizaciones de los demás"
+  ],
+  "requiere": [
+    "intro-seguridad/01",
+    "intro-seguridad/02"
+  ],
+  "minutos": 300,
+  "bibliografia": [
+    {
+      "ref": "apagon-comercios",
+      "grupo": "base",
+      "para_que": "Escuchá cómo resolvieron las compras cuando faltaba efectivo."
+    },
+    {
+      "ref": "riesgo",
+      "grupo": "base",
+      "para_que": "En inglés, capítulo 6, página 34. Separá la posibilidad del hecho de la gravedad del daño."
+    },
+    {
+      "ref": "respuestas-riesgo",
+      "grupo": "base",
+      "para_que": "En inglés, páginas 51 y 52 del PDF. Compará evitar una actividad con trasladar una parte de su costo."
+    },
+    {
+      "ref": "taller-cascada",
+      "grupo": "base",
+      "para_que": "Contrastá el conteo de la segunda lectura con el criterio del desafío 01, sin resolverlo todavía."
+    },
+    {
+      "ref": "copias",
+      "grupo": "base",
+      "para_que": "Buscá la recomendación de volver a abrir y usar los archivos después de copiarlos."
+    },
+    {
+      "ref": "tar",
+      "grupo": "base",
+      "para_que": "En inglés, opciones -t, -x y -O. Distinguí listar un paquete de leer el contenido de un archivo."
+    },
+    {
+      "ref": "redireccion",
+      "grupo": "base",
+      "para_que": "En inglés, ejemplo de testfile01.txt. Predecí qué pasa al repetir una redirección."
+    },
+    {
+      "ref": "plan",
+      "grupo": "profundizar",
+      "para_que": "Contrastá el uso de «riesgo» como probabilidad en la cuarta pregunta con la definición de dos componentes de la clase."
+    }
+  ],
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "texto": "Sin ayuda (6 min). Caso ficticio. El sábado abrís un almacén. Ayer sobró mercadería que la planilla daba por vendida. Además, nadie sabe qué cuentas se podrían recuperar sin el correo. Solo tenés tiempo para una prueba antes de abrir. ¿Cuál hacés primero y qué resultado te haría cambiar de prioridad? Guardá tu decisión sin usar datos reales.",
+      "sin_ia": true,
+      "titulo": "Una prueba antes de abrir"
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de abrir",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "apertura",
+      "tipo": "recurso",
+      "titulo": "¿Cómo se cobra sin luz?",
+      "ref": "apagon-comercios",
+      "desde": "00:00",
+      "hasta": "02:30",
+      "para_que": "Compará lo que hicieron los comercios durante el apagón. Anotá qué parte de la compra quedó pendiente cuando faltó efectivo.\nAlternativa en texto: según la ficha de RTVE, algunos supermercados cerraron durante el apagón. En comercios de barrio hubo clientes que se llevaron las compras para pagarlas después."
+    },
+    {
+      "id": "lectura-1",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "La venta pendiente",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Queda otra vía?",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de tocar la lista",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "almacen",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/03-riesgo",
+      "verifica": "labs/03-riesgo/check.sh"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md"
+    },
+    {
+      "id": "autoevaluacion",
+      "tipo": "autoevaluacion",
+      "titulo": "Otros turnos",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}
