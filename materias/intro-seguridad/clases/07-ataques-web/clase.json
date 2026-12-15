@@ -1,0 +1,157 @@
+{
+  "id": "intro-seguridad/07",
+  "titulo": "Ataques web comunes, a nivel intuitivo",
+  "version": "1.0.0",
+  "estado": "borrador",
+  "objetivos": [
+    "Distinguir el acceso indebido a un pedido de dos formas de interpretar datos como instrucciones",
+    "Elegir una protección según la decisión que toma cada parte de una tienda web",
+    "Justificar una medida con documentos y precisar qué queda por comprobar"
+  ],
+  "requiere": [
+    "intro-seguridad/01",
+    "intro-seguridad/02",
+    "intro-seguridad/03",
+    "intro-seguridad/04",
+    "intro-seguridad/05",
+    "intro-seguridad/06"
+  ],
+  "minutos": 300,
+  "bibliografia": [
+    {
+      "ref": "identidad-nist",
+      "grupo": "base",
+      "para_que": "En inglés, §1. Precisá qué respalda la autenticación de una cuenta."
+    },
+    {
+      "ref": "tls-rfc",
+      "grupo": "base",
+      "para_que": "En inglés, §1. Delimitá qué protege el canal hasta el destino."
+    },
+    {
+      "ref": "acceso-web-owasp",
+      "grupo": "base",
+      "para_que": "Compará el permiso de una persona para dos operaciones sobre el mismo pedido."
+    },
+    {
+      "ref": "consultas-web-owasp",
+      "grupo": "base",
+      "para_que": "Ubicá dónde termina la instrucción y qué lugar ocupa el valor buscado."
+    },
+    {
+      "ref": "salida-web-owasp",
+      "grupo": "base",
+      "para_que": "Distinguí cómo se presenta un dato según el uso que se le da."
+    },
+    {
+      "ref": "datos-web-owasp",
+      "grupo": "base",
+      "para_que": "En inglés, contrastá las consecuencias de interpretar datos como instrucciones en dos destinos distintos."
+    },
+    {
+      "ref": "registro-web-owasp",
+      "grupo": "profundizar",
+      "para_que": "Después de la clase, usá las secciones 1 y 2 para decidir qué dejarías asentado sobre una denegación sin copiar el recibo y quién podría leer esa constancia."
+    }
+  ],
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "El segundo recibo · 8 min",
+      "texto": "Caso ficticio. En la tienda La Vuelta, Sol pregunta por qué otra persona dice tener una copia de su recibo. Hay un retiro pendiente y un pedido de reenvío. ¿Qué harías ahora con el retiro y con las copias? Dejá una razón y un dato que te haría cambiar de decisión. Escribí sin ayuda.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Repaso · 5 min",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "La llamada · apertura y lectura · 12 min",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "El mostrador · 6 min",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Dos recorridos · 8 min",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "La consulta · 6 min",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "La página del día · 8 min",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "El cierre de edición · 6 min",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "prevision",
+      "tipo": "practica",
+      "titulo": "El pedido de la tarde · 45 min",
+      "archivo": "prevision.md",
+      "entrega": true
+    },
+    {
+      "id": "mesa",
+      "tipo": "practica",
+      "titulo": "La mesa de turnos · 101 min",
+      "archivo": "practica.md",
+      "entrega": true,
+      "lab": "labs/07-ataques-web",
+      "verifica": "labs/07-ataques-web/check.sh"
+    },
+    {
+      "id": "dictamen",
+      "tipo": "practica",
+      "titulo": "La última acta · 20 min",
+      "archivo": "dictamen.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El parte del lunes · 20 min",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md"
+    },
+    {
+      "id": "autoevaluacion",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos · 25 min",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Decisión revisada · 30 min",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

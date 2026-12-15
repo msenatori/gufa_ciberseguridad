@@ -1,6 +1,61 @@
 {
   "recursos": [
     {
+      "id": "registro-web-owasp",
+      "titulo": "Implementar Registro y Monitoreo de Seguridad",
+      "autor": "OWASP Developer Guide",
+      "url": "https://devguide.owasp.org/es/04-design/02-web-app-checklist/09-logging-monitoring/",
+      "licencia": "CC BY-SA 4.0",
+      "idioma": "es",
+      "por_que": "Aporta criterios para registrar decisiones sin guardar datos sensibles y limitar quién puede consultar el registro.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "acceso-web-owasp",
+      "titulo": "Aplicar Controles de Acceso",
+      "autor": "OWASP Developer Guide",
+      "url": "https://devguide.owasp.org/es/04-design/02-web-app-checklist/07-access-controls/",
+      "licencia": "CC BY-SA 4.0",
+      "idioma": "es",
+      "por_que": "Compará el permiso de una persona para dos operaciones sobre el mismo pedido.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "consultas-web-owasp",
+      "titulo": "Acceso Seguro a Bases de Datos",
+      "autor": "OWASP Developer Guide",
+      "url": "https://devguide.owasp.org/es/04-design/02-web-app-checklist/03-secure-database-access/",
+      "licencia": "CC BY-SA 4.0",
+      "idioma": "es",
+      "por_que": "Ubicá dónde termina la instrucción y qué lugar ocupa el valor buscado.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "salida-web-owasp",
+      "titulo": "Codificar y Escapar Datos",
+      "autor": "OWASP Developer Guide",
+      "url": "https://devguide.owasp.org/es/04-design/02-web-app-checklist/04-encode-escape-data/",
+      "licencia": "CC BY-SA 4.0",
+      "idioma": "es",
+      "por_que": "Distinguí cómo se presenta un dato según el uso que se le da.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "datos-web-owasp",
+      "titulo": "C3: Validate all Input & Handle Exceptions",
+      "autor": "OWASP Top 10 Proactive Controls",
+      "url": "https://top10proactive.owasp.org/the-top-10/c3-validate-input-and-handle-exceptions/",
+      "licencia": "CC BY 4.0",
+      "idioma": "en",
+      "por_que": "En inglés, contrastá las consecuencias de interpretar datos como instrucciones en dos destinos distintos.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
       "id": "cifrado-eff",
       "titulo": "¿Qué debo saber sobre el cifrado?",
       "autor": "Electronic Frontier Foundation",

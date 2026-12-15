@@ -57,7 +57,8 @@
     {
       "numero": 7,
       "titulo": "Ataques web comunes, a nivel intuitivo",
-      "practica": "Primeros desafíos de OWASP Juice Shop en local"
+      "practica": "Primeros desafíos de OWASP Juice Shop en local",
+      "carpeta": "07-ataques-web"
     },
     {
       "numero": 8,
