@@ -21,11 +21,15 @@ def contexts():
     with TemporaryDirectory() as tmp:
         key = str(Path(tmp) / "key")
         cert = str(Path(tmp) / "cert")
-        subprocess.run(["openssl", "req", "-x509", "-newkey", "ec",
-                        "-pkeyopt", "ec_paramgen_curve:P-256", "-nodes",
-                        "-keyout", key, "-out", cert, "-days", "1",
-                        "-subj", "/CN=mesa.invalid", "-addext",
-                        "subjectAltName=DNS:mesa.invalid"], check=True)
+        result = subprocess.run(
+            ["openssl", "req", "-x509", "-newkey", "ec",
+             "-pkeyopt", "ec_paramgen_curve:P-256", "-nodes",
+             "-keyout", key, "-out", cert, "-days", "1",
+             "-subj", "/CN=mesa.invalid", "-addext",
+             "subjectAltName=DNS:mesa.invalid"], stderr=subprocess.PIPE)
+        if result.returncode:
+            sys.stderr.buffer.write(result.stderr)
+            sys.exit(f"OpenSSL falló con código {result.returncode}.")
         server.load_cert_chain(cert, key)
         client.load_verify_locations(cert)
     return client, server
@@ -123,7 +127,7 @@ def check():
     if len(expected) != 4 or [digest((DIR / f).read_bytes()) for f in FILES] != expected[:3]:
         sys.exit("Las muestras cambiaron.")
     rows = (DIR / "respuestas.txt").read_text().splitlines()
-    if digest("\n".join(" ".join(r.split()) for r in rows).encode()) != expected[-1]:
+    if digest("\n".join(" ".join(r.split()) for r in rows if r.strip()).encode()) != expected[-1]:
         sys.exit("Revisá las seis filas, su orden, los campos y el cruce por puerto.")
     print("Coinciden las seis filas. Falta evaluar la justificación.")
 

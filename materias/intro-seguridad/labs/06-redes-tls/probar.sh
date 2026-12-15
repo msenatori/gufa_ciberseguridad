@@ -19,6 +19,12 @@ reject preparar sobrescritura
 python3 -I "$lab/contrastar.py" > trabajo/respuestas.txt
 sh "$lab/check.sh"
 cp trabajo/respuestas.txt primera
+printf '\n  \n' >> trabajo/respuestas.txt
+sh "$lab/check.sh"
+sed 's/LUNA/RAMA/' primera > trabajo/respuestas.txt
+reject check marca
+sed 's/inverso/directo/' primera > trabajo/respuestas.txt
+reject check modo
 sed 's/ si / no /' primera > trabajo/respuestas.txt
 reject check literal
 cp primera trabajo/respuestas.txt
