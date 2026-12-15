@@ -1,7 +1,7 @@
 {
   "id": "intro-seguridad/04",
   "titulo": "Ley y ética desde el día uno: artículo 153 bis y autorización escrita",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "estado": "publicada",
   "objetivos": [
     "Distinguir el texto del artículo 153 bis de la regla escrita de la carrera",
@@ -16,9 +16,9 @@
   "minutos": 300,
   "bibliografia": [
     {
-      "ref": "fotos-familia",
+      "ref": "barassi-datos-infancia",
       "grupo": "base",
-      "para_que": "Compará guardar una foto con difundirla."
+      "para_que": "En inglés. Compará para qué registra datos una familia con quién más podría recibirlos."
     },
     {
       "ref": "penal-153-bis",
@@ -54,11 +54,11 @@
     {
       "id": "apertura",
       "tipo": "recurso",
-      "titulo": "¿Quién decide sobre la foto? · 3 min",
-      "ref": "fotos-familia",
-      "desde": "00:00",
-      "hasta": "02:07",
-      "para_que": "Escuchá a Soraya y Javi Hoyos. Distinguí a quien decide publicar de quien aparece en la imagen. Anotá qué cambia al pasar del álbum familiar a una red social.\nAlternativa en texto: la ficha de RTVE plantea el consentimiento cuando los adultos comparten fotos de menores. Caso ficticio: una familia guarda una foto para el álbum y después quiere publicarla. Hacé la misma comparación sin buscar imágenes."
+      "titulo": "¿A quién más llegan los datos? · 3 min",
+      "ref": "barassi-datos-infancia",
+      "desde": "01:38",
+      "hasta": "03:43",
+      "para_que": "Abrí la charla completa en TED. Concentrate en 01:38–03:43. Anotá un dato que una familia registra sobre un bebé y un posible destinatario fuera de la familia. ¿La charla sigue ese registro concreto hasta ese destinatario?\nAlternativa en texto (caso ficticio): una familia anota las siestas del bebé en una aplicación para organizar el día. El aviso de la aplicación dice que puede compartir datos de uso con una empresa de publicidad. Respondé la misma pregunta a partir del aviso."
     },
     {
       "id": "lectura",

@@ -1,10 +1,10 @@
 {
-  "original": "848840304ae6",
+  "original": "1503204478c7",
   "preguntas": {
     "c1-1": {
-      "enunciado": "Fictional case. Go back to the problem in the RTVE opening or its alternative. An adult has a family photo. What decision is still pending before sharing it, and why is that example not enough to apply Article 153 bis?",
-      "respuesta_modelo": "The consent of the person who appears and the audience still have to be considered. No access to a restricted system or data is described.",
-      "explicacion": "Posting and accessing are different acts. The conversation about privacy is not an interpretation of Argentine law."
+      "enunciado": "Use your notes from the opening or the text alternative. Someone claims that the possible recipient violated Article 153 bis. Does the evidence support that conclusion? Use your example and the first paragraph of the article to explain.",
+      "respuesta_modelo": "No. The family logs naps. Naming an advertising company as a possible recipient does not show that it received that record. Even proof of a transfer would not by itself show that someone knowingly accessed a restricted computer system or restricted computer data without proper authorization or beyond its scope.",
+      "explicacion": "Ask what data was shared, with whom and for what purpose. That privacy question is different from establishing who accessed what and under which authorization. The talk does not interpret Argentine law."
     },
     "c1-2": {
       "enunciado": "Fictional case. A restricted archive has a digital reading room and a digital storage area. There is authorization only for the reading room. Which distinction in the first paragraph matters when assessing the move into storage?",
