@@ -110,13 +110,8 @@
     },
     {
       "numero": 3,
-      "titulo": "Comprobar los permisos y el aislamiento de archivos",
-      "clases": [8, 9, 10]
-    },
-    {
-      "numero": 4,
-      "titulo": "Automatizar tareas de administración con Bash y PowerShell",
-      "clases": [11, 12]
+      "titulo": "Controlar los permisos y el aislamiento de archivos con scripts de Bash y PowerShell",
+      "clases": [8, 9, 10, 11, 12]
     }
   ]
 }
