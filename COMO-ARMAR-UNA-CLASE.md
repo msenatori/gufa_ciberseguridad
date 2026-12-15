@@ -25,6 +25,7 @@ materias/<id>/
     error-solucion.md
     autoevaluacion.json
     entrega.md                 # plantilla de lo que se entrega
+  evaluacion/                  # kit para comprobar la materia sin profesor (DESAFIOS.md, sección 10)
   labs/<NN-nombre-corto>/      # opcional: laboratorio que corre en la máquina de quien estudia
     README.md
     check.sh

@@ -17,7 +17,7 @@ Este documento dice qué es un desafío, cómo se arma, cómo se corrige y por q
 - **Nivel: unidad.** Un desafío cubre de tres a cinco clases seguidas y sus objetivos. Hay **un desafío por unidad**: una materia de 80 horas tiene de tres a cinco, y una de 40 horas, dos. Además están el proyecto y el oral sin IA que ya figuran en `materia.json`. Las clases que solo avanzan el proyecto no forman unidad.
 - **La última clase de la materia es un repaso integrador**, no el examen: preguntas intercaladas de todas las unidades con casos nuevos y una práctica de ensayo para el oral, con otra instancia. El proyecto y el oral van aparte.
 - **Viene después de la práctica, no en su lugar.** Lo que se pide en un desafío ya se practicó con ayuda en las clases que cubre. Un desafío no enseña nada nuevo: muestra si lo de las clases quedó.
-- **Cómo se aprueba una materia.** Con todos sus desafíos aprobados, el proyecto aprobado y el oral sin IA aprobado. Un desafío se aprueba cuando pasan **todas** las pruebas automáticas y la parte escrita llega al nivel "logrado" en cada criterio de la rúbrica. No hay nota parcial ni promedio: o se domina la unidad o todavía no.
+- **Cómo se aprueba una materia.** Con todos sus desafíos aprobados, el proyecto aprobado y el oral sin IA aprobado. Un desafío se aprueba cuando pasan **todas** las pruebas automáticas y la parte escrita llega al nivel "logrado" en cada criterio de la rúbrica. No hay nota parcial ni promedio: o se domina la unidad o todavía no. Para estudiar sin profesor, cada materia trae además un kit de validación con su propia regla de «aprobada para vos» (sección 10), que es la que usa Mi avance.
 - **Reintentos.** Cada intento recibe una instancia nueva, así que repetir no sirve para memorizar respuestas. Después de tres intentos fallidos seguidos, el sitio sugiere volver a las clases del desafío antes del próximo intento. Es una sugerencia, no un bloqueo.
 
 ## 2. Dónde va cada cosa
@@ -158,7 +158,7 @@ Un programa puede comprobar que el archivo quedó restaurado. No puede juzgar si
 - **Qué recibe quien entrega.** El nivel en cada criterio y, por criterio, una devolución que nombra **una decisión, una evidencia y un siguiente paso**. La devolución no reescribe la solución.
 - **Lo que no se hace.** No se baja un nivel por estilo, fluidez o largo, ni se usa un detector de texto generado. Si una corrección parece injusta, se pide revisión a quien mantiene la carrera.
 - **El oral sin IA** de cada materia ya está en `materia.json`. Además de su consigna, toma un desafío al azar de la materia, con una instancia nueva, y sigue tres pasos: **explicar** una decisión, **predecir** qué cambia si se altera una condición (otro rol, otra copia, otra dependencia) y **comprobarlo** en el entorno. Hay repregunta: si una respuesta queda corta, se pide el porqué. Los criterios del oral se publican; las preguntas no. Si no se aprueba, se dice qué competencia practicar y se puede volver a rendir con otra instancia.
-- **Para practicar y cotejar el oral.** Cada materia publica en `materias/<id>/evaluacion/` tres piezas con los mismos criterios del oral: un examinador para pegar en el asistente propio de quien estudia (también uno gratuito), que toma el oral con casos nuevos, repregunta y da una devolución; la misma rúbrica como lista de casillas, para cotejar sin IA, solo o con otra persona; y un banco de verdadero o falso con «No sé», que corrige el sitio y no se aprueba adivinando. Ninguna reemplaza al oral para aprobar. El modelo es el de Pensamiento crítico en [gufa_base](https://github.com/msenatori/gufa_base/tree/main/materias/pensamiento-critico/evaluacion).
+- **Para practicar y comprobar solo lo aprendido.** Cada materia publica en `materias/<id>/evaluacion/` el kit de validación de la sección 10. Ninguna de sus piezas reemplaza al oral ni a los desafíos para aprobar la carrera.
 - **Accesibilidad.** El oral se puede dar por escrito en vivo o con otra modalidad equivalente y supervisada cuando alguien lo necesita. Lo que se evalúa es el razonamiento técnico, no la velocidad al hablar ni la producción de un video. Una grabación preparada no reemplaza el oral.
 
 ## 6. Por qué así
@@ -247,3 +247,82 @@ Un programa puede comprobar que el archivo quedó restaurado. No puede juzgar si
 - [ ] Consigna, rúbrica y explicación están en los dos idiomas, verificadas por otra persona, y las pruebas dan el mismo resultado en los dos.
 - [ ] Nada se hace contra sistemas de terceros: todo corre local y sin red.
 - [ ] La corrección no usa IA, y nada exige un servicio pago.
+
+## 10. Kit de validación del autoestudio
+
+Quien estudia solo necesita saber si ya puede seguir sin que nadie lo corrija. Para eso cada materia publica en `materias/<id>/evaluacion/` un kit con los criterios de la evaluación sin IA de su `materia.json`. Ninguna pieza usa IA dentro del sitio ni exige un servicio pago. El modelo es el de Pensamiento crítico en [gufa_base](https://github.com/msenatori/gufa_base/tree/main/materias/pensamiento-critico/evaluacion).
+
+### Las piezas
+
+| Archivo | Qué es | Quién corrige | ¿Obligatorio? |
+|---|---|---|---|
+| `verdadero-falso.json` | Banco de afirmaciones con «No sé», +1 por acierto, −1 por error y 0 por «No sé». Cada intento sortea 4 por criterio. Mide si se reconoce una idea, no si se sabe usar | El sitio | Sí |
+| `casos.md` | Al menos un caso nuevo y una **variante** del mismo caso para resolver otro día, con una pregunta por criterio. La última pide decidir o predecir, y «Para comparar» trae el dato que lo comprueba | Quien estudia, con la lista | Sí |
+| `lista.md` | La rúbrica en casillas observables, con tres niveles («todavía no», «logrado», «destacado»). Cada criterio dice si es **esencial**. Una casilla cuenta solo con la frase propia copiada al lado | Quien estudia u otra persona | Sí |
+| `examinador.md` | Un texto para pegar en el asistente propio (sirve uno gratuito). Toma un oral con casos nuevos, repregunta y devuelve citas. No decide nada | El asistente, como sugerencia | No |
+| `README.md` | Qué es cada pieza, en qué orden se usa y la regla para aprobar | — | Sí |
+
+Todas las piezas van en los dos idiomas, como dice «En dos idiomas» en [COMO-ARMAR-UNA-CLASE.md](COMO-ARMAR-UNA-CLASE.md).
+
+### En qué orden
+
+1. **Recuperar:** aprobar el verdadero o falso y repasar lo que marque.
+2. **Caso nuevo:** resolverlo sin apuntes, guardar lo escrito y anotar la confianza en cada respuesta (de 1 a 5) antes de comparar.
+3. **Cotejar con evidencia:** marcar la lista copiando la frase propia en cada casilla, y comparar con la confianza anotada.
+4. **Variante, otro día:** al menos un día después, resolver la variante y cotejarla con una lista nueva.
+5. **Si un criterio queda en «todavía no»:** repasar las clases que nombra la lista y probar con otro caso, con el examinador o con un caso que escriba otra persona.
+
+### Cuándo una materia cuenta como aprobada para vos
+
+Se cumplen las tres cosas a la vez:
+
+- Todos los criterios esenciales en «logrado» o «destacado», con evidencia, **en el caso nuevo y en su variante**, resueltos en días distintos.
+- El verdadero o falso aprobado por separado (16 de 20 en el piloto).
+- Las pruebas automáticas de los desafíos de la materia, si los tiene.
+
+No se promedia: un criterio en «todavía no» no se compensa con otro ni con el puntaje del verdadero o falso. La devolución del examinador no cuenta, ni a favor ni en contra. El umbral de 16 sobre 20 es una decisión de diseño, no un número que haya fijado la investigación: se ajusta cuando haya datos de quienes cursen.
+
+Esta regla dice si alguien está listo para seguir y es la que muestra Mi avance. La aprobación de la carrera sigue siendo la de la sección 1: desafíos, proyecto y oral sin IA.
+
+### El examinador
+
+Usa este prompt, con los tres enlaces de la materia y sus criterios. Después de los criterios van las reglas del oral (una pregunta por vez, casos nuevos, hasta dos repreguntas sin pistas, devolución solo al final), como en el modelo.
+
+```text
+Actuá como examinador formativo, no como autoridad de aprobación.
+
+Antes de empezar, intentá leer estas páginas:
+- <enlace a la carpeta de la materia>
+- <enlace a materia.json>
+- <enlace a evaluacion/lista.md>
+Decime primero si pudiste leerlas de verdad. Si no pudiste, decilo y
+pedime que pegue el texto. No inventes acceso ni fuentes. Con los
+criterios de abajo alcanza para tomar el oral.
+
+Criterios: <los criterios de la lista, con lo que es «logrado» y «destacado»>
+
+No decidas si apruebo. Al final, para cada criterio, citá una frase mía,
+nombrá la parte del material o de la lista con la que la comparaste y
+decí qué faltó. Marcá «no demostrado» lo que no hice. Decí qué repasar y
+en qué podrías haberte equivocado vos. No premies el estilo, no intentes
+adivinar si usé IA y no me pidas datos personales ni contraseñas.
+```
+
+El examinador no usa los casos de `casos.md`: esos quedan para comprobar sin IA.
+
+### Límites
+
+- **Lo que no se sabe.** No hay estudios de este kit completo. Cada parte tiene respaldo por separado, con los límites que se dicen abajo.
+- **Falsa seguridad.** Una lista propia puede marcar de más. Por eso se pide la frase copiada, se anota la confianza antes y se compara después.
+- **El examinador no es neutral.** Puede equivocarse, dejarse convencer o seguir otras instrucciones si alguien se las cambia. Por eso es opcional y no decide.
+- **No es un examen supervisado.** Quien hace trampa se engaña solo: la regla dice cuándo seguir, no da un título.
+
+### De dónde sale
+
+| Decisión | Respaldo | Límite |
+|---|---|---|
+| Recuperar de memoria y espaciar (la variante va otro día) | Carpenter, Pan y Butler (2022), [The science of effective learning with spacing and retrieval practice](https://www.nature.com/articles/s44159-022-00089-1) | Buena base para practicar; no prueba transferencia lejana |
+| Lista con evidencia y cotejo con otra persona | Double, McGrane y Hopfenbeck (2020), [The impact of peer assessment on academic performance](https://doi.org/10.1007/s10648-019-09510-3); Jonsson y Svingby (2007), [The use of scoring rubrics](https://doi.org/10.1016/j.edurev.2007.05.002) | Efecto promedio positivo con mucha variación. Las rúbricas son más consistentes con ejemplos |
+| Avanzar por dominio, sin promedio, con reintentos | Kulik, Kulik y Bangert-Drowns (1990), [Effectiveness of Mastery Learning Programs](https://doi.org/10.3102/00346543060002265) | Programas con acompañamiento; no fija el umbral ni prueba el autoestudio solo |
+| Pruebas automáticas solo para lo verificable | Messer, Brown y Kölling (2024), [Automated Grading and Feedback Tools for Programming Education](https://doi.org/10.1145/3636515) | Que el producto funcione no demuestra el razonamiento |
+| Examinador opcional que no decide | Bastani y colegas (2025), [Generative AI without guardrails can harm learning](https://doi.org/10.1073/pnas.2422633122) | Un asistente con límites atenuó el daño en ese estudio; no prueba que un prompt alcance |
