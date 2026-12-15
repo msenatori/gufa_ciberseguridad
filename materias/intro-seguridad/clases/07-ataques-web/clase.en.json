@@ -14,13 +14,13 @@
       "para_que": "In English, §1. Mark out what the channel protects up to the destination."
     },
     "acceso-web-owasp": {
-      "para_que": "In Spanish (the card opens the Spanish edition; there is an official English edition, Enforce Access Controls). Compare one person's permission for two operations on the same order."
+      "para_que": "In Spanish (the card opens the official Spanish translation; the original is the English edition, Enforce Access Controls). Compare one person's permission for two operations on the same order."
     },
     "consultas-web-owasp": {
-      "para_que": "In Spanish (the card opens the Spanish edition; there is an official English edition, Secure Database Access). Find where the instruction ends and what place the searched value takes."
+      "para_que": "In Spanish (the card opens the official Spanish translation; the original is the English edition, Secure Database Access). Find where the instruction ends and what place the searched value takes."
     },
     "salida-web-owasp": {
-      "para_que": "In Spanish (the card opens the Spanish edition; there is an official English edition, Encode and Escape Data). Tell apart how a piece of data is presented depending on what it is used for."
+      "para_que": "In Spanish (the card opens the official Spanish translation; the original is the English edition, Encode and Escape Data). Tell apart how a piece of data is presented depending on what it is used for."
     },
     "datos-web-owasp": {
       "para_que": "In English, contrast the consequences of interpreting data as instructions in two different destinations."
@@ -35,7 +35,7 @@
       "para_que": "In Spanish (the card opens the Spanish translation of the Python documentation, whose original is in English). In the section on quote, observe how the treatment of a piece of data changes when it is part of a URL path."
     },
     "registro-web-owasp": {
-      "para_que": "In Spanish (the card opens the Spanish edition; there is an official English edition, Implement Security Logging and Monitoring). After the class, use sections 1 and 2 to decide what you would put on record about a denial without copying the receipt, and who could read that record."
+      "para_que": "In Spanish (the card opens the official Spanish translation; the original is the English edition, Implement Security Logging and Monitoring). After the class, use sections 1 and 2 to decide what you would put on record about a denial without copying the receipt, and who could read that record."
     },
     "tienda-owasp": {
       "para_que": "In English, read only the institutional overview to compare the purpose of a training shop with that of these cards. There is no need to open the application."
