@@ -1,0 +1,48 @@
+{
+  "original": "c7857f11455f",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. At a veterinary clinic, the access app and its only copy are on a lost tablet. The provider accepts a second device registered in advance. What would have avoided losing both routes with the tablet?",
+      "opciones": [
+        "Keeping the copy in another local folder",
+        "Registering a second, separate device",
+        "Duplicating the app on the same tablet"
+      ],
+      "explicacion": "The loss affects everything on the tablet. The second device the provider allows for does not depend on keeping it."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A museum requires 12 characters. The account normally uses two factors, but on weekends it accepts the password alone. Assess the service's minimum according to NIST 3.1.1.2 and state what change of premise would alter the assessment.",
+      "respuesta_modelo": "If the password can be enough on its own, 12 does not meet the 15. If it were only accepted with another factor, 12 would be above the floor of 8.",
+      "explicacion": "What matters is whether a single-factor route exists, not how often it is used. Meeting that minimum does not guarantee meeting the rest of the guide, either."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A publisher receives a record that all sessions prior to the recovery were invalidated. What does it allow you to treat as verified?",
+      "opciones": [
+        "The review of the backup methods",
+        "The cancellation of pending links",
+        "The closing of accesses under way"
+      ],
+      "explicacion": "The record covers sessions prior to the recovery. The backup means and the pending links require records of their own."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A sound archive authorizes you to review, on paper, the recovery times of recordings. The note says that if names appear, the review of the batch is suspended and Coordination is notified. The third sheet includes names. Would you go on with the fourth if it only shows times? What would you put in writing?",
+      "respuesta_modelo": "I would stop the review of the whole batch. I would notify Coordination in writing that names appeared on the third sheet, without copying them, and ask for instructions before resuming.",
+      "explicacion": "The stop condition applies to the whole batch. Skipping the third sheet does not restore permission to continue. Referring to the sheet lets you locate the problem without reproducing the data."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A distributor uses different passwords for sales and shipping. Both accounts can only be recovered through the same mailbox. If that mailbox becomes inaccessible, what decision would you prioritize? State one piece of evidence that would make you review it.",
+      "respuesta_modelo": "I would prioritize restoring the mailbox through the official route and setting up an independent recovery. I would review the priority if there were a record of another valid means available for both.",
+      "explicacion": "There is no evidence of password reuse. The shared dependency is in the recovery. Losing that route does not show that the current sessions have ended."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A print shop receives confirmation that the catalog password was exposed. Only the catalog used it. What would you recommend if they changed it yesterday, before the exposure?",
+      "respuesta_modelo": "I would ask for the catalog password to be replaced with another exclusive one. The earlier change does not fix the later exposure.",
+      "explicacion": "The order of events matters. The inventory gives no reason to extend that request to the rest of the services."
+    },
+    "final-7": {
+      "enunciado": "Fictional case. At a cooperative, two screens ask for proof to access the membership register. There is no more information. What would you ask before claiming that there is two-factor authentication? Contrast two possible answers.",
+      "respuesta_modelo": "I would ask what the service verifies at each step. Two memorized pieces of data are one factor. A password and an independent proof of possession of the device can provide two.",
+      "explicacion": "The number of screens describes the interface. To classify the access you need to know the nature and the independence of the proofs."
+    }
+  }
+}

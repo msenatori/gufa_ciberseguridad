@@ -1,0 +1,24 @@
+{
+  "original": "3a972fd4fdd0",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. The club asks for a password and a number that is remembered and sent to the same site. What does the second request show?",
+      "opciones": [
+        "Possession of an enabled device",
+        "Knowledge of other private data",
+        "Physical identity of the writer"
+      ],
+      "explicacion": "Both pieces of data are remembered. There is no proof of control of a device, and no physical characteristic is measured."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A company requires resistance to impostor sites. The service asks for a password and a code copied by hand from an independent app. Is that fact enough to approve the method?",
+      "respuesta_modelo": "No. There are two factors, but copying the code by hand does not bind it to the specific session being authenticated on the legitimate site.",
+      "explicacion": "Having a second proof helps if the first one is exposed. Phishing resistance is an additional requirement, as NIST explains in 3.2.5."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. The only copy for recovering a calendar is on the lost phone. What condition was not planned for?",
+      "respuesta_modelo": "A backup that is accepted and accessible without that phone.",
+      "explicacion": "Another folder on the same device shares the point of loss."
+    }
+  }
+}

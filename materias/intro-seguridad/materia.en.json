@@ -1,5 +1,5 @@
 {
-  "original": "2a9fedb8a806",
+  "original": "8b49646e1f2f",
   "titulo": "Introduction to security and threat modeling",
   "objetivo": "Think like an attacker and like a defender from the first week.",
   "contenidos": [
@@ -34,7 +34,7 @@
     },
     "5": {
       "titulo": "Passwords, authentication and credential theft",
-      "practica": "Free TryHackMe room on authentication"
+      "practica": "Audit how fictional accounts are protected and recovered using local documents, and justify what is still to be checked"
     },
     "6": {
       "titulo": "Networks in one class: what travels and what TLS is for",
