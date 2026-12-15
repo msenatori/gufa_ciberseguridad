@@ -29,6 +29,16 @@
       "para_que": "En inglés, escenario 1 («Hijacked Email Assistant»). Identificá qué permiso sobra si la tarea es resumir correos."
     },
     {
+      "ref": "riesgo",
+      "grupo": "base",
+      "para_que": "En inglés, capítulo 6, primer párrafo (página 34 impresa, 44 del PDF). Fijate cómo se combinan la probabilidad y el impacto en la definición de riesgo."
+    },
+    {
+      "ref": "claves",
+      "grupo": "base",
+      "para_que": "En «Protege tus contraseñas», distinguí qué aporta una clave única por cuenta y qué aporta el segundo factor."
+    },
+    {
       "ref": "factor",
       "grupo": "base",
       "para_que": "En el apartado sobre códigos de respaldo, identificá dónde guardarlos para poder entrar si perdés el teléfono."
@@ -54,11 +64,11 @@
     {
       "id": "apertura",
       "tipo": "recurso",
-      "titulo": "¿Cómo seguís si se cae el sistema? (5 min)",
+      "titulo": "¿Cómo seguís si se cae el sistema?",
       "ref": "respaldo-papel",
       "desde": "00:00",
       "hasta": "02:32",
-      "para_que": "En la entrevista completa a Esther Paniagua, fijate en cómo seguir trabajando mientras se resuelve una caída. Ubicá en RTVE el minuto 01:23 y prestá especial atención hasta el 01:45. Alternativa en texto: un equipo vuelve al papel sin saber qué hacer primero; otro ya acordó los pasos a seguir. En el taller ficticio de Inés se apagó el cartel de precios. ¿Qué tendría que saber quien atiende para seguir dando presupuestos?"
+      "para_que": "Entre 01:23 y 01:45, fijate qué problema señala Esther Paniagua al volver al papel.\nAlternativa en texto: durante una caída, el equipo tiene papel y lápiz, pero sin un plan previo nadie sabe cómo seguir."
     },
     {
       "id": "lectura",
@@ -68,7 +78,7 @@
     {
       "id": "chequeo-1",
       "tipo": "autoevaluacion",
-      "titulo": "Chequeo 1 · De memoria",
+      "titulo": "La lista de entregas y los retiros en papel",
       "archivo": "chequeo-1.json",
       "sin_ia": true
     },
@@ -80,7 +90,7 @@
     {
       "id": "chequeo-2",
       "tipo": "autoevaluacion",
-      "titulo": "Chequeo 2 · De memoria",
+      "titulo": "El correo y el retiro de bicicletas",
       "archivo": "chequeo-2.json",
       "sin_ia": true
     },
@@ -92,7 +102,7 @@
     {
       "id": "chequeo-3",
       "tipo": "autoevaluacion",
-      "titulo": "Chequeo 3 · De memoria",
+      "titulo": "Los pedidos de hoy y las cuentas bloqueadas",
       "archivo": "chequeo-3.json",
       "sin_ia": true
     },
@@ -129,7 +139,7 @@
       "tipo": "autoevaluacion",
       "archivo": "autoevaluacion.json",
       "sin_ia": true,
-      "titulo": "Casos nuevos · De memoria"
+      "titulo": "Decisiones en la biblioteca"
     },
     {
       "id": "entrega",

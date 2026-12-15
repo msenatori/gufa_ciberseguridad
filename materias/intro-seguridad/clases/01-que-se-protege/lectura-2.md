@@ -1,4 +1,4 @@
-# Delimitar lo necesario para una tarea (7 min)
+# Permisos y riesgos: ¿qué acceso exige la tarea? (7 min)
 
 **Taller ficticio.** Hoy cambió un domicilio con autorización. La lista correcta llega después de la salida del reparto y queda una impresión de ayer. Inés empezó esta nota: «Antes de salir cotejaría el domicilio impreso con el cambio autorizado de hoy porque ___». Completala en el chequeo.
 

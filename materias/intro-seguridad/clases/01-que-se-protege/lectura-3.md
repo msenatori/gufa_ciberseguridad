@@ -1,4 +1,4 @@
-# Decidir si se puede volver a trabajar (7 min)
+# Recuperación: ¿se puede volver a trabajar? (7 min)
 
 ## Los caminos de recuperación
 

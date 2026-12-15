@@ -30,6 +30,18 @@
       "enunciado": "Caso ficticio. En el taller se apaga el cartel y se altera un precio sin permiso. ¿Qué dato permitió postergar la reparación del cartel y por qué?",
       "respuesta_modelo": "Había una hoja vigente que permitía seguir mostrando precios. El importe alterado podía causar ventas a pérdida.",
       "explicacion": "No basta decir que los precios son públicos. Eso no resuelve la interrupción: lo decisivo fue contar con un reemplazo útil."
+    },
+    {
+      "id": "c1-4",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Se cae el sistema de una tintorería. Hay una lista impresa de prendas listas para retirar. ¿Qué acuerdo permite seguir entregando y dejar el sistema al día cuando vuelva?",
+      "opciones": [
+        "Cada mostrador usa su copia, marca los retiros y guarda la hoja al volver el sistema.",
+        "La encargada activa el plan, da prioridad a los retiros con turno y luego coteja cada retiro anotado con el sistema.",
+        "La encargada prioriza los turnos y, al volver el sistema, carga toda la lista impresa como entregada."
+      ],
+      "correcta": 1,
+      "explicacion": "La lista dice qué prendas están listas, no cuáles se retiraron. Como en la apertura, el papel sirve si el equipo sabe cómo usarlo. Hace falta acordar quién decide, qué se atiende primero y cómo actualizar el sistema sin omitir ni duplicar retiros."
     }
   ]
 }
