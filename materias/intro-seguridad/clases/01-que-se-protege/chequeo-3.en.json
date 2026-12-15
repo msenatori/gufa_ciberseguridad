@@ -1,0 +1,29 @@
+{
+  "original": "e10376d06e33",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. The workshop's computer stopped working after receiving orders this morning. There is a copy from yesterday on disk. Do you promise the full delivery round? Defend your decision and explain how you would check it.",
+      "respuesta_modelo": "No. I would try to restore the copy separately and check the orders against an independent record from this morning. Without that record I cannot confirm they are all there.",
+      "explicacion": "Being able to open the disk is not enough. The date leaves the later orders out of the backup, and other evidence is needed to rebuild them."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. To recover access to the cash register you need a card and a password. To recover access to the inventory there are two paths: card and the manager's signature, or card and backup code. You lost the card, but you have the password, the signature and the code. Which accesses do you recover?",
+      "opciones": [
+        "Only the cash register",
+        "Only the inventory",
+        "Both",
+        "Neither"
+      ],
+      "explicacion": "Cross out the card in each path. For the cash register, the password alone is not enough. For the inventory, you can choose between signature and code, but both paths require the same card. Having two alternatives does not make them independent."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. Two locked accounts at the workshop can only be recovered through each other. What would you look for to get out of the lockout?",
+      "opciones": [
+        "The right order in which to try the two",
+        "An enabled path that does not depend on either of them",
+        "A recovery link sent to the other locked account"
+      ],
+      "explicacion": "Changing the order does not remove the circular dependency. You would need an independent way in, and to check that it is enabled."
+    }
+  }
+}

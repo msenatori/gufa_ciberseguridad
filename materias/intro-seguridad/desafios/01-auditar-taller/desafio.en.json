@@ -1,0 +1,9 @@
+{
+  "original": "4ce72fd2a8d3",
+  "titulo": "Audit a workshop's server",
+  "objetivos": [
+    "Find an unauthorized change and restore the approved version",
+    "Reduce an excessive permission without cutting off the work of whoever needs it",
+    "Identify the master key of a recovery map"
+  ]
+}

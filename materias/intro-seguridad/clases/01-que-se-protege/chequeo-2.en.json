@@ -1,0 +1,28 @@
+{
+  "original": "5618ffc700f8",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. The correct list arrives late at the workshop. There is a printout from yesterday, and an address changed today. Complete: «Before leaving I would check the printed address against today's authorized change because ___».",
+      "respuesta_modelo": "Before leaving I would check the printed address against today's authorized change because an old address could take the order to another house.",
+      "explicacion": "The mistake is confusing having something at hand with having the version you need. The delay prevents using the current list on time; it does not prove an improper alteration."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. The workshop's assistant must summarize an email folder on screen. It can read it and send messages. What would you keep?",
+      "opciones": [
+        "Both permissions so it can show the summary",
+        "Only sending, to return the result",
+        "Only reading that folder"
+      ],
+      "explicacion": "Showing the summary does not require sending email. Look at the action requested, not at every function the assistant offers."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. At the workshop, bicycles are handed over without checking who picks them up. Someone could take one that is not theirs. Inés proposes checking the pickup receipt against the repair order before handing over each bicycle. How do you classify the proposed check?",
+      "opciones": [
+        "Threat",
+        "Control",
+        "Vulnerability"
+      ],
+      "explicacion": "The check is a measure to reduce the risk of handing a bicycle to the wrong person. Do not confuse it with the current weakness (handing over without verifying) or with the threat (someone picking up a bicycle that is not theirs)."
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "original": "919a57bcfff9",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional library. Complete the shift report: «I would leave the authorship of the change in the reservations unconfirmed because…». Cite one limit of the logbook and one of the signature.",
+      "respuesta_modelo": "The logbook records room use, not edits, and anyone could have written the shift's name.",
+      "explicacion": "Even an authentic signature would link the signer to the sheet. It would still be necessary to link them to the change in the reservations."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A company needs to recover the orders exactly as they were at closing. What evidence supports that it succeeded?",
+      "opciones": [
+        "The team opened each order and verified its content against the closing.",
+        "The team received a shipping receipt with the closing date.",
+        "The team counted the files and verified the names against the closing."
+      ],
+      "explicacion": "The receipt proves a shipment. The count and the correct names are not enough either: an order can keep its name and have a different amount. The content needs to be checked."
+    },
+    "c2-3": {
+      "enunciado": "In the Blue Stone case, which fact makes it possible to go beyond a suspicion based on the previous duties?",
+      "respuesta_modelo": "The prosecutor's office reports that the jury found the employee guilty.",
+      "explicacion": "The account of his anger explains the retaliation hypothesis. The verdict is the fact that supports the judicial attribution."
+    }
+  }
+}

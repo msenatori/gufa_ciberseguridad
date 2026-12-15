@@ -1,0 +1,28 @@
+{
+  "original": "7f133574bdf1",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. At a box office, the seating list opens and only authorized staff can see it. Someone changed a reserved row without permission. Which property was lost?",
+      "opciones": [
+        "Availability",
+        "Integrity",
+        "Confidentiality"
+      ],
+      "explicacion": "The list can still be looked up. The problem is that the row no longer reflects the approved reservation."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A club keeps a list and its closing hash separately. Today's hash differs from yesterday's. What do you know, and what is still to be checked?",
+      "respuesta_modelo": "The contents differ. It is still to be checked whether the change was authorized.",
+      "explicacion": "A different hash lets you detect a difference, but it does not say whether the club requested it."
+    },
+    "rep-3": {
+      "enunciado": "A fictional pharmacy needs the shift to look up the schedule, without editing it. Which permission would you justify?",
+      "explicacion": "The task is to look it up. Editing being convenient does not mean it is necessary.",
+      "opciones": [
+        "Read and write",
+        "Read only",
+        "Write only"
+      ]
+    }
+  }
+}

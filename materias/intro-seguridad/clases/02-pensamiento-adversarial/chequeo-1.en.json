@@ -1,0 +1,24 @@
+{
+  "original": "1d59c44ce83b",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "In the hospital case from the opening, which fact would you use to support a possible financial motive, and which one to describe the damage to the service?",
+      "respuesta_modelo": "The demand for money supports the profit hypothesis. The suspended surgeries show the interruption.",
+      "explicacion": "A suspended surgery describes an effect, not a motive. The demand for money does not, by itself, identify whoever caused the interruption either."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A radio station receives a request to take down an advertisement. The message claims the advertisement discriminates against a neighborhood. What would you put in the «goal» field?",
+      "opciones": [
+        "Defend a neighborhood cause",
+        "Represent the residents",
+        "Get the advertisement taken down"
+      ],
+      "explicacion": "Taking down the advertisement is the result requested. The complaint suggests a cause, but it does not prove that whoever sent it represents anyone."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. Whoever prints the tickets benefits if a raffle is repeated. What is missing to link them to a change in the results?",
+      "respuesta_modelo": "Evidence that they took part in the change, for example a corroborated edit record.",
+      "explicacion": "Getting paid for another print run gives a possible motive. Printing does not imply being able to modify the result either."
+    }
+  }
+}

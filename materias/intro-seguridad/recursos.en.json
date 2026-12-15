@@ -1,0 +1,93 @@
+{
+  "original": "d21234854c86",
+  "recursos": {
+    "plan": {
+      "titulo": "Su plan de seguridad (Your Security Plan)",
+      "por_que": "Choose what to protect and compare likelihood with impact."
+    },
+    "respaldo-papel": {
+      "titulo": "Esther Paniagua, experta en ciberseguridad, explica qué ha pasado para llegar a un fallo informático global (Esther Paniagua, cybersecurity expert, explains what happened to lead to a global IT failure)",
+      "por_que": "Contrast improvising with paper and following an agreed procedure during an outage."
+    },
+    "gestion-riesgos": {
+      "titulo": "Gestión de riesgos. Una guía de aproximación para el empresario (Risk management: an introductory guide for business owners)",
+      "por_que": "Page 14 relates information and its media to confidentiality, integrity and availability."
+    },
+    "copias": {
+      "titulo": "Realiza copias de seguridad y recupérate de las pérdidas de información (Back up and recover from information loss)",
+      "por_que": "Distinguish originals from duplicates and rehearse recovery."
+    },
+    "factor": {
+      "titulo": "Utiliza la autenticación de dos factores (Use two-factor authentication)",
+      "por_que": "Review how to keep the backup codes separate from the device."
+    },
+    "claves": {
+      "titulo": "Crear y mantener contraseñas seguras (Create and maintain strong passwords)",
+      "por_que": "Identify what reusing a password implies."
+    },
+    "agencia": {
+      "titulo": "LLM03:2026 Excessive Agency",
+      "por_que": "Compare reading and sending in the first email scenario."
+    },
+    "shell": {
+      "titulo": "The Unix Shell: Navigating Files and Directories",
+      "por_que": "Practice how to find your location and move through folders."
+    },
+    "apagon-comercios": {
+      "titulo": "Acopio de agua, comida y papel higiénico (Stockpiling water, food and toilet paper)",
+      "por_que": "Contrast some shops closing with selling on credit."
+    },
+    "respuestas-riesgo": {
+      "titulo": "Managing Information Security Risk: Organization, Mission, and Information System View, SP 800-39",
+      "por_que": "Distinguish what changes when a shop accepts, avoids, mitigates or shares a risk."
+    },
+    "tar": {
+      "titulo": "tar(1)",
+      "por_que": "Find the option that sends the extraction to standard output."
+    },
+    "redireccion": {
+      "titulo": "The Unix Shell: Pipes and Filters",
+      "por_que": "Compare writing to a new file with replacing the content of an existing one."
+    },
+    "impacto": {
+      "titulo": "FIPS 199: Standards for Security Categorization of Federal Information and Information Systems",
+      "por_que": "Compare the impact scales and the public example on pages 1 to 3."
+    },
+    "riesgo": {
+      "titulo": "An Introduction to Information Security, SP 800-12 Rev. 1",
+      "por_que": "Consult the glossary and the section on risk."
+    },
+    "banco": {
+      "titulo": "Comunicación A 8303 (Communication A 8303)",
+      "por_que": "Compare the two blocks of the CBU in section 1."
+    },
+    "clinico": {
+      "titulo": "Los datos sanitarios europeos, objetivo de los hackers (European health data, a target for hackers)",
+      "por_que": "Listen to the person in charge at the hospital and distinguish the interruption from the financial demand."
+    },
+    "motivos": {
+      "titulo": "Prepared Remarks of U.S. Attorney Preet Bharara: The Cyber Threat: Are Government and Industry ‘Outgunned’?",
+      "por_que": "Compare the motives of the actors the 2012 speech distinguishes."
+    },
+    "blue-stone": {
+      "titulo": "Former IT Administrator Sentenced to More than 2 Years in Prison for Hacking into His Ex-Employer’s Computers, Deleting Their Files",
+      "por_que": "Distinguish the change of duties from the judicial evidence on authorship."
+    },
+    "clases-unix": {
+      "titulo": "path_resolution(7)",
+      "por_que": "Look up how an account's permission triplet is chosen."
+    },
+    "chmod": {
+      "titulo": "chmod(1)",
+      "por_que": "Identify which class of users each letter of the symbolic mode modifies."
+    },
+    "huellas": {
+      "titulo": "sha256sum(1)",
+      "por_que": "Check what the command compares when it receives a list of hashes."
+    },
+    "general-skills": {
+      "titulo": "Learners: Learning paths",
+      "por_que": "Find General Skills, the plan's optional reference, without going into the challenges."
+    }
+  }
+}

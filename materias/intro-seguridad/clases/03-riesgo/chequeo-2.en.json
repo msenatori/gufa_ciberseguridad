@@ -1,0 +1,28 @@
+{
+  "original": "a1c3785f53eb",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. In the club example, complete your reason: if the card is lost, what happens to the tickets?",
+      "respuesta_modelo": "They are kept because the office path is still complete.",
+      "explicacion": "Losing one requirement invalidates the first path, not the independent alternative."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. The email supports the member roll and the calendar. The till needs the roll or the calendar. Nobody has another path. If the email is lost, how many more accesses fall?",
+      "opciones": [
+        "Two",
+        "Four",
+        "Three"
+      ],
+      "explicacion": "First the roll and the calendar fall. Then a single till falls, even though both of its paths were broken."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A store has seven accounts with no alternative path to the phone. What can you estimate with that map alone?",
+      "opciones": [
+        "How often it gets lost",
+        "The reach if the phone is lost",
+        "The exact recovery time"
+      ],
+      "explicacion": "The map describes dependencies under one condition. It does not record incidents or times."
+    }
+  }
+}

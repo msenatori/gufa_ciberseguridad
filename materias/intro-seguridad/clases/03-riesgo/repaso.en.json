@@ -1,0 +1,24 @@
+{
+  "original": "88b6f8cc6866",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A street fair changed its catalog. The hash differs from the closing and matches the approved update. A demand for money arrives to fix it. What would you keep, and what would you say about the sender?",
+      "respuesta_modelo": "I would keep the update. There is a financial indicator, but I cannot attribute the edit to the sender.",
+      "explicacion": "The authorization explains the difference. The message does not connect the sender to the change."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. At a bakery, the group only looks up the list and the others must not read it. You start from -rw-rw-r--. What would you remove, and how would you verify it?",
+      "respuesta_modelo": "In my own copy, chmod g-w,o-r lista. I would expect -rw-r----- in ls -l and the same hash.",
+      "explicacion": "The group keeps read access. The listing does not say who could read before."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A box office keeps the correct schedules, but the authorized staff cannot look them up. What did it lose?",
+      "opciones": [
+        "Integrity",
+        "Availability",
+        "Confidentiality"
+      ],
+      "explicacion": "The schedules are still correct, but the staff cannot look them up when they need them. That affects availability."
+    }
+  }
+}
