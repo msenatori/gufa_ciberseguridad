@@ -43,12 +43,12 @@
       "tipo": "opcion",
       "enunciado": "Caso ficticio. Un buzón recibe una amenaza de publicar fotos si no se paga. La revisión del archivo muestra la misma huella que ayer. ¿Qué conclusión defendés?",
       "opciones": [
-        "La huella descarta que alguien haya copiado las fotos.",
-        "Hay un pedido de dinero; la huella no confirma ni descarta una lectura.",
-        "La amenaza confirma que quien escribe ya tiene las fotos."
+        "El mensaje sugiere lucro y la huella hace menos probable una copia.",
+        "El mensaje sugiere lucro y la huella deja abierta la duda sobre la copia.",
+        "El mensaje sugiere lucro y la huella apunta a una copia sin cambios."
       ],
       "correcta": 1,
-      "explicacion": "Leer puede dejar intacto el contenido. La amenaza permite hablar de una exigencia, no de posesión comprobada."
+      "explicacion": "La huella coincide tanto si alguien copió las fotos sin modificarlas como si nadie las leyó. No favorece ninguna de esas hipótesis. El pedido de dinero sí permite plantear un motivo económico."
     },
     {
       "id": "final-6",

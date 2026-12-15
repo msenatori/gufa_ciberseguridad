@@ -12,7 +12,7 @@
 
 ## Informe de verificación
 
-- Qué hice por mi cuenta y qué material consulté:
+- Qué hice sin ayuda y qué sintaxis revisé con `man` al repetir un comando, si lo necesité:
 - Para cada hallazgo: comando o dato del expediente, predicción, resultado observado y qué no demuestra:
 - Permisos antes y después, y prueba de que despacho puede seguir leyendo:
 - Por cada CSV, huellas SHA-256 completas antes y después del ajuste, resultado del cotejo y qué no detectaría comparar solo con el cierre:

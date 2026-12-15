@@ -1,6 +1,6 @@
-**Ayuda permitida:** sin ayuda. Usá solo esta clase y el laboratorio. Trabajá a mano y sin conexión.
+**Ayuda permitida:** sin ayuda en el primer intento de cada tarea y en todo el informe. Usá solo la clase y el laboratorio. Al repetir un comando, podés consultar la documentación local (`man`) para revisar la sintaxis. Trabajá sin web ni asistentes.
 
-# El parte de la imprenta (187 minutos)
+# El parte de la imprenta (177 minutos)
 
 **Caso ficticio.** Retomá la nota de la previa. El turno saliente dice que sobran cajas, pero todavía no cotejó las listas con los cambios aprobados. Tu tarea es dejar instrucciones para que el próximo turno sepa qué lista consultar antes de cargar el camión. No contactes a nadie ni pruebes accesos. Solo vas a trabajar con archivos sintéticos propios.
 
@@ -22,7 +22,7 @@ En una hoja, probá dos explicaciones para la nota: una que involucre a alguien 
 
 > **Fuente:** [Su plan de seguridad](https://ssd.eff.org/es/module/avaliando-seus-riscos), Electronic Frontier Foundation, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es). Adaptación de las preguntas sobre posibles adversarios a un caso ficticio.
 
-## 2. Reconstruí el cierre (45 min)
+## 2. Reconstruí el cierre (35 min)
 
 En Linux o macOS, abrí una terminal en `materias/intro-seguridad/labs/02-pensamiento-adversarial` de la copia local de la carrera. Usá una carpeta nueva, sin trabajo anterior. Antes de ejecutar, estimá cuántas diferencias habrá frente al cierre y cuántas quedarán sin explicar.
 
@@ -37,19 +37,19 @@ sha256sum *.csv > ../antes.txt
 cat ../antes.txt
 ```
 
-Si no tenés `sha256sum`, reemplazalo en las tres líneas por `shasum -a 256`. Ejecutá de a una: una diferencia puede dar un aviso y un estado de error. Si falta un archivo o no se puede leer, detenete y revisá la carpeta.
+Si necesitás repasar la sintaxis después del intento, usá `man sha256sum` o `man shasum` si están disponibles. Si no tenés `sha256sum`, reemplazalo en las tres líneas por `shasum -a 256`. Ejecutá de a una: una diferencia puede dar un aviso y un estado de error. Si falta un archivo o no se puede leer, detenete y revisá la carpeta.
 
-Cada línea de los registros trae una huella SHA-256 del contenido y el nombre del archivo. Con `-c` comprobás **solo las entradas del registro indicado**. Para cada lista, armá una fila con nombre, coincidencia con el cierre, presencia en cambios, coincidencia con la versión aprobada y decisión. Usá «no figura» si corresponde. Comprobá que `antes.txt` tenga cuatro huellas completas, una por archivo. Guardalo sin cambios: es tu referencia previa al ajuste de permisos.
+Acá `cierre.txt` y `cambios.txt` son manifiestos. El segundo contiene solo las versiones aprobadas después del cierre; no incluye pedidos rechazados. Para cada lista, armá una fila con nombre, coincidencia con el cierre, presencia en cambios, coincidencia con la versión aprobada y decisión. Usá «no figura» si corresponde. Comprobá que `antes.txt` tenga cuatro huellas completas, una por archivo. Guardalo sin cambios: es tu referencia previa al ajuste de permisos.
 
 Identificá el cambio aprobado y el pendiente. ¿Qué parte de D3 pudiste comprobar? Distinguí una diferencia de contenido de una diferencia en la cantidad de cajas. Si querés contar, leé las filas actuales con `cat *.csv`: no recibiste las filas del cierre.
 
-> **Solo consulta:** [sha256sum(1)](https://man7.org/linux/man-pages/man1/sha256sum.1.html), Ulrich Drepper, Scott Miller y David Madore, GNU Coreutils, opción `-c`. Los archivos y las comparaciones de la imprenta son ficticios.
+> **Referencia para después de la práctica:** [sha256sum(1)](https://man7.org/linux/man-pages/man1/sha256sum.1.html), Ulrich Drepper, Scott Miller y David Madore, GNU Coreutils, opción `-c`. Los archivos y las comparaciones de la imprenta son ficticios.
 
 ## 3. Conservá el trabajo de despacho (47 min)
 
 Seguís en `trabajo/copias`. Dibujá primero las tres ternas que pide D5. Ejecutá `ls -l *.csv` y guardá de cada fila solo el modo y el nombre. Usá los dueños y grupos ficticios de D5, no los de tu máquina. Suponé que las cuentas llegan a la carpeta y solo rigen los permisos básicos.
 
-Para cada archivo, anotá qué puede hacer mesa, una cuenta de despacho que no es dueña y feria. Marcá los permisos que sobran. En las copias afectadas, usá `chmod` con el patrón `chmod clase-permiso archivo.csv`: reemplazá clase por `g` u `o`, permiso por la letra que sobra y archivo por el nombre exacto. No toques las demás copias.
+Para cada archivo, anotá qué puede hacer mesa, una cuenta de despacho que no es dueña y feria. Marcá los permisos que sobran. En las copias afectadas, usá `chmod` con el patrón `chmod clase-permiso archivo.csv`: reemplazá clase por `g` u `o`, permiso por la letra que sobra y archivo por el nombre exacto. No toques las demás copias. Para un segundo intento podés consultar `man chmod` localmente.
 
 Predecí el nuevo modo y si cambiarán las huellas. Después de ajustar los permisos, repetí `ls -l *.csv` y los dos controles con `-c` del paso 2, sin volver a generar `antes.txt`. Desde `trabajo/copias`, registrá las cuatro huellas actuales. Si usaste `shasum -a 256`, mantené ese reemplazo.
 
@@ -61,7 +61,7 @@ sha256sum -c ../antes.txt
 
 Compará por nombre las dos huellas completas de cada archivo. Anotá en cada fila si coinciden y verificá tu lectura con el último control. ¿Qué pasaría si alguien volviera a editar la lista que ya difería del cierre? Dejale al turno una prueba de que despacho conserva la lectura y otra de que conservaste los contenidos. Aclará qué no prueba el listado sobre la nota.
 
-> **Solo consulta:** [chmod(1)](https://man7.org/linux/man-pages/man1/chmod.1.html), David MacKenzie y Jim Meyering, GNU Coreutils, modos simbólicos. Consigna propia.
+> **Referencia para después de la práctica:** [chmod(1)](https://man7.org/linux/man-pages/man1/chmod.1.html), David MacKenzie y Jim Meyering, GNU Coreutils, modos simbólicos. Consigna propia.
 
 ## 4. Verificá tus decisiones (30 min)
 

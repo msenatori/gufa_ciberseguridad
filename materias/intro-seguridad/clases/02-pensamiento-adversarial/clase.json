@@ -1,7 +1,7 @@
 {
   "id": "intro-seguridad/02",
   "titulo": "Pensamiento adversarial: quién ataca y por qué",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "estado": "borrador",
   "objetivos": [
     "Distinguir la relación con un activo del objetivo y el motivo de una acción",
@@ -47,7 +47,12 @@
     {
       "ref": "huellas",
       "grupo": "base",
-      "para_que": "En inglés, opción -c. Reconocé qué lista se usa como referencia en cada pasada."
+      "para_que": "En inglés, opción -c. Compará qué archivos comprueba cada manifiesto y cuáles quedan fuera."
+    },
+    {
+      "ref": "registro-taller",
+      "grupo": "base",
+      "para_que": "Líneas 205 a 217. Contrastá las columnas estado y huella_nueva de un pedido aplicado y uno rechazado."
     },
     {
       "ref": "general-skills",
@@ -98,7 +103,7 @@
     {
       "id": "chequeo-2",
       "tipo": "autoevaluacion",
-      "titulo": "Un reclamo y una promesa",
+      "titulo": "Evidencia de edición y recuperación",
       "archivo": "chequeo-2.json",
       "sin_ia": true
     },
@@ -112,6 +117,18 @@
       "tipo": "autoevaluacion",
       "titulo": "Las dos listas del depósito",
       "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-4",
+      "tipo": "lectura",
+      "archivo": "lectura-4.md"
+    },
+    {
+      "id": "chequeo-4",
+      "tipo": "autoevaluacion",
+      "titulo": "Qué versión usar en la función",
+      "archivo": "chequeo-4.json",
       "sin_ia": true
     },
     {

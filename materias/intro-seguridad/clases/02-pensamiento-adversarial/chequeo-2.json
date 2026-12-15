@@ -10,14 +10,14 @@
     {
       "id": "c2-2",
       "tipo": "opcion",
-      "enunciado": "Caso ficticio. Una empresa recibió la promesa de recuperar sus pedidos. ¿Qué aceptarías como prueba de que los recuperó?",
+      "enunciado": "Caso ficticio. Una empresa necesita recuperar los pedidos tal como estaban al cierre. ¿Qué evidencia respalda que lo logró?",
       "opciones": [
-        "El equipo abrió los pedidos recuperados y los cotejó con el cierre aprobado.",
-        "La empresa recibió un recibo con el compromiso de devolución.",
-        "El equipo recibió una carpeta con el número esperado de pedidos."
+        "El equipo abrió cada pedido y verificó su contenido contra el cierre.",
+        "El equipo recibió una constancia de envío con la fecha del cierre.",
+        "El equipo contó los archivos y verificó los nombres contra el cierre."
       ],
       "correcta": 0,
-      "explicacion": "La promesa y el recuento dejan abierta la posibilidad de que los archivos sean inútiles. Abrir y cotejar prueba algo concreto sobre esos pedidos, no sobre todas las copias."
+      "explicacion": "La constancia acredita un envío. El recuento y los nombres correctos tampoco alcanzan: un pedido puede conservar su nombre y tener otro importe. Hace falta comprobar el contenido."
     },
     {
       "id": "c2-3",

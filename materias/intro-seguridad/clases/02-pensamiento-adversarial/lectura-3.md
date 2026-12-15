@@ -1,5 +1,7 @@
 # ¿Qué puede hacer cada cuenta? (7 min)
 
+Un motivo puede explicar por qué alguien querría cambiar una lista. Los permisos muestran qué **oportunidad** tenía cada cuenta; con `chmod` podés quitar en tus copias solo el permiso que sobra sin impedir que el turno siga trabajando.
+
 **Depósito ficticio.** Tenés dos listas de carga. La cuenta `mesa` es dueña de ambas. El grupo `salida` incluye a `ruta`; `visita` no pertenece a ese grupo. Para este ejercicio todas las cuentas llegan a la carpeta y no hay privilegios ni reglas adicionales.
 
 ```text
@@ -26,9 +28,3 @@ No pases a la siguiente terna si la elegida tiene guiones. Anotá en papel qué 
 Decidí por tu cuenta qué cambio mínimo necesita la lista norte. Dibujá cómo quedaría el modo y qué tarea todavía podría hacer ruta. Reservá la lista sur para comprobar tu criterio en el chequeo.
 
 > **Solo consulta:** [chmod(1)](https://man7.org/linux/man-pages/man1/chmod.1.html), David MacKenzie y Jim Meyering, GNU Coreutils. Contrastá los operadores del modo simbólico con el ejemplo ficticio.
-
-## Para llevarte
-
-- Separá el resultado buscado del motivo que lo explicaría.
-- Pedí una prueba que vincule a la persona con el hecho concreto.
-- Compará el permiso de cada cuenta con su tarea; el modo no guarda una historia de uso.
