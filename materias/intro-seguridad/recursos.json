@@ -1,13 +1,24 @@
 {
   "recursos": [
     {
+      "id": "medios-extraibles-dhs",
+      "titulo": "Hardware Asset Management (HWAM) Capability Description",
+      "autor": "U.S. Department of Homeland Security (DHS)",
+      "url": "https://www.cisa.gov/sites/default/files/cdm_files/HWAM_CapabilityDescription.pdf",
+      "licencia": "Sin licencia abierta verificada; solo enlace",
+      "idioma": "en",
+      "por_que": "El primer párrafo de la página 2 explica por qué una memoria USB puede llevar programas maliciosos de un equipo a otro.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "guia-stopransomware",
       "titulo": "Guía de #StopRansomware",
       "autor": "CISA, NSA, FBI y MS-ISAC",
       "url": "https://www.cisa.gov/sites/default/files/2024-05/StopRansomware-Guide-508C-v3_1_ES.pdf",
       "licencia": "TLP:CLEAR; se respetan los derechos de autor. Solo enlace.",
       "idioma": "es",
-      "por_que": "En la introducción (página 3), distinguí el bloqueo de la extracción de información. Condiciones en la portada y en la página 31.",
+      "por_que": "Distinguí el bloqueo de la extracción de información (página 3) y evaluá el riesgo para las copias accesibles (página 5). Condiciones en la portada y en la página 31.",
       "tipo": "documento",
       "revisado": null
     },
