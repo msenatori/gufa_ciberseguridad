@@ -31,7 +31,7 @@ In Wireshark only, expand IP and TCP in each row. Read the addresses, the ports 
 
 In `mesa.txt` the headers have already been left out: read the addresses and the destination port in the heading, and the source port and the length in each row. The groups that follow are the payload. In either view, check the count by hand on one long row and one short row.
 
-**On paper.** In the following table, which comes from a local run, the groups after the third column are the whole payload. First cover the length and count the groups; uncover it to compare. The source of every row is 127.0.0.1, and the «origen» column gives its port.
+**On paper.** In the following table, which comes from a local run, the groups after the third column are the whole payload. First cover the length and count the groups; uncover it to compare. The source of every row is 127.0.0.1, and the “origen” column gives its port.
 
 ```text
 127.0.0.1 → 127.0.0.2:55000 | fila origen bytes carga(hex)
@@ -53,7 +53,7 @@ On either route, copy onto your sheet the first and last two groups of each row.
 
 In Wireshark apply the display filter `tcp.len > 4`; on paper or in the text file, cover the rows that do not meet it. Write down the visible numbers, remove the filter and check that all six come back. Explain what would have been left out of the report if you had worked only with the selection.
 
-Search **each payload**, without joining rows, for the sequences `4c 55 4e 41` (LUNA) and `52 41 4d 41` (RAMA). Mark where they start, counting from one, or write down «no match». Repeat with both sequences reversed. Document how you would refute the rule «if the literal search fails, there was TLS». Before uncovering the reception, propose an explanation for each row and keep your hypotheses apart from the observations.
+Search **each payload**, without joining rows, for the sequences `4c 55 4e 41` (LUNA) and `52 41 4d 41` (RAMA). Mark where they start, counting from one, or write down “no match”. Repeat with both sequences reversed. Document how you would refute the rule “if the literal search fails, there was TLS”. Before uncovering the reception, propose an explanation for each row and keep your hypotheses apart from the observations.
 
 **To pick up again.** Keep the results of both searches and your hypotheses. When you come back, write down what you expect from the receiver before looking at its sheet.
 

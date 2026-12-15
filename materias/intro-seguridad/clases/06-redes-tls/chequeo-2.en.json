@@ -11,7 +11,7 @@
       "explicacion": "The sequence appears in all three payloads. Only in the second one are both ends free for the control bytes. Planned review: class 07."
     },
     "c2-2": {
-      "enunciado": "Fictional case. Two printers receive 61 62 61 and 61 61 62. The technician counted two 61 groups and one 62 group in each and wrote down «identical payloads». What minimal check would you do to review that note?",
+      "enunciado": "Fictional case. Two printers receive 61 62 61 and 61 61 62. The technician counted two 61 groups and one 62 group in each and wrote down “identical payloads”. What minimal check would you do to review that note?",
       "respuesta_modelo": "I would compare the second position: in one it is 62 and in the other 61.",
       "explicacion": "Counting occurrences loses the order. A single differing position is enough to refute the equality. Planned review: class 07."
     },

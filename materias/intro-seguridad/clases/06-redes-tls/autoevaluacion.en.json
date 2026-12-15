@@ -12,11 +12,11 @@
     },
     "final-2": {
       "enunciado": "Fictional case. An appointments portal logs an improper change from an account that three people use. The connection was over HTTPS with the portal's certificate verified. To decide who made the change, what would you check first: the channel or the account's authentication? Justify your choice and ask for a concrete piece of evidence.",
-      "respuesta_modelo": "I would check the authentication. Verifying the portal does not identify whoever used the shared account. I would ask for a record of an individual confirmation tied to that change.",
+      "respuesta_modelo": "I would check the authentication. Verifying the portal does not identify whoever used the shared account. I would ask for proof of an individual confirmation tied to that change.",
       "explicacion": "To attribute the change, what matters is how the person authenticated (class 05). HTTPS makes it possible to verify the portal and protects the path, but the shared account does not tell its three users apart. Look, for example, for a personal confirmation of that operation. Without it or other equivalent evidence, leave the authorship open. The change by itself does not show that either of the two controls failed. Planned review: class 09."
     },
     "final-3": {
-      "enunciado": "Fictional case. A fleet transmits each departure over a new connection. The payload is not read. Over a week, the starts cluster before dawn. What hypothesis can you investigate with those records?",
+      "enunciado": "Fictional case. A fleet transmits each departure over a new connection. The payload is not read. Over a week, the starts cluster before dawn. What hypothesis can you investigate with those logs?",
       "opciones": [
         "Which driver repeats the most trips",
         "Which destination gets the most passengers",
@@ -30,9 +30,9 @@
       "explicacion": "The later publication belongs to how the copies are handled. To argue that the channel failed you would need evidence from the path. Planned review: class 11."
     },
     "final-5": {
-      "enunciado": "Fictional case. Two stalls at a fair sent receipts from the same address to the same destination. In the same interval they used source ports 50210 and 50410, respectively. A record lists 50410 as the destination port, with no source data. Which stall would you attribute the transmission to? Write down the minimal check.",
+      "enunciado": "Fictional case. Two stalls at a fair sent receipts from the same address to the same destination. In the same interval they used source ports 50210 and 50410, respectively. A report lists 50410 as the destination port, with no source data. Which stall would you attribute the transmission to? Write down the minimal check.",
       "respuesta_modelo": "Neither yet. I would ask for the source port of that transmission in the interval and match it against the stalls.",
-      "explicacion": "With that data you cannot attribute the transmission to either stall. Look for the source port in the corrected record or in the full log for that interval and compare it with both stalls' ports. The destination number does not replace it. Planned review: class 10."
+      "explicacion": "With that data you cannot attribute the transmission to either stall. Look for the source port in the corrected report or in the full log for that interval and compare it with both stalls' ports. The destination number does not replace it. Planned review: class 10."
     }
   }
 }
