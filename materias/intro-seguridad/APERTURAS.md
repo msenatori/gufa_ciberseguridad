@@ -30,6 +30,12 @@ Se propone una apertura en papel: distinguir lo que acredita un comprobante de l
 
 La radio del barrio plantea una decisión antes de leer. Para esta clase se consideró [Caleb Barlow, TED, charla 2668](https://www.ted.com/talks/caleb_barlow_where_is_cybercrime_really_coming_from), 02:32–04:35. Los créditos humanos de ambas pistas constan arriba y se verificaron por obra en la API de TED. Los textos [inglés](https://hls.ted.com/talks/2668/subtitles/en/full.vtt) y [español](https://hls.ted.com/talks/2668/subtitles/es/full.vtt) difieren: en 02:57 cambia la acción cuestionada de hacer clic a recibir el correo y en 03:56 cambia la persona del relato. No se comprobó sincronía ni fidelidad con voz e imagen. No se incorpora el video ni se adapta la charla. [Política de TED](https://www.ted.com/about/our-organization/our-policies-terms/ted-talks-usage-policy).
 
+## Clase 09 · Apertura escrita
+
+La herramienta que figura en el catálogo y la que se puede retirar plantean dos decisiones distintas. El caso es ficticio. Se descartó [Ryan Pullen, TEDxUniversityofBristol](https://www.ted.com/talks/ryan_pullen_how_clicking_a_single_link_can_cost_millions): el relato sobre ransomware al comienzo no acredita la vía de ingreso del incidente estudiado.
+
+El 15 de diciembre de 2026, en la [API de TED](https://gql.ted.com/graphql), consulta `translation` con `videoId: "125796"` y cada idioma, la pista inglesa 243964 devolvió `null` en traducción y revisión. Eso no prueba que sea automática. La española 246717 devolvió los identificadores 45372040 y 228180 respectivamente, sin nombres en `fullName`. Se abrieron las pistas [EN](https://hls.ted.com/talks/125796/subtitles/en/full.vtt) y [ES](https://hls.ted.com/talks/125796/subtitles/es/full.vtt). La primera entrada termina en 3,316 y 3,116 segundos respectivamente. La diferencia no prueba desincronización. No se comprobó la reproducción, el reloj del reproductor ni la fidelidad con la voz. Sin tramo aprobado. Solo enlaces al original, sin insertar ni adaptar; la [política de TED](https://www.ted.com/about/our-organization/our-policies-terms/ted-talks-usage-policy) distingue el uso ocasional del curricular regular.
+
 ## Cómo repetir la revisión de las clases 01 a 05
 
 1. Buscá la referencia de `apertura` en [recursos.json](recursos.json). Compará la consigna y la alternativa de `clase.json` con `clase.en.json` y el primer chequeo: `c1-4` en la clase 01 y `c1-1` en las demás. En las clases 02 a 05, revisá también la misma referencia en la bibliografía.
