@@ -45,7 +45,8 @@
     {
       "numero": 5,
       "titulo": "Contraseñas, autenticación y robo de credenciales",
-      "practica": "Sala gratis de TryHackMe sobre autenticación"
+      "practica": "Auditar cómo se protegen y recuperan cuentas ficticias con documentos locales y justificar qué queda por comprobar",
+      "carpeta": "05-autenticacion"
     },
     {
       "numero": 6,

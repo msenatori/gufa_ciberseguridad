@@ -1,0 +1,30 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. El club pide una contraseña y un número que se recuerda y se envía al mismo sitio. ¿Qué acredita el segundo pedido?",
+      "opciones": [
+        "Posesión de un equipo habilitado",
+        "Conocimiento de otro dato privado",
+        "Identidad física de quien escribe"
+      ],
+      "correcta": 1,
+      "explicacion": "Los dos datos se recuerdan. No hay prueba del control de un dispositivo ni se mide una característica física."
+    },
+    {
+      "id": "c2-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una empresa exige resistencia a sitios impostores. El servicio pide contraseña y un código que se copia a mano desde una aplicación independiente. ¿Alcanza ese dato para aprobar el método?",
+      "respuesta_modelo": "No. Hay dos factores, pero copiar el código a mano no lo vincula con la sesión específica que se está autenticando en el sitio legítimo.",
+      "explicacion": "Tener una segunda prueba ayuda ante la exposición de la primera. La resistencia al engaño es un requisito adicional, como explica NIST en 3.2.5."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. La única copia para recuperar una agenda está en el teléfono extraviado. ¿Qué condición faltó prever?",
+      "respuesta_modelo": "Un respaldo admitido y accesible sin ese teléfono.",
+      "explicacion": "Otra carpeta del mismo equipo comparte el punto de pérdida."
+    }
+  ]
+}

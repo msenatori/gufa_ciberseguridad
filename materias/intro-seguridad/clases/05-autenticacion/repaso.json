@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un coro autorizó por escrito contar atriles de 17 a 18. El ensayo se adelantó a las 16. ¿Qué harías a las 16 y por qué?",
+      "respuesta_modelo": "Esperaría una actualización escrita de quien puede autorizar el nuevo horario.",
+      "explicacion": "Cambió el ensayo. El horario documentado sigue igual. La regla del curso exige frenar antes de salir del alcance acordado."
+    },
+    {
+      "id": "rep-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una librería atribuye la pérdida de pedidos a una actualización del sistema. ¿Qué dato permitiría descartar esa explicación por el orden de los hechos?",
+      "opciones": [
+        "La pérdida fue previa a la actualización",
+        "La pérdida se detectó al actualizarlo",
+        "La pérdida se informó tras actualizarlo"
+      ],
+      "correcta": 0,
+      "explicacion": "Un cambio posterior no puede causar una pérdida anterior. La hora de detección o de aviso no fija el momento de la pérdida."
+    },
+    {
+      "id": "rep-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una biblioteca tiene permiso escrito para comparar los totales de dos grupos. Si no coinciden, ¿qué lectura de la nota se sostiene?",
+      "opciones": [
+        "Permite consultar las fichas de ambos grupos.",
+        "Permite revisar las cifras de ambos grupos.",
+        "Permite revisar las fichas de un solo grupo."
+      ],
+      "correcta": 1,
+      "explicacion": "La nota autoriza comparar totales. Una diferencia no amplía el permiso a fichas individuales, ni siquiera a las de un solo grupo."
+    }
+  ]
+}

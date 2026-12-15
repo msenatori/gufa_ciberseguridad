@@ -1,0 +1,30 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En la apertura comparaste decisiones de fábrica y de uso. Un comercio detecta la misma contraseña inicial en varios equipos. ¿Qué documento permitiría atribuir esa coincidencia al fabricante?",
+      "opciones": [
+        "El parte de instalación del comercio",
+        "El registro de uso del distribuidor",
+        "El acta de configuración en planta"
+      ],
+      "correcta": 2,
+      "explicacion": "El acta de planta documenta lo que salió del fabricante. Un informe posterior puede confirmar la coincidencia sin precisar su origen."
+    },
+    {
+      "id": "c1-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En marzo, el inventario de un jardín botánico indicaba que el vivero y el herbario compartían contraseña. En abril se renovó el sistema del vivero. ¿Qué documento pedirías para saber si en mayo seguían compartiéndola, sin ver ninguna contraseña?",
+      "respuesta_modelo": "Pediría un inventario de mayo que indique si los dos servicios seguían usando la misma contraseña, sin incluir su valor.",
+      "explicacion": "El inventario de marzo describe la situación anterior. La renovación del sistema tampoco demuestra que se haya eliminado la reutilización. Hace falta una constancia que compare ambos servicios después del cambio."
+    },
+    {
+      "id": "c1-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. La imprenta exige renovar cada mes una contraseña. ¿Qué hecho justificaría exigir un cambio según la guía de NIST?",
+      "respuesta_modelo": "Una exposición confirmada de esa contraseña.",
+      "explicacion": "El calendario no prueba compromiso. El requisito para el verificador se activa ante evidencia de compromiso."
+    }
+  ]
+}

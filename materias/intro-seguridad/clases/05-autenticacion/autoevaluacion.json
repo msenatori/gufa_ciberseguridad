@@ -1,0 +1,63 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En una veterinaria la aplicación de acceso y su única copia están en una tableta perdida. El proveedor admite un segundo dispositivo registrado de antemano. ¿Qué habría evitado perder ambas vías con la tableta?",
+      "opciones": [
+        "Guardar la copia en otra carpeta local",
+        "Registrar un segundo equipo separado",
+        "Duplicar la aplicación en la tableta"
+      ],
+      "correcta": 1,
+      "explicacion": "La pérdida afecta a todo lo que está en la tableta. El segundo equipo previsto por el proveedor no depende de conservarla."
+    },
+    {
+      "id": "final-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un museo exige 12 caracteres. La cuenta normalmente usa dos factores, pero los fines de semana admite la contraseña sola. Evaluá el mínimo del servicio según NIST 3.1.1.2 e indicá qué cambio de premisa alteraría la evaluación.",
+      "respuesta_modelo": "Si la contraseña puede bastar por sí sola, 12 no cumple los 15. Si solo se aceptara con otro factor, 12 superaría el piso de 8.",
+      "explicacion": "Importa si existe una vía de un solo factor, no su frecuencia. Cumplir ese mínimo tampoco garantiza cumplir el resto de la guía."
+    },
+    {
+      "id": "final-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una editorial recibe constancia de que se invalidaron todas las sesiones previas a la recuperación. ¿Qué permite dar por comprobado?",
+      "opciones": [
+        "La revisión de los métodos de respaldo",
+        "La anulación de los enlaces pendientes",
+        "El cierre de los accesos ya iniciados"
+      ],
+      "correcta": 2,
+      "explicacion": "La constancia cubre sesiones anteriores a la recuperación. Los medios de respaldo y los enlaces pendientes requieren constancias propias."
+    },
+    {
+      "id": "final-4",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un archivo sonoro te autoriza a revisar en papel los horarios de recuperación de grabaciones. La nota indica que, si aparecen nombres, se suspende la revisión del lote y se avisa a Coordinación. La tercera hoja incluye nombres. ¿Seguirías con la cuarta si solo muestra horarios? ¿Qué dejarías por escrito?",
+      "respuesta_modelo": "Frenaría la revisión de todo el lote. Avisaría por escrito a Coordinación que aparecieron nombres en la tercera hoja, sin copiarlos, y pediría instrucciones antes de retomar.",
+      "explicacion": "La condición de detención se aplica al lote entero. Saltear la tercera hoja no restablece el permiso para continuar. La referencia a la hoja permite ubicar el problema sin reproducir los datos."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una distribuidora usa contraseñas distintas para ventas y envíos. Ambas cuentas se recuperan solo por el mismo buzón. Si ese buzón queda inaccesible, ¿qué decisión priorizarías? Indicá una prueba que te haría revisarla.",
+      "respuesta_modelo": "Priorizaría restablecer el buzón por la vía oficial y prever una recuperación independiente. Revisaría la prioridad si constara otro medio vigente y disponible para ambas.",
+      "explicacion": "No hay evidencia de reutilización de contraseñas. La dependencia común está en la recuperación. Perder esa vía no demuestra que las sesiones actuales hayan terminado."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una imprenta recibe confirmación de que la contraseña del catálogo quedó expuesta. Solo el catálogo la usaba. ¿Qué recomendarías si la cambiaron ayer, antes de la exposición?",
+      "respuesta_modelo": "Pediría que se reemplace la del catálogo por otra exclusiva. El cambio anterior no corrige la exposición posterior.",
+      "explicacion": "Importa el orden de los hechos. El inventario no da motivo para extender ese pedido al resto de los servicios."
+    },
+    {
+      "id": "final-7",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En una cooperativa dos pantallas solicitan pruebas para acceder al padrón. No hay más información. ¿Qué dato pedirías antes de afirmar que hay doble factor? Contrastá dos respuestas posibles.",
+      "respuesta_modelo": "Preguntaría qué verifica el servicio en cada paso. Dos datos memorizados son un factor. Una contraseña y una prueba independiente de posesión del dispositivo pueden aportar dos.",
+      "explicacion": "La cantidad de pantallas describe la interfaz. Para clasificar el acceso hay que conocer la naturaleza y la independencia de las pruebas."
+    }
+  ]
+}
