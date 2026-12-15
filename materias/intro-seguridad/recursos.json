@@ -1,6 +1,63 @@
 {
   "recursos": [
     {
+      "id": "claves-rtve",
+      "titulo": "Francisco Valencia: «Las contraseñas no se deben de repetir»",
+      "autor": "RTVE, Informativo 24h",
+      "url": "https://www.rtve.es/play/videos/informativo-24h/francisco-valencia-contrasenas-no-se-deben-repetir-varios-sitios-web/16086076/",
+      "licencia": "Derechos reservados (solo enlace)",
+      "idioma": "es",
+      "por_que": "Compará las decisiones del fabricante y de quien usa el equipo.",
+      "tipo": "video",
+      "embebible": false,
+      "subtitulos": [],
+      "revisado": null
+    },
+    {
+      "id": "identidad-nist",
+      "titulo": "Digital Identity Guidelines: Authentication and Authenticator Management (SP 800-63B-4)",
+      "autor": "David Temoshok y otros, NIST",
+      "url": "https://pages.nist.gov/800-63-4/sp800-63b.html",
+      "licencia": "NIST Technical Series, posibles derechos de terceros (solo enlace)",
+      "idioma": "en",
+      "por_que": "Separá requisitos para verificadores de recomendaciones personales.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "factores-owasp",
+      "titulo": "Multifactor Authentication Cheat Sheet",
+      "autor": "OWASP Cheat Sheets Series Team",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "en",
+      "por_que": "Distinguí dos pasos de dos factores independientes.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "recuperacion-owasp",
+      "titulo": "Forgot Password Cheat Sheet",
+      "autor": "OWASP Cheat Sheets Series Team",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "en",
+      "por_que": "Contrastá el cambio de contraseña con el cierre de sesiones.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "gestor-eff",
+      "titulo": "Creación de contraseñas seguras",
+      "autor": "Electronic Frontier Foundation, Surveillance Self-Defense",
+      "url": "https://ssd.eff.org/es/module/creating-strong-passwords",
+      "licencia": "CC-BY-4.0",
+      "idioma": "es",
+      "por_que": "Considerá qué cambia al concentrar el acceso en un gestor.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
       "id": "fotos-familia",
       "titulo": "Soraya y Javi Hoyos reflexionan sobre la práctica del «sharenting» en redes sociales",
       "autor": "RTVE, CAPTCHA. El videopodcast: Sobreviviendo a internet",

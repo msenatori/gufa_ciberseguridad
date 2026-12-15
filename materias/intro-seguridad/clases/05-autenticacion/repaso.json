@@ -1,0 +1,30 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un coro autorizó por escrito contar atriles de 17 a 18. El ensayo se adelantó a las 16. ¿Qué harías a las 16 y por qué?",
+      "respuesta_modelo": "Esperaría una actualización escrita de quien puede autorizar el nuevo horario.",
+      "explicacion": "Cambió el ensayo. El horario documentado sigue igual. La regla del curso exige frenar antes de salir del alcance acordado."
+    },
+    {
+      "id": "rep-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una librería atribuye la pérdida de pedidos a una actualización del sistema. ¿Qué dato permitiría descartar esa explicación por el orden de los hechos?",
+      "opciones": [
+        "La pérdida fue previa a la actualización",
+        "La pérdida se detectó al actualizarlo",
+        "La pérdida se informó tras actualizarlo"
+      ],
+      "correcta": 0,
+      "explicacion": "Un cambio posterior no puede causar una pérdida anterior. La hora de detección o de aviso no fija el momento de la pérdida."
+    },
+    {
+      "id": "rep-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una biblioteca tiene permiso para comparar totales. ¿Alcanza esa nota para justificar que se lean fichas individuales?",
+      "respuesta_modelo": "No. La nota solo documenta el alcance declarado para los totales.",
+      "explicacion": "La persona que ofrece las fichas podría no tener autoridad para ampliar el permiso."
+    }
+  ]
+}

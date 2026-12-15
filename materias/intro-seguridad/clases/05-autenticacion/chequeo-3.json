@@ -1,0 +1,30 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En la radio, R4 cubre inicios anteriores a las 08:00 y la titular recuperó acceso a las 09:00. ¿Qué falta para acreditar el cierre de todas las sesiones previas a la recuperación?",
+      "respuesta_modelo": "Falta la constancia que cubra inicios desde las 08:00 inclusive hasta antes de las 09:00.",
+      "explicacion": "La hora de emisión del parte no amplía el período cubierto. Una franja sin constancia tampoco demuestra que hubiera accesos allí."
+    },
+    {
+      "id": "c3-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. El contacto de recuperación cambió ayer y la titular desconoce el cambio. ¿Qué evidencia conviene priorizar para revisar su identidad?",
+      "opciones": [
+        "Una prueba previa por un canal distinto",
+        "Una respuesta desde el contacto de ayer",
+        "Una confirmación del alta del contacto"
+      ],
+      "correcta": 0,
+      "explicacion": "El contacto nuevo es el dato en discusión. Verificar que se dio de alta o que recibe mensajes no resuelve quién controla la cuenta. El proveedor determina qué conjunto de pruebas basta."
+    },
+    {
+      "id": "c3-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. El teatro recibe una alerta de ingreso desconocido. ¿Qué vía usarías para aclararla sin dar el aviso por auténtico?",
+      "respuesta_modelo": "Consultaría al proveedor por el canal oficial conocido de antemano.",
+      "explicacion": "El aviso es un indicio. Usar como única referencia el contacto del propio aviso deja sin verificar su procedencia."
+    }
+  ]
+}
