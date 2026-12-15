@@ -1,5 +1,5 @@
 {
-  "original": "471bdae0f423",
+  "original": "b982bb95ae4b",
   "preguntas": {
     "vf-cia-01": {
       "enunciado": "In a workshop, the electronic sign that shows prices went dark. There is a sheet with the approved prices. The main asset at stake is the sign.",
@@ -83,13 +83,13 @@
       "explicacion": "The disagreement is at most a possible motive. It does not explain how the supplier could have touched a numbering it does not handle: the opportunity is missing, and so is evidence linking them. Class 2."
     },
     "vf-adv-02": {
-      "enunciado": "Two groups want a notice taken down: one to sell that space, the other in protest at the message. They have the same goal and different motives.",
+      "enunciado": "Two groups want a notice taken down: one to sell that space, the other in protest at the message. They have the same motive and different goals.",
       "opciones": [
         "True",
         "False",
         "I don't know"
       ],
-      "explicacion": "The goal is what they want to achieve (the notice taken down). Financial gain and defending a cause are different motives, and they could coexist. Class 2."
+      "explicacion": "It is the other way round. The goal is what they want to achieve, and it is the same: the notice taken down. Financial gain and defending a cause are different motives, and they could coexist. Class 2."
     },
     "vf-adv-03": {
       "enunciado": "Saying that someone is an “insider” describes their relationship with the organization, not their motive.",
@@ -110,13 +110,13 @@
       "explicacion": "Not being the owner does not leave it without permissions: it belongs to the file's group, so the second triad applies, `rw-`, and it can read and write. Class 2."
     },
     "vf-adv-05": {
-      "enunciado": "With `-rw----r--  mesa  salida  sur.csv`, the account `ruta` belongs to the group `salida`. Since the group triad has no permissions, the “others” triad applies and it can read.",
+      "enunciado": "With `-rw----r--  mesa  salida  sur.csv`, the account `ruta` belongs to the group `salida`. Since the group triad applies to it and that triad has no permissions, it cannot read sur.csv even though other accounts can.",
       "opciones": [
         "True",
         "False",
         "I don't know"
       ],
-      "explicacion": "Only one triad is chosen: if the account is in the group, the group triad applies, even if it has dashes. You do not move on to the next one. Class 2."
+      "explicacion": "Only one triad is chosen: if the account is in the group, the group triad applies, even if it has dashes. You do not move on to the “others” triad. Class 2."
     },
     "vf-adv-06": {
       "enunciado": "A hash that matches the one for the approved version does not tell you whether the content changed.",
@@ -164,13 +164,13 @@
       "explicacion": "The scales are the case's own criteria, not percentages. There is no need to invent a multiplication: you agree on what damage the business cannot afford. Class 3."
     },
     "vf-rie-03": {
-      "enunciado": "A shop decides to stop selling on credit so it has no unpaid sales, even though some customers leave. That risk response is avoiding it.",
+      "enunciado": "A shop decides to stop selling on credit so it has no unpaid sales, even though some customers leave. That risk response is sharing it.",
       "opciones": [
         "True",
         "False",
         "I don't know"
       ],
-      "explicacion": "It stops the activity that creates the risk and pays a price for it. That is avoiding. Class 3."
+      "explicacion": "It does not split the cost with anyone: it stops the activity that creates the risk and pays a price for it. That is avoiding. Sharing would be, for example, taking out cover that reimburses part of the unpaid sales. Class 3."
     },
     "vf-rie-04": {
       "enunciado": "Taking out cover that reimburses part of what is lost during outages is not a risk response, because the connection still goes down just the same.",
@@ -209,7 +209,7 @@
       "explicacion": "Within a route you need everything; across routes one complete route is enough. Without the card the first one is cut, but the second is still whole. Classes 1 and 3."
     },
     "vf-rie-08": {
-      "enunciado": "In an access map, the master key is the access that is lost most often.",
+      "enunciado": "In an access map, the master key is not chosen by how often each access is lost, because what defines it is how many additional losses it drags down.",
       "opciones": [
         "True",
         "False",
@@ -290,13 +290,13 @@
       "explicacion": "Reuse extends the exposure: the email shares the exposed piece of data, even if the notice names only the shop. Each service needs its own password. Class 5."
     },
     "vf-aut-02": {
-      "enunciado": "The email and the shop use the same password, and a confirmed notice says the shop's was exposed. That notice shows that someone read the email messages.",
+      "enunciado": "A confirmed notice says the shop's password was exposed. The email's password is different and is not repeated in any other account. Because of that notice, the email's password does not need to be changed, since it is not shared with the shop.",
       "opciones": [
         "True",
         "False",
         "I don't know"
       ],
-      "explicacion": "Exposure and use are different facts. The notice does not say that anyone logged in or read anything. Class 5."
+      "explicacion": "The notice is evidence that the shop's password, and that of any account that repeats it, is compromised. The email's does not repeat it, so the notice says nothing about it. The shop's does have to be changed. Class 5."
     },
     "vf-aut-03": {
       "enunciado": "A plan asks for a password and a memorized number typed into the same site. It is two-factor authentication, because it asks for two things.",
@@ -335,13 +335,13 @@
       "explicacion": "The password is knowledge and the code shows control of another device: two independent kinds of proof. How many factors there are and whether the method resists that deception are two different questions. Class 5."
     },
     "vf-aut-07": {
-      "enunciado": "Backup codes for the second factor kept only on the phone are no use for recovering the account if the phone itself is what was lost.",
+      "enunciado": "Backup codes for the second factor, printed and kept away from the phone, are no use for recovering the account if the phone itself is what was lost.",
       "opciones": [
         "True",
         "False",
         "I don't know"
       ],
-      "explicacion": "The backup has to be reachable without depending on the lost device. Classes 1 and 5."
+      "explicacion": "That is exactly what they are for: they are reachable without depending on the lost device. They would be no use if they were kept only on that phone. Classes 1 and 5."
     },
     "vf-aut-08": {
       "enunciado": "A radio station recovered an account at 09:00, and the provider confirmed it closed the sessions started before 08:00. What started between 08:00 and 09:00 does not need to be queried, because the recovery already leaves it out.",

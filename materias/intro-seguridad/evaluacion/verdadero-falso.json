@@ -111,14 +111,14 @@
     {
       "id": "vf-adv-02",
       "tipo": "opcion",
-      "enunciado": "Dos grupos quieren que se retire un aviso: uno para vender ese espacio y otro en protesta por el mensaje. Tienen el mismo objetivo y motivos distintos.",
+      "enunciado": "Dos grupos quieren que se retire un aviso: uno para vender ese espacio y otro en protesta por el mensaje. Tienen el mismo motivo y objetivos distintos.",
       "opciones": [
         "Verdadero",
         "Falso",
         "No sé"
       ],
-      "correcta": 0,
-      "explicacion": "El objetivo es lo que buscan conseguir (que se retire el aviso). El beneficio económico y la defensa de una causa son motivos distintos, y podrían coexistir. Clase 2."
+      "correcta": 1,
+      "explicacion": "Es al revés. El objetivo es lo que buscan conseguir, y es el mismo: que se retire el aviso. El beneficio económico y la defensa de una causa son motivos distintos, y podrían coexistir. Clase 2."
     },
     {
       "id": "vf-adv-03",
@@ -147,14 +147,14 @@
     {
       "id": "vf-adv-05",
       "tipo": "opcion",
-      "enunciado": "Con `-rw----r--  mesa  salida  sur.csv`, la cuenta `ruta` pertenece al grupo `salida`. Como la terna del grupo no tiene permisos, se le aplica la de otros y puede leer.",
+      "enunciado": "Con `-rw----r--  mesa  salida  sur.csv`, la cuenta `ruta` pertenece al grupo `salida`. Como le toca la terna del grupo, que no tiene permisos, no puede leer sur.csv aunque las demás cuentas sí puedan.",
       "opciones": [
         "Verdadero",
         "Falso",
         "No sé"
       ],
-      "correcta": 1,
-      "explicacion": "Se elige una sola terna: si pertenece al grupo, la del grupo, aunque tenga guiones. No se pasa a la siguiente. Clase 2."
+      "correcta": 0,
+      "explicacion": "Se elige una sola terna: si pertenece al grupo, la del grupo, aunque tenga guiones. No se pasa a la de otros. Clase 2."
     },
     {
       "id": "vf-adv-06",
@@ -219,14 +219,14 @@
     {
       "id": "vf-rie-03",
       "tipo": "opcion",
-      "enunciado": "Un comercio decide no fiar más para no tener ventas impagas, aunque algunos clientes se vayan. Esa respuesta al riesgo es evitarlo.",
+      "enunciado": "Un comercio decide no fiar más para no tener ventas impagas, aunque algunos clientes se vayan. Esa respuesta al riesgo es compartirlo.",
       "opciones": [
         "Verdadero",
         "Falso",
         "No sé"
       ],
-      "correcta": 0,
-      "explicacion": "Deja de hacer la actividad que genera el riesgo y paga un precio por eso. Es evitar. Clase 3."
+      "correcta": 1,
+      "explicacion": "No reparte el costo con nadie: deja de hacer la actividad que genera el riesgo y paga un precio por eso. Es evitar. Compartir sería, por ejemplo, contratar una cobertura que reintegre parte de lo impago. Clase 3."
     },
     {
       "id": "vf-rie-04",
@@ -279,13 +279,13 @@
     {
       "id": "vf-rie-08",
       "tipo": "opcion",
-      "enunciado": "En un mapa de accesos, la llave maestra es el acceso que se pierde más seguido.",
+      "enunciado": "En un mapa de accesos, la llave maestra no se elige por cuán seguido se pierde cada acceso, porque lo que la define es cuántas pérdidas adicionales arrastra.",
       "opciones": [
         "Verdadero",
         "Falso",
         "No sé"
       ],
-      "correcta": 1,
+      "correcta": 0,
       "explicacion": "La llave maestra es la que, perdida, arrastra más pérdidas adicionales. La de mayor alcance no tiene por qué ser la que se pierde más seguido. Clases 1 y 3."
     },
     {
@@ -387,14 +387,14 @@
     {
       "id": "vf-aut-02",
       "tipo": "opcion",
-      "enunciado": "El correo y la tienda usan la misma contraseña, y un aviso confirmado dice que la de la tienda quedó expuesta. Ese aviso demuestra que alguien leyó los mensajes del correo.",
+      "enunciado": "Un aviso confirmado dice que la contraseña de la tienda quedó expuesta. La del correo es distinta y no se repite en ninguna otra cuenta. Por ese aviso no hace falta cambiar la del correo, porque no la comparte con la tienda.",
       "opciones": [
         "Verdadero",
         "Falso",
         "No sé"
       ],
-      "correcta": 1,
-      "explicacion": "Exposición y uso son hechos diferentes. El aviso no dice que alguien haya entrado ni leído nada. Clase 5."
+      "correcta": 0,
+      "explicacion": "El aviso es evidencia de compromiso de la contraseña de la tienda y de cualquier cuenta que la repita. La del correo no la repite, así que ese aviso no dice nada de ella. La de la tienda sí hay que cambiarla. Clase 5."
     },
     {
       "id": "vf-aut-03",
@@ -447,14 +447,14 @@
     {
       "id": "vf-aut-07",
       "tipo": "opcion",
-      "enunciado": "Los códigos de respaldo del segundo factor guardados solo en el teléfono no sirven para recuperar la cuenta si lo que se perdió es ese teléfono.",
+      "enunciado": "Los códigos de respaldo del segundo factor, impresos y guardados fuera del teléfono, no sirven para recuperar la cuenta si lo que se perdió es ese teléfono.",
       "opciones": [
         "Verdadero",
         "Falso",
         "No sé"
       ],
-      "correcta": 0,
-      "explicacion": "El respaldo tiene que estar al alcance sin depender del dispositivo perdido. Clases 1 y 5."
+      "correcta": 1,
+      "explicacion": "Sirven justamente para eso: están al alcance sin depender del dispositivo perdido. No servirían si estuvieran guardados solo en ese teléfono. Clases 1 y 5."
     },
     {
       "id": "vf-aut-08",
