@@ -54,25 +54,27 @@ En la ruta local pasá las etiquetas y referencias a `trabajo/respuestas.txt` co
 
 Escribí tres notas de diez minutos cada una. En cada institución elegí qué pedir primero, explicá qué daño intentás evitar y compará tu elección con otra medida posible. Formulá una consulta que despejaría una duda. Antes de comprobar nada, anotá por institución qué resultado esperás del control y qué documento podría contradecir tu lectura. No abras la solución todavía.
 
-## 5. Contrastá los partes (30 min)
+## 5. Contrastá un parte (15 min)
 
-En papel, tapá tus dictámenes y recorré las cinco referencias de cada parte en orden inverso. Reconstruí las cuatro conclusiones en otra hoja. En la ruta local, desde la carpeta del laboratorio, corré `sh check.sh` y hacé esa reconstrucción también: el programa no lee tus razones.
+Elegí la institución sobre la que tengas más dudas. Tapá tus dictámenes y reconstruí sus cuatro conclusiones en otra hoja a partir de las cinco referencias (8 min). Si usás la ruta local, corré además `sh check.sh` desde la carpeta del laboratorio. El programa coteja las tres instituciones, pero no lee tus razones.
 
-Compará las dos versiones con tu predicción. Dedicá diez minutos por parte a señalar qué mantendrías o corregirías y a citar el registro decisivo. Si coincidieron, explicá qué error de interpretación podría haber pasado el control. Si cambiaste etiquetas, conservá la versión inicial y volvé a comprobar.
+Compará el resultado con tu predicción para ese parte (7 min). Citá el registro decisivo y explicá qué mantendrías o corregirías. Si coincidieron las dos versiones, señalá qué error de interpretación podría haber pasado el control. Si cambiaste etiquetas, conservá la versión inicial y volvé a comprobar.
 
-## 6. Una novedad por lugar (20 min)
+## 6. Una novedad por lugar (35 min)
 
-Estas notas ficticias sustituyen un solo hecho cada una. No edites los archivos. En otra hoja indicá para cada nota qué dictamen cambia, cuál se mantiene y por qué.
+Las tres notas ficticias son iguales para ambas rutas. Trabajá en otra hoja, sin editar los archivos. Dedicá 10 minutos a cada nota: decidí qué recomendarías, citá el dato decisivo y redactá una consulta al proveedor. Indicá qué canal usarías y cómo sabrías que es oficial. No envíes nada.
 
-- Archivo: ahora el único respaldo está en el lugar opuesto al indicado (armario en vez de teléfono o al revés).
-- Escuela: el proveedor aclara que el límite del cierre fue una hora antes del retorno si tu parte lo cubría, o exactamente al retorno si no lo cubría.
-- Mercado: la segunda prueba cambió de clase, de memoria a dispositivo independiente o al revés.
+- **Archivo.** Para el próximo trimestre se propone ingresar al correo con contraseña y un código de uso único que se copia a mano desde una aplicación independiente. Dirección exige resistencia a sitios impostores. ¿Aprobarías la propuesta?
+- **Escuela.** Una nota nueva informa que ayer cambió el contacto de recuperación del correo. No consta quién lo pidió. El aviso sugiere confirmar la identidad de la titular escribiendo al contacto nuevo. ¿Aceptarías esa comprobación?
+- **Mercado.** El proveedor retira la constancia de Cierre por un error y la reemplaza por otra que dice «Sesiones anteriores invalidadas», sin hora de corte. Conservá la hora de Retorno de tu parte. ¿Darías por cubiertos todos los inicios anteriores al retorno?
+
+En los últimos 5 minutos, revisá tus consultas. Para cada una anotá qué respuesta te permitiría resolver la duda sin recibir datos de acceso.
 
 ## 7. Dejá una recomendación (12 min)
 
 Elegí una de las tres notas y reescribí la recomendación para la próxima guardia. Justificá si cambia la prioridad. Indicá qué seguirías sin poder afirmar aun después de esa novedad.
 
-Guardá en la práctica la ruta elegida, las doce filas con sus razones y límites, las tres predicciones con el contraste y las decisiones ante las novedades. Conservá los dibujos y las notas como respaldo. La referencia que verás después corresponde a los partes de papel.
+Guardá en la práctica la ruta elegida, las doce filas con sus razones y límites, las tres predicciones y el contraste del parte elegido. Incluí las decisiones y consultas ante las novedades, con el canal y la evidencia que esperarías recibir. Conservá los dibujos y las notas como respaldo. La tabla de referencia que verás después corresponde a los partes de papel.
 
 ## 8. Cotejá la referencia (8 min)
 

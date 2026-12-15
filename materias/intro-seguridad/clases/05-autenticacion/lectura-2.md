@@ -13,7 +13,7 @@ En Atril el servicio recibe dos datos que la persona recuerda. Ambos son conocim
 
 En Sala, ¿qué agrega la aplicación? El código de uso único (*one-time password*, OTP) puede acreditar el control del dispositivo configurado. Importa saber si quien pierde una prueba pierde también la otra. Que aparezcan dos casilleros no resuelve esa duda.
 
-La escuela agrega un requisito: el método debe resistir el engaño de un sitio que se hace pasar por otro (*phishing*). Según NIST, §3.2.5, ingresar un código a mano no vincula esa prueba con el sitio legítimo. WebAuthn es un ejemplo de un estándar que sí vincula la prueba con el dominio del servicio. Son dos preguntas distintas: cuántos factores hay y si el método ofrece esa protección.
+La escuela agrega un requisito: el método debe resistir el engaño de un sitio que se hace pasar por otro (*phishing*). Según NIST, §3.2.5, ingresar un código a mano no lo vincula con la sesión específica que se está autenticando en el sitio legítimo. WebAuthn ofrece resistencia al engaño al vincular la prueba con el dominio del servicio. Son dos preguntas distintas: cuántos factores hay y si el método ofrece esa protección.
 
 ## Si se pierde el dispositivo
 

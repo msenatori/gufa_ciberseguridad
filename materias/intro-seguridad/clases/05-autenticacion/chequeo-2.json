@@ -16,7 +16,7 @@
       "id": "c2-2",
       "tipo": "abierta",
       "enunciado": "Caso ficticio. Una empresa exige resistencia a sitios impostores. El servicio pide contraseña y un código que se copia a mano desde una aplicación independiente. ¿Alcanza ese dato para aprobar el método?",
-      "respuesta_modelo": "No. Hay dos factores, pero el código manual no está ligado al dominio del servicio legítimo.",
+      "respuesta_modelo": "No. Hay dos factores, pero copiar el código a mano no lo vincula con la sesión específica que se está autenticando en el sitio legítimo.",
       "explicacion": "Tener una segunda prueba ayuda ante la exposición de la primera. La resistencia al engaño es un requisito adicional, como explica NIST en 3.2.5."
     },
     {

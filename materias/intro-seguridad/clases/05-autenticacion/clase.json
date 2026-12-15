@@ -57,20 +57,20 @@
       "id": "previa",
       "tipo": "pregunta_previa",
       "titulo": "Volvió el correo",
-      "texto": "Sin ayuda. Caso ficticio. En un taller llega una alerta de acceso que nadie reconoce. La encargada vuelve a entrar al correo y quiere cerrar el incidente. Escribí qué le responderías, en qué dato te basás y qué prueba te haría cambiar de opinión. Usá solo el caso, sin datos personales.",
+      "texto": "Sin ayuda (6 min). Caso ficticio. En un taller llega una alerta de acceso que nadie reconoce. La encargada vuelve a entrar al correo y quiere cerrar el incidente. Escribí qué le responderías, en qué dato te basás y qué prueba te haría cambiar de opinión. Usá solo el caso, sin datos personales.",
       "sin_ia": true
     },
     {
       "id": "repaso",
       "tipo": "autoevaluacion",
-      "titulo": "Sin apuntes",
+      "titulo": "Sin apuntes · 5 min",
       "archivo": "repaso.json",
       "sin_ia": true
     },
     {
       "id": "apertura",
       "tipo": "recurso",
-      "titulo": "¿Quién eligió la clave?",
+      "titulo": "¿Quién eligió la clave? · 3 min",
       "ref": "claves-rtve",
       "desde": "06:51",
       "hasta": "08:56",
@@ -85,7 +85,7 @@
     {
       "id": "chequeo-1",
       "tipo": "autoevaluacion",
-      "titulo": "Sin apuntes",
+      "titulo": "Reutilización · sin apuntes, 6 min",
       "archivo": "chequeo-1.json",
       "sin_ia": true
     },
@@ -98,7 +98,7 @@
     {
       "id": "chequeo-2",
       "tipo": "autoevaluacion",
-      "titulo": "Sin apuntes",
+      "titulo": "Factores · sin apuntes, 6 min",
       "archivo": "chequeo-2.json",
       "sin_ia": true
     },
@@ -111,7 +111,7 @@
     {
       "id": "chequeo-3",
       "tipo": "autoevaluacion",
-      "titulo": "Sin apuntes",
+      "titulo": "Recuperación · sin apuntes, 6 min",
       "archivo": "chequeo-3.json",
       "sin_ia": true
     },
@@ -135,7 +135,7 @@
     {
       "id": "autoevaluacion",
       "tipo": "autoevaluacion",
-      "titulo": "Casos nuevos sin ayuda",
+      "titulo": "Casos nuevos · sin ayuda, 15 min",
       "archivo": "autoevaluacion.json",
       "sin_ia": true
     },

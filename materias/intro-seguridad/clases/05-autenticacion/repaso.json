@@ -21,10 +21,15 @@
     },
     {
       "id": "rep-3",
-      "tipo": "abierta",
-      "enunciado": "Caso ficticio. Una biblioteca tiene permiso para comparar totales. ¿Alcanza esa nota para justificar que se lean fichas individuales?",
-      "respuesta_modelo": "No. La nota solo documenta el alcance declarado para los totales.",
-      "explicacion": "La persona que ofrece las fichas podría no tener autoridad para ampliar el permiso."
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una biblioteca tiene permiso escrito para comparar los totales de dos grupos. Si no coinciden, ¿qué lectura de la nota se sostiene?",
+      "opciones": [
+        "Permite consultar las fichas de ambos grupos.",
+        "Permite revisar las cifras de ambos grupos.",
+        "Permite revisar las fichas de un solo grupo."
+      ],
+      "correcta": 1,
+      "explicacion": "La nota autoriza comparar totales. Una diferencia no amplía el permiso a fichas individuales, ni siquiera a las de un solo grupo."
     }
   ]
 }
