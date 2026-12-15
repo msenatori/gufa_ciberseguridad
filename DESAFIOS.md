@@ -14,7 +14,8 @@ Este documento dice qué es un desafío, cómo se arma, cómo se corrige y por q
 | Intentos | Los que quieras | Los que quieras, **cada uno con una instancia distinta** | Una entrega con correcciones |
 | Cuenta para aprobar | No | Sí | Sí |
 
-- **Nivel: unidad.** Un desafío cubre de tres a cinco clases seguidas y sus objetivos. Una materia tiene **de tres a cinco desafíos**, más el proyecto y el oral sin IA que ya figuran en `materia.json`.
+- **Nivel: unidad.** Un desafío cubre de tres a cinco clases seguidas y sus objetivos. Hay **un desafío por unidad**: una materia de 80 horas tiene de tres a cinco, y una de 40 horas, dos. Además están el proyecto y el oral sin IA que ya figuran en `materia.json`. Las clases que solo avanzan el proyecto no forman unidad.
+- **La última clase de la materia es un repaso integrador**, no el examen: preguntas intercaladas de todas las unidades con casos nuevos y una práctica de ensayo para el oral, con otra instancia. El proyecto y el oral van aparte.
 - **Viene después de la práctica, no en su lugar.** Lo que se pide en un desafío ya se practicó con ayuda en las clases que cubre. Un desafío no enseña nada nuevo: muestra si lo de las clases quedó.
 - **Cómo se aprueba una materia.** Con todos sus desafíos aprobados, el proyecto aprobado y el oral sin IA aprobado. Un desafío se aprueba cuando pasan **todas** las pruebas automáticas y la parte escrita llega al nivel "logrado" en cada criterio de la rúbrica. No hay nota parcial ni promedio: o se domina la unidad o todavía no.
 - **Reintentos.** Cada intento recibe una instancia nueva, así que repetir no sirve para memorizar respuestas. Después de tres intentos fallidos seguidos, el sitio sugiere volver a las clases del desafío antes del próximo intento. Es una sugerencia, no un bloqueo.
