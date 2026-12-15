@@ -1,5 +1,5 @@
 {
-  "original": "26dd1984b00d",
+  "original": "f85cccefa666",
   "titulo": "Introduction to security and threat modeling",
   "objetivo": "Think like an attacker and like a defender from the first week.",
   "contenidos": [
@@ -84,6 +84,19 @@
   "desafios": {
     "1": {
       "titulo": "Audit a workshop's server"
+    }
+  },
+  "evaluacion": {
+    "verdadero_falso": {
+      "criterios": {
+        "vf-cia": { "nombre": "Assets, properties and the permissions a task needs" },
+        "vf-adv": { "nombre": "Motive, opportunity and evidence" },
+        "vf-rie": { "nombre": "Risk, responses and recovery" },
+        "vf-ley": { "nombre": "Authorization and scope" },
+        "vf-aut": { "nombre": "Passwords, factors and account recovery" },
+        "vf-red": { "nombre": "What each observer sees and what TLS covers" },
+        "vf-web": { "nombre": "Permissions, queries and output on the web" }
+      }
     }
   }
 }

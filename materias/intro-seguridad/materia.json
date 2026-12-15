@@ -108,5 +108,27 @@
   ],
   "desafios": [
     { "numero": 1, "titulo": "Auditar el servidor de un taller", "clases": [1, 2, 3], "carpeta": "01-auditar-taller" }
-  ]
+  ],
+  "evaluacion": {
+    "carpeta": "evaluacion",
+    "examinador": "examinador.md",
+    "casos": { "archivo": "casos.md", "pares": [{ "caso": "A", "variante": "A2" }, { "caso": "B", "variante": "B2" }] },
+    "lista": "lista.md",
+    "esenciales": [1, 2, 3, 4, 5],
+    "verdadero_falso": {
+      "archivo": "verdadero-falso.json",
+      "por_criterio": 4,
+      "aprueba": 23,
+      "minimo_por_criterio": 2,
+      "criterios": [
+        { "prefijo": "vf-cia", "nombre": "Activos, propiedades y permisos de la tarea", "clases": [1] },
+        { "prefijo": "vf-adv", "nombre": "Motivo, oportunidad y evidencia", "clases": [2] },
+        { "prefijo": "vf-rie", "nombre": "Riesgo, respuestas y recuperación", "clases": [1, 3] },
+        { "prefijo": "vf-ley", "nombre": "Autorización y alcance", "clases": [4] },
+        { "prefijo": "vf-aut", "nombre": "Contraseñas, factores y recuperación de cuentas", "clases": [1, 5] },
+        { "prefijo": "vf-red", "nombre": "Qué ve cada observador y qué cubre TLS", "clases": [6] },
+        { "prefijo": "vf-web", "nombre": "Permisos, consultas y salida en la web", "clases": [5, 7] }
+      ]
+    }
+  }
 }
