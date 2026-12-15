@@ -122,8 +122,8 @@ Una clase empieza con una cara y una voz que plantean el problema, y con una lis
 - El `para_que` dice qué observar: «Anotá qué se rompe en cada caso», no «Mirá este video».
 **Bibliografía de la clase.**
 - Va en el campo `bibliografia` de `clase.json` (sección 2), no en la lectura. El sitio la muestra arriba de todo, debajo de los objetivos, para que se vea al empezar y se pueda volver a ella después.
-- De tres a seis obras, cada una con su ficha en `recursos.json`, en dos grupos:
-  - **Base**: lo que la clase usa o adapta. Son las mismas fuentes que se atribuyen al final de cada sección, reunidas en un solo lugar.
+- Cada obra con su ficha en `recursos.json`, en dos grupos:
+  - **Base**: lo que la clase usa o adapta. Son **todas** las fuentes que se atribuyen al final de cada sección, reunidas en un solo lugar, sin tope.
   - **Para profundizar**: una o dos lecturas o videos para después de la clase, con una línea de qué agregan.
   
   Autor, título, tipo, idioma y licencia salen de la ficha; en la clase solo se escribe el `para_que`. No repitas la bibliografía en Markdown.
