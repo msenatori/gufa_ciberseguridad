@@ -2,7 +2,7 @@
   "id": "intro-seguridad/05",
   "titulo": "Contraseñas, autenticación y robo de credenciales",
   "version": "1.0.0",
-  "estado": "borrador",
+  "estado": "publicada",
   "objetivos": [
     "Identificar qué cuentas comparten una dependencia",
     "Distinguir dos pasos de dos factores independientes",
