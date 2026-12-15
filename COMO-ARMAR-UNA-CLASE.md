@@ -166,7 +166,7 @@ Una clase empieza con una cara y una voz que plantean el problema, y con una lis
 - El repaso pregunta lo de clases anteriores que se va a usar en esta. Si no hay nada que usar, pregunta lo más importante de la clase anterior.
 - Al escribir una clase, escribí también **dos preguntas de repaso para las clases que vienen**, con su explicación, en la descripción del pull request bajo el título "Para el repaso". Quien escriba la clase siguiente las toma de ahí.
 - Las preguntas de repaso no son copias de la autoevaluación: el mismo criterio, otro caso.
-- **Cada error lleva a otra práctica, días después.** La explicación de cada pregunta dice en qué clase vuelve ese criterio, y el repaso de esa clase lo trae con un caso distinto. Así, quien se equivocó o contestó «No sé» lo vuelve a intentar en vez de solo releer la explicación, que no es lo mismo que poder recuperarlo y usarlo. Fuentes: Roediger y Karpicke (2006), [Test-enhanced learning](https://pubmed.ncbi.nlm.nih.gov/16507066/); Yang y colegas (2021), [Testing (quizzing) boosts classroom learning](https://doi.org/10.1037/bul0000309).
+- **Cada error lleva a otra práctica, días después.** La descripción del pull request dice en qué clase vuelve cada criterio (no la explicación que lee quien estudia), y el repaso de esa clase lo trae con un caso distinto. Así, quien se equivocó o contestó «No sé» lo vuelve a intentar en vez de solo releer la explicación, que no es lo mismo que poder recuperarlo y usarlo. Fuentes: Roediger y Karpicke (2006), [Test-enhanced learning](https://pubmed.ncbi.nlm.nih.gov/16507066/); Yang y colegas (2021), [Testing (quizzing) boosts classroom learning](https://doi.org/10.1037/bul0000309).
 - **Casos que mezclan temas y obligan a elegir criterio.** Desde la tercera clase de una materia, el repaso o la autoevaluación final traen al menos un caso que junta temas de clases anteriores. Lo difícil ahí es decidir qué criterio aplica: por ejemplo, autorización, evidencia de un acceso y prioridad del riesgo en un mismo caso, con la decisión justificada antes de ver la explicación. Se intercala para distinguir problemas parecidos, no para alternar temas por alternar. Fuente: Brunmair y Richter (2019), [Similarity matters](https://pubmed.ncbi.nlm.nih.gov/31556629/).
 
 ## 4. De dónde sale el material
@@ -388,6 +388,20 @@ Quien mantiene la carrera revisa con esta lista:
 - [ ] Lo que tiene NC, ND o no tiene licencia abierta está solo enlazado.
 - [ ] Nada pide atacar sistemas de terceros.
 - [ ] Nada exige un servicio pago ni una cuenta. Si se usa un asistente, hay alternativa gratuita (modelo abierto local o salidas guardadas).
+
+### Antes de abrir el PR
+
+Las fallas que más se repitieron en las revisiones. Repasalas antes de proponer:
+
+- [ ] Cada explicación trae la respuesta de referencia, no solo una pista. No termina con notas internas como «Repaso previsto: clase N» o «En la clase N…».
+- [ ] La práctica tiene al menos un caso nuevo sin preguntas guía, donde el criterio que decide no es el que sugiere la superficie.
+- [ ] El repaso obliga a elegir método sin nombrar las opciones.
+- [ ] La autoevaluación final prueba la decisión nueva de la clase, no solo las anteriores.
+- [ ] Ni las opciones ni el error plantado se adivinan por la forma: el largo, la única opción que usa el dato del enunciado, la medida que siempre dice la persona técnica (o siempre la lega), los verbos («alcanza», «demuestra») o los pares con un solo error.
+- [ ] Si hay una demostración o una simulación, quien estudia ve la consecuencia de su decisión, sin riesgo para nadie.
+- [ ] Los créditos de subtítulos se consultaron en la fuente (en TED, su API por obra e idioma). No se dan por faltantes sin comprobarlo.
+- [ ] No se usa jerga que todavía no se vio.
+- [ ] La descripción del pull request dice qué es la clase y cómo se verificó, no cómo fue el proceso de revisión.
 
 ## 9. Versiones
 
