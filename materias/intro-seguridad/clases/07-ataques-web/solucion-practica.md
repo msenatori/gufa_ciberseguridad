@@ -13,13 +13,20 @@
 | Fila | Decisión y motivo | Cambio que invierte el resultado |
 | --- | --- | --- |
 | 1 | Sí. Las 13 todavía están incluidas. | Solicitar a las 14. |
-| 2 | Sí. Luz hizo la compra. | Cambiar a otra persona como compradora sin cambiar la delegación. |
+| 2 | Sí. Luz hizo la compra; no necesita la delegación para leer. | Cambiar a otra persona como compradora sin cambiar la delegación. |
 | 3 | No. Las 16 quedan fuera. | Extender hasta las 16. |
 | 4 | No. El 82 no es el 28. | Delegar sobre el 28. |
 | 5 | No. Retirar no es leer. | Delegar lectura. |
 | 6 | Sí. Coinciden acción, recibo y vigencia. | Cambiar el recibo delegado. |
 
-**Ronda local.** Se sortean seis filas sin cuotas por tipo de caso. No hay garantía de que aparezcan los seis casos de la ronda impresa. Rehacé primero la comparación de identidad con quien compró. Si no coincide, exigí juntas las otras tres condiciones. Si hay dos vías que permiten, para invertir la decisión tenés que anular ambas. No traslades las letras de la tabla impresa.
+**Ronda local.** Hay una fila por motivo: compra propia, lectura vigente antes del límite, lectura justo al límite, vencimiento, recibo distinto y acción distinta. El orden y los datos cambian con el número de ronda. Rehacé primero la comparación de identidad con quien compró. Si no coincide, exigí juntas las otras tres condiciones. No traslades las letras de la tabla impresa.
+
+**Los dos encargos.**
+
+- Colección. En el dibujo hay tres apóstrofos. Si contás el primero como apertura y el siguiente como cierre, terminás en la D, antes de Ávila. Es el problema de mezclar marcas y datos. No se ejecutó ese dibujo: no hay un resultado de SQLite para él. En la consulta real hay un único lugar marcado con `?`. El nombre completo ocupa ese lugar y coincide con dos filas. Esto no prueba cómo consulta la tienda ni quién puede ver el resultado.
+- Nota. En el texto preparado para HTML, `&` pasa a `&amp;` y `<` a `&lt;`. La frase sigue diciendo que quedan menos de veinte. Cambia la representación para que los signos pertenezcan al texto del párrafo. No observamos un navegador ni acreditamos que la tienda aplique esa medida. Tampoco demostramos que haya ocurrido XSS.
+
+**Criterio de revisión.** Para cada comparación buscá una predicción previa, una diferencia que puedas señalar en la salida y una conclusión con su límite. Si solo anotaste el total o copiaste los caracteres, falta explicar qué decide la base o qué recibirá el navegador. Si tu predicción no coincidió, conservá las dos versiones y marcá el dato que te hizo cambiar.
 
 **Tercer sobre.**
 

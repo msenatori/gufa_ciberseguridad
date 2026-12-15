@@ -2,11 +2,11 @@ Ayuda permitida: Sin ayuda. Trabajá primero a mano, de memoria y con tus palabr
 
 # El pedido de la tarde
 
-**Propuesta para revisión.** El plan prevé primeros desafíos locales de OWASP Juice Shop. En este borrador se propone en su lugar una práctica documental de prevención. No se ejecuta una tienda ni se evalúa el manejo de esa aplicación. Todo sucede en papel o con fichas locales sin conexión. No uses sistemas ni datos reales.
+Trabajá con los papeles de la tienda ficticia y, si querés, con el laboratorio local sin conexión. No hace falta abrir ninguna aplicación web. No uses sistemas ni datos reales.
 
 **Tienda ficticia La Vuelta.** Antes de abrir el siguiente paso, prepará una recomendación provisoria para la encargada. Para M decidís si enviar la copia. Para N y P evaluás si el diseño documenta una protección, no si ya se aplicó. No hay que adivinar qué dicen los papeles que faltan.
 
-**En papel.** Separá los tramos 1 y 2, los tramos 3 a 6 y el tramo 7 en tres sobres, en ese orden. Empezá el tramo 5 en una hoja aparte para no ver la tabla al preparar la ronda. Dejá la referencia fuera de los sobres hasta el final. Cada vez que se pida guardar en un campo, escribí en tu hoja.
+**En papel.** Separá los tramos 1 y 2, los tramos 3 a 8 y el tramo 9 en tres sobres, en ese orden. Empezá los tramos 5 y 8 en hojas aparte. Mantené tapadas la tabla y las dos salidas hasta anotar las predicciones correspondientes. Dejá la referencia fuera de los sobres hasta el final. Cada vez que se pida guardar en un campo, escribí en tu hoja.
 
 ## 1. Definí qué se puede decidir (20 min)
 

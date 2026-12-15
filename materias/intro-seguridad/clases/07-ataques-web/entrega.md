@@ -18,6 +18,7 @@
 - Qué resolví por mi cuenta y qué consulté:
 - Qué predije antes de abrir el segundo sobre y qué contrasté en cada fila:
 - Ronda usada, segunda pasada o comando y resultado, límite de la comprobación y decisión que ratifiqué o corregí al repetirla:
+- En las dos comparaciones, qué predije, qué observé y qué conclusión no permite cada salida:
 - Qué diferencia o coincidencia encontré al leer la referencia y qué evidencia la explica:
 - Si recibí ayuda externa, qué pedí, qué sugerencia descarté y por qué, y cómo comprobé lo aceptado. Si no, lo dejo indicado.
 

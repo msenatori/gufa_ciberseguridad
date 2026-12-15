@@ -1,7 +1,7 @@
 {
   "id": "intro-seguridad/07",
   "titulo": "Ataques web comunes, a nivel intuitivo",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "estado": "borrador",
   "objetivos": [
     "Distinguir el acceso indebido a un pedido de dos formas de interpretar datos como instrucciones",
@@ -49,9 +49,29 @@
       "para_que": "En inglés, contrastá las consecuencias de interpretar datos como instrucciones en dos destinos distintos."
     },
     {
+      "ref": "consulta-python",
+      "grupo": "base",
+      "para_que": "En Cursor.execute, distinguí la instrucción de los parámetros que recibe la base."
+    },
+    {
+      "ref": "texto-python",
+      "grupo": "base",
+      "para_que": "En inglés, consultá qué caracteres transforma html.escape al preparar texto para HTML."
+    },
+    {
+      "ref": "url-python",
+      "grupo": "base",
+      "para_que": "En la sección en castellano de quote, observá cómo cambia el tratamiento de un dato que forma parte de la ruta de una URL."
+    },
+    {
       "ref": "registro-web-owasp",
       "grupo": "profundizar",
       "para_que": "Después de la clase, usá las secciones 1 y 2 para decidir qué dejarías asentado sobre una denegación sin copiar el recibo y quién podría leer esa constancia."
+    },
+    {
+      "ref": "tienda-owasp",
+      "grupo": "profundizar",
+      "para_que": "En inglés, leé solo la presentación institucional para comparar el propósito de una tienda de entrenamiento con el de estas fichas. No hace falta abrir la aplicación."
     }
   ],
   "pasos": [
@@ -59,7 +79,7 @@
       "id": "previa",
       "tipo": "pregunta_previa",
       "titulo": "El segundo recibo · 8 min",
-      "texto": "Caso ficticio. En la tienda La Vuelta, Sol pregunta por qué otra persona dice tener una copia de su recibo. Hay un retiro pendiente y un pedido de reenvío. ¿Qué harías ahora con el retiro y con las copias? Dejá una razón y un dato que te haría cambiar de decisión. Escribí sin ayuda.",
+      "texto": "Caso ficticio. En la tienda La Vuelta, Sol pregunta por qué otra persona dice tener una copia de su recibo. Hay un retiro pendiente y un pedido de reenvío. ¿Qué harías ahora con el retiro y con las copias? Dejá una razón y un dato que te haría cambiar de decisión.",
       "sin_ia": true
     },
     {
@@ -118,11 +138,25 @@
     {
       "id": "mesa",
       "tipo": "practica",
-      "titulo": "La mesa de turnos · 101 min",
+      "titulo": "La mesa de turnos · 77 min",
       "archivo": "practica.md",
       "entrega": true,
       "lab": "labs/07-ataques-web",
       "verifica": "labs/07-ataques-web/check.sh"
+    },
+    {
+      "id": "predicciones",
+      "tipo": "practica",
+      "titulo": "Dos encargos · 9 min",
+      "archivo": "predicciones.md",
+      "entrega": true
+    },
+    {
+      "id": "contraste",
+      "tipo": "practica",
+      "titulo": "Las dos salidas · 15 min",
+      "archivo": "contraste.md",
+      "entrega": true
     },
     {
       "id": "dictamen",

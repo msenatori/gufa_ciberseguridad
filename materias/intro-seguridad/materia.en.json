@@ -1,5 +1,5 @@
 {
-  "original": "8f9611d114ff",
+  "original": "26dd1984b00d",
   "titulo": "Introduction to security and threat modeling",
   "objetivo": "Think like an attacker and like a defender from the first week.",
   "contenidos": [
@@ -42,7 +42,7 @@
     },
     "7": {
       "titulo": "Common web attacks, at an intuitive level",
-      "practica": "First OWASP Juice Shop challenges, run locally"
+      "practica": "Decide on permissions and compare how a fictional shop queries and displays data, offline or on paper. OWASP Juice Shop is an optional reference."
     },
     "8": {
       "titulo": "Social engineering and phishing",

@@ -1,6 +1,50 @@
 {
   "recursos": [
     {
+      "id": "consulta-python",
+      "titulo": "sqlite3 — DB-API 2.0 interfaz para bases de datos SQLite",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/es/3/library/sqlite3.html#sqlite3.Cursor.execute",
+      "licencia": "PSF License Version 2 (solo enlace)",
+      "idioma": "es",
+      "por_que": "En Cursor.execute, distinguí la instrucción de los parámetros que recibe la base.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "texto-python",
+      "titulo": "html — HyperText Markup Language support",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/3/library/html.html#html.escape",
+      "licencia": "PSF License Version 2 (solo enlace)",
+      "idioma": "en",
+      "por_que": "En inglés, consultá qué caracteres transforma html.escape al preparar texto para HTML.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "url-python",
+      "titulo": "urllib.parse — Parse URLs into components",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/es/3/library/urllib.parse.html#urllib.parse.quote",
+      "licencia": "PSF License Version 2 (solo enlace)",
+      "idioma": "es",
+      "por_que": "En la sección en castellano de quote, observá cómo cambia el tratamiento de un dato que forma parte de la ruta de una URL.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "tienda-owasp",
+      "titulo": "OWASP Juice Shop",
+      "autor": "OWASP Foundation",
+      "url": "https://owasp.org/projects/juice-shop",
+      "licencia": "Solo enlace a la ficha institucional; MIT corresponde al software",
+      "idioma": "en",
+      "por_que": "En inglés, leé solo la presentación institucional para comparar el propósito de una tienda de entrenamiento con el de estas fichas. No hace falta abrir la aplicación.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
       "id": "registro-web-owasp",
       "titulo": "Implementar Registro y Monitoreo de Seguridad",
       "autor": "OWASP Developer Guide",

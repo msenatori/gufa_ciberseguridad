@@ -8,15 +8,26 @@ import sys
 def rows(number):
     rng = random.Random(number)
     names = ["Ada", "Sol", "Ema", "Ari", "Ian", "Luz", "Noa", "Teo"]
-    for _ in range(6):
+    cases = ["boundary", "owner", "expired", "receipt", "action", "current"]
+    rng.shuffle(cases)
+    receipts = rng.sample([n for n in range(11, 100) if n % 10 and n % 11], len(cases))
+    for case, receipt in zip(cases, receipts):
         reader, buyer = rng.sample(names, 2)
-        if rng.randrange(5) == 0:
+        hour = rng.randint(10, 17)
+        until = hour + rng.randint(1, 3)
+        action = "leer"
+        target = receipt
+        if case == "boundary":
+            until = hour
+        elif case == "owner":
             buyer = reader
-        receipt, other = rng.sample(range(10, 100), 2)
-        hour = rng.randint(10, 18)
-        action = rng.choice(["leer", "leer", "retirar"])
-        target = rng.choice([receipt, receipt, other])
-        until = hour + rng.choice([-1, 0, 1, 2])
+            action = "retirar"
+        elif case == "expired":
+            until = hour - rng.randint(1, 3)
+        elif case == "receipt":
+            target = int(str(receipt)[::-1])
+        elif case == "action":
+            action = "retirar"
         yield reader, buyer, receipt, hour, action, target, until
 
 

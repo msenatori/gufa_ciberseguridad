@@ -21,4 +21,5 @@ for number in new 0 4 15 91 999999999; do
 done
 if printf '0\nX\n' | sh check.sh; then exit 1; fi
 if python3 -I -B ronda.py abc; then exit 1; fi
+python3 -I -B verificar.py
 echo "Rondas y controles verificados."

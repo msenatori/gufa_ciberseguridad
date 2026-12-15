@@ -17,4 +17,6 @@ La **codificación de salida** (*output encoding*) representa los datos de maner
 - Al mostrar, importa el lugar donde el navegador va a interpretar ese valor.
 - Una regla escrita describe una intención. Para afirmar qué pasó en un caso hace falta evidencia de ese caso.
 
+**Para el chequeo.** Python Software Foundation, [urllib.parse, apartado quote](https://docs.python.org/es/3/library/urllib.parse.html#urllib.parse.quote), solo enlace. Compará el tratamiento de los caracteres de un dato cuando cambia su destino.
+
 **Fuentes.** OWASP Developer Guide, [Codificar y Escapar Datos](https://devguide.owasp.org/es/04-design/02-web-app-checklist/04-encode-escape-data/), §§1–2, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). OWASP Top 10 Proactive Controls, © OWASP Foundation 2024, [C3: Validate all Input & Handle Exceptions](https://top10proactive.owasp.org/the-top-10/c3-validate-input-and-handle-exceptions/), “Threats” y “Implementation” (en inglés), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Síntesis y adaptación al castellano llano. Casos y consignas propios.
