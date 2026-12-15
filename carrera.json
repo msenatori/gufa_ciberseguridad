@@ -24,7 +24,7 @@
       "id": "programacion",
       "desde": "msenatori/gufa_base",
       "numero": 2,
-      "titulo": "Programación y computación",
+      "titulo": "Resolución de problemas y programación",
       "bloque": "Base común",
       "paso": 1,
       "requiere": []
