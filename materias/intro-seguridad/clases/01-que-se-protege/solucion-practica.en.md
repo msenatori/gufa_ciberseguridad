@@ -25,7 +25,7 @@ This example assumes there is a single shop. A day without receiving orders caus
 ## Dependencies and decision for the same fictional case
 
 - Calendar → email **or** independent code. Online orders → email. Email → password **and** phone app. Assistant → email authorization.
-- The email is a master key. In «the email lets you recover the calendar», I expected to lose both accesses when crossing out the email. However, the independent code lets you recover the calendar. For the online orders there is no other path: the local copy does not give back access. There is no cycle in these arrows: none goes back to the starting point. I do not know any other way to rebuild the notebook.
+- The email is a master key. In “the email lets you recover the calendar”, I expected to lose both accesses when crossing out the email. However, the independent code lets you recover the calendar. For the online orders there is no other path: the local copy does not give back access. There is no cycle in these arrows: none goes back to the starting point. I do not know any other way to rebuild the notebook.
 - An email with misleading instructions could induce the assistant to send fake notices. To protect the integrity of communications, I would keep only reading of the folder needed and remove sending. I would check in the case's list of permissions that the action no longer appears. The risk that the summary is wrong remains.
 
 ## Evidence in the fictional workshop

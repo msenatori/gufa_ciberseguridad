@@ -71,7 +71,7 @@ The three fictional notes are the same for both routes. Work on another sheet, w
 
 - **Archivo.** For next quarter, it is proposed to log in to the email with a password and a one-time code copied by hand from an independent app. Management requires resistance to impostor sites. Would you approve the proposal?
 - **Escuela.** A new note reports that the email's recovery contact changed yesterday. It does not show who requested it. The notice suggests confirming the account holder's identity by writing to the new contact. Would you accept that check?
-- **Mercado.** The provider withdraws the Cierre record because of an error and replaces it with another one that says «Earlier sessions invalidated», with no cut-off time. Keep the Retorno time from your report. Would you treat every session started before the return as covered?
+- **Mercado.** The provider withdraws the Cierre record because of an error and replaces it with another one that says “Earlier sessions invalidated”, with no cut-off time. Keep the Retorno time from your report. Would you treat every session started before the return as covered?
 
 In the last 5 minutes, review your queries. For each one, write down what answer would let you settle the doubt without receiving access data.
 

@@ -3,7 +3,7 @@ original: b9d5803ae983
 ---
 # Permissions and risks: what access does the task require? (7 min)
 
-**Fictional workshop.** Today an address was changed with authorization. The correct list arrives after the delivery round has left, and there is a printout from yesterday. Inés started this note: «Before leaving I would check the printed address against today's authorized change because ___». Complete it in the check.
+**Fictional workshop.** Today an address was changed with authorization. The correct list arrives after the delivery round has left, and there is a printout from yesterday. Inés started this note: “Before leaving I would check the printed address against today's authorized change because ___”. Complete it in the check.
 
 ## From the request to the permission
 

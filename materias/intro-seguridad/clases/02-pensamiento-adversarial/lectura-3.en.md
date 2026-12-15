@@ -22,7 +22,7 @@ For each account choose **a single triplet**:
 
 Do not move on to the next triplet if the chosen one has dashes. Write down on paper which triplet applies to each account in each list. Having permission today does not tell you what permissions there were yesterday, or whether anyone used them, either.
 
-> **Reference only:** [path_resolution(7)](https://man7.org/linux/man-pages/man7/path_resolution.7.html), Linux man-pages, «Permissions», and [chmod(1)](https://man7.org/linux/man-pages/man1/chmod.1.html), David MacKenzie and Jim Meyering, GNU Coreutils, «Description». Our own exercise and table.
+> **Reference only:** [path_resolution(7)](https://man7.org/linux/man-pages/man7/path_resolution.7.html), Linux man-pages, “Permissions”, and [chmod(1)](https://man7.org/linux/man-pages/man1/chmod.1.html), David MacKenzie and Jim Meyering, GNU Coreutils, “Description”. Our own exercise and table.
 
 ## The warehouse's task
 

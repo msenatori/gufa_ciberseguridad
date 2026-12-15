@@ -34,4 +34,4 @@ When you repeat the listing, all four end up with that last mode. Compare the fo
 
 The checks against the closing and the later record answer another question. If you edited the pending list again, it would still give `FAILED` against the closing and would still be outside the later record. Only by comparing with the hash from before the adjustment would you detect that second edit. Feria's possible read access before the adjustment does not prove that it read either.
 
-If the checker accepts, you still need to justify the shift report. For example: «Keep the update that matches the later record. Set aside the other modified list and ask the office for confirmation. There is no evidence that allows attributing the note to the previous shift». Replace the descriptions with your file names.
+If the checker accepts, you still need to justify the shift report. For example: “Keep the update that matches the later record. Set aside the other modified list and ask the office for confirmation. There is no evidence that allows attributing the note to the previous shift”. Replace the descriptions with your file names.

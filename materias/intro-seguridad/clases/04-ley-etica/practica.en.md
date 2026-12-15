@@ -19,7 +19,7 @@ Make two columns: what Mesa allows and what it leaves out. For each limit, write
 
 ## 3. Draft the authorization (37 min)
 
-Head it «Fictional, for the exercise only». Write from Mesa's role. Include goal, authority of the role, team, table, task, exclusions, day and time with both ends. Make clear where the result goes, when to stop and whom to ask. Require a new written confirmation from Mesa before reconsidering any change. Do not add permissions for convenience.
+Head it “Fictional, for the exercise only”. Write from Mesa's role. Include goal, authority of the role, team, table, task, exclusions, day and time with both ends. Make clear where the result goes, when to stop and whom to ask. Require a new written confirmation from Mesa before reconsidering any change. Do not add permissions for convenience.
 
 Cover the instructions and read your authorization as if you were the person taking over. Can you use it to settle a request that arrives right at closing? If you had to guess, keep the first sentence and write a more precise one.
 

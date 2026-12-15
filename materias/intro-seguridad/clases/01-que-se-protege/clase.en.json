@@ -10,25 +10,25 @@
   ],
   "bibliografia": {
     "plan": {
-      "para_que": "In Spanish (the card opens the Spanish edition; there is an official English edition, Your Security Plan). In «¿Qué quiero proteger?» (“What do I want to protect?”), separate what you would lose with the phone from what someone could look up from it."
+      "para_que": "In Spanish (the card opens the official Spanish translation; the original is the English edition, Your Security Plan). In “¿Qué quiero proteger?” (“What do I want to protect?”), separate what you would lose with the phone from what someone could look up from it."
     },
     "impacto": {
       "para_que": "In English, pages 1 to 3, example 1. Compare the damage of altering public information with the damage of taking it out of service."
     },
     "agencia": {
-      "para_que": "In English, scenario 1 («Hijacked Email Assistant»). Identify which permission is unnecessary if the task is to summarize emails."
+      "para_que": "In English, scenario 1 (“Hijacked Email Assistant”). Identify which permission is unnecessary if the task is to summarize emails."
     },
     "riesgo": {
       "para_que": "In English, chapter 6, first paragraph (printed page 34, page 44 of the PDF). Notice how likelihood and impact are combined in the definition of risk."
     },
     "claves": {
-      "para_que": "In Spanish (the card opens the Spanish edition; there is an official English edition, Create and maintain strong passwords). In «Protege tus contraseñas» (“Protect your passwords”), distinguish what a unique password per account adds and what the second factor adds."
+      "para_que": "In Spanish (the card opens the official Spanish translation; the original is the English edition, Create and maintain strong passwords). In “Protege tus contraseñas” (“Protect your passwords”), distinguish what a unique password per account adds and what the second factor adds."
     },
     "factor": {
-      "para_que": "In Spanish (the card opens the Spanish edition; there is an official English edition, Use two-factor authentication). In the section on backup codes, identify where to keep them so you can get in if you lose your phone."
+      "para_que": "In Spanish (the card opens the official Spanish translation; the original is the English edition, Use two-factor authentication). In the section on backup codes, identify where to keep them so you can get in if you lose your phone."
     },
     "copias": {
-      "para_que": "In Spanish (the card opens the Spanish edition; there is an official English edition, Back up and recover from information loss). In «Recuperación de la práctica» (“Practice recovery”), look for what you would have to test before trusting a backup."
+      "para_que": "In Spanish (the card opens the official Spanish translation; the original is the English edition, Back up and recover from information loss). In “Recuperación de la práctica” (“Practice recovery”), look for what you would have to test before trusting a backup."
     },
     "gestion-riesgos": {
       "para_que": "In Spanish, page 14 (§ 4.1), distinguish the information from its media. What changes when the prices move from the sign to paper, and which risks remain?"

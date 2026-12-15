@@ -11,7 +11,7 @@
       "para_que": "In Spanish. Contrast who decides before and after a device is handed over."
     },
     "claves": {
-      "para_que": "In Spanish (the card opens the Spanish edition; there is an official English edition, Create and maintain strong passwords). Read «Protege tus contraseñas» (“Protect your passwords”) and «Cuándo cambiar tu contraseña» (“When to change your password”)."
+      "para_que": "In Spanish (the card opens the official Spanish translation; the original is the English edition, Create and maintain strong passwords). Read “Protege tus contraseñas” (“Protect your passwords”) and “Cuándo cambiar tu contraseña” (“When to change your password”)."
     },
     "identidad-nist": {
       "para_que": "In English, sections 3.1.1.2 and 3.2.5. Check whom the minimums apply to and what sets a phishing-resistant method apart."
@@ -20,13 +20,13 @@
       "para_que": "In English, introduction. Compare two remembered pieces of data with two different factors."
     },
     "factor": {
-      "para_que": "In Spanish (the card opens the Spanish edition; there is an official English edition, Use two-factor authentication). Review the section on how to keep the backup separate from the everyday device."
+      "para_que": "In Spanish (the card opens the official Spanish translation; the original is the English edition, Use two-factor authentication). Review the section on how to keep the backup separate from the everyday device."
     },
     "recuperacion-owasp": {
       "para_que": "In English, Account Recovery After Suspected Compromise. Look for what to review after regaining access."
     },
     "gestor-eff": {
-      "para_que": "In Spanish (the card opens the Spanish edition; there is an official English edition, Creating Strong Passwords). In the first section, compare the convenience of a manager with the cost of losing access to it."
+      "para_que": "In Spanish (the card opens the official Spanish translation; the original is the English edition, Creating Strong Passwords). In the first section, compare the convenience of a manager with the cost of losing access to it."
     }
   },
   "pasos": {

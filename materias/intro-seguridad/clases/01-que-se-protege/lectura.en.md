@@ -37,7 +37,7 @@ An address visible from the street is exposed; that does not show that anyone re
 
 ## 3. Prioritizing by damage
 
-For the practice we take the FIPS 199 impact levels as a reference: **low** for a limited effect, **moderate** for a serious one and **high** for a severe or catastrophic one. We are not categorizing a federal system. In the confidentiality column for intentionally public information you can use **not applicable**. Do not confuse «not applicable» with «I did not find out».
+For the practice we take the FIPS 199 impact levels as a reference: **low** for a limited effect, **moderate** for a serious one and **high** for a severe or catastrophic one. We are not categorizing a federal system. In the confidentiality column for intentionally public information you can use **not applicable**. Do not confuse “not applicable” with “I did not find out”.
 
 **Resolution of the fictional workshop.**
 
