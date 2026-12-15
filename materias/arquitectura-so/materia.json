@@ -1,0 +1,100 @@
+{
+  "id": "arquitectura-so",
+  "titulo": "Arquitectura de computadoras y sistemas operativos",
+  "version": "0.1.0",
+  "objetivo": "Entender cómo funciona la máquina que se defiende o se ataca.",
+  "contenidos": [
+    "CPU y memoria",
+    "Procesos e hilos",
+    "Sistema de archivos y permisos",
+    "Llamadas al sistema",
+    "Linux y Windows",
+    "Virtualización y contenedores",
+    "Scripts de administración en Bash y PowerShell"
+  ],
+  "horas": 80,
+  "proyecto": "Un servidor Linux de base, montado y documentado con scripts reproducibles. Comprobá en una máquina virtual propia que los scripts permiten repetir la instalación. Publicá el proyecto en un repositorio con un informe de verificación que detalle la evidencia de cada resultado. Si recibiste ayuda, indicá qué pediste, qué descartaste y por qué, y cómo comprobaste lo que aceptaste. Lo revisan dos pares que ya aprobaron la materia.",
+  "evaluacion_sin_ia": "Práctica en vivo, sin asistencia y en una máquina virtual sin conexión: diagnosticar y reparar un sistema que no funciona.",
+  "clases": [
+    {
+      "numero": 1,
+      "titulo": "Qué ejecuta la CPU",
+      "practica": "Seguir en papel una secuencia de instrucciones y anotar qué cambia en los registros"
+    },
+    {
+      "numero": 2,
+      "titulo": "De la caché a la memoria virtual",
+      "practica": "Dibujar el recorrido de un dato y distinguir una dirección virtual de una física"
+    },
+    {
+      "numero": 3,
+      "titulo": "Una máquina virtual propia",
+      "practica": "Instalar Linux en una máquina virtual local y documentar la CPU y la memoria asignadas"
+    },
+    {
+      "numero": 4,
+      "titulo": "Del programa al proceso",
+      "practica": "Ejecutar dos copias de un programa propio y comparar sus identificadores y recursos"
+    },
+    {
+      "numero": 5,
+      "titulo": "Qué comparten los hilos",
+      "practica": "Dibujar dos hilos del mismo proceso e identificar qué memoria comparten"
+    },
+    {
+      "numero": 6,
+      "titulo": "Llamadas al sistema",
+      "practica": "Relacionar la apertura, lectura y cierre de un archivo propio con las llamadas que registra Linux"
+    },
+    {
+      "numero": 7,
+      "titulo": "Archivos y directorios en Linux",
+      "practica": "Practicar rutas y manejo de archivos en la máquina virtual propia o en los primeros dojos gratuitos de pwn.college de Arizona State University"
+    },
+    {
+      "numero": 8,
+      "titulo": "Permisos de archivos",
+      "practica": "Predecir qué puede leer y modificar cada cuenta de prueba y comprobarlo en la máquina virtual"
+    },
+    {
+      "numero": 9,
+      "titulo": "Procesos en Windows y Linux",
+      "practica": "Comparar cómo se muestran los procesos, los hilos y el uso de memoria en ambos sistemas"
+    },
+    {
+      "numero": 10,
+      "titulo": "Una máquina virtual y un contenedor",
+      "practica": "Dibujar qué sistema operativo y qué núcleo usa cada entorno al ejecutar la misma tarea"
+    },
+    {
+      "numero": 11,
+      "titulo": "Administración con Bash",
+      "practica": "Escribir un script que informe el estado de los directorios y permisos del servidor de prueba"
+    },
+    {
+      "numero": 12,
+      "titulo": "Administración con PowerShell",
+      "practica": "Escribir una función con parámetros para consultar procesos y contrastar su salida con un listado de ejemplo de Windows"
+    },
+    {
+      "numero": 13,
+      "titulo": "El servidor Linux de base",
+      "practica": "Montar el servidor en la máquina virtual propia y anotar cada cambio respecto de la instalación inicial"
+    },
+    {
+      "numero": 14,
+      "titulo": "De los apuntes a los scripts",
+      "practica": "Automatizar la configuración y documentar el orden de ejecución y el resultado esperado"
+    },
+    {
+      "numero": 15,
+      "titulo": "Una instalación desde cero",
+      "practica": "Repetir el montaje en otra máquina virtual local y corregir los pasos que dependían de la primera"
+    },
+    {
+      "numero": 16,
+      "titulo": "Diagnóstico sin conexión",
+      "practica": "Entregar los scripts y la documentación y reparar en vivo una máquina virtual averiada sin red ni asistencia"
+    }
+  ]
+}
