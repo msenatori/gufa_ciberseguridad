@@ -1,4 +1,4 @@
-# Revisión editorial de las aperturas 01 a 05
+# Revisión editorial de las aperturas 01 a 06
 
 **15 de diciembre de 2026.** En 01, 02, 03 y 05 se conservan los videos de RTVE en castellano, solo como enlaces ([aviso legal](https://www.rtve.es/comunes/aviso_legal.html)), y las alternativas escritas en ambos idiomas. Ninguna de las opciones en inglés examinadas permitió comprobar a la vez el mismo problema, el permiso de uso y las dos pistas de subtítulos de origen humano. Esta revisión de fichas y textos temporizados no certifica la reproducción ni la sincronía con la voz.
 
@@ -10,7 +10,15 @@
 | 04 · [Veronica Barassi, TED](https://www.ted.com/talks/veronica_barassi_what_tech_companies_know_about_your_kids) | 01:38–03:40 (2:02 de observación, sin recorte) | De los registros familiares a posibles destinatarios. Créditos en ambas pistas; falta revisar sincronía y fidelidad de ambas pistas con el audio original. | CAPTCHA: el [catálogo de RTVE](https://www.rtve.es/api/videos/16973254/subtitulos.json) no devolvió pistas. |
 | 05 · [Informativo 24h: Francisco Valencia](https://www.rtve.es/play/videos/informativo-24h/francisco-valencia-contrasenas-no-se-deben-repetir-varios-sitios-web/16086076/) | 06:51–08:56 | Contrastar la entrega del equipo (07:18) con su uso (08:08). El caso escrito es ficticio. | [Lorrie Faith Cranor](https://www.ted.com/talks/lorrie_faith_cranor_what_s_wrong_with_your_pa_w0rd) aborda la reutilización en 03:40 y da una recomendación en 03:53 sin comparar las dos etapas. |
 
-## Cómo repetir la revisión
+## Clase 06 · 15 de diciembre de 2026
+
+La apertura es escrita y autónoma. No se comprobó la reproducción ni se cotejó la voz con las dos pistas de ninguna obra. Solo se consideran enlaces a originales íntegros, sin recortes ni inserción.
+
+- **Candidato condicionado:** [Andrew Blum, TED](https://www.ted.com/talks/andrew_blum_discover_the_physical_side_of_the_internet), 06:24–08:34 del cuerpo de la charla. Hay 43 entradas con tiempos coincidentes en ambas pistas. [Inglés](https://www.ted.com/talks/andrew_blum_discover_the_physical_side_of_the_internet?language=en&view=transcript): Caroline Dimascio y Zhang Yan; [español](https://www.ted.com/talks/andrew_blum_discover_the_physical_side_of_the_internet?language=es&view=transcript): Rita Aguilar y Eduardo Sierra, respectivamente transcripción o traducción y revisión. Verificar el reloj del reproductor y la fidelidad con la voz en todo el tramo, en particular el corte (06:47), las rutas (07:48) y los mensajes (08:22). Sirve para el recorrido, no muestra qué se puede leer. [Condiciones de TED](https://www.ted.com/about/our-organization/our-policies-terms/ted-talks-usage-policy): distinguir un enlace de clase del uso curricular repetido.
+- **Descartes:** [Andy Yen](https://www.ted.com/talks/andy_yen_think_your_email_s_private_think_again) pasa de conexión (02:55) a almacenamiento (03:00) y claves del servidor (03:05). [James Lyne](https://www.ted.com/talks/james_lyne_everyday_cybercrime_and_what_you_can_do_about_it) muestra anuncios de redes inalámbricas (12:43), no una sesión web. No se acreditaron las dos funciones en inglés en esas fichas. [Harvard CS50](https://cs50.harvard.edu/cybersecurity/weeks/1/) explica el cifrado en tránsito desde 1:35:01, antes de dejar planteado el problema; solo se verificó el texto inglés.
+- [Twila Camp, TED-Ed](https://ed.ted.com/lessons/what-is-the-world-wide-web-twila-camp/digdeeper) compara la Web con una ciudad y [Code.org](https://www.youtube.com/watch?v=kBXQZMmiA4s) explica HTTP y HTML. Ambas fichas de YouTube enumeraban inglés y español, pero los enlaces a las pistas devolvieron texto vacío. No se pudo comprobar autoría ni aislar un tramo adecuado.
+
+## Cómo repetir la revisión de las clases 01 a 05
 
 1. Buscá la referencia de `apertura` en [recursos.json](recursos.json). Compará la consigna y la alternativa de `clase.json` con `clase.en.json` y el primer chequeo: `c1-4` en la clase 01 y `c1-1` en las demás. En las clases 02 a 05, revisá también la misma referencia en la bibliografía.
 2. Con el número final del enlace de RTVE, abrí `https://www.rtve.es/api/videos/NUMERO/subtitulos.json`. En `page.items`, seguí los enlaces `src` de `es` y `en`. Hubo archivos para 01, 02, 03 y 05. Ni las marcas coincidentes ni el texto alternativo sustituyen la comprobación de subtítulos que pide la [guía](../../COMO-ARMAR-UNA-CLASE.md).

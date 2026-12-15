@@ -51,7 +51,8 @@
     {
       "numero": 6,
       "titulo": "Redes en una clase: qué viaja y para qué sirve TLS",
-      "practica": "Mirar el tráfico propio con Wireshark"
+      "practica": "Examinar tráfico sintético propio con Wireshark o su tabla equivalente y justificar qué puede ver cada observador",
+      "carpeta": "06-redes-tls"
     },
     {
       "numero": 7,

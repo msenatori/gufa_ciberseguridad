@@ -1,0 +1,137 @@
+{
+  "id": "intro-seguridad/06",
+  "titulo": "Redes en una clase: qué viaja y para qué sirve TLS",
+  "version": "1.0.0",
+  "estado": "borrador",
+  "objetivos": [
+    "Distinguir el contenido de un envío de los datos que permiten seguirlo",
+    "Comparar los bytes de un tramo con lo que recibió el destino",
+    "Delimitar qué protege TLS y justificar una decisión desde el lugar de cada observador"
+  ],
+  "requiere": [
+    "intro-seguridad/01",
+    "intro-seguridad/02",
+    "intro-seguridad/03",
+    "intro-seguridad/04",
+    "intro-seguridad/05"
+  ],
+  "minutos": 300,
+  "bibliografia": [
+    {
+      "ref": "cifrado-eff",
+      "grupo": "base",
+      "para_que": "Seguí un mensaje hasta donde termina el cifrado de transporte."
+    },
+    {
+      "ref": "metadatos-eff",
+      "grupo": "base",
+      "para_que": "Separá lo comunicado de las pistas que deja la comunicación."
+    },
+    {
+      "ref": "tcp-rfc",
+      "grupo": "base",
+      "para_que": "En inglés, §3.1. Ubicá los puertos antes de los datos."
+    },
+    {
+      "ref": "tls-rfc",
+      "grupo": "base",
+      "para_que": "En inglés, §§1, 5.2, 5.4 y E.3. Contrastá la respuesta ante un registro alterado con las pistas que deja el tamaño."
+    },
+    {
+      "ref": "wireshark-guia",
+      "grupo": "base",
+      "para_que": "En inglés, §§5.2, 6.3 y 7.9. Abrí archivos locales, distinguí ocultar de borrar y evitá consultas externas."
+    },
+    {
+      "ref": "wireshark-tcp",
+      "grupo": "profundizar",
+      "para_que": "En inglés, buscá tcp.len y tcp.srcport para distinguir longitud de carga y puerto de origen."
+    }
+  ],
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "El reclamo · 8 min",
+      "texto": "Caso ficticio. Una imprenta recibe un pedido reservado por la web. El encargado de la red acierta la hora y el tipo de trabajo. La clienta quiere suspender los pedidos: cree que él leyó el formulario. Sin ayuda, decidí qué harías hoy. Anotá una explicación rival y qué dato te llevaría a cambiar la medida. Usá solo el caso.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Repaso · sin ayuda · 5 min",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "La segunda copia · apertura y lectura · 12 min",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "Desde dónde mirás · sin ayuda · 6 min",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "La huella de un envío · 8 min",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "Qué anotar · sin ayuda · 6 min",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "El límite del canal · 8 min",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Hasta dónde llega · sin ayuda · 6 min",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "envios",
+      "tipo": "practica",
+      "titulo": "Seis envíos · 166 min",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/06-redes-tls",
+      "verifica": "labs/06-redes-tls/check.sh"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El parte del archivo · 20 min",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md"
+    },
+    {
+      "id": "autoevaluacion",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos · sin ayuda · 25 min",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Decisión revisada · 30 min",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}
