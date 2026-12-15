@@ -1,0 +1,60 @@
+{
+  "original": "b71813ab0337",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. At a library, someone changed the return date of a loan without permission. The record is still visible to the staff. What was lost with the change?",
+      "opciones": [
+        "Confidentiality",
+        "Integrity",
+        "Availability"
+      ],
+      "explicacion": "The staff may look up incorrect data. The record still being accessible does not protect against an improper modification."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. The library wants to count loans by literary genre. A tool receives totals by genre and can also cancel reservations. Which decision do you defend?",
+      "opciones": [
+        "Keep both permissions because the data belongs to the same library",
+        "Remove access to totals and keep cancellation",
+        "Keep access to totals and remove cancellation"
+      ],
+      "explicacion": "The totals are enough for the report. Belonging to the same institution does not justify an action on reservations."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. The library's public catalog shows titles and authors. A visitor looks up that data. What incident does that lookup show?",
+      "opciones": [
+        "None: that data is meant for the public",
+        "A loss of confidentiality of the loans",
+        "A modification of the catalog"
+      ],
+      "explicacion": "Do not confuse the catalog with the private history. Looking up public titles does not show access to personal records or changes."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. At the library, any member can correct other members' fines because of a wrongly assigned permission. How do you classify that permission?",
+      "opciones": [
+        "Threat",
+        "Vulnerability",
+        "Corrective control"
+      ],
+      "explicacion": "The permission is the weakness. Someone taking advantage of it to wipe out other people's debts is a threat; restricting it would be a control measure."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. The library uses the same card to recover the digital archive and the membership system. Only the archive also accepts an independent password. The card is lost. Is it a master key? Explain which access you could recover.",
+      "respuesta_modelo": "Yes, it is a path shared by two accesses. I would recover the archive with its password; for the membership system no other path is on record.",
+      "explicacion": "A shared dependency does not mean everything is locked. Review each service's alternatives without making up the ones that are missing."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. When closing the library, you find a spreadsheet of private loans on the counter, within visitors' reach. You do not know how long it has been there or who walked by. What can you state in the report?",
+      "opciones": [
+        "The spreadsheet was exposed; there is no record that anyone outside read it",
+        "At least one visitor read the spreadsheet because it was within their reach",
+        "Nobody outside read the spreadsheet because no readings were recorded"
+      ],
+      "explicacion": "The location shows a possibility of access, not a reading. You cannot rule it out for lack of evidence either. To confirm a reading you would need other evidence, for example, the testimony of whoever read the spreadsheet."
+    },
+    "final-7": {
+      "enunciado": "Fictional case. A library's digital index is not responding and there are minutes left before closing. A volunteer proposes publishing the private member roll so each member can look up their number. That roll does not say where the books are. What would you do first? Compare the three properties and name one piece of evidence that would change your priority.",
+      "respuesta_modelo": "I would not publish the roll: it would expose data without solving the search. I would prioritize restoring index lookups so books can be located on time. There is no evidence of improper changes. If, when the index comes back, I find locations altered without permission compared with the approved inventory, I would verify its integrity before using it.",
+      "explicacion": "Separate the observed problem from the possible damage. The interruption is confirmed; disclosure is a proposal and alteration requires evidence. You can defend another priority if you justify it."
+    }
+  }
+}

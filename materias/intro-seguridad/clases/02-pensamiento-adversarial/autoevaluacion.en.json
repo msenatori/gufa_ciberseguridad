@@ -1,0 +1,52 @@
+{
+  "original": "05207534aaab",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A scholarship list is still accurate and available. The office confirmed it was sent to an outside person without permission. Which property failed?",
+      "opciones": [
+        "Integrity",
+        "Availability",
+        "Confidentiality"
+      ],
+      "explicacion": "The improper sending exposed the list. You do not need to alter or delete data to lose confidentiality."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A group demands that a festival be suspended because of the noise. That afternoon the line-up disappears. Write a two-sentence report that distinguishes goal, possible motive and authorship.",
+      "respuesta_modelo": "The group is asking for the festival to be suspended, perhaps to protect the neighborhood's rest. There is no evidence linking it to the disappearance of the line-up.",
+      "explicacion": "That the disappearance favors someone does not prove they intervened. It could even be a publishing error."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. The cooperative approved a new version of precios.csv. The current hash matches neither the closing nor the approved version. What would you recommend?",
+      "opciones": [
+        "Suspend use of that version and check with whoever approves prices.",
+        "Use it because the name appears in the record.",
+        "Go back to the closing without checking because it predates the change."
+      ],
+      "explicacion": "The record covers one specific version. The closing is not necessarily the current price either: a later change was approved."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. At a rehearsal studio, the owner of turnos.csv also belongs to the group. The mode is -r--rw-r--. She only looks it up, the group corrects it and nobody else should read it. Can the owner edit according to those bits? What would you change in a copy and how would you verify the result?",
+      "respuesta_modelo": "No: she uses r--. With chmod o-r turnos.csv I expect -r--rw---- in ls -l. The group keeps read and write.",
+      "explicacion": "Belonging to the group does not add write access for the owner. Removing the group's write access would affect schedule changes without solving the exposure."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A mailbox receives a threat to publish photos unless a payment is made. The review of the file shows the same hash as yesterday. Which conclusion do you defend?",
+      "opciones": [
+        "The message suggests profit and the hash makes a copy less likely.",
+        "The message suggests profit and the hash leaves the question about a copy open.",
+        "The message suggests profit and the hash points to an unchanged copy."
+      ],
+      "explicacion": "The hash matches both if someone copied the photos without modifying them and if nobody read them. It does not favor either of those hypotheses. The demand for money does make it possible to raise a financial motive."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A store receives another branch's internal list by mistake. What explanation would you consider before talking about espionage, and what information would you ask the person in charge for?",
+      "respuesta_modelo": "A sending to the wrong recipient. I would ask the person in charge to check the intended recipient against the recorded one.",
+      "explicacion": "The loss of confidentiality can be accidental. Even a sending to the wrong address is not enough to decide whether there was intent."
+    },
+    "final-7": {
+      "enunciado": "Fictional case. While reviewing a publishing house you find a manuscript unchanged compared with the closing, but the group keeps write access even though it only corrects on paper. What decision would you make, and what would you check afterwards?",
+      "respuesta_modelo": "In the copy I would remove the group's write access with chmod g-w manuscrito.txt if that is the file. I would check that the group keeps read access and repeat the content comparison.",
+      "explicacion": "The version matching does not justify keeping unnecessary permissions. Correcting the mode should not alter the words of the manuscript either."
+    }
+  }
+}

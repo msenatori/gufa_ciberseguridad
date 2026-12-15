@@ -1,0 +1,57 @@
+{
+  "original": "1da152d23891",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A museum loses the pass reader. The archive needs the reader and a stamp. The exhibition room uses the archive or the stamp. The shop uses the room. The stamp is independent. What else falls? Justify and name one fact that would change your answer.",
+      "respuesta_modelo": "Only the archive. The room keeps the stamp and the shop keeps the room. If the stamp path for the room was removed, the room and the shop fall too.",
+      "explicacion": "The same stamp does not stand in for the reader in the joint path, but it is enough in an alternative path."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. At a veterinary clinic, the on-call group needs to edit appointments. The mode is -rw-rw-r--. Nobody else should look up the list except its owner. Which adjustment keeps the work going?",
+      "opciones": [
+        "Remove write from the group",
+        "Remove read from others",
+        "Remove read from the group and from others"
+      ],
+      "explicacion": "Read and write must be kept for the on-call group. The exposure is in the last triplet."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A festival cannot lose its only show. Sound outages are rare; color errors in the program are daily and do not prevent entry. There is one hour to rehearse. What do you prioritize, and what would you check?",
+      "respuesta_modelo": "I would test the backup sound equipment during the rehearsal and measure the time until sound comes back.",
+      "explicacion": "The show sets the intolerable harm. A test bounds the impact under those conditions, not the frequency of outages."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A publishing house extracts a chapter whose hash matches the approved one, but the command ends with an error. How does it proceed?",
+      "opciones": [
+        "It restores the whole book from the same package",
+        "It publishes the chapter because the hash matches",
+        "It keeps the original and repeats the extraction"
+      ],
+      "explicacion": "The comparison describes those bytes, not the state of the package. The trial requires both a successful extraction and the correct version."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A cooperative contracts reimbursement of transport costs if its cold room fails. What is still to be solved before the next delivery?",
+      "respuesta_modelo": "Agree on an available cold destination and rehearse moving the load on time.",
+      "explicacion": "The reimbursement shifts part of the cost. It does not move the load or prevent the breakdown."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. At a radio station the schedule changed with authorization, but an ad break also changed with no record. An earlier package has both closing versions. How would you test the repair without erasing valid work?",
+      "respuesta_modelo": "I would keep the approved schedule. I would extract only the ad break to a new file, check success and the closing hash before copying it, and measure both again.",
+      "explicacion": "The package works for one path. For the other, a match with the closing would mean losing the approved edit."
+    },
+    "final-7": {
+      "enunciado": "Fictional case. A plant nursery lost a sale yesterday. It is the first day it keeps a record. What likelihood would you assign for the following month?",
+      "opciones": [
+        "Uncertain, a comparable period is missing",
+        "Low, it only happened once",
+        "High, it happened every day observed"
+      ],
+      "explicacion": "One day does not cover the reference month. The other answers hide that limitation."
+    },
+    "final-8": {
+      "enunciado": "Fictional case. A library rehearsed an independent recovery path and now opens even if the phone is missing. What would you review if they change the procedure tomorrow?",
+      "respuesta_modelo": "I would test again, in an authorized simulation, that the second path works without the phone and measure whether they manage to open.",
+      "explicacion": "The previous rehearsal supports a lower impact under the old procedure. It does not show that fewer phones get lost or that the alternative is still in place."
+    }
+  }
+}

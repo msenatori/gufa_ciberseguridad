@@ -1,0 +1,24 @@
+{
+  "original": "178816deb80a",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional warehouse. norte.csv has -rw-rw----. Only mesa, the owner, corrects the list. Ruta belongs to the group and must read. Write the minimal command and the resulting mode.",
+      "respuesta_modelo": "chmod g-w norte.csv leaves -rw-r-----.",
+      "explicacion": "The group keeps r. Also removing read would prevent dispatching, and removing permissions from others would not solve the group's write access."
+    },
+    "c3-2": {
+      "enunciado": "Fictional warehouse. sur.csv has -rw----r--. Ruta belongs to the group, visita does not. Neither is the owner. Who can read according to these bits?",
+      "opciones": [
+        "Both accounts",
+        "Only visita",
+        "Only ruta"
+      ],
+      "explicacion": "Ruta uses the middle triplet, which is empty. The last triplet lets visita read; it does not work as a second chance for ruta."
+    },
+    "c3-3": {
+      "enunciado": "Fictional warehouse. On Monday ruta had write access. On Tuesday an incorrect entry appears. What would you put in the report about ruta's involvement?",
+      "respuesta_modelo": "The account could edit on Monday. There is no evidence yet that it did, or of when the change happened.",
+      "explicacion": "The mode observed on one day does not list the operations performed, nor does it guarantee that it stayed the same the next day."
+    }
+  }
+}

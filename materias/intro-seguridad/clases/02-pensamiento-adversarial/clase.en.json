@@ -1,0 +1,66 @@
+{
+  "original": "b364056d3545",
+  "titulo": "Adversarial thinking: who attacks and why",
+  "objetivos": [
+    "Distinguish the relationship with an asset from the goal and the motive of an action",
+    "Test authorship hypotheses against indicators and alternative explanations",
+    "Correct group and other permissions without interrupting authorized tasks",
+    "Justify which change remains pending when comparing hashes with a record"
+  ],
+  "bibliografia": {
+    "plan": {
+      "para_que": "In Spanish (the card opens the Spanish edition; there is an official English edition, Your Security Plan). In «¿De quién quiero protegerlo?» (“Who do I want to protect it from?”), look for how to also consider accidental harm."
+    },
+    "clinico": {
+      "para_que": "In Spanish. Separate what the hospital suffered from what was demanded in exchange for not publishing data."
+    },
+    "motivos": {
+      "para_que": "In English, the bullet points after «Part of the problem». Contrast financial interest with the interest of a cause."
+    },
+    "blue-stone": {
+      "para_que": "In English, paragraphs 3 to 5. Identify what the verdict provides that the job position does not."
+    },
+    "clases-unix": {
+      "para_que": "In English, «Permissions». Check when the last group of three bits applies."
+    },
+    "chmod": {
+      "para_que": "In English, «Description». Compare removing a permission with replacing all of a class's permissions."
+    },
+    "huellas": {
+      "para_que": "In English, option -c. Compare which files each manifest checks and which are left out."
+    },
+    "general-skills": {
+      "para_que": "In English, «Learning paths». Find the introductory General Skills path. You do not need to register or solve challenges."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "texto": "Fictional print shop. Yesterday the dispatch supervisor was replaced. Today there are extra boxes in two lists and an anonymous note arrived: «Pay and I'll tell you which list to use». You have to decide what to tell the incoming shift. Write your message, whom you would attribute the change to, if anyone, and what fact would make you correct it. No help and no real data."
+    },
+    "repaso": {
+      "titulo": "Before going back to the print shop"
+    },
+    "apertura": {
+      "titulo": "What were they after at the hospital?",
+      "para_que": "In Spanish. Listen to the head of security. Write down, separately, one consequence and one indicator of what was being sought.\nText alternative: according to RTVE, Hospital Clínic suspended surgeries and there was a demand for money in exchange for not disclosing data."
+    },
+    "chequeo-1": {
+      "titulo": "The hospital and a radio station"
+    },
+    "chequeo-2": {
+      "titulo": "Evidence of editing and recovery"
+    },
+    "chequeo-3": {
+      "titulo": "The warehouse's two lists"
+    },
+    "chequeo-4": {
+      "titulo": "Which version to use for the show"
+    },
+    "error": {
+      "pista": "Separate what appears in each record from what someone would have had to see."
+    },
+    "autoevaluacion": {
+      "titulo": "Decisions on other shifts"
+    }
+  }
+}

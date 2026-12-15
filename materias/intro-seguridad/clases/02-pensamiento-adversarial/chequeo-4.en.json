@@ -1,0 +1,28 @@
+{
+  "original": "48cf4c663d51",
+  "preguntas": {
+    "c4-1": {
+      "enunciado": "Fictional theater. These are the per-file lines from two checks. funcion.txt contains the closing hashes and revisiones.txt the approved updates.\n\n```text\n$ sha256sum -c funcion.txt\nluces.csv: OK\nsonido.csv: FAILED\n\n$ sha256sum -c revisiones.txt\nsonido.csv: OK\n```\n\nWhat was verified about luces.csv?",
+      "opciones": [
+        "It matched both the closing and the later revision.",
+        "It matched the closing and was not in the second check.",
+        "It matched the closing but failed the later revision."
+      ],
+      "explicacion": "It only appears in the first output. The second check compared sonido.csv; it gave no result about luces.csv."
+    },
+    "c4-2": {
+      "enunciado": "Same fictional theater. Take the two previous outputs. The revisions manifest contains all current updates. Management rejected the request to change the lights. Which versions would you send to the control booth?",
+      "opciones": [
+        "Both from the closing, to keep the original programming.",
+        "Updated sound, and lights on hold because of the rejected request.",
+        "Lights from the closing and sound with the approved update."
+      ],
+      "explicacion": "The rejection does not invalidate the lights version that still matches the closing. Rolling back both lists would discard the sound revision that management did approve."
+    },
+    "c4-3": {
+      "enunciado": "Fictional case. At a movie theater, the listings differ from the closing. The only later request is recorded as rejected, with no new hash. The programming account could edit. What would you do before publishing, and what can you state about authorship?",
+      "respuesta_modelo": "I would leave the version pending and ask management to confirm which one to publish. The difference and the permission do not identify whoever edited it.",
+      "explicacion": "The record proves there was a request, not that the observed change was authorized. The permission shows opportunity and the hash shows a difference; linking the edit to someone is still missing."
+    }
+  }
+}

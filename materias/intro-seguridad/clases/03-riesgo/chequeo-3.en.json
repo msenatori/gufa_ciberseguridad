@@ -1,0 +1,28 @@
+{
+  "original": "898bba1a4edc",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. The most recent copy opens, but the hash of the extracted file differs from the only approved one. What would you do before changing the list?",
+      "respuesta_modelo": "I would keep the list and try another copy to a new destination until I find the approved hash.",
+      "explicacion": "The date and an extraction without errors do not certify which version was saved."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. The package contains two lists. Only one needs repair. Which destination would you use for the first attempt?",
+      "opciones": [
+        "The affected list",
+        "A new trial file",
+        "The compressed copy"
+      ],
+      "explicacion": "The redirection can empty the destination even when the content you were looking for is not obtained."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A shipping list matches the later record, but not the closing. Which version do you leave?",
+      "opciones": [
+        "The current one",
+        "The one from the closing",
+        "The one from the largest copy"
+      ],
+      "explicacion": "The record authorizes the later change. Going back to the closing would erase valid work."
+    }
+  }
+}

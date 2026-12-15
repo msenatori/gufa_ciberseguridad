@@ -1,0 +1,28 @@
+{
+  "original": "c0ce40f63901",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "According to the video or its alternative, if the customer takes the purchase on credit, what is missing to close that sale, and what information would you ask for to estimate the harm?",
+      "respuesta_modelo": "Payment is missing. I would ask for the pending amount and what part was recovered.",
+      "explicacion": "A debt is not yet a definitive loss. The description does not make it possible to estimate how often blackouts happen either."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. At a bookstore, every week a label gets erased and they replace it in a minute. An unprecedented failure could stop all payments. What does the record support?",
+      "opciones": [
+        "The label causes the worst harm.",
+        "The payment failure is impossible.",
+        "The loss of labels repeats."
+      ],
+      "explicacion": "The observed frequency does not measure the cost of an interruption, nor does it rule out a new event."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A movie theater stops offering phone reservations so as not to make mistakes when transcribing them. How did it treat that risk?",
+      "opciones": [
+        "It avoided it",
+        "It shared it",
+        "It accepted it"
+      ],
+      "explicacion": "It removed the activity that caused that error. Losing phone sales is another risk."
+    }
+  }
+}

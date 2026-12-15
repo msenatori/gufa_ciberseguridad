@@ -1,0 +1,28 @@
+{
+  "original": "2ead23c74225",
+  "preguntas": {
+    "c1-2": {
+      "enunciado": "Fictional case. The workshop received an authorized address correction and applied it exactly as requested. What would you state?",
+      "opciones": [
+        "The change by itself does not indicate a loss",
+        "Integrity was lost because the text changed",
+        "Confidentiality was lost because the list was edited"
+      ],
+      "explicacion": "Comparing two versions reveals differences, not whether they were improper. The authorization and the match with the request are what matter."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. At the workshop the sign goes off and a price is altered without permission. Which fact made it possible to postpone repairing the sign, and why?",
+      "respuesta_modelo": "There was a current sheet that made it possible to keep showing prices. The altered amount could cause sales at a loss.",
+      "explicacion": "Saying that the prices are public is not enough. That does not solve the interruption: what was decisive was having a useful replacement."
+    },
+    "c1-4": {
+      "enunciado": "Fictional case. A dry cleaner's system goes down. There is a printed list of garments ready for pickup. Which arrangement makes it possible to keep handing them out and bring the system up to date when it comes back?",
+      "opciones": [
+        "Each counter uses its own copy, marks the pickups and files the sheet away when the system comes back.",
+        "The manager prioritizes the appointments, writes down each pickup and then enters it in the system.",
+        "The manager prioritizes the appointments and, when the system comes back, enters the whole printed list as picked up."
+      ],
+      "explicacion": "The list says which garments are ready, not which ones were picked up. As in the opening, paper helps if the team knows how to use it. You need to agree on who decides, what is dealt with first and how to update the system without leaving out or duplicating pickups."
+    }
+  }
+}
