@@ -1,5 +1,5 @@
 {
-  "original": "6360f35e2b19",
+  "original": "62f001b91d1a",
   "preguntas": {
     "c3-1": {
       "enunciado": "Fictional case. A publisher uses HTTPS to send manuscripts to a portal that receives the full text. Which person is kept from reading the text directly thanks to the properly verified channel?",
@@ -8,7 +8,7 @@
         "Whoever looks at the stored original",
         "Whoever prepares the copy at the destination"
       ],
-      "explicacion": "The protection separates the observer on the path from the endpoints. Whoever has access to the original or prepares a readable copy already has another way in. Planned review: class 10."
+      "explicacion": "The protection separates the observer on the path from the endpoints. Whoever has access to the original or prepares a readable copy already has another way in. The observer on the link can still see the name of the portal's site. Planned review: class 10."
     },
     "c3-2": {
       "enunciado": "Fictional case. The cooperative can send the thumbnails to the printing machine or to the archive machine. Proof of a TLS connection, issued by the intake server at the time of the transmission, turns up. What data about that connection would you look for to tell the two destinations apart?",
