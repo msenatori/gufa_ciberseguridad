@@ -1,0 +1,71 @@
+{
+  "id": "escritura",
+  "titulo": "Escritura y comunicación técnica",
+  "version": "0.1.0",
+  "objetivo": "Escribir hallazgos que otra persona pueda reproducir y que quien decide entienda.",
+  "contenidos": [
+    "Lectura de documentación técnica en inglés",
+    "Hallazgos reproducibles",
+    "Informe técnico",
+    "Resumen ejecutivo",
+    "Comunicación del riesgo sin alarmar",
+    "Exposición oral"
+  ],
+  "horas": 40,
+  "proyecto": "El informe de un hallazgo propio en dos versiones, técnica y ejecutiva. Las dos forman parte del mismo proyecto que el dossier de Pensamiento crítico y argumentación. Publicá el proyecto en un repositorio con un informe de verificación que detalle la evidencia de cada resultado. Si recibiste ayuda, indicá qué pediste, qué descartaste y por qué, y cómo comprobaste lo que aceptaste. Lo revisan dos pares que ya aprobaron la materia.",
+  "evaluacion_sin_ia": "Redactar en vivo y sin asistencia un informe a partir de la evidencia que se entrega en el momento. En el oral sin asistencia, resolver parte de un desafío elegido al azar con una instancia nueva, explicar una decisión, predecir el efecto de un cambio y comprobarlo. El oral incluye preguntas de dos materias anteriores.",
+  "clases": [
+    {
+      "numero": 1,
+      "titulo": "Cómo leer documentación en inglés",
+      "practica": "Leer en inglés un aviso de Mozilla Foundation Security Advisories en dos pasadas: recorrer los encabezados para localizar producto y versión corregida y después cotejar el impacto con «Impact key»."
+    },
+    {
+      "numero": 2,
+      "titulo": "Qué necesita quien reproduce el hallazgo",
+      "practica": "Leer en inglés el §7.6 de Technical Writing Essentials para ubicar las partes de un informe. Preparar un archivo local con las fuentes y los pasos para verificar un hallazgo propio del dossier."
+    },
+    {
+      "numero": 3,
+      "titulo": "Un aviso para dos públicos",
+      "practica": "Comparar las cabeceras de dos avisos de Mozilla Foundation Security Advisories en inglés. Reescribir cada aviso para quien administra el sistema y para quien decide qué hacer."
+    },
+    {
+      "numero": 4,
+      "titulo": "La versión técnica",
+      "practica": "Identificar el conocimiento previo del lector con «Audience» de Technical Writing One en inglés. Pedir a otra persona que repita la verificación con el informe técnico y corregir el primer paso ambiguo."
+    },
+    {
+      "numero": 5,
+      "titulo": "El resumen ejecutivo",
+      "practica": "Distinguir los dos tipos de resumen en Technical Writing de Open Oregon en inglés, §10.3. Escribir la versión ejecutiva del hallazgo con el impacto, la decisión pendiente y la evidencia que la justifica."
+    },
+    {
+      "numero": 6,
+      "titulo": "Riesgo e incertidumbre",
+      "practica": "Leer «Messages and Audiences» del manual CERC en inglés. Comparar las dos versiones y corregir frases que exageren el riesgo u oculten una limitación."
+    },
+    {
+      "numero": 7,
+      "titulo": "La exposición oral",
+      "practica": "Leer «Using Visual Aids» de Technical Writing Essentials en inglés (§8.3). Preparar un gráfico o diagrama con la evidencia del hallazgo. Al exponerlo, señalar qué dato respalda la conclusión y responder una objeción."
+    },
+    {
+      "numero": 8,
+      "titulo": "Repaso integrador",
+      "practica": "Distinguir alcance e impacto en un nuevo aviso de Mozilla Foundation Security Advisories en inglés y resumirlo para dos públicos. Intercalar preguntas de todas las unidades con casos nuevos y ensayar el oral sin ayuda con otra instancia."
+    }
+  ],
+  "desafios": [
+    {
+      "numero": 1,
+      "titulo": "Comunicar un hallazgo técnico que otra persona pueda reproducir",
+      "clases": [1, 2, 3, 4]
+    },
+    {
+      "numero": 2,
+      "titulo": "Explicar el riesgo por escrito y defender la recomendación en voz alta",
+      "clases": [5, 6, 7, 8]
+    }
+  ]
+}

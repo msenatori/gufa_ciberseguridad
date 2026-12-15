@@ -1,0 +1,70 @@
+{
+  "recursos": [
+    {
+      "id": "python",
+      "titulo": "El tutorial de Python (3.14)",
+      "autor": "Python Software Foundation",
+      "url": "https://docs.python.org/es/3.14/tutorial/",
+      "licencia": "PSF-2.0",
+      "idioma": "es",
+      "por_que": "Consultá tipos y control de flujo en los capítulos 3 y 4, funciones en el 4 y estructuras de datos en el 5. Para leer archivos y tratar errores, seguí los capítulos 7 y 8.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "cs50p",
+      "titulo": "CS50’s Introduction to Programming with Python (sin edición indicada)",
+      "autor": "David J. Malan, Harvard University",
+      "url": "https://cs50.harvard.edu/python/",
+      "licencia": "CC-BY-NC-SA-4.0",
+      "idioma": "en",
+      "por_que": "Relacioná «Exceptions» con «File I/O» para decidir qué hacer con una línea inválida. En «Unit Tests», revisá cómo probar automáticamente una función de Python.",
+      "tipo": "curso",
+      "revisado": null
+    },
+    {
+      "id": "terminal",
+      "titulo": "The Missing Semester of Your CS Education (2020)",
+      "autor": "Anish Athalye, Jon Gjengset y Jose Javier Gonzalez Ortiz, MIT",
+      "url": "https://missing.csail.mit.edu/2020/",
+      "licencia": "CC-BY-NC-SA-4.0",
+      "idioma": "en",
+      "por_que": "Usá las sesiones del 13 y 14 de enero para practicar la línea de comandos de Linux con archivos locales y la del 22 para repasar Git.",
+      "tipo": "curso",
+      "revisado": null
+    },
+    {
+      "id": "git",
+      "titulo": "Pro Git (2.ª edición)",
+      "autor": "Scott Chacon y Ben Straub",
+      "url": "https://git-scm.com/book/es/v2",
+      "licencia": "CC-BY-NC-SA-3.0",
+      "idioma": "es",
+      "por_que": "En el capítulo 2, revisá cómo registrar cambios en Git y consultar el historial para localizar la versión que pasó las pruebas.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "cs50x",
+      "titulo": "CS50’s Introduction to Computer Science (CS50x 2026)",
+      "autor": "David J. Malan, Harvard University",
+      "url": "https://cs50.harvard.edu/x/",
+      "licencia": "CC-BY-NC-SA-4.0",
+      "idioma": "en",
+      "por_que": "Compará un programa en C de la semana 1 con su versión en Python de la semana 6. Volvé a la semana 4 para seguir un puntero en memoria.",
+      "tipo": "curso",
+      "revisado": null
+    },
+    {
+      "id": "sistemas",
+      "titulo": "Computer Systems: A Programmer’s Perspective (3.ª edición)",
+      "autor": "Randal E. Bryant y David R. O’Hallaron",
+      "url": "https://csapp.cs.cmu.edu/3e/home.html",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Dibujá la pila de llamadas de una función en C con §3.7.1 y distinguí un puntero del valor al que apunta con §3.10.1. El sitio de los autores ofrece el índice y el prefacio. El libro completo es de pago.",
+      "tipo": "documento",
+      "revisado": null
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "recursos": [
+    {
+      "id": "cpu",
+      "titulo": "Computation Structures (MIT 6.004, 2017)",
+      "autor": "Chris Terman, MIT OpenCourseWare",
+      "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/",
+      "licencia": "CC-BY-NC-SA-4.0",
+      "idioma": "en",
+      "por_que": "Relacioná las instrucciones de la CPU con su ejecución en las unidades 9 y 13. Usá las unidades 14 y 16 para distinguir caché y memoria virtual.",
+      "tipo": "curso",
+      "revisado": null
+    },
+    {
+      "id": "ostep",
+      "titulo": "Operating Systems: Three Easy Pieces (versión 1.10)",
+      "autor": "Remzi H. Arpaci-Dusseau y Andrea C. Arpaci-Dusseau",
+      "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Compará procesos e hilos en los capítulos 4 y 26. En Linux, seguí las llamadas al sistema del capítulo 5 y revisá archivos, directorios y permisos en el 39, en particular §39.16.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "windows",
+      "titulo": "Windows Internals, Part 1 (7.ª edición)",
+      "autor": "Pavel Yosifovich, Mark E. Russinovich, Alex Ionescu y David A. Solomon",
+      "url": "https://www.microsoftpressstore.com/store/windows-internals-part-1-system-architecture-processes-9780735684188",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Compará la gestión de procesos, hilos y memoria en Windows con lo observado en Linux. Consultá los capítulos 3 a 5. Microsoft Press muestra el índice y vende el libro completo.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "contenedores",
+      "titulo": "What is a container? (2026)",
+      "autor": "Docker",
+      "url": "https://docs.docker.com/learn/content/what-is-a-container/",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "En «Containers versus virtual machines», distinguí qué se comparte y qué se aísla con contenedores y con virtualización en máquinas virtuales.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "bash",
+      "titulo": "The Missing Semester of Your CS Education: Shell Tools and Scripting (2020)",
+      "autor": "Anish Athalye, Jon Gjengset y Jose Javier Gonzalez Ortiz, MIT",
+      "url": "https://missing.csail.mit.edu/2020/shell-tools/",
+      "licencia": "CC-BY-NC-SA-4.0",
+      "idioma": "en",
+      "por_que": "Consultá «Shell Scripting» para convertir tareas de administración de Linux en un script de Bash con parámetros y comprobar el resultado.",
+      "tipo": "curso",
+      "revisado": null
+    },
+    {
+      "id": "powershell",
+      "titulo": "PowerShell 101 (actualización de 2026)",
+      "autor": "Microsoft Learn, a partir del libro de Mike F. Robbins",
+      "url": "https://learn.microsoft.com/en-us/powershell/scripting/learn/ps101/09-functions?view=powershell-7.6",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "En el capítulo 9 de PowerShell 101, usá «Parameters» y «Advanced functions» para organizar un script de administración de Windows. La introducción acredita el libro original de Mike F. Robbins.",
+      "tipo": "documento",
+      "revisado": null
+    }
+  ]
+}
