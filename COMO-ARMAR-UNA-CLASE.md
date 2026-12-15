@@ -197,15 +197,15 @@ Una clase empieza con una cara y una voz que plantean el problema, y con una lis
 - La consigna de cada práctica empieza con una línea **"Ayuda permitida:"** que dice cuál de estos niveles vale:
   - **Sin ayuda**: solo lo que la clase te dio.
   - **Documentación**: manuales, la ayuda de un comando, la referencia de una herramienta. Sirve para buscar cómo se usa algo, no para que te den la respuesta.
-  - **Asistente permitido**: si la persona ya usa un asistente de IA, puede usarlo como ayuda opcional. El asistente propone; la persona decide, comprueba y anota qué aceptó y qué descartó. La práctica nunca lo necesita.
+  - **Asistente permitido**: quien estudia puede usar su propio asistente de IA. El asistente propone; la persona decide, comprueba y anota qué aceptó y qué descartó. Si la práctica lo usa, hay una alternativa gratuita.
 - La pregunta previa, los chequeos, la autoevaluación y la primera vez que se hace algo son siempre **sin ayuda**.
 - Toda práctica se puede hacer completa **sin pagar nada ni crear cuentas**. Un asistente nunca es requisito.
 
-**Nada de servicios de IA pagos.** Ninguna clase, práctica, laboratorio, desafío ni función del sitio usa ni necesita un modelo o agente de IA pago, ni una API que pida clave o cuenta. Esto incluye el material de las materias que estudian modelos y agentes (`modelos-ia`, `agentes`, `seguridad-modelos`, `seguridad-agentes`, `agentes-en-operaciones`). Cuando se planifiquen, trabajan con:
-- material abierto: documentación, informes y artículos que se puedan leer gratis;
-- **registros o salidas ya guardadas** de agentes y modelos, incluidas en la clase con su fecha y su contexto, para analizarlas, encontrarles errores o reproducir un ataque sin llamar a ningún servicio;
-- **simuladores** propios que imiten el comportamiento que se estudia, con casos ficticios;
-- **modelos abiertos que corren localmente y gratis**, en la computadora de quien estudia y sin red, cuando la práctica lo necesite. La clase dice qué modelo usar, de dónde se descarga, con qué licencia, cuánta memoria pide y qué hacer si la computadora no alcanza: siempre hay una alternativa con salidas guardadas.
+**El sitio no usa IA; quien estudia, puede.**
+- **El sitio y el servidor que corrige no usan IA** ni servicios pagos: ni modelos, ni agentes, ni APIs con clave. Nada en el sitio genera, traduce, corrige ni responde con un modelo.
+- **Quien estudia puede usar su propio asistente**, el que tenga, según el nivel de "Ayuda permitida" de cada actividad. Hoy mucha gente estudia con IA y está bien, siempre que lo que se pide sin ayuda se haga sin ayuda.
+- **Ninguna práctica puede exigir un servicio pago** ni una cuenta. Si una actividad usa un asistente, la clase da una alternativa gratuita para quien no tenga.
+- **Materias que estudian modelos y agentes** (`modelos-ia`, `agentes`, `seguridad-modelos`, `seguridad-agentes`, `agentes-en-operaciones`): se puede trabajar con el asistente que cada uno tenga. Siempre hay una alternativa gratuita que permite hacer la misma práctica: un **modelo abierto que corre localmente** (la clase dice cuál, de dónde se descarga, con qué licencia y cuánta memoria pide) o **salidas ya guardadas** de un agente, con su fecha y su contexto, para quien no pueda correr un modelo. Lo que se evalúa no puede depender de qué asistente tenga cada uno.
 
 - Una regla de "sin ayuda" en casa ordena la práctica; no prueba que se cumplió. Lo que demuestra que alguien sabe hacerlo solo es la variante sin ayuda del cierre (abajo) y, para aprobar, los desafíos y el oral ([DESAFIOS.md](DESAFIOS.md)). Nunca se usa un detector de texto generado para acusar a nadie.
 
@@ -313,7 +313,7 @@ Quien mantiene la carrera revisa con esta lista:
 - [ ] La plantilla de entrega trae la comparación con la pregunta previa y el informe de verificación.
 - [ ] Lo que tiene NC, ND o no tiene licencia abierta está solo enlazado.
 - [ ] Nada pide atacar sistemas de terceros.
-- [ ] Nada usa ni necesita un modelo o agente de IA pago, ni una API con clave: lo que se estudia de agentes sale de material abierto, salidas guardadas, simuladores o modelos abiertos locales.
+- [ ] Nada exige un servicio pago ni una cuenta. Si se usa un asistente, hay alternativa gratuita (modelo abierto local o salidas guardadas).
 
 ## 9. Versiones
 
