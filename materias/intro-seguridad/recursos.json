@@ -199,17 +199,6 @@
       "por_que": "Ubicá General Skills, la referencia opcional del plan, sin entrar a los retos.",
       "tipo": "curso",
       "revisado": null
-    },
-    {
-      "id": "registro-taller",
-      "titulo": "Auditar el servidor de un taller: generación del registro de cambios",
-      "autor": "Marcos Senatori, GUFA",
-      "url": "https://github.com/msenatori/gufa_ciberseguridad/blob/4589f54bc4ce06fb9d9637df4eee7f453c7fde11/materias/intro-seguridad/desafios/01-auditar-taller/entorno/generar.sh#L205-L217",
-      "licencia": "CC-BY-SA-4.0",
-      "idioma": "es",
-      "por_que": "Distinguí qué datos deja una aprobación y qué queda en blanco cuando se rechaza un pedido.",
-      "tipo": "documento",
-      "revisado": null
     }
   ]
 }

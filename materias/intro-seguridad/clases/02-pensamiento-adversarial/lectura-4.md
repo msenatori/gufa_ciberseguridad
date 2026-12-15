@@ -33,8 +33,6 @@ Si una versión difiere del cierre, conservá el cambio cuando coincida con la a
 
 Antes del chequeo, escribí qué lista usarías para abrir la inscripción y qué dato pedirías para resolver la otra. Separá a quien decidió sobre el pedido de quien pudo haber editado el archivo.
 
-> **Fuente:** adaptación de [Auditar el servidor de un taller: generación del registro de cambios](https://github.com/msenatori/gufa_ciberseguridad/blob/4589f54bc4ce06fb9d9637df4eee7f453c7fde11/materias/intro-seguridad/desafios/01-auditar-taller/entorno/generar.sh#L205-L217), Marcos Senatori, GUFA, [CC BY-SA 4.0](https://github.com/msenatori/gufa_ciberseguridad/blob/4589f54bc4ce06fb9d9637df4eee7f453c7fde11/LICENSE). Se seleccionaron cuatro columnas y se cambiaron el caso, los archivos y la autoridad. El manifiesto posterior es propio de este ejemplo.
-
 ## Para llevarte
 
 - Distinguí el motivo posible de la oportunidad que daban los permisos.

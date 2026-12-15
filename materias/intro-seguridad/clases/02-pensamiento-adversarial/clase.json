@@ -50,11 +50,6 @@
       "para_que": "En inglés, opción -c. Compará qué archivos comprueba cada manifiesto y cuáles quedan fuera."
     },
     {
-      "ref": "registro-taller",
-      "grupo": "base",
-      "para_que": "Líneas 205 a 217. Contrastá las columnas estado y huella_nueva de un pedido aplicado y uno rechazado."
-    },
-    {
       "ref": "general-skills",
       "grupo": "profundizar",
       "para_que": "En inglés, «Learning paths». Ubicá el itinerario introductorio de General Skills. No hace falta registrarse ni resolver retos."
