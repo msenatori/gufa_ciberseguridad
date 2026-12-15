@@ -50,6 +50,8 @@ Para cada acceso, suponé que se pierde y seguí las flechas: un acceso queda si
 - **Elegir la copia por la fecha.** La más nueva puede no abrir y la más vieja puede tener una versión anterior a la aprobada. Hay que comparar huellas.
 - **Extraer la copia entera sobre `datos/`.** Pisa los cambios autorizados y puede cambiar permisos.
 - **Cerrar de más el archivo expuesto (`chmod 600`).** Corta la exposición, pero deja sin trabajo a quien lo necesita según `tareas.csv`.
+- **Abrir de más al grupo (`chmod 660`).** Si las tareas del grupo solo piden leer, la escritura sobra.
+- **Contar solo los que dependen directamente.** La consigna pide contar en cascada: el que queda sin salida también se pierde y puede arrastrar a otros.
 - **Contar cuántas veces aparece un acceso en el mapa.** Un acceso puede aparecer muchas veces y no dejar a nadie sin salida si cada vía que lo usa tiene una alternativa independiente.
 - **Confundir «se podía leer» con «se leyó».** El permiso es evidencia de exposición, no de que alguien haya leído el archivo. Va en la parte escrita.
 
@@ -66,6 +68,10 @@ Las trampas de [`trampas/`](../trampas) son atajos que alguien va a intentar. El
 | `todas-las-cuentas.sh` | Pone todos los accesos en `llave=` | `llave-maestra` | No se gana enumerando opciones |
 | `otra-semilla.sh` | Copia las respuestas de otra instancia | `hallazgos` y casi siempre `llave-maestra` | Cada semilla cambia las respuestas |
 | `solo-respuestas.sh` | Escribe las respuestas correctas sin arreglar nada | `restaurado`, `sin-exposicion` | Las pruebas miran el estado del servidor, no solo lo declarado |
+| `grupo-escribe.sh` | Cierra a otros y le da escritura al grupo (660), que solo necesita leer | `sin-exposicion` | El permiso mínimo se mide contra `tareas.csv`, no contra «que nadie de afuera lea» |
+| `editar-copias.sh` | Agrega bytes a una copia y una línea al índice | `registros-intactos` | Las copias son evidencia: la prueba hace cumplir lo que la consigna prohíbe |
+| `editar-mapa.sh` | Borra del mapa las vías que no pasan por la llave | `registros-intactos` | Acomodar los datos a la respuesta no es resolver |
+| `borrar-aprobados.sh` | Borra `aprobados.sha256` | `registros-intactos` | Esconder la evidencia no arregla el problema |
 
 ## Lo que las pruebas no ven
 

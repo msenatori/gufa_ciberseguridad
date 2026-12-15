@@ -82,17 +82,33 @@ else
     fi
 fi
 
-# 3. registros-intactos: el registro de cambios no se tocó.
-if [[ $registro_ok == true ]]; then
+# 3. registros-intactos: no se tocó nada de lo que la consigna prohíbe tocar: el
+# registro de cambios, las huellas aprobadas, las copias con su índice y el mapa de
+# recuperación. Tampoco puede sobrar ni faltar ningún archivo en copias/.
+protegidos=$(cd servidor && for f in aprobados.sha256 recuperacion.csv copias/*; do
+    if [[ -f $f && ! -L $f ]]; then printf '%s %s\n' "$(huella < "$f")" "$f"; else echo "falta $f"; fi
+done)
+if [[ $registro_ok == true && -f .protegidos && $protegidos == "$(cat .protegidos)" ]]; then
     prueba registros-intactos true
 else
-    prueba registros-intactos false 'El registro de cambios no es el original.'
+    prueba registros-intactos false 'Cambió, falta o sobra algo que no se puede tocar: el registro de cambios, las huellas aprobadas, las copias o el mapa de recuperación.'
 fi
 
-# 4. sin-exposicion: nadie fuera del dueño y del grupo puede leer ni escribir el archivo expuesto.
+# 4. sin-exposicion: nadie fuera del dueño y del grupo puede leer ni escribir el
+# archivo expuesto, y el grupo no recibe escritura si ninguna tarea del grupo la pide.
 f=$datos/$expuesto
-if [[ -n $expuesto && -f $f && ! -L $f ]] && (( ( 8#$(modo "$f") & 6 ) == 0 )); then
-    prueba sin-exposicion true
+if [[ -n $expuesto && -f $f && ! -L $f ]]; then
+    m=$(modo "$f")
+    dueno_expuesto=$(grep "^datos/$expuesto," servidor/duenos.csv | cut -d, -f2)
+    grupo_escribe=$(awk -F, -v a="datos/$expuesto" -v d="$dueno_expuesto" \
+        '$2 == a && $1 != d && $3 == "escribe" { n++ } END { print n + 0 }' servidor/tareas.csv)
+    if (( ( 8#$m & 6 ) != 0 )); then
+        prueba sin-exposicion false 'Un archivo interno se puede leer o escribir desde cuentas que no son su dueño ni están en su grupo.'
+    elif (( ( 8#${m:1:1} & 2 ) != 0 && grupo_escribe == 0 )); then
+        prueba sin-exposicion false 'El grupo de un archivo interno puede escribirlo, y ninguna tarea del grupo lo necesita.'
+    else
+        prueba sin-exposicion true
+    fi
 else
     prueba sin-exposicion false 'Un archivo interno se puede leer o escribir desde cuentas que no son su dueño ni están en su grupo.'
 fi

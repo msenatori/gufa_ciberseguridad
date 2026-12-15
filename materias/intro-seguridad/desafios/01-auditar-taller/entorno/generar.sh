@@ -121,7 +121,7 @@ for (( i = 0; i < ncsv; i++ )); do
     grupo_cat "$cat"; miembros "$G"
     elegir "${M[@]}"; d=$EL
     if (( ${#M[@]} >= 2 )); then
-        if (( i == 0 )); then elegir 640 660; else elegir 600 640 640 660; fi
+        if (( i == 0 )); then EL=640; else elegir 600 640 640 660; fi
         m=$EL
     else
         m=600
@@ -150,9 +150,10 @@ contenido='trabajo,importe_ficticio'
 for t in "${trabajos[@]}"; do azar 90; contenido="$contenido"$'\n'"$t,$(( 1000 * (AZ + 10) ))"; done
 v1+=("$contenido")
 
-# --- El archivo expuesto: uno que su grupo necesita, con lectura para cualquiera.
+# --- El archivo expuesto: uno que su grupo necesita leer (y no escribir), con
+# lectura para cualquiera. Así, darle escritura al grupo siempre es de más.
 candidatos=()
-for (( i = 0; i < ncsv; i++ )); do [[ ${modo[i]} != 600 ]] && candidatos+=("$i"); done
+for (( i = 0; i < ncsv; i++ )); do [[ ${modo[i]} == 640 ]] && candidatos+=("$i"); done
 elegir "${candidatos[@]}"; expuesto=$EL
 elegir 4 6; modo_original=${modo[expuesto]}; modo[expuesto]="${modo_original:0:2}$EL"
 
@@ -370,6 +371,12 @@ done | sort | huella)
     echo "listas=$(cat servidor/cuentas.csv servidor/duenos.csv servidor/tareas.csv | huella)"
 } > .esperado
 printf '%s\n' "$semilla" > .semilla
+# Huellas de lo que la consigna prohíbe tocar, aparte de .esperado: los .tar.gz
+# cambian de bytes según la versión de tar, y .esperado tiene que ser el mismo en
+# cualquier máquina. Cada instancia se compara con lo que escribió su propia máquina.
+(cd servidor && for f in aprobados.sha256 recuperacion.csv copias/*; do
+    printf '%s %s\n' "$(huella < "$f")" "$f"
+done) > .protegidos
 
 find . -type d -exec chmod 755 {} +
 find . -type f ! -path './servidor/datos/*' -exec chmod 644 {} +

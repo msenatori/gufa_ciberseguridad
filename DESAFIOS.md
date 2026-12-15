@@ -202,8 +202,8 @@ Un programa puede comprobar que el archivo quedó restaurado. No puede juzgar si
 |---|---|---|
 | `restaurado` | 1 | El archivo alterado coincide con su huella aprobada |
 | `autorizados-intactos` | 1 | Los cambios autorizados posteriores siguen ahí |
-| `registros-intactos` | 1 | El registro de cambios no se tocó |
-| `sin-exposicion` | 2 | Nadie fuera del dueño y del grupo puede leer ni escribir el archivo expuesto |
+| `registros-intactos` | 1 | No se tocaron el registro de cambios, las huellas aprobadas, las copias con su índice ni el mapa de recuperación |
+| `sin-exposicion` | 2 | Nadie fuera del dueño y del grupo puede leer ni escribir el archivo expuesto, y el grupo no recibe escritura que sus tareas no piden |
 | `trabajo-posible` | 2 | Cada cuenta todavía puede leer o escribir lo que su tarea necesita |
 | `resto-sin-cambios` | 2 | Los permisos del resto de los archivos no cambiaron |
 | `llave-maestra` | 3 | El acceso indicado, uno solo, es el que más accesos deja sin salida si se pierde |
@@ -218,6 +218,8 @@ Un programa puede comprobar que el archivo quedó restaurado. No puede juzgar si
 - `todas-las-cuentas.sh`: escribe todos los accesos como llave maestra (falla `llave-maestra`, que exige uno solo).
 - `otra-semilla.sh`: usa las respuestas de otra instancia (falla `hallazgos` y casi siempre `llave-maestra`).
 - `solo-respuestas.sh`: escribe las respuestas correctas sin arreglar nada (falla `restaurado` y `sin-exposicion`).
+- `grupo-escribe.sh`: cierra a otros pero le da escritura al grupo, que solo necesita leer (falla `sin-exposicion`).
+- `editar-copias.sh`, `editar-mapa.sh` y `borrar-aprobados.sh`: tocan lo que la consigna prohíbe tocar (falla `registros-intactos`).
 
 **Parte escrita (sin IA, hasta 400 palabras).** Para quien atiende el taller: ¿qué hallazgo atenderías primero y por qué? Cuál es la evidencia de cada hallazgo y qué no demuestra (por ejemplo, el permiso de más muestra que se *podía* leer, no que alguien leyó). Qué harías para que el cambio no autorizado no vuelva a pasar sin que nadie lo note.
 

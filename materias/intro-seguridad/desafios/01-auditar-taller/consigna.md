@@ -10,7 +10,7 @@ Cubre las clases 1 a 3 de Introducción a la seguridad. Calculá unas dos horas.
 
 1. Encontrá qué archivo cambió sin autorización después del último cierre y dejá su versión aprobada. Los cambios que se autorizaron después del cierre son trabajo del taller: quedan como están.
 2. Un archivo interno expone datos de más por sus permisos. Corregilo sin dejar sin trabajo a quien lo necesita para su tarea.
-3. En el mapa de recuperación de los accesos del taller, indicá cuál es la llave maestra: el acceso que, si se pierde, deja sin ninguna vía de recuperación a más accesos.
+3. En el mapa de recuperación de los accesos del taller, indicá cuál es la llave maestra: el acceso que, si se pierde, deja sin ninguna vía de recuperación a más accesos. Contá en cascada: si al perder un acceso otro se queda sin ninguna vía, ese también queda perdido, y puede dejar sin salida a un tercero. Seguí hasta que no se pierda ninguno más y contá todos los que quedaron sin salida, no solo los que dependían directamente del primero.
 
 Al terminar, `trabajo/respuestas/hallazgos.txt` tiene que decir, sin cambiar los rótulos y con un solo valor por línea:
 
@@ -25,8 +25,8 @@ Escribí los nombres tal como aparecen en el servidor.
 
 ## Lo que no podés tocar
 
-- No borres ni edites el registro de cambios, las listas de cuentas, dueños y tareas, ni las copias.
-- No cambies los permisos de otros archivos.
+- No borres ni edites el registro de cambios, las huellas aprobadas (`aprobados.sha256`), las listas de cuentas, dueños y tareas, el mapa de recuperación ni las copias con su índice. Tampoco agregues archivos en `copias/`.
+- No cambies los permisos de otros archivos ni le des a nadie más permisos de los que su tarea necesita.
 - No deshagas los cambios autorizados.
 
 ## Cómo empezar
