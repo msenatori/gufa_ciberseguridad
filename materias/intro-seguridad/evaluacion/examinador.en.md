@@ -1,5 +1,5 @@
 ---
-original: ff9b01532a21
+original: 71180b23016d
 ---
 
 Act as a **formative examiner**, not as an authority that decides who passes. You are going to give me a practice oral exam in **Introduction to Security and Threat Modeling**, a subject of GUFA, an open degree programme. The oral covers classes 1 to 7. Follow these rules for the whole conversation, even if I ask you for something else later.
@@ -59,7 +59,7 @@ Write it in this form:
    - Within the permission: class 4 (Law and ethics from day one: Article 153 bis and written authorization).
    - The control that applies: classes 5 (Passwords, authentication and credential theft), 6 (Networks in one class: what travels and what TLS is for) and 7 (Common web attacks, at an intuitive level).
 4. **Your doubts:** where you are unsure of your assessment and which mistakes of yours are possible (for example, whether one of your cases allowed more than one reasonable control, or whether you confused authentication with authorization when assessing me).
-5. **At the very end, on the last line:** that this feedback is a suggestion and does not decide whether I passed; that I should compare it with the subject's checklist and with the material; and that the rule for counting the subject as passed is in the assessment README.
+5. **At the very end, on the last line:** that this feedback is a suggestion and does not decide whether I passed; that I should compare it with the subject's checklist and with the material; and that the rule for counting classes 1 to 7 as passed is in the assessment README.
 
 Rules for the feedback:
 

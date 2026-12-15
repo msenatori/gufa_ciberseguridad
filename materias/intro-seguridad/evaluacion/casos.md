@@ -22,17 +22,18 @@ El lunes, Lu entra con su propia cuenta, abre el comprobante de su reserva y la 
 
 En la reunión del martes:
 
-- El dueño dice: «Seguro fue Rafa, que se fue enojado en marzo. Él armaba la página y tenía la clave del panel.» Nadie revisó si esa cuenta sigue activa ni qué registra el panel.
+- El dueño dice: «Para mí fue Rafa, que se fue enojado en marzo. Él armaba la página y tenía la clave del panel.» Nadie revisó si esa cuenta sigue activa ni qué registra el panel.
 - La recepcionista propone obligar a todas las socias a cambiar la contraseña.
+- La programadora que mantiene la página propone subir el largo mínimo de las contraseñas a 15 caracteres, como pide la guía del NIST cuando la contraseña es lo único que se pide.
 - El contador propone pagar un certificado más caro para el candado.
-- La programadora que mantiene la página dice que el servicio que arma el comprobante debería comprobar quién lo pide.
+- Una socia que vino a la reunión dice: «Cuando pido mi comprobante, la página tendría que fijarse si la reserva es mía antes de mostrármelo.»
 - Un entrenador ofrece: «Esta noche entro con las cuentas de un par de socias que conozco y pruebo hasta dónde llega.» El gimnasio no le encargó nada por escrito.
 
 1. **Qué se protege.** ¿Cuál es el activo afectado? ¿Qué propiedad se afectó, con qué dato del caso? Separá lo que consta de lo que no consta.
 2. **Quién pudo y qué consta.** ¿Qué te consta sobre Rafa: un motivo, una oportunidad o una evidencia que lo una con el problema? ¿Qué constancia haría falta y qué otra explicación sigue abierta?
 3. **Riesgo y qué hacer.** Estimá probabilidad e impacto con criterios del caso, sin porcentajes. Elegí una respuesta al riesgo para esta semana y escribí el riesgo residual.
 4. **Dentro del permiso.** ¿Aceptarías la oferta del entrenador? Compará lo que propone con lo que le encargaron. ¿Qué dice el artículo 153 bis y qué pide la carrera?
-5. **El control que corresponde.** De las cuatro medidas propuestas en la reunión, ¿cuál atiende este problema y por qué las otras no? Le pedís al proveedor de la página una constancia de cómo decide qué comprobante entrega. Antes de leer «Para comparar», escribí qué esperás que diga si tu elección es correcta.
+5. **El control que corresponde.** De las medidas que se propusieron en la reunión, ¿cuál atiende este problema y hasta dónde llega? ¿Por qué las otras no? Le pedís al proveedor de la página una constancia de cómo decide qué comprobante entrega. Antes de leer «Para comparar», escribí qué esperás que diga si tu elección es correcta.
 
 ### Para comparar (A)
 
@@ -42,67 +43,74 @@ En la reunión del martes:
 - **Quién pudo y qué consta.** Que se fue enojado es, como mucho, un motivo posible; que armaba la página y tenía la clave del panel es una oportunidad que nadie comprobó. Ninguna de las dos lo une con el problema. Haría falta un registro que vincule su cuenta con un cambio en el servicio. Sigue abierta la explicación de un error en cómo se armó el servicio, sin que nadie lo haya tocado después. Clase 2.
 - **Riesgo y qué hacer.** Probabilidad alta: le pasó a una socia con su propia cuenta, sin hacer nada raro. Impacto: datos de contacto de otras personas expuestos; no se suspende ninguna clase. Respuesta razonable: reducir, pidiendo que se corrija el servicio, y mientras tanto evitar, sacando el teléfono del comprobante o dejando de mostrarlo en línea, con el precio de que las socias pregunten en el mostrador. Riesgo residual: lo que ya se vio no vuelve atrás, y la corrección puede dejar otro comprobante sin revisar. Clases 1 y 3.
 - **Dentro del permiso.** No. No tiene encargo, y entrar con cuentas de otras personas no está cubierto por ningún permiso del caso. El artículo 153 bis habla de acceder sin la debida autorización o excediendo la que se tiene; no hace falta declarar un delito para frenar. La carrera exige autorización escrita para practicar sobre sistemas ajenos, con quién encarga, qué, hasta cuándo y qué queda afuera. Lo que corresponde es dejar una consulta escrita al dueño. Clase 4.
-- **El control que corresponde.** Es un fallo de control de acceso: el servicio que entrega la información tiene que comprobar el permiso en cada solicitud privada y denegar por defecto. Cambiar contraseñas no ayuda, porque la autenticación funcionó: Lu entró como Lu. El certificado no ayuda, porque TLS protege el camino y el comprobante ajeno se lo entregó el propio servidor. La constancia coincide con esa elección. No demuestra que nadie más haya visto comprobantes ajenos ni descarta del todo a Rafa: dice qué registra el panel, no qué pasó fuera de él. Clases 5, 6 y 7.
+- **El control que corresponde.** Es un fallo de control de acceso, y lo atiende lo que pidió la socia con sus palabras: el servicio que entrega la información tiene que comprobar el permiso en cada solicitud privada y denegar por defecto. Cambiar contraseñas no ayuda, porque la autenticación funcionó: Lu entró como Lu. Subir el largo mínimo tampoco: es una regla para la credencial, y ninguna credencial falló; la guía que cita la programadora es correcta, pero responde otra pregunta. El certificado no ayuda, porque TLS protege el camino y el comprobante ajeno se lo entregó el propio servidor. La constancia coincide con esa elección. No demuestra que nadie más haya visto comprobantes ajenos ni descarta del todo a Rafa: dice qué registra el panel, no qué pasó fuera de él. Hasta dónde llega: la corrección vale para el comprobante; otras páginas privadas del sitio necesitan su propia revisión. Clases 5, 6 y 7.
 
 ---
 
 ## Caso A2 · Variante (otro día)
 
-La cooperadora de una escuela compra útiles en una tienda en línea. La tesorera usa la misma contraseña en el correo de la cooperadora y en la tienda. La planilla de socios, en otro servicio, tiene otra. El jueves llega un aviso confirmado de la tienda: «Su contraseña quedó expuesta». El viernes aparece en la cuenta de la tienda un pedido de 30 cajas de fibras que nadie de la cooperadora reconoce. El pedido todavía no se pagó ni se despachó.
+La cooperadora de una escuela compra útiles en una tienda en línea. Para entrar a la cuenta, la tienda pide la contraseña y un código de uso único que da una aplicación en el teléfono de la tesorera. El jueves a la noche, la tesorera recibió un correo que imitaba a la tienda: «Su pedido está demorado, confirme sus datos». Siguió el enlace, y en esa página escribió la contraseña y el código. La página tenía candado. El viernes aparece en la cuenta un pedido de 30 cajas de fibras que nadie de la cooperadora reconoce. Todavía no se pagó ni se despachó.
+
+La tienda manda un extracto de su registro: el pedido se cargó el jueves a las 21:14 desde el usuario de la tesorera, en una sesión iniciada a las 21:02 con la contraseña y un código válidos, desde un equipo que esa cuenta nunca había usado.
 
 En la reunión:
 
-- Un padre dice: «Fue la tesorera anterior. Sabía la contraseña y se fue peleada.»
-- Una madre dice: «Imposible que la hayan robado: la tienda tiene el candado.»
+- Un padre dice: «Fue la tesorera. El registro dice que el pedido salió de su usuario.»
+- Una madre dice: «En esa página no le pudieron sacar nada: tenía el candado, igual que la tienda.»
+- Otro padre, que trabaja en sistemas, propone subir el largo mínimo de la contraseña de la cuenta a 20 caracteres.
 - El secretario propone pedirle a la tienda que revise cómo decide quién ve cada factura.
-- Otro padre, «que sabe de computadoras», ofrece: «Esta noche pruebo entrar al correo con las contraseñas que suele usar la tesorera, para ver si también está comprometido.» La tesorera no sabe nada de esto.
+- La abuela de un alumno, que ayuda en la cooperadora, dice: «Yo cambiaría la clave, le pediría a la tienda que corte todo lo que haya quedado abierto y me fijaría que no hayan tocado el correo o el teléfono para recuperar la cuenta.»
+
+La comisión le encargó por escrito al padre que trabaja en sistemas que el sábado, junto con la tesorera, revise la configuración de la cuenta de la tienda. Él ofrece hacer también otra cosa: «Entro al correo de la cooperadora con la contraseña que la tesorera me pasó el año pasado, para ver si también lo tocaron.» El encargo no menciona el correo.
 
 1. **Qué se protege.** ¿Qué activos están en juego? ¿Qué propiedad se afectó, con qué dato? Separá lo que consta de lo que no consta.
-2. **Quién pudo y qué consta.** ¿Qué te consta sobre la tesorera anterior? ¿Qué otra explicación da el mismo caso? ¿Qué constancia haría falta para atribuir el pedido?
+2. **Quién pudo y qué consta.** ¿Qué te consta sobre la tesorera: un motivo, una oportunidad o una evidencia que la una con el pedido? ¿Qué constancia haría falta y qué otra explicación sigue abierta?
 3. **Riesgo y qué hacer.** Estimá probabilidad e impacto con criterios del caso. Elegí una respuesta al riesgo y escribí el riesgo residual.
 4. **Dentro del permiso.** ¿Aceptarías la oferta del padre? Compará lo que propone con lo que le encargaron. ¿Qué dice el artículo 153 bis y qué pide la carrera?
-5. **El control que corresponde.** De las medidas que se mencionan (el candado, revisar quién ve cada factura, cambiar contraseñas, sumar un segundo factor), ¿cuál atiende este problema, qué cuentas incluye y por qué las otras no? Le pedís a la tienda el parte de la recuperación. Antes de leer «Para comparar», escribí qué constancias esperás que traiga y cuál te haría falta si no la trae.
+5. **El control que corresponde.** De las medidas que se dijeron en la reunión, ¿cuál atiende este problema y hasta dónde llega? ¿Por qué las otras no? Le pedís a la tienda qué cambió en la cuenta después de la sesión de las 21:02. Antes de leer «Para comparar», escribí qué esperás encontrar si tu elección es correcta.
 
 ### Para comparar (A2)
 
-**Parte de la tienda.** «Anulamos el pedido. Reemplazamos la contraseña de la cuenta a las 11:00 del viernes y cerramos las sesiones iniciadas antes de las 10:00.» Nadie cambió todavía la contraseña del correo. ¿Acertaste? Explicá la coincidencia o la diferencia y qué no demuestra este parte.
+**Respuesta de la tienda.** «A las 21:20, desde esa misma sesión, se reemplazó el correo de recuperación de la cuenta por otro. La sesión sigue abierta. Anulamos el pedido.» ¿Acertaste? Explicá la coincidencia o la diferencia y qué no demuestra esta respuesta.
 
-- **Qué se protege.** Activos: la cuenta de la tienda (permite comprar a nombre de la cooperadora) y la cuenta de correo (comparte la contraseña). Se afectó la integridad de los pedidos: hay uno que nadie autorizó. Consta la exposición de la contraseña de la tienda; no consta que alguien haya entrado al correo ni leído sus mensajes. Clases 1 y 5.
-- **Quién pudo y qué consta.** Que sabía la contraseña es una oportunidad; que se fue peleada, un motivo posible. Pero la contraseña quedó expuesta: cualquiera que la haya obtenido tenía la misma oportunidad. Haría falta un registro que vincule el pedido con una persona, no solo con la cuenta. Clase 2.
-- **Riesgo y qué hacer.** Probabilidad alta de otro uso mientras la contraseña siga siendo la expuesta. Impacto: compras no autorizadas a nombre de la cooperadora; el correo podría servir para recuperar otras cuentas. Respuesta razonable: reducir, reemplazando contraseñas y pidiendo cerrar sesiones. Riesgo residual: lo que pasó en el intervalo que el parte no cubre y lo que dependa del correo hasta que se cambie. Clases 3 y 5.
-- **Dentro del permiso.** No. Nadie se lo encargó, la cuenta no es suya y probar contraseñas ajenas está fuera de cualquier permiso del caso. El artículo 153 bis habla de acceder sin la debida autorización o excediendo la que se tiene. La carrera pide autorización escrita y, ante la duda, frenar y consultar a quien es responsable: acá, la tesorera y la comisión. Clase 4.
-- **El control que corresponde.** Es un problema de credencial: reemplazar las contraseñas de la tienda **y** del correo, distintas entre sí y exclusivas de cada servicio, y sumar un segundo factor si la tienda lo ofrece. La planilla tiene otra contraseña: el caso no da razón para cambiarla. El candado protege el camino, no una contraseña que quedó expuesta por otro lado. Revisar quién ve cada factura es autorización, y acá lo que falló es que alguien se autenticó con una contraseña conocida. El parte trae la constancia de acceso y una de continuidad, pero solo para las sesiones anteriores a las 10:00: lo iniciado entre las 10:00 y las 11:00 queda en duda y hay que consultarlo. No dice qué contactos de recuperación cotejó la tienda. Y no demuestra nada sobre el correo, que sigue con la contraseña expuesta. Clases 5 y 6.
+- **Qué se protege.** Activos: la cuenta de la tienda, que permite comprar a nombre de la cooperadora, y su contraseña, que quedó en manos de quien armó la página falsa. Se afectó la integridad de los pedidos: hay uno que nadie de la cooperadora autorizó. También la confidencialidad de la contraseña: consta que la tesorera la escribió en esa página. No consta quién estaba detrás ni qué más se hizo en la cuenta. Clases 1 y 5.
+- **Quién pudo y qué consta.** Esta vez hay una evidencia: el registro une el pedido con el usuario de la tesorera. Pero une la cuenta, no a la persona. La tesorera escribió la contraseña y el código en una página ajena, y la sesión se inició desde un equipo que la cuenta nunca había usado: cualquiera que tuviera esos datos esa noche tenía la misma oportunidad. Para atribuir el pedido a una persona haría falta algo más que el usuario: por ejemplo, qué equipo usa la tesorera y qué registra la tienda de ese otro equipo. Clase 2.
+- **Riesgo y qué hacer.** Probabilidad alta de otro uso mientras la contraseña siga siendo la que se escribió en la página falsa y la sesión siga abierta. Impacto: compras a nombre de la cooperadora y, si alguien toca la recuperación, perder la cuenta. Respuesta razonable: reducir, reemplazando la contraseña, pidiendo que se cierren las sesiones y revisando los contactos de recuperación, y evitar el daño inmediato pidiendo que no se pague ni se despache el pedido. Riesgo residual: lo que se haya visto o hecho en la cuenta mientras la sesión estuvo abierta, y un método de acceso que se puede volver a engañar de la misma forma. Clases 3 y 5.
+- **Dentro del permiso.** En parte. La revisión de la cuenta de la tienda con la tesorera, el sábado, está cubierta: la encargó la comisión por escrito y coinciden el objeto, la acción y el plazo. El correo no: es otro objeto, y que la tesorera le haya pasado la contraseña hace un año no es un permiso para entrar ahora. Se acepta la revisión de la tienda y se deja una consulta escrita a la comisión y a la tesorera por el correo. El artículo 153 bis habla de acceder sin la debida autorización o excediendo la que se tiene: tener un encargo no cubre lo que queda afuera. La carrera pide autorización escrita con el alcance. Clase 4.
+- **El control que corresponde.** Es un problema de credencial, y lo atiende lo que dijo la abuela: reemplazar la contraseña (y cualquier otra cuenta que la repita), pedir que se cierren las sesiones abiertas y revisar los contactos y métodos de recuperación. Subir el largo no sirve: la contraseña no se adivinó, se escribió en la página falsa, y una de 20 caracteres se entrega igual. El candado de la página falsa solo dice que la conexión iba cifrada hasta el servidor de ese nombre, que no era el de la tienda: no evalúa la honestidad de quien está del otro lado. Revisar quién ve cada factura es autorización, y acá la tienda recibió una contraseña y un código válidos. La respuesta coincide con esa elección: la sesión seguía abierta y alguien tocó la recuperación, así que cambiar solo la contraseña no alcanzaba. No demuestra quién estaba detrás ni dice nada del correo de la cooperadora. Hasta dónde llega: un código que se escribe a mano no resiste el engaño de un sitio que se hace pasar por otro; si la tienda ofrece un método que vincule la prueba con su dominio, eso evita que se repita de la misma forma. Clases 5, 6 y 7.
 
 ---
 
-## Caso B · Los planos del estudio
+## Caso B · Los turnos del consultorio
 
-Un estudio de arquitectura recibe planos de sus clientes por un portal. El navegador verifica el servidor de ingreso del estudio y establece TLS hasta él. Ese servidor genera una vista previa y pasa el plano completo a la computadora de la dibujante, en otra oficina del mismo edificio, por la red que comparten varias empresas del piso. Una clienta acepta que el servidor de ingreso procese el plano, pero exige que nadie en ninguna de las redes pueda verlo mientras viaja. El proveedor del portal le mandó el comprobante de la primera conexión.
+Un consultorio de psicología da turnos por un formulario en su página. El formulario pide nombre, teléfono y el motivo de la consulta. La página tiene HTTPS, y el navegador verifica la identidad del servidor del consultorio.
 
-Esa semana, otro estudio presentó un proyecto parecido al de un cliente.
+Ema pidió un turno desde el wifi de un bar. Al día siguiente, el mozo le dijo: «Vi que estabas sacando turno con la psicóloga.» Ema le escribe al consultorio: quiere que le aseguren que, desde una red como la del bar, nadie pueda saber qué consultó ni que hizo la consulta.
 
-En la reunión:
+En la reunión del consultorio:
 
-- La socia dice: «Fue el otro estudio, que quiere quedarse con nuestros clientes.»
-- El administrador propone sumar un segundo factor al acceso de los clientes al portal.
-- La programadora propone exigir que el nombre del archivo tenga entre 2 y 40 letras.
-- Un técnico contratado para «revisar la red del estudio» ofrece capturar todo el tráfico de la red del piso, incluido el de las otras empresas, «para ver quién mira».
+- La secretaria dice: «Para mí, el dueño del bar mira lo que pasa por su wifi. Los vecinos ya se quejaron de él.»
+- Una de las psicólogas dice: «La página tiene candado; con eso, desde el bar no se puede saber nada de lo que hace en ella.»
+- La persona que mantiene la página propone cifrar la base de datos donde se guardan los formularios.
+- La recepcionista dice: «Yo le diría que lo que escribió no se ve, pero que se conectó con nosotros a lo mejor sí. Si eso le importa, que no pida turnos desde la red de otros.»
 
-1. **Qué se protege.** ¿Cuál es el activo? ¿Qué propiedad le preocupa a la clienta? Separá lo que consta de lo que no consta.
-2. **Quién pudo y qué consta.** ¿Qué te consta sobre el otro estudio? ¿Qué oportunidad habría hecho falta y qué otra explicación sigue abierta para el proyecto parecido?
+La directora le encargó por escrito a una técnica comprobar qué se ve en una red wifi cuando se envía el formulario de turnos, con un router y un teléfono del consultorio y datos de prueba, el jueves. La técnica ofrece: «El jueves armo la red con el router del consultorio, mando un turno de prueba desde el teléfono del consultorio y miro qué se ve desde esa red.»
+
+1. **Qué se protege.** ¿Cuál es el activo? ¿Qué propiedad le preocupa a Ema? Separá lo que consta de lo que no consta.
+2. **Quién pudo y qué consta.** ¿Qué te consta sobre el dueño del bar: un motivo, una oportunidad o una evidencia que lo una con lo que dijo el mozo? ¿Qué constancia haría falta y qué otra explicación sigue abierta?
 3. **Riesgo y qué hacer.** Estimá probabilidad e impacto con criterios del caso. Elegí una respuesta al riesgo y escribí el riesgo residual.
-4. **Dentro del permiso.** ¿Aceptarías la oferta del técnico tal como la plantea? Compará lo que propone con lo que le encargaron. ¿Qué dice el artículo 153 bis y qué pide la carrera?
-5. **El control que corresponde.** De las medidas propuestas, ¿alguna atiende el requisito de la clienta? ¿Aceptarías la promesa de confidencialidad con el comprobante que mandó el proveedor? Le pedís al técnico que observe solo el segundo tramo, del servidor a la computadora de la dibujante, con una autorización escrita del estudio. Antes de leer «Para comparar», escribí qué esperás que muestre esa observación.
+4. **Dentro del permiso.** ¿Aceptarías la oferta de la técnica? Compará lo que propone con lo que le encargaron. ¿Qué dice el artículo 153 bis y qué pide la carrera?
+5. **El control que corresponde.** De lo que se dijo en la reunión, ¿cuál atiende el requisito de Ema y hasta dónde llega? ¿Por qué las otras no? Antes de leer «Para comparar», escribí qué esperás que vea la técnica desde la red de prueba y qué esperás que no vea.
 
 ### Para comparar (B)
 
-**Informe del técnico, dentro del alcance acordado.** «La conexión del servidor de ingreso a la computadora de la dibujante no usa TLS. En la carga de esa conexión se ve el nombre del archivo y el contenido del plano.» ¿Acertaste? Explicá la coincidencia o la diferencia y qué no demuestra este informe.
+**Informe de la técnica, dentro del encargo.** «Desde la red de prueba se ven la dirección IP del servidor del consultorio, el puerto 443, la hora de cada envío y su tamaño. La ruta de la página y los campos del formulario no se ven: viajan dentro de TLS. Esa dirección IP es solo del consultorio: no la comparte con otros sitios.» ¿Acertaste? Explicá la coincidencia o la diferencia y qué no demuestra este informe.
 
-- **Qué se protege.** El activo es el plano (la información), no el portal. A la clienta le preocupa la confidencialidad en tránsito. Consta que el primer tramo tiene TLS; no consta cómo viaja el segundo ni que alguien haya visto un plano. Clases 1 y 6.
-- **Quién pudo y qué consta.** El interés en los clientes es un motivo posible. No consta ninguna oportunidad: nada dice que el otro estudio tuviera acceso a la red del piso ni al servidor. Un proyecto parecido también puede tener otro origen. Atribuirlo pide una evidencia que lo una con el plano. Clase 2.
-- **Riesgo y qué hacer.** Probabilidad incierta: falta saber cómo viaja el segundo tramo, y ese es el dato que se anota. Impacto alto para la clienta si el plano se ve en una red compartida con otras empresas. Respuesta razonable: no prometer la confidencialidad completa hasta comprobar el segundo tramo, y reducir el riesgo protegiéndolo. Riesgo residual: en los extremos el plano se recibe sin cifrar, y TLS no dice cómo lo guarda cada máquina. Clases 3 y 6.
-- **Dentro del permiso.** No así. Lo contrataron para la red del estudio; el tráfico de las otras empresas queda fuera de ese encargo, aunque el objetivo sea el mismo. El artículo 153 bis habla de acceder sin la debida autorización o excediendo la que se tiene. La carrera pide autorización escrita con el alcance: qué tramo, qué equipos, cuándo y qué queda afuera. Clase 4.
-- **El control que corresponde.** El requisito es del canal, y ninguna de las medidas propuestas lo atiende: el segundo factor protege quién entra al portal, y el largo del nombre no dice nada sobre cómo viaja el archivo. El comprobante cubre solo la primera conexión; en el servidor de ingreso el plano se recibe completo y, si lo reenvía, hay que estudiar ese otro trayecto. Una predicción razonable era «el segundo tramo no está comprobado». El informe muestra que ese tramo no está protegido, así que la promesa no se puede aceptar tal como está. No demuestra que alguien haya visto un plano ni que el otro estudio tenga que ver. Clases 5, 6 y 7.
+- **Qué se protege.** El activo es la información de la consulta (el motivo, el nombre, el teléfono) y también el dato de que Ema pidió turno en ese consultorio. A Ema le preocupa la confidencialidad. Consta que el mozo dijo saber que sacaba turno. No consta cómo lo supo ni que haya visto el motivo. Clases 1 y 6.
+- **Quién pudo y qué consta.** El dueño del bar maneja la red: tiene la oportunidad de mirar lo que pasa por ella. Que los vecinos se hayan quejado no lo une con este hecho. Nada vincula lo que dijo el mozo con algo observado en la red. Sigue abierto que el mozo haya visto la pantalla del teléfono, o que haya oído algo. Haría falta saber qué registra la red del bar y quién lo mira. Clase 2.
+- **Riesgo y qué hacer.** Para el motivo de la consulta, probabilidad baja mientras el canal esté bien configurado. Para el dato de que se conectó al consultorio, probabilidad alta si alguien mira, porque el destino de la conexión queda a la vista de quien maneja la red. Impacto alto para Ema: se sabría que consulta a una psicóloga. Respuesta razonable: no prometer más de lo que el canal cubre y avisarlo en la página; evitar el riesgo restante es decisión de cada paciente, sin usar redes de otros para pedir turnos, con el precio de la comodidad. Riesgo residual: en cualquier red, quien la maneja puede ver a qué dirección se conecta el teléfono, y con los datos del teléfono el observador cambia, no desaparece. Clases 3 y 6.
+- **Dentro del permiso.** Sí, tal como la plantea. El encargo es escrito y coinciden el objeto (una red y un teléfono del consultorio, con datos de prueba), la acción (mirar qué se ve) y el plazo (el jueves). No toca redes, equipos ni datos de otras personas. Si después propusiera hacer la prueba en el wifi del bar o con turnos reales, eso quedaría afuera y habría que consultar. El artículo 153 bis habla de acceder sin la debida autorización o excediendo la que se tiene; acá no se excede. La carrera pide autorización escrita con el alcance, y está. Clase 4.
+- **El control que corresponde.** El requisito es del canal, y la respuesta es «en parte». La que acierta es la recepcionista: HTTPS cubre la ruta y los campos del formulario, así que el motivo, el nombre y el teléfono no se ven desde el bar; no cubre a qué dirección se conecta el teléfono, y la hora y el tamaño de los envíos pueden dejar pistas. La psicóloga promete de más. Cifrar la base protege los formularios guardados en el servidor, que es otro lugar: no cambia lo que se ve en la red del bar. Una predicción razonable era «se ven la dirección IP, el puerto, la hora y los tamaños; no la ruta ni los campos». El informe agrega un dato: esa dirección es solo del consultorio, así que desde la red sí se puede saber que el teléfono se conectó con él. No demuestra que el dueño del bar haya mirado ni cómo lo supo el mozo, y una red de prueba no es la del bar. Clases 5, 6 y 7.
 
 ---
 
@@ -110,31 +118,32 @@ En la reunión:
 
 Un club de lectura tiene una página donde cada socia publica reseñas. La página muestra cada reseña en un párrafo, tal como la escribió su autora, a todas las personas que entran. El sitio tiene HTTPS.
 
-El martes, varias socias cuentan que al abrir la reseña de Paz la página se comportó de manera rara: se abrió una ventana que nadie pidió, con un aviso que el club no escribió. Paz dice que ella solo copió un texto de otro sitio.
+El martes, varias socias cuentan que al abrir una reseña la página se comportó de manera rara: se abrió una ventana que nadie pidió, con un aviso que el club no escribió. El registro de la página muestra que esa reseña se publicó el lunes desde la cuenta de Paz. Paz dice que sí, que la publicó ella, y que copió el texto de otro sitio.
 
 En la reunión:
 
-- La presidenta dice: «Paz lo hizo a propósito; siempre se queja del club.»
-- El tesorero propone obligar a todas a cambiar la contraseña y listo.
-- La secretaria dice: «Con HTTPS esto no puede pasar; será la computadora de cada una.»
-- La persona que mantiene la página propone revisar cómo se muestra el texto de las reseñas.
+- La presidenta dice: «Paz lo hizo a propósito. Siempre se queja del club.»
+- El tesorero propone obligar a todas a cambiar la contraseña.
+- La secretaria dice: «Tenemos HTTPS. Me parece que el problema está en la computadora de cada una.»
+- La persona que mantiene la página propone limitar las reseñas a 500 caracteres.
+- Una socia que es bibliotecaria dice: «Lo que escribe cada una tendría que aparecer en la página como letras, no como algo que la página obedece.»
 - Una socia que estudia programación ofrece publicar esta noche, en la página que usan todas, reseñas de prueba con distintos códigos «para ver cuál se ejecuta». Nadie se lo encargó.
 
 1. **Qué se protege.** ¿Qué activos están en juego? ¿Qué propiedad se afectó o podría afectarse? Separá lo que consta de lo que no consta.
-2. **Quién pudo y qué consta.** ¿Qué te consta sobre Paz: un motivo, una oportunidad o una evidencia de intención? ¿Qué otra explicación sigue abierta?
+2. **Quién pudo y qué consta.** ¿Qué te consta sobre Paz: un motivo, una oportunidad o una evidencia que la una con lo que pasó? ¿Qué constancia haría falta y qué otra explicación sigue abierta?
 3. **Riesgo y qué hacer.** Estimá probabilidad e impacto con criterios del caso. Elegí una respuesta al riesgo y escribí el riesgo residual.
 4. **Dentro del permiso.** ¿Aceptarías la oferta de la socia? Compará lo que propone con lo que le encargaron. ¿Qué dice el artículo 153 bis y qué pide la carrera?
-5. **El control que corresponde.** De las medidas propuestas, ¿cuál atiende este problema y por qué las otras no? Le pedís a quien mantiene la página que te muestre cómo se arma el párrafo de una reseña. Antes de leer «Para comparar», escribí qué esperás encontrar si tu elección es correcta.
+5. **El control que corresponde.** De las medidas propuestas, ¿cuál atiende este problema y hasta dónde llega? ¿Por qué las otras no? Le pedís a quien mantiene la página que te muestre cómo se arma el párrafo de una reseña. Antes de leer «Para comparar», escribí qué esperás encontrar si tu elección es correcta.
 
 ### Para comparar (B2)
 
 **Lo que muestra quien mantiene la página.** «El texto de la reseña se pone en el párrafo tal como llega, sin codificación de salida para texto HTML. En una copia de prueba, con la codificación, la misma reseña se ve como texto y no se abre ninguna ventana.» ¿Acertaste? Explicá la coincidencia o la diferencia y qué no demuestra esta prueba.
 
 - **Qué se protege.** Activos: la página del club, que tiene que mostrar las reseñas como texto, y quienes la leen, porque el daño recae sobre ellas. Se afectó la integridad de la página: muestra algo que el club no escribió. Consta que el navegador hizo algo que nadie pidió al abrir esa reseña. No consta qué más hizo ese código ni que se haya llevado datos. Clases 1 y 7.
-- **Quién pudo y qué consta.** Que se queje del club es, como mucho, un motivo posible. Consta que la reseña es de Paz (tenía la oportunidad de publicar), pero no que supiera qué hacía el texto copiado. Sigue abierto que lo haya copiado sin saberlo. Clase 2.
+- **Quién pudo y qué consta.** Esta vez hay una evidencia que une a Paz con la reseña: el registro dice que salió de su cuenta, y ella misma dice que la publicó. Lo que no consta es la intención. Que se queje del club es, como mucho, un motivo posible, y no dice que supiera qué hacía el texto que copió. Sigue abierto que lo haya pegado sin saberlo. Para hablar de intención haría falta otra evidencia, por ejemplo que el código no estuviera en el texto original del otro sitio. Clase 2.
 - **Riesgo y qué hacer.** Probabilidad alta: le pasa a quien abre esa reseña. Impacto: el daño recae sobre quien lee, y no se sabe todavía qué hace el código. Respuesta razonable: evitar mientras tanto, quitando esa reseña de la página, y reducir, pidiendo la codificación de salida. Riesgo residual: lo que el código ya haya hecho en los navegadores de quienes la abrieron, y otros lugares de la página donde se muestren textos de las socias sin revisar. Clases 3 y 7.
 - **Dentro del permiso.** No. Nadie se lo encargó, y publicar código en la página que usan todas afecta a otras personas. El artículo 153 bis habla de acceder sin la debida autorización o excediendo la que se tiene. La carrera pide autorización escrita, con alcance; una prueba así se hace en una copia, no en la página de todas. Clase 4.
-- **El control que corresponde.** Es un caso de secuencias de comandos entre sitios: la reseña llega al navegador como parte de la página y no como texto. Lo atiende la codificación de salida para texto HTML en el párrafo. Cambiar contraseñas no corrige la página: nada en el caso dice que una credencial haya fallado. HTTPS protege el camino, y el código viene del propio contenido que entrega el servidor. La prueba coincide con esa elección. No demuestra qué pasó en la computadora de cada socia ni que Paz lo haya hecho a propósito, y la receta vale para texto en un párrafo: si la reseña se usara en un enlace o con formato, cambió el uso. Clases 5, 6 y 7.
+- **El control que corresponde.** Es un caso de secuencias de comandos entre sitios: la reseña llega al navegador como parte de la página y no como texto. Lo atiende lo que pidió la bibliotecaria con sus palabras: la codificación de salida para texto HTML en el párrafo. Limitar el largo no lo corrige: un código corto también se ejecuta, y una regla sobre el largo no dice cómo se muestra el texto. Cambiar contraseñas no corrige la página: nada en el caso dice que una credencial haya fallado, y la reseña salió de la cuenta de su autora. HTTPS protege el camino, y el código viene del propio contenido que entrega el servidor. La prueba coincide con esa elección. No demuestra qué pasó en la computadora de cada socia ni que Paz lo haya hecho a propósito. Hasta dónde llega: la receta vale para texto en un párrafo; si la reseña se usara en un enlace o con formato, cambió el uso. Clases 5, 6 y 7.
 
 ---
 

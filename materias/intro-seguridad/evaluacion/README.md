@@ -33,7 +33,7 @@ La lista y los casos usan **cinco criterios**, todos **esenciales**. Los cuatro 
 
 ## En qué orden
 
-1. **Recuperar.** Hacé el examen de verdadero o falso hasta aprobarlo. Si un criterio sale marcado para repasar, repasá esas clases antes de seguir.
+1. **Recuperar.** Hacé el examen de verdadero o falso hasta aprobarlo, con al menos un día entre un intento y el siguiente. Si un criterio sale marcado para repasar, repasá esas clases antes de seguir.
 2. **Caso nuevo.** Resolvé un caso de [`casos.md`](casos.md) sin apuntes y guardá lo que escribiste. Anotá cuánta confianza tenés en cada respuesta (de 1 a 5) antes de comparar.
 3. **Cotejar con evidencia.** Leé «Para comparar» y marcá la [lista](lista.md). Una casilla cuenta solo con la frase tuya copiada al lado. Después compará lo que marcaste con la confianza que habías anotado.
 4. **Variante, otro día.** Al menos un día después, resolvé la variante del mismo caso y volvé a cotejar con una lista nueva.
@@ -41,17 +41,17 @@ La lista y los casos usan **cinco criterios**, todos **esenciales**. Los cuatro 
 
 El examinador sirve para practicar más y para que alguien te repregunte, pero no reemplaza a la lista ni decide nada.
 
-## Cuándo la materia cuenta como aprobada para vos
+## Cuándo las clases 1 a 7 cuentan como aprobadas para vos
 
-La materia cuenta como aprobada para vos cuando se cumplen las tres cosas a la vez:
+La evaluación cubre las clases 1 a 7, no la materia entera. Las clases 1 a 7 cuentan como aprobadas para vos cuando se cumplen las tres cosas a la vez:
 
 - **Los cinco criterios en «logrado» o «destacado»**, con evidencia copiada en la lista, **en un caso nuevo y en su variante**, resueltos en días distintos.
-- **El examen de verdadero o falso aprobado** (23 puntos o más de 28, y al menos 2 en cada criterio), por separado.
+- **El examen de verdadero o falso aprobado** (23 puntos o más de 28, y al menos 2 en cada criterio), por separado. El mínimo por criterio no sobra: el quinto criterio de la lista junta las clases 5, 6 y 7, y cada par de casos pide solo dos de sus controles (el par A no pide el canal y el par B no pide la credencial). Lo que asegura las clases 5, 6 y 7 por separado es el mínimo en `vf-aut`, `vf-red` y `vf-web`.
 - **Las pruebas del desafío 1**, [Auditar el servidor de un taller](../desafios/01-auditar-taller/consigna.md), corridas en tu máquina y marcadas como pasadas en la página del desafío.
 
 No se promedia: un criterio en «todavía no» no se compensa con otro en «destacado» ni con un buen puntaje en el examen. La devolución del examinador no cuenta para esta regla, ni a favor ni en contra.
 
-El umbral de 23 sobre 28 (el 80 %, como en el piloto de 16 sobre 20) y el mínimo de 2 por criterio son decisiones de diseño de GUFA, no umbrales que la investigación haya fijado. Se van a ajustar cuando haya datos de quienes cursen. Esta regla dice si estás listo para seguir con las clases 1 a 7; no reemplaza la aprobación de la carrera que describe la guía, que pide el proyecto y el oral sin IA de la materia completa.
+El umbral de 23 puntos sobre 28 (el 82 % de los puntos, cerca del piloto de 16 sobre 20) y el mínimo de 2 por criterio son decisiones de diseño de GUFA, no umbrales que la investigación haya fijado. Se van a ajustar cuando haya datos de quienes cursen. Esta regla dice si las clases 1 a 7 te quedaron firmes para seguir con las siguientes; no reemplaza la aprobación de la carrera que describe la guía, que pide el proyecto y el oral de la materia completa.
 
 ## El examen de verdadero o falso
 
@@ -63,8 +63,9 @@ El umbral de 23 sobre 28 (el 80 %, como en el piloto de 16 sobre 20) y el mínim
 - Cada afirmación tiene tres respuestas: **Verdadero**, **Falso** y **No sé**.
 - Puntaje: **+1** por acierto, **−1** por error, **0** por «No sé».
 - Se aprueba con **23 puntos o más de 28** y **al menos 2 puntos en cada criterio**. Un criterio con menos de 2 puntos se marca para repasar y el intento no aprueba, aunque el total alcance.
+- Los 23 son puntos, no aciertos: cada error resta uno. Algunos ejemplos que aprueban: 23 aciertos y 5 «No sé»; 24 aciertos, 1 error y 3 «No sé». Si contestás las 28, hacen falta 26 aciertos: con 25 aciertos y 3 errores sumás 22 y no aprobás. En cada criterio, los 2 puntos se cumplen con 3 aciertos y 1 error, o con 2 aciertos y 2 «No sé».
 - Al cerrar el intento se muestran el puntaje por criterio y cada afirmación con su respuesta y su explicación. Las explicaciones nombran la clase para repasar.
-- Si no se aprueba, se repasa y se vuelve a intentar con otro sorteo.
+- Si no se aprueba, se repasa y se vuelve a intentar con otro sorteo. **Esperá al menos un día antes de otro intento.** Cada criterio tiene 8 afirmaciones (7 en `vf-ley`) y se sortean 4, así que en el segundo intento ya viste resueltas, en promedio, la mitad de las que te tocan, y en el tercero, unas tres de cada cuatro. Si intentás enseguida, aprobás recordando lo que viste y no sabiendo. Esperar un día, además, es espaciar la práctica.
 
 **Por qué no se aprueba adivinando.** Con +1 y −1, adivinar en una afirmación de verdadero o falso suma 0 en promedio, y «No sé» suma 0 siempre. Contestar al azar no ayuda, y decir «No sé» no castiga. Probabilidad de alcanzar el puntaje total (23 o más) según cuántas afirmaciones de las 28 sabés de verdad, si adivinás el resto o si decís «No sé»:
 
@@ -78,12 +79,13 @@ El umbral de 23 sobre 28 (el 80 %, como en el piloto de 16 sobre 20) y el mínim
 | 24 | 68,8 % | 100 % |
 | 26 | 100 % | 100 % |
 
-Los números salen de la distribución binomial con probabilidad 1/2 por afirmación adivinada, y miran solo el total: el mínimo por criterio lo hace más difícil todavía. A quien sabe 23 o más le conviene decir «No sé» en lo que no sabe; a quien sabe menos, adivinar casi nunca le alcanza.
+Los números salen de la distribución binomial con probabilidad 1/2 por afirmación adivinada, y miran solo el total: el mínimo por criterio lo hace más difícil todavía. A quien sabe 23 o más le conviene decir «No sé» en lo que no sabe. A quien sabe menos, adivinar le alcanza pocas veces, y menos cuanto menos sabe: quien sabe 22 aprueba adivinando una vez de cada tres (34,4 %); quien sabe 18, una de cada veinte (5,5 %).
 
 **Cómo está escrito el banco.**
 
 - 28 afirmaciones verdaderas y 27 falsas; 8 por criterio (7 en `vf-ley`), con verdaderas y falsas en cada uno.
-- Cada una se apoya en un caso corto o en una frase de las clases. Ninguna depende de una palabra como «siempre» o «nunca» para ser falsa, y hay verdaderas que dicen «alcanza» o «demuestra», para que no se respondan por la forma.
+- Cada una se apoya en un caso corto o en una frase de las clases. Ninguna depende de una palabra como «siempre» o «nunca» para ser falsa. Para que no se respondan por la forma, hay verdaderas que dicen «alcanza» o «demuestra» y falsas que niegan o matizan, y algunas de las que repiten una definición de la clase cambian un término y son falsas.
+- El banco no usa las situaciones de [`casos.md`](casos.md), para que los casos no se respondan de memoria.
 - Las explicaciones dicen por qué y qué clase repasar, sin dar la respuesta de otra afirmación.
 - Todo sale de las clases 1 a 7 y de sus fuentes. Los casos son ficticios, como los de las clases.
 

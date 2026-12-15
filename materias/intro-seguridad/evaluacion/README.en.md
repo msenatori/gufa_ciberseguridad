@@ -1,5 +1,5 @@
 ---
-original: 4b539afacdc9
+original: 258db0adb68a
 ---
 
 # Introduction to Security assessment
@@ -37,7 +37,7 @@ The checklist and the cases use **five criteria**, all of them **essential**. Th
 
 ## In what order
 
-1. **Retrieve.** Take the true or false test until you pass it. If a criterion is flagged for review, review those classes before going on.
+1. **Retrieve.** Take the true or false test until you pass it, with at least a day between one attempt and the next. If a criterion is flagged for review, review those classes before going on.
 2. **New case.** Solve a case from [`casos.md`](casos.md) without notes and keep what you wrote. Write down how confident you are in each answer (from 1 to 5) before comparing.
 3. **Check against evidence.** Read “To compare” and tick the [checklist](lista.md). A box counts only with your own sentence copied next to it. Then compare what you ticked with the confidence you had written down.
 4. **Variant, another day.** At least one day later, solve the variant of the same case and check again with a fresh checklist.
@@ -45,17 +45,17 @@ The checklist and the cases use **five criteria**, all of them **essential**. Th
 
 The examiner is there to practise more and to have someone ask you follow-up questions, but it does not replace the checklist or decide anything.
 
-## When the subject counts as passed for you
+## When classes 1 to 7 count as passed for you
 
-The subject counts as passed for you when all three things hold at the same time:
+The assessment covers classes 1 to 7, not the whole subject. Classes 1 to 7 count as passed for you when all three things hold at the same time:
 
 - **All five criteria at “achieved” or “outstanding”**, with evidence copied into the checklist, **in a new case and in its variant**, solved on different days.
-- **The true or false test passed** (23 points or more out of 28, and at least 2 in each criterion), separately.
+- **The true or false test passed** (23 points or more out of 28, and at least 2 in each criterion), separately. The minimum per criterion is not redundant: the checklist's fifth criterion brings classes 5, 6 and 7 together, and each pair of cases asks for only two of their controls (pair A does not ask for the channel and pair B does not ask for the credential). What secures classes 5, 6 and 7 one by one is the minimum in `vf-aut`, `vf-red` and `vf-web`.
 - **The tests of challenge 1**, [Audit a workshop's server](../desafios/01-auditar-taller/consigna.md), run on your machine and marked as passed on the challenge's page.
 
 There is no averaging: a criterion at “not yet” is not offset by another at “outstanding” or by a good score on the test. The examiner's feedback does not count for this rule, either for or against.
 
-The threshold of 23 out of 28 (80 %, as in the pilot's 16 out of 20) and the minimum of 2 per criterion are GUFA design decisions, not thresholds set by research. They will be adjusted when there is data from the people taking the subject. This rule says whether you are ready to move on from classes 1 to 7; it does not replace passing the degree as the guide describes it, which requires the project and the oral exam without AI for the whole subject.
+The threshold of 23 points out of 28 (82 % of the points, close to the pilot's 16 out of 20) and the minimum of 2 per criterion are GUFA design decisions, not thresholds set by research. They will be adjusted when there is data from the people taking the subject. This rule says whether classes 1 to 7 are solid enough for you to move on to the next ones; it does not replace passing the degree as the guide describes it, which requires the project and the oral exam for the whole subject.
 
 ## The true or false test
 
@@ -67,8 +67,9 @@ The threshold of 23 out of 28 (80 %, as in the pilot's 16 out of 20) and the min
 - Each statement has three answers: **True**, **False** and **I don't know**.
 - Score: **+1** for a correct answer, **−1** for a wrong one, **0** for “I don't know”.
 - You pass with **23 points or more out of 28** and **at least 2 points in each criterion**. A criterion with fewer than 2 points is flagged for review and the attempt does not pass, even if the total is enough.
+- The 23 are points, not correct answers: each wrong answer takes one away. Some examples that pass: 23 correct and 5 “I don't know”; 24 correct, 1 wrong and 3 “I don't know”. If you answer all 28, you need 26 correct: with 25 correct and 3 wrong you score 22 and do not pass. In each criterion, the 2 points are met with 3 correct and 1 wrong, or with 2 correct and 2 “I don't know”.
 - When the attempt closes, the score per criterion is shown, along with each statement, its answer and its explanation. The explanations name the class to review.
-- If you do not pass, review and try again with a new draw.
+- If you do not pass, review and try again with a new draw. **Wait at least a day before another attempt.** Each criterion has 8 statements (7 in `vf-ley`) and 4 are drawn, so on the second attempt you have already seen, on average, half of the ones you get with their answers, and on the third, about three out of four. If you try again straight away, you pass by remembering what you saw, not by knowing it. Waiting a day also spaces out your practice.
 
 **Why you cannot pass by guessing.** With +1 and −1, guessing on a true or false statement adds 0 on average, and “I don't know” always adds 0. Answering at random does not help, and saying “I don't know” is not punished. Probability of reaching the total score (23 or more) depending on how many of the 28 statements you really know, if you guess the rest or say “I don't know”:
 
@@ -82,12 +83,13 @@ The threshold of 23 out of 28 (80 %, as in the pilot's 16 out of 20) and the min
 | 24 | 68.8 % | 100 % |
 | 26 | 100 % | 100 % |
 
-The numbers come from the binomial distribution with probability 1/2 per guessed statement, and they look only at the total: the minimum per criterion makes it harder still. If you know 23 or more, it pays to say “I don't know” for what you do not know; if you know fewer, guessing almost never gets you there.
+The numbers come from the binomial distribution with probability 1/2 per guessed statement, and they look only at the total: the minimum per criterion makes it harder still. If you know 23 or more, it pays to say “I don't know” for what you do not know. If you know fewer, guessing gets you there only now and then, and less often the less you know: someone who knows 22 passes by guessing one time in three (34.4 %); someone who knows 18, one time in twenty (5.5 %).
 
 **How the bank is written.**
 
 - 28 true statements and 27 false ones; 8 per criterion (7 in `vf-ley`), with true and false ones in each.
-- Each one rests on a short case or on a sentence from the classes. None depends on a word like “always” or “never” to be false, and some true ones say “enough” or “shows”, so they cannot be answered by their form.
+- Each one rests on a short case or on a sentence from the classes. None depends on a word like “always” or “never” to be false. So that they cannot be answered by their form, some true ones say “enough” or “shows” and some false ones deny or qualify, and some of the ones that repeat a definition from the class change a term and are false.
+- The bank does not use the situations in [`casos.md`](casos.md), so that the cases cannot be answered from memory.
 - The explanations say why and which class to review, without giving away the answer to another statement.
 - Everything comes from classes 1 to 7 and their sources. The cases are fictional, like those in the classes.
 

@@ -1,5 +1,5 @@
 {
-  "original": "2128dd5dd580",
+  "original": "471bdae0f423",
   "preguntas": {
     "vf-cia-01": {
       "enunciado": "In a workshop, the electronic sign that shows prices went dark. There is a sheet with the approved prices. The main asset at stake is the sign.",
@@ -29,13 +29,13 @@
       "explicacion": "A visible address is exposed, but that does not show that anyone read it. Another record is needed. Class 1."
     },
     "vf-cia-04": {
-      "enunciado": "The delivery list opens fine, but only after the delivery round has left. For that task it is an availability problem, even though the file works.",
+      "enunciado": "The delivery list opens fine, but only after the delivery round has left. That delay is enough to speak of an availability problem for that task.",
       "opciones": [
         "True",
         "False",
         "I don't know"
       ],
-      "explicacion": "Availability means being able to use the data reliably and on time. It is judged by the task's deadline, not only by whether the file opens again. Class 1."
+      "explicacion": "Availability means being able to use the data reliably and on time. It is measured by the task's deadline, not just by whether the file opens again. Class 1."
     },
     "vf-cia-05": {
       "enunciado": "For the prices a shop deliberately displays in its window, you can write “not applicable” in the confidentiality column.",
@@ -47,13 +47,13 @@
       "explicacion": "If the information is intentionally public, confidentiality does not apply. Do not confuse it with “I did not find out”. Class 1."
     },
     "vf-cia-06": {
-      "enunciado": "An employee corrects a price with the manager's authorization. That is an improper alteration that affects integrity.",
+      "enunciado": "An employee changes a price without the manager's authorization. If the new price is the right one, that does not affect integrity.",
       "opciones": [
         "True",
         "False",
         "I don't know"
       ],
-      "explicacion": "An authorized correction is not the same as an improper alteration. Integrity is affected by changes made without authorization. Class 1."
+      "explicacion": "Integrity means preventing changes or destruction without authorization. What counts is whether the change was authorized, not whether the new value turned out to be right. Class 1."
     },
     "vf-cia-07": {
       "enunciado": "A single incident can affect both the integrity and the availability of an asset at the same time.",
@@ -65,13 +65,13 @@
       "explicacion": "The three properties are separated for analysis, but one incident can touch several. For example, an altered file that also cannot be used on time. Class 1."
     },
     "vf-cia-08": {
-      "enunciado": "An AI assistant authorized to read a folder and send email processes a message that contains instructions. A request arriving inside the material being processed is called indirect prompt injection.",
+      "enunciado": "An AI assistant authorized to read a folder and send email processes a message that has instructions inside it. Since that request was not written by the person using the assistant, it does not count as indirect prompt injection.",
       "opciones": [
         "True",
         "False",
         "I don't know"
       ],
-      "explicacion": "That is the class's definition: the request does not come from the assistant's user but from the content it processes. That is why the connection is recorded as an asset, with what it can read and do. Class 1."
+      "explicacion": "That is exactly indirect injection: the request does not come from the person using the assistant but from the material it processes. That is why the connection is recorded as an asset, with what it can read and do. Class 1."
     },
     "vf-adv-01": {
       "enunciado": "In a cooperative, two families get the same pickup number. Someone recalls that a delivery from the supplier was rejected yesterday; the supplier only receives quantities per product. That disagreement is enough to attribute the change in the numbering to the supplier.",
@@ -101,13 +101,13 @@
       "explicacion": "An insider can act for money and an outsider over a personal dispute. To assess a hypothesis you still need to state what task they had and when. Class 2."
     },
     "vf-adv-04": {
-      "enunciado": "With `-rw-rw----  mesa  salida  norte.csv`, the account `ruta`, which belongs to the group `salida` and is not the owner, can write to norte.csv.",
+      "enunciado": "With `-rw-rw----  mesa  salida  norte.csv`, the account `ruta` belongs to the group `salida` and is not the owner. Since it is not the owner, it cannot write to norte.csv.",
       "opciones": [
         "True",
         "False",
         "I don't know"
       ],
-      "explicacion": "It is not the owner and it belongs to the file's group, so the second triad applies, `rw-`: read and write. Class 2."
+      "explicacion": "Not being the owner does not leave it without permissions: it belongs to the file's group, so the second triad applies, `rw-`, and it can read and write. Class 2."
     },
     "vf-adv-05": {
       "enunciado": "With `-rw----r--  mesa  salida  sur.csv`, the account `ruta` belongs to the group `salida`. Since the group triad has no permissions, the “others” triad applies and it can read.",
@@ -119,22 +119,22 @@
       "explicacion": "Only one triad is chosen: if the account is in the group, the group triad applies, even if it has dashes. You do not move on to the next one. Class 2."
     },
     "vf-adv-06": {
-      "enunciado": "If a file's hash matches that of the approved version, you can tell which account edited it.",
+      "enunciado": "A hash that matches the one for the approved version does not tell you whether the content changed.",
       "opciones": [
         "True",
         "False",
         "I don't know"
       ],
-      "explicacion": "A hash lets you compare contents, not identify who changed them. That takes another record. Class 2."
+      "explicacion": "That is exactly what it tells you: if the hash matches, the content is the same as the reference. What it does not tell you is which account edited it or when. Class 2."
     },
     "vf-adv-07": {
-      "enunciado": "In the output of `sha256sum -c aprobados.txt` there is no line for `cupos.csv`. That counts as cupos.csv matching the reference.",
+      "enunciado": "The output of `sha256sum -c aprobados.txt` shows `cupos.csv: FAILED`. That is enough to say that its content does not match the reference.",
       "opciones": [
         "True",
         "False",
         "I don't know"
       ],
-      "explicacion": "If there is no line, that run did not compare the file. An omission does not count as a match. Class 2."
+      "explicacion": "`FAILED` on a file's line means its hash does not match the reference. It does not say who changed it or why. Class 2."
     },
     "vf-adv-08": {
       "enunciado": "In the Blue Stone case, the prosecutor's press release reports that a jury found the former employee guilty. That the deletion was retaliation is the explanation of the motive according to the prosecutor.",
@@ -146,13 +146,13 @@
       "explicacion": "They are two different statements in the same release: one reports the outcome of the trial; the other, the motive according to the prosecutor. It is best to cite them separately. Class 2."
     },
     "vf-rie-01": {
-      "enunciado": "In this subject, following NIST, risk combines the likelihood that a threat materializes with the impact if it does.",
+      "enunciado": "In this subject, following NIST, risk is the likelihood that a threat materializes; impact is dealt with separately.",
       "opciones": [
         "True",
         "False",
         "I don't know"
       ],
-      "explicacion": "EFF calls risk only the likelihood and treats consequences separately. The subject follows NIST and combines both. Classes 1 and 3."
+      "explicacion": "That is how the EFF puts it, calling only the likelihood risk. The subject follows NIST, which combines likelihood with impact. Classes 1 and 3."
     },
     "vf-rie-02": {
       "enunciado": "At a kiosk the connection drops two afternoons a week: high likelihood, medium impact. To place that row in the matrix you have to multiply “high” by “medium” and get a number.",
@@ -173,13 +173,13 @@
       "explicacion": "It stops the activity that creates the risk and pays a price for it. That is avoiding. Class 3."
     },
     "vf-rie-04": {
-      "enunciado": "Taking out cover that refunds part of what is lost during outages reduces the likelihood that the connection drops.",
+      "enunciado": "Taking out cover that reimburses part of what is lost during outages is not a risk response, because the connection still goes down just the same.",
       "opciones": [
         "True",
         "False",
         "I don't know"
       ],
-      "explicacion": "The cover shares the cost. No refund brings the connection back or changes how often it drops. Class 3."
+      "explicacion": "It is sharing: it spreads the cost of the losses, even if it does not change how often the connection goes down. The outages continuing does not take it out of the risk responses. Class 3."
     },
     "vf-rie-05": {
       "enunciado": "With a tested second connection, sales can still be lost while switching from one to the other. That damage, which is still possible, is part of the residual risk.",
@@ -191,22 +191,22 @@
       "explicacion": "Residual risk is what remains possible even if the measure works. That is why it is written down. Class 3."
     },
     "vf-rie-06": {
-      "enunciado": "A greengrocer restores Monday's copy of the list and it opens fine. That is enough to put it back at the counter on Wednesday.",
+      "enunciado": "A greengrocer recovers the copy of Monday's list. It matches the latest approved version, and no change was authorized after that version. That is enough to put it back on the counter.",
       "opciones": [
         "True",
         "False",
         "I don't know"
       ],
-      "explicacion": "A copy can open and still be out of date. First find the latest approved version and keep the changes authorized after the cutoff. Classes 1 and 3."
+      "explicacion": "Before using a copy again you have to locate the latest approved version and keep the changes authorized after it. Here both things are on record. Classes 1 and 3."
     },
     "vf-rie-07": {
-      "enunciado": "An account can be recovered in two ways: “form and email” or “office”, and the office has independent access. If the form is lost, the office route is enough to recover it.",
+      "enunciado": "An account can be recovered in two ways: “card and email” or “office”, and the office has independent access. If the card is lost, the office route is enough to recover it.",
       "opciones": [
         "True",
         "False",
         "I don't know"
       ],
-      "explicacion": "Within a route you need everything; across routes one complete route is enough. Without the form the first one is cut, but the second is still whole. Classes 1 and 3."
+      "explicacion": "Within a route you need everything; across routes one complete route is enough. Without the card the first one is cut, but the second is still whole. Classes 1 and 3."
     },
     "vf-rie-08": {
       "enunciado": "In an access map, the master key is the access that is lost most often.",
@@ -227,13 +227,13 @@
       "explicacion": "The “or” joins two cases: having no authorization and going beyond the one you have. Class 4."
     },
     "vf-ley-02": {
-      "enunciado": "A library's purchasing team may consult the internal catalogue to restock books. They are asked to look at the loan history too, for the same purpose. Since the goal is the same, the permission is enough.",
+      "enunciado": "A library's purchasing team may consult the internal catalogue to restock books. They are asked to look at the lending history too, for the same purpose. The history not appearing in the permission is enough reason to stop and ask before looking at it.",
       "opciones": [
         "True",
         "False",
         "I don't know"
       ],
-      "explicacion": "The authorization names the catalogue, not the loan history. You compare the object of the request with the object of the permission, even when the goal is the same. Class 4."
+      "explicacion": "You compare the object of the request with the object of the permission, even if the goal is the same. The history is left out: you stop and leave a written query. Class 4."
     },
     "vf-ley-03": {
       "enunciado": "Article 153 bis of the Argentine Criminal Code requires the authorization to be in writing.",
@@ -245,13 +245,13 @@
       "explicacion": "The article does not specify that the permission must be written. Written authorization is a rule of this programme and a professional practice to record the scope. Class 4."
     },
     "vf-ley-04": {
-      "enunciado": "A written authorization signed by whoever commissions the work guarantees on its own that the test is legal.",
+      "enunciado": "If the authorization is written and signed by the person commissioning the work, it does not need to say until when it is valid.",
       "opciones": [
         "True",
         "False",
         "I don't know"
       ],
-      "explicacion": "The document records the scope, but on its own it does not guarantee that a test is legal. Class 4."
+      "explicacion": "The scope sets out what is done, when, and what is left out. The signature records who commissions the work, but it does not replace the time frame. Class 4."
     },
     "vf-ley-05": {
       "enunciado": "At a theatre someone leaves the note “Check Friday's bookings”. For the box office, Friday is the day of the show; for administration, the day of the check. That note leaves the scope of the job unresolved.",
@@ -260,7 +260,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "With that sentence nobody can decide what work is included. The scope has to state what is done, when, and what is left out. Class 4."
+      "explicacion": "With that sentence nobody can decide which work is included: each department reads a different day. Class 4."
     },
     "vf-ley-06": {
       "enunciado": "The job says to compare totals on paper, with no changes. Halfway through, someone asks to correct one of the totals. The right thing is to stop and leave a written query for whoever commissioned the work.",
@@ -281,22 +281,22 @@
       "explicacion": "If no sentence shows the comparison took place, you write “not recorded”. “Did not happen” is kept for when there is an explicit statement saying so. Class 4."
     },
     "vf-aut-01": {
-      "enunciado": "The inventory says the email and the shop use the same password, and a confirmed notice says the shop's password was exposed. Both should be replaced with passwords that differ from each other.",
+      "enunciado": "The inventory says the email and the shop use the same password, and a confirmed notice says the shop's was exposed. Since the notice does not name the email, its password does not need changing.",
       "opciones": [
         "True",
         "False",
         "I don't know"
       ],
-      "explicacion": "Reuse spreads the exposure: the email shares the exposed secret. Each service needs a password of its own. Class 5."
+      "explicacion": "Reuse extends the exposure: the email shares the exposed piece of data, even if the notice names only the shop. Each service needs its own password. Class 5."
     },
     "vf-aut-02": {
-      "enunciado": "In the same case, the notice that the password was exposed shows that someone read the messages in the email account.",
+      "enunciado": "The email and the shop use the same password, and a confirmed notice says the shop's was exposed. That notice shows that someone read the email messages.",
       "opciones": [
         "True",
         "False",
         "I don't know"
       ],
-      "explicacion": "Exposure and use are different facts. The notice does not say anyone logged in or read anything. Class 5."
+      "explicacion": "Exposure and use are different facts. The notice does not say that anyone logged in or read anything. Class 5."
     },
     "vf-aut-03": {
       "enunciado": "A plan asks for a password and a memorized number typed into the same site. It is two-factor authentication, because it asks for two things.",
@@ -317,22 +317,22 @@
       "explicacion": "The guideline distinguishes two uses: on its own, at least 15; only as part of several factors, it may accept fewer, but never fewer than 8. It is a guideline, not a local law. Class 5."
     },
     "vf-aut-05": {
-      "enunciado": "The same guideline rules out requiring password changes on a schedule, but requires forcing a change when there is evidence of compromise.",
+      "enunciado": "The NIST SP 800-63B-4 guide rules out requiring password changes on a schedule, but requires forcing a change when there is evidence of compromise.",
       "opciones": [
         "True",
         "False",
         "I don't know"
       ],
-      "explicacion": "That is why, at the bakery, what matters is the confirmed notice, not the date of the inventory. Class 5."
+      "explicacion": "That is why, faced with a confirmed exposure notice, what matters is the notice and not the date of the last change. Class 5."
     },
     "vf-aut-06": {
-      "enunciado": "Typing in a one-time code from an app by hand makes the method resistant to a site that impersonates another (phishing).",
+      "enunciado": "A plan asks for a password and a one-time code from an app installed on a separate phone. That is enough to speak of two factors, even though the method does not resist the deception of a site that impersonates another.",
       "opciones": [
         "True",
         "False",
         "I don't know"
       ],
-      "explicacion": "According to NIST, entering the code by hand does not bind it to the legitimate site's session. How many factors there are and whether the method resists that trick are two different questions. Class 5."
+      "explicacion": "The password is knowledge and the code shows control of another device: two independent kinds of proof. How many factors there are and whether the method resists that deception are two different questions. Class 5."
     },
     "vf-aut-07": {
       "enunciado": "Backup codes for the second factor kept only on the phone are no use for recovering the account if the phone itself is what was lost.",
@@ -344,13 +344,13 @@
       "explicacion": "The backup has to be reachable without depending on the lost device. Classes 1 and 5."
     },
     "vf-aut-08": {
-      "enunciado": "A radio station recovered an account at 09:00. The unrecognized notice came at 08:10, and the provider confirmed that it closed the sessions started before 08:00. With that, all access before the recovery can be considered checked.",
+      "enunciado": "A radio station recovered an account at 09:00, and the provider confirmed it closed the sessions started before 08:00. What started between 08:00 and 09:00 does not need to be queried, because the recovery already leaves it out.",
       "opciones": [
         "True",
         "False",
         "I don't know"
       ],
-      "explicacion": "The record covers sessions started before 08:00. Anything that began between 08:00 and the recovery is in doubt and has to be asked about. Class 5."
+      "explicacion": "Recovering access does not close earlier sessions by itself. The record covers those started before 08:00; what began between 08:00 and the recovery is in doubt and has to be queried. Class 5."
     },
     "vf-red-01": {
       "enunciado": "In a well-configured TLS 1.3 session, with the server's identity verified, someone who only watches the path does not get the text of the application data.",
@@ -368,7 +368,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "TLS protects confidentiality and detects modifications, but it does not guarantee delivery. An outage is still an outage. Class 6."
+      "explicacion": "TLS protects the data in transit, but it does not ensure delivery. An outage is still an outage. Class 6."
     },
     "vf-red-03": {
       "enunciado": "With HTTPS, the path of the requested page and the fields of a form sent over that channel travel inside the protected part.",
@@ -380,13 +380,13 @@
       "explicacion": "HTTPS uses TLS for the HTTP exchange: the path and the fields travel inside the channel. Class 6."
     },
     "vf-red-04": {
-      "enunciado": "With HTTPS, someone watching the path can no longer see the connection's IP addresses and ports.",
+      "enunciado": "With HTTPS, someone watching the path cannot see which IP address the browser connects to.",
       "opciones": [
         "True",
         "False",
         "I don't know"
       ],
-      "explicacion": "Addresses and ports are still visible; timing and sizes can also leave clues. Class 6."
+      "explicacion": "IP addresses and ports are still visible; timing and sizes can also leave clues. Class 6."
     },
     "vf-red-05": {
       "enunciado": "Two rows have the same destination and the same number of bytes. One payload is `4d 41 52` and the other `52 41 4d`. You can report that MAR was seen in both.",
@@ -425,31 +425,31 @@
       "explicacion": "The point of observation is the application at the destination. That the value arrived is recorded; that someone read it is another claim. Class 6."
     },
     "vf-web-01": {
-      "enunciado": "A shop confirmed that whoever logged in to Noa's account is Noa. Noa has permission to pick up their sister's box and asks to see the invoice, which is private. Since the identity is confirmed, Noa may see it.",
+      "enunciado": "A shop's search builds the instruction for the database by pasting in the word the person types. That is enough to speak of an SQL injection risk, even if nobody has searched for anything odd yet.",
       "opciones": [
         "True",
         "False",
         "I don't know"
       ],
-      "explicacion": "Knowing who someone is does not say what they may do. The permission is to pick up, not to read the invoice. Class 7."
+      "explicacion": "The risk appears when a piece of data supplied by someone can become part of the instructions the database interprets. Pasting the word into the instruction leaves that door open, whether or not anyone uses it. Class 7."
     },
     "vf-web-02": {
-      "enunciado": "Authentication provides evidence of who controls the means of access; authorization decides whether a specific action on a specific thing is allowed.",
+      "enunciado": "Authentication decides whether a specific action on a specific thing is allowed; authorization provides evidence of who controls the means of access.",
       "opciones": [
         "True",
         "False",
         "I don't know"
       ],
-      "explicacion": "They are two questions: “who it is” and “what they may do”. Broken access control can happen even when the first one is answered correctly. Classes 5 and 7."
+      "explicacion": "They are the wrong way round. Authentication provides evidence of who controls the means of access; authorization decides whether a specific action is allowed. Classes 5 and 7."
     },
     "vf-web-03": {
-      "enunciado": "Hiding the “View invoice” button from people without permission is enough to prevent broken access control.",
+      "enunciado": "Someone calls a shop and says: “I have receipt 81, the shop sent it to me.” If the number is right, there is no reason to hold off sending the details.",
       "opciones": [
         "True",
         "False",
         "I don't know"
       ],
-      "explicacion": "Deciding which buttons to draw is not enough: the service that delivers the information has to check the permission on every private request and deny by default. Class 7."
+      "explicacion": "Having the number, or saying you have it, is not a permission. The receipt is on record, not who is calling or whether they may read the details: the answer is held off until there is a record. Class 7."
     },
     "vf-web-04": {
       "enunciado": "A rejected request in the shop's log does not on its own show that someone got in or that they meant to cause harm.",
@@ -470,7 +470,7 @@
       "explicacion": "It is the separation between the agreed work and the value the person supplies. That way data does not become part of the instructions. Class 7."
     },
     "vf-web-06": {
-      "enunciado": "The shop documented that the search name must be between two and forty letters long. That rule is enough to know that the database receives the value as separate data.",
+      "enunciado": "The shop documented that the searched name must have between two and forty letters. With that rule there is no longer any need to find out how the query is built.",
       "opciones": [
         "True",
         "False",

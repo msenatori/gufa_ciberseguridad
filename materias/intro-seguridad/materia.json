@@ -111,6 +111,7 @@
   ],
   "evaluacion": {
     "carpeta": "evaluacion",
+    "clases": [1, 2, 3, 4, 5, 6, 7],
     "examinador": "examinador.md",
     "casos": { "archivo": "casos.md", "pares": [{ "caso": "A", "variante": "A2" }, { "caso": "B", "variante": "B2" }] },
     "lista": "lista.md",

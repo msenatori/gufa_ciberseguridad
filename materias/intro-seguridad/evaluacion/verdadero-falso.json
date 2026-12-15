@@ -39,7 +39,7 @@
     {
       "id": "vf-cia-04",
       "tipo": "opcion",
-      "enunciado": "La lista de entregas abre bien, pero recién después de que salió el reparto. Para esa tarea es un problema de disponibilidad, aunque el archivo funcione.",
+      "enunciado": "La lista de entregas abre bien, pero recién después de que salió el reparto. Ese atraso alcanza para hablar de un problema de disponibilidad para esa tarea.",
       "opciones": [
         "Verdadero",
         "Falso",
@@ -63,14 +63,14 @@
     {
       "id": "vf-cia-06",
       "tipo": "opcion",
-      "enunciado": "Un empleado corrige un precio con la autorización de la encargada. Eso es una alteración indebida que afecta la integridad.",
+      "enunciado": "Un empleado cambia un precio sin la autorización de la encargada. Si el precio nuevo es el correcto, eso no afecta la integridad.",
       "opciones": [
         "Verdadero",
         "Falso",
         "No sé"
       ],
       "correcta": 1,
-      "explicacion": "Una corrección autorizada no equivale a una alteración indebida. La integridad se afecta con cambios sin autorización. Clase 1."
+      "explicacion": "Integridad es evitar cambios o destrucción sin autorización. Lo que cuenta es si el cambio estaba autorizado, no si el valor nuevo resultó correcto. Clase 1."
     },
     {
       "id": "vf-cia-07",
@@ -87,14 +87,14 @@
     {
       "id": "vf-cia-08",
       "tipo": "opcion",
-      "enunciado": "Un asistente de IA autorizado a leer una carpeta y a enviar correo procesa un mensaje que trae instrucciones adentro. Que el pedido llegue dentro del material procesado se llama inyección indirecta de instrucciones.",
+      "enunciado": "Un asistente de IA autorizado a leer una carpeta y a enviar correo procesa un mensaje que trae instrucciones adentro. Como ese pedido no lo escribió quien usa el asistente, no cuenta como inyección indirecta de instrucciones.",
       "opciones": [
         "Verdadero",
         "Falso",
         "No sé"
       ],
-      "correcta": 0,
-      "explicacion": "Es la definición de la clase: el pedido no viene de quien usa el asistente, sino del contenido que procesa. Por eso la conexión se registra como un activo, con lo que puede leer y hacer. Clase 1."
+      "correcta": 1,
+      "explicacion": "Es justamente la inyección indirecta: el pedido no viene de quien usa el asistente, sino del material que procesa. Por eso la conexión se registra como un activo, con lo que puede leer y hacer. Clase 1."
     },
     {
       "id": "vf-adv-01",
@@ -135,14 +135,14 @@
     {
       "id": "vf-adv-04",
       "tipo": "opcion",
-      "enunciado": "Con `-rw-rw----  mesa  salida  norte.csv`, la cuenta `ruta`, que pertenece al grupo `salida` y no es la dueña, puede escribir en norte.csv.",
+      "enunciado": "Con `-rw-rw----  mesa  salida  norte.csv`, la cuenta `ruta` pertenece al grupo `salida` y no es la dueña. Como no es la dueña, no puede escribir en norte.csv.",
       "opciones": [
         "Verdadero",
         "Falso",
         "No sé"
       ],
-      "correcta": 0,
-      "explicacion": "No es la dueña y pertenece al grupo del archivo, así que le toca la segunda terna, `rw-`: leer y escribir. Clase 2."
+      "correcta": 1,
+      "explicacion": "No ser la dueña no la deja sin permisos: pertenece al grupo del archivo, así que le toca la segunda terna, `rw-`, y puede leer y escribir. Clase 2."
     },
     {
       "id": "vf-adv-05",
@@ -159,26 +159,26 @@
     {
       "id": "vf-adv-06",
       "tipo": "opcion",
-      "enunciado": "Si la huella de un archivo coincide con la de la versión aprobada, se puede saber qué cuenta lo editó.",
+      "enunciado": "Una huella que coincide con la de la versión aprobada no permite saber si el contenido cambió.",
       "opciones": [
         "Verdadero",
         "Falso",
         "No sé"
       ],
       "correcta": 1,
-      "explicacion": "Una huella permite comparar contenidos, no identificar a quien los cambió. Para eso hace falta otro registro. Clase 2."
+      "explicacion": "Eso es justo lo que permite saber: si la huella coincide, el contenido es el mismo que el de la referencia. Lo que no dice es qué cuenta lo editó ni cuándo. Clase 2."
     },
     {
       "id": "vf-adv-07",
       "tipo": "opcion",
-      "enunciado": "En la salida de `sha256sum -c aprobados.txt` no aparece ninguna línea de `cupos.csv`. Eso cuenta como que cupos.csv coincide con la referencia.",
+      "enunciado": "En la salida de `sha256sum -c aprobados.txt` aparece `cupos.csv: FAILED`. Eso alcanza para decir que su contenido no coincide con la referencia.",
       "opciones": [
         "Verdadero",
         "Falso",
         "No sé"
       ],
-      "correcta": 1,
-      "explicacion": "Si no hay línea, esa pasada no comparó el archivo. Una omisión no cuenta como coincidencia. Clase 2."
+      "correcta": 0,
+      "explicacion": "`FAILED` en la línea de un archivo quiere decir que su huella no coincide con la de la referencia. No dice quién lo cambió ni por qué. Clase 2."
     },
     {
       "id": "vf-adv-08",
@@ -195,14 +195,14 @@
     {
       "id": "vf-rie-01",
       "tipo": "opcion",
-      "enunciado": "En esta materia, siguiendo al NIST, el riesgo combina la probabilidad de que una amenaza se concrete con el impacto si se concreta.",
+      "enunciado": "En esta materia, siguiendo al NIST, el riesgo es la probabilidad de que una amenaza se concrete; el impacto se trata por separado.",
       "opciones": [
         "Verdadero",
         "Falso",
         "No sé"
       ],
-      "correcta": 0,
-      "explicacion": "La EFF llama riesgo solo a la probabilidad y trata las consecuencias por separado. La materia sigue al NIST y combina las dos. Clases 1 y 3."
+      "correcta": 1,
+      "explicacion": "Así lo plantea la EFF, que llama riesgo solo a la probabilidad. La materia sigue al NIST, que combina la probabilidad con el impacto. Clases 1 y 3."
     },
     {
       "id": "vf-rie-02",
@@ -231,14 +231,14 @@
     {
       "id": "vf-rie-04",
       "tipo": "opcion",
-      "enunciado": "Contratar una cobertura que reintegra parte de lo que se pierde en los cortes reduce la probabilidad de que se corte la conexión.",
+      "enunciado": "Contratar una cobertura que reintegra parte de lo que se pierde en los cortes no es una respuesta al riesgo, porque la conexión se sigue cortando igual.",
       "opciones": [
         "Verdadero",
         "Falso",
         "No sé"
       ],
       "correcta": 1,
-      "explicacion": "La cobertura comparte el costo. Ningún reintegro hace que vuelva la conexión ni cambia cuántas veces se corta. Clase 3."
+      "explicacion": "Es compartir: reparte el costo de las pérdidas, aunque no cambie cuántas veces se corta. Que el corte siga no la saca de las respuestas al riesgo. Clase 3."
     },
     {
       "id": "vf-rie-05",
@@ -255,14 +255,14 @@
     {
       "id": "vf-rie-06",
       "tipo": "opcion",
-      "enunciado": "Una verdulería recupera la copia de la lista del lunes y se abre bien. Eso alcanza para volver a ponerla en el mostrador el miércoles.",
+      "enunciado": "Una verdulería recupera la copia de la lista del lunes. Coincide con la última versión aprobada, y después de esa versión no se autorizó ningún cambio. Eso alcanza para volver a ponerla en el mostrador.",
       "opciones": [
         "Verdadero",
         "Falso",
         "No sé"
       ],
-      "correcta": 1,
-      "explicacion": "Una copia puede abrir y estar atrasada. Antes hay que ubicar la última versión aprobada y conservar los cambios autorizados después del cierre. Clases 1 y 3."
+      "correcta": 0,
+      "explicacion": "Antes de volver a usar una copia hay que ubicar la última versión aprobada y conservar los cambios autorizados después. Acá constan las dos cosas. Clases 1 y 3."
     },
     {
       "id": "vf-rie-07",
@@ -303,14 +303,14 @@
     {
       "id": "vf-ley-02",
       "tipo": "opcion",
-      "enunciado": "El equipo de compras de una biblioteca puede consultar el catálogo interno para reponer libros. Le piden que mire también el historial de préstamos, para el mismo fin. Como el objetivo es el mismo, el permiso alcanza.",
+      "enunciado": "El equipo de compras de una biblioteca puede consultar el catálogo interno para reponer libros. Le piden que mire también el historial de préstamos, para el mismo fin. Que el historial no figure en el permiso alcanza para frenar y consultar antes de mirarlo.",
       "opciones": [
         "Verdadero",
         "Falso",
         "No sé"
       ],
-      "correcta": 1,
-      "explicacion": "La autorización menciona el catálogo, no el historial. Se compara el objeto del pedido con el del permiso, aunque el objetivo coincida. Clase 4."
+      "correcta": 0,
+      "explicacion": "Se compara el objeto del pedido con el del permiso, aunque el objetivo coincida. El historial queda afuera: se frena y se deja una consulta escrita. Clase 4."
     },
     {
       "id": "vf-ley-03",
@@ -327,14 +327,14 @@
     {
       "id": "vf-ley-04",
       "tipo": "opcion",
-      "enunciado": "Una autorización escrita y firmada por quien encarga garantiza por sí sola que la prueba sea legal.",
+      "enunciado": "Si la autorización está escrita y firmada por quien encarga, no hace falta que diga hasta cuándo vale.",
       "opciones": [
         "Verdadero",
         "Falso",
         "No sé"
       ],
       "correcta": 1,
-      "explicacion": "El escrito deja constancia del alcance, pero por sí solo no garantiza la legalidad de una prueba. Clase 4."
+      "explicacion": "El alcance delimita qué se hace, cuándo y qué queda afuera. La firma deja constancia de quién encarga, pero no reemplaza el plazo. Clase 4."
     },
     {
       "id": "vf-ley-05",
@@ -346,7 +346,7 @@
         "No sé"
       ],
       "correcta": 0,
-      "explicacion": "Con esa frase nadie puede decidir qué trabajo entra. El alcance tiene que delimitar qué se hace, cuándo y qué queda afuera. Clase 4."
+      "explicacion": "Con esa frase nadie puede decidir qué trabajo entra: cada sector lee un día distinto. Clase 4."
     },
     {
       "id": "vf-ley-06",
@@ -375,19 +375,19 @@
     {
       "id": "vf-aut-01",
       "tipo": "opcion",
-      "enunciado": "El inventario dice que el correo y la tienda usan la misma contraseña, y un aviso confirmado dice que la de la tienda quedó expuesta. Corresponde reemplazar las dos por otras distintas entre sí.",
+      "enunciado": "El inventario dice que el correo y la tienda usan la misma contraseña, y un aviso confirmado dice que la de la tienda quedó expuesta. Como el aviso no nombra al correo, su contraseña no hace falta cambiarla.",
       "opciones": [
         "Verdadero",
         "Falso",
         "No sé"
       ],
-      "correcta": 0,
-      "explicacion": "La reutilización extiende la exposición: el correo comparte el dato expuesto. Cada servicio necesita una contraseña exclusiva. Clase 5."
+      "correcta": 1,
+      "explicacion": "La reutilización extiende la exposición: el correo comparte el dato expuesto, aunque el aviso nombre solo a la tienda. Cada servicio necesita una contraseña exclusiva. Clase 5."
     },
     {
       "id": "vf-aut-02",
       "tipo": "opcion",
-      "enunciado": "En el mismo caso, el aviso de que la contraseña quedó expuesta demuestra que alguien leyó los mensajes del correo.",
+      "enunciado": "El correo y la tienda usan la misma contraseña, y un aviso confirmado dice que la de la tienda quedó expuesta. Ese aviso demuestra que alguien leyó los mensajes del correo.",
       "opciones": [
         "Verdadero",
         "Falso",
@@ -423,26 +423,26 @@
     {
       "id": "vf-aut-05",
       "tipo": "opcion",
-      "enunciado": "Esa misma guía descarta exigir cambios de contraseña por calendario, pero exige forzar el cambio cuando hay evidencia de compromiso.",
+      "enunciado": "La guía NIST SP 800-63B-4 descarta exigir cambios de contraseña por calendario, pero exige forzar el cambio cuando hay evidencia de compromiso.",
       "opciones": [
         "Verdadero",
         "Falso",
         "No sé"
       ],
       "correcta": 0,
-      "explicacion": "Por eso en la panadería importa el aviso confirmado, no la fecha del inventario. Clase 5."
+      "explicacion": "Por eso, ante un aviso confirmado de exposición, importa el aviso y no la fecha del último cambio. Clase 5."
     },
     {
       "id": "vf-aut-06",
       "tipo": "opcion",
-      "enunciado": "Escribir a mano un código de uso único de una aplicación hace que el método resista el engaño de un sitio que se hace pasar por otro.",
+      "enunciado": "Un plan pide una contraseña y un código de uso único de una aplicación instalada en un teléfono aparte. Eso alcanza para hablar de dos factores, aunque el método no resista el engaño de un sitio que se hace pasar por otro.",
       "opciones": [
         "Verdadero",
         "Falso",
         "No sé"
       ],
-      "correcta": 1,
-      "explicacion": "Según NIST, ingresar el código a mano no lo vincula con la sesión del sitio legítimo. Cuántos factores hay y si el método resiste ese engaño son dos preguntas distintas. Clase 5."
+      "correcta": 0,
+      "explicacion": "La contraseña es conocimiento y el código acredita el control de otro dispositivo: dos clases de prueba independientes. Cuántos factores hay y si el método resiste ese engaño son dos preguntas distintas. Clase 5."
     },
     {
       "id": "vf-aut-07",
@@ -459,14 +459,14 @@
     {
       "id": "vf-aut-08",
       "tipo": "opcion",
-      "enunciado": "Una radio recuperó una cuenta a las 09:00. El aviso desconocido fue a las 08:10 y el proveedor confirmó que cerró las sesiones iniciadas antes de las 08:00. Con eso se pueden dar por revisados todos los accesos anteriores a la recuperación.",
+      "enunciado": "Una radio recuperó una cuenta a las 09:00, y el proveedor confirmó que cerró las sesiones iniciadas antes de las 08:00. Lo que se inició entre las 08:00 y las 09:00 no hace falta consultarlo, porque la recuperación ya lo deja afuera.",
       "opciones": [
         "Verdadero",
         "Falso",
         "No sé"
       ],
       "correcta": 1,
-      "explicacion": "La constancia cubre las sesiones anteriores a las 08:00. Lo que empezó entre las 08:00 y la recuperación queda en duda y hay que consultarlo. Clase 5."
+      "explicacion": "Recuperar el acceso no cierra por sí solo las sesiones anteriores. La constancia cubre las iniciadas antes de las 08:00; lo que empezó entre las 08:00 y la recuperación queda en duda y hay que consultarlo. Clase 5."
     },
     {
       "id": "vf-red-01",
@@ -490,7 +490,7 @@
         "No sé"
       ],
       "correcta": 1,
-      "explicacion": "TLS protege la confidencialidad y detecta modificaciones, pero no asegura la entrega. Un corte sigue siendo un corte. Clase 6."
+      "explicacion": "TLS protege los datos que viajan, pero no asegura la entrega. Un corte sigue siendo un corte. Clase 6."
     },
     {
       "id": "vf-red-03",
@@ -507,14 +507,14 @@
     {
       "id": "vf-red-04",
       "tipo": "opcion",
-      "enunciado": "Con HTTPS, quien observa el camino deja de ver las direcciones IP y los puertos de la conexión.",
+      "enunciado": "Con HTTPS, quien observa el camino no ve a qué dirección IP se conecta el navegador.",
       "opciones": [
         "Verdadero",
         "Falso",
         "No sé"
       ],
       "correcta": 1,
-      "explicacion": "Las direcciones y los puertos siguen a la vista; los momentos y los tamaños también pueden dejar pistas. Clase 6."
+      "explicacion": "Las direcciones IP y los puertos siguen a la vista; los momentos y los tamaños también pueden dejar pistas. Clase 6."
     },
     {
       "id": "vf-red-05",
@@ -567,38 +567,38 @@
     {
       "id": "vf-web-01",
       "tipo": "opcion",
-      "enunciado": "Una tienda confirmó que quien entró a la cuenta de Noa es Noa. Noa tiene permiso para retirar la caja de su hermana y pide ver la factura, que es privada. Como la identidad está confirmada, puede verla.",
-      "opciones": [
-        "Verdadero",
-        "Falso",
-        "No sé"
-      ],
-      "correcta": 1,
-      "explicacion": "Saber quién es no dice qué puede hacer. El permiso es para retirar, no para leer la factura. Clase 7."
-    },
-    {
-      "id": "vf-web-02",
-      "tipo": "opcion",
-      "enunciado": "La autenticación aporta evidencia de quién controla el medio de acceso; la autorización decide si se permite una acción concreta sobre algo concreto.",
+      "enunciado": "La búsqueda de una tienda arma la instrucción para la base de datos pegando la palabra que escribe la persona. Eso alcanza para hablar de un riesgo de inyección SQL, aunque nadie haya buscado todavía nada raro.",
       "opciones": [
         "Verdadero",
         "Falso",
         "No sé"
       ],
       "correcta": 0,
-      "explicacion": "Son dos preguntas: «quién es» y «qué puede hacer». Un fallo de control de acceso puede ocurrir aunque la primera esté bien resuelta. Clases 5 y 7."
+      "explicacion": "El riesgo aparece cuando un dato aportado por alguien puede convertirse en parte de las instrucciones que interpreta la base. Pegar la palabra en la instrucción deja abierta esa puerta, la use alguien o no. Clase 7."
     },
     {
-      "id": "vf-web-03",
+      "id": "vf-web-02",
       "tipo": "opcion",
-      "enunciado": "Ocultar el botón «Ver factura» a quien no tiene permiso alcanza para prevenir un fallo de control de acceso.",
+      "enunciado": "La autenticación decide si se permite una acción concreta sobre algo concreto; la autorización aporta evidencia de quién controla el medio de acceso.",
       "opciones": [
         "Verdadero",
         "Falso",
         "No sé"
       ],
       "correcta": 1,
-      "explicacion": "No alcanza con decidir qué botones dibujar: el servicio que entrega la información tiene que comprobar el permiso en cada solicitud privada y denegar por defecto. Clase 7."
+      "explicacion": "Están al revés. La autenticación aporta evidencia de quién controla el medio de acceso; la autorización decide si se permite una acción concreta. Clases 5 y 7."
+    },
+    {
+      "id": "vf-web-03",
+      "tipo": "opcion",
+      "enunciado": "Alguien llama a una tienda y dice: «Tengo el recibo 81, me lo mandaron por la tienda». Si el número es correcto, no hay motivo para demorar el envío del detalle.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Tener el número, o decir que se tiene, no es un permiso. Consta el recibo, no quién llama ni que pueda leer el detalle: se demora la respuesta hasta tener una constancia. Clase 7."
     },
     {
       "id": "vf-web-04",
@@ -627,7 +627,7 @@
     {
       "id": "vf-web-06",
       "tipo": "opcion",
-      "enunciado": "La tienda documentó que el nombre buscado debe tener entre dos y cuarenta letras. Esa regla alcanza para saber que la base recibe el valor como dato separado.",
+      "enunciado": "La tienda documentó que el nombre buscado debe tener entre dos y cuarenta letras. Con esa regla ya no hace falta averiguar cómo se arma la consulta.",
       "opciones": [
         "Verdadero",
         "Falso",

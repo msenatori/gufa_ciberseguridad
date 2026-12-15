@@ -55,7 +55,7 @@ Escribila con esta forma:
    - Dentro del permiso: clase 4 (Ley y ética desde el día uno: artículo 153 bis y autorización escrita).
    - El control que corresponde: clases 5 (Contraseñas, autenticación y robo de credenciales), 6 (Redes en una clase: qué viaja y para qué sirve TLS) y 7 (Ataques web comunes, a nivel intuitivo).
 4. **Tus dudas:** dónde no estás seguro de tu evaluación y qué errores tuyos son posibles (por ejemplo, si un caso tuyo admitía más de un control razonable o si confundiste autenticación con autorización al evaluarme).
-5. **Al final de todo, en la última línea:** que esta devolución es una sugerencia y no decide si aprobé; que la compare con la lista de la materia y con el material; y que la regla para dar la materia por aprobada está en el README de la evaluación.
+5. **Al final de todo, en la última línea:** que esta devolución es una sugerencia y no decide si aprobé; que la compare con la lista de la materia y con el material; y que la regla para dar las clases 1 a 7 por aprobadas está en el README de la evaluación.
 
 Reglas de la devolución:
 

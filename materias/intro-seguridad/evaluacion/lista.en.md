@@ -1,5 +1,5 @@
 ---
-original: 2c0d6c09479a
+original: 83396b57a51b
 ---
 
 # Checklist for Introduction to Security
@@ -19,7 +19,7 @@ Style, length and fluency earn nothing.
 
 **Levels.** A criterion is **achieved** when all its “Achieved” boxes are ticked, and **outstanding** when the “Outstanding” box is ticked as well, done without being asked. If any “Achieved” box is missing, it stays at **not yet**.
 
-**All five criteria are essential.** For the subject to count as passed for you, all five have to be achieved or outstanding in a new case **and** in its variant, on another day. The full rule, with the true or false test and the challenge's tests, is in the [README](README.md). There is no grade and no average: a criterion at “not yet” is not offset by another one at outstanding.
+**All five criteria are essential.** For classes 1 to 7 to count as passed for you, all five have to be achieved or outstanding in a new case **and** in its variant, on another day. The full rule, with the true or false test and the challenge's tests, is in the [README](README.md). There is no grade and no average: a criterion at “not yet” is not offset by another one at outstanding.
 
 ## 1. What is protected · essential
 
@@ -94,7 +94,7 @@ Outstanding:
 
 ## Where it comes from
 
-- The five criteria come from the contents of [`materia.json`](../materia.json) covered by classes 1 to 7 (confidentiality, integrity and availability; assets, threats and vulnerabilities; adversarial thinking; risk; common attacks; the law and authorization) and from what its final assessment asks: defending which threat you would deal with first. The fifth brings classes 5, 6 and 7 together because the cases ask you to choose between their controls.
+- The five criteria come from the contents of [`materia.json`](../materia.json) covered by classes 1 to 7 (confidentiality, integrity and availability; assets, threats and vulnerabilities; adversarial thinking; risk; common attacks; the law and authorization) and from what its final assessment asks: defending which threat you would deal with first. The fifth brings classes 5, 6 and 7 together because the cases ask you to choose between their controls. For that to keep holding, each pair of cases asks for two different controls: A, the permission on the web; A2, the credential; B, the channel; B2, the output on the web. Pair A does not ask for the channel and pair B does not ask for the credential: what secures the three classes one by one is the true or false test's minimum per criterion (`vf-aut`, `vf-red`, `vf-web`). A future edit of the cases has to keep both things.
 - The three levels and the rule of grading only what is shown are those of the challenge rubrics ([DESAFIOS.md](https://github.com/msenatori/gufa_ciberseguridad/blob/main/DESAFIOS.md), section 5).
 - Asking for the sentence that proves each box and writing down your confidence before comparing addresses a risk: a self-checklist without evidence can give false confidence. It is the rule of the validation kit in [DESAFIOS.md](https://github.com/msenatori/gufa_ciberseguridad/blob/main/DESAFIOS.md), section 10.
 - Feedback by criterion, saying what was missing and what to review instead of giving just a grade, follows Hattie and Timperley (2007), [The Power of Feedback](https://doi.org/10.3102/003465430298487).

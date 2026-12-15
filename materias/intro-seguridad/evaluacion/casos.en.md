@@ -1,5 +1,5 @@
 ---
-original: 09000a25d68f
+original: 407f7a637a99
 ---
 
 # Cases to check yourself in Introduction to Security
@@ -26,17 +26,18 @@ On Monday, Lu logs in with Lu's own account, opens the receipt for Lu's booking,
 
 At Tuesday's meeting:
 
-- The owner says: “It must have been Rafa, who left angry in March. Rafa built the page and had the password to the admin panel.” Nobody has checked whether that account is still active or what the panel logs.
+- The owner says: “I think it was Rafa, who left angry in March. Rafa built the page and had the password to the admin panel.” Nobody has checked whether that account is still active or what the panel logs.
 - The receptionist proposes forcing every member to change their password.
+- The developer who maintains the page proposes raising the minimum password length to 15 characters, as the NIST guide requires when the password is the only thing asked for.
 - The accountant proposes paying for a more expensive certificate for the padlock.
-- The developer who maintains the page says the service that builds the receipt should check who is asking for it.
+- A member who came to the meeting says: “When I ask for my receipt, the page should check that the booking is mine before showing it to me.”
 - A trainer offers: “Tonight I'll log in with the accounts of a couple of members I know and see how far it goes.” The gym has not commissioned anything from the trainer in writing.
 
 1. **What is protected.** What is the affected asset? Which property was affected, and with what fact from the case? Separate what is on record from what is not.
 2. **Who could and what is on record.** What do you have on Rafa: a motive, an opportunity, or evidence linking Rafa to the problem? What record would be needed, and what other explanation is still open?
 3. **Risk and what to do.** Estimate likelihood and impact with criteria from the case, without percentages. Choose a risk response for this week and write down the residual risk.
 4. **Within the permission.** Would you accept the trainer's offer? Compare what the trainer proposes with what the trainer was asked to do. What does Article 153 bis say, and what does the programme require?
-5. **The control that applies.** Of the four measures proposed at the meeting, which one deals with this problem, and why do the others not? You ask the page's provider for a record of how it decides which receipt to deliver. Before reading “To compare”, write down what you expect it to say if your choice is right.
+5. **The control that applies.** Of the measures proposed at the meeting, which one deals with this problem, and how far does it reach? Why do the others not? You ask the page's provider for a record of how it decides which receipt to deliver. Before reading “To compare”, write down what you expect it to say if your choice is right.
 
 ### To compare (A)
 
@@ -46,67 +47,74 @@ At Tuesday's meeting:
 - **Who could and what is on record.** Leaving angry is at most a possible motive; having built the page and holding the panel password is an opportunity nobody checked. Neither links Rafa to the problem. You would need a log that links that account to a change in the service. The explanation of a mistake in how the service was built, with nobody touching it later, is still open. Class 2.
 - **Risk and what to do.** High likelihood: it happened to a member using their own account, without doing anything unusual. Impact: other people's contact details exposed; no class is cancelled. A reasonable response: reduce, by asking for the service to be fixed, and meanwhile avoid, by removing the phone number from the receipt or no longer showing it online, at the price of members having to ask at the front desk. Residual risk: what has already been seen cannot be undone, and the fix may leave another receipt unchecked. Classes 1 and 3.
 - **Within the permission.** No. The trainer has no commission, and logging in with other people's accounts is not covered by any permission in the case. Article 153 bis speaks of access without due authorization or exceeding the authorization held; you do not need to declare a crime in order to stop. The programme requires written authorization to practise on systems that are not yours, stating who commissions it, what, until when and what is left out. The right thing is to leave a written query for the owner. Class 4.
-- **The control that applies.** It is broken access control: the service that delivers the information has to check the permission on every private request and deny by default. Changing passwords does not help, because authentication worked: Lu logged in as Lu. The certificate does not help, because TLS protects the path, and the other member's receipt was delivered by the server itself. The record matches that choice. It does not show that nobody else saw other people's receipts, nor does it fully rule out Rafa: it says what the panel logs, not what happened outside it. Classes 5, 6 and 7.
+- **The control that applies.** It is broken access control, and what deals with it is what the member asked for in plain words: the service that delivers the information has to check the permission on every private request and deny by default. Changing passwords does not help, because authentication worked: Lu logged in as Lu. Raising the minimum length does not help either: it is a rule for the credential, and no credential failed; the guide the developer cites is right, but it answers a different question. The certificate does not help, because TLS protects the path, and the other member's receipt was delivered by the server itself. The record matches that choice. It does not show that nobody else saw other people's receipts, nor does it fully rule out Rafa: it says what the panel logs, not what happened outside it. How far it reaches: the fix covers the receipt; other private pages on the site need their own check. Classes 5, 6 and 7.
 
 ---
 
 ## Case A2 · Variant (another day)
 
-A school's parents' association buys supplies from an online shop. The treasurer uses the same password for the association's email and for the shop. The members' spreadsheet, on another service, has a different one. On Thursday a confirmed notice arrives from the shop: “Your password was exposed.” On Friday an order for 30 boxes of felt-tip pens appears in the shop account, and nobody in the association recognizes it. The order has not been paid for or shipped yet.
+A school's parents' association buys supplies from an online shop. To log in to the account, the shop asks for the password and a one-time code from an app on the treasurer's phone. On Thursday night, the treasurer received an email imitating the shop: “Your order is delayed, please confirm your details.” The treasurer followed the link and typed the password and the code into that page. The page had a padlock. On Friday an order for 30 boxes of felt-tip pens appears in the account, and nobody in the association recognizes it. It has not been paid for or shipped yet.
+
+The shop sends an extract from its log: the order was placed on Thursday at 21:14 from the treasurer's user, in a session started at 21:02 with a valid password and code, from a device that account had never used.
 
 At the meeting:
 
-- A father says: “It was the previous treasurer. She knew the password and left after a fight.”
-- A mother says: “There's no way it was stolen: the shop has the padlock.”
+- One parent says: “It was the treasurer. The log says the order came from the treasurer's user.”
+- Another parent says: “Nothing could have been taken on that page: it had the padlock, just like the shop.”
+- A third parent, who works in IT, proposes raising the account's minimum password length to 20 characters.
 - The secretary proposes asking the shop to review how it decides who sees each invoice.
-- Another father, “who knows about computers”, offers: “Tonight I'll try logging in to the email with the passwords the treasurer usually uses, to see if it's compromised too.” The treasurer knows nothing about this.
+- A pupil's grandparent, who helps out at the association, says: “I'd change the password, ask the shop to cut off anything left open, and check that nobody touched the email or the phone used to recover the account.”
+
+The committee commissioned the parent who works in IT, in writing, to review the shop account's settings together with the treasurer on Saturday. That parent offers to do something else as well: “I'll log in to the association's email with the password the treasurer gave me last year, to see whether they touched that too.” The commission does not mention the email.
 
 1. **What is protected.** Which assets are at stake? Which property was affected, and with what fact? Separate what is on record from what is not.
-2. **Who could and what is on record.** What do you have on the previous treasurer? What other explanation does the same case give? What record would be needed to attribute the order?
+2. **Who could and what is on record.** What do you have on the treasurer: a motive, an opportunity, or evidence linking the treasurer to the order? What record would be needed, and what other explanation is still open?
 3. **Risk and what to do.** Estimate likelihood and impact with criteria from the case. Choose a risk response and write down the residual risk.
-4. **Within the permission.** Would you accept the father's offer? Compare what he proposes with what he was asked to do. What does Article 153 bis say, and what does the programme require?
-5. **The control that applies.** Of the measures mentioned (the padlock, reviewing who sees each invoice, changing passwords, adding a second factor), which one deals with this problem, which accounts does it include, and why do the others not? You ask the shop for its recovery report. Before reading “To compare”, write down which records you expect it to include and which one you would need if it does not.
+4. **Within the permission.** Would you accept the parent's offer? Compare what is proposed with what that parent was asked to do. What does Article 153 bis say, and what does the programme require?
+5. **The control that applies.** Of the measures mentioned at the meeting, which one deals with this problem, and how far does it reach? Why do the others not? You ask the shop what changed in the account after the 21:02 session. Before reading “To compare”, write down what you expect to find if your choice is right.
 
 ### To compare (A2)
 
-**The shop's report.** “We cancelled the order. We replaced the account password at 11:00 on Friday and closed the sessions started before 10:00.” Nobody has changed the email password yet. Were you right? Explain the match or the difference and what this report does not show.
+**The shop's reply.** “At 21:20, from that same session, the account's recovery email was replaced with another one. The session is still open. We cancelled the order.” Were you right? Explain the match or the difference and what this reply does not show.
 
-- **What is protected.** Assets: the shop account (it allows purchases in the association's name) and the email account (it shares the password). The integrity of the orders was affected: there is one nobody authorized. The exposure of the shop password is on record; it is not on record that anyone logged in to the email or read its messages. Classes 1 and 5.
-- **Who could and what is on record.** Knowing the password is an opportunity; leaving after a fight, a possible motive. But the password was exposed: anyone who obtained it had the same opportunity. You would need a log that links the order to a person, not just to the account. Class 2.
-- **Risk and what to do.** High likelihood of further use while the password is still the exposed one. Impact: unauthorized purchases in the association's name; the email could be used to recover other accounts. A reasonable response: reduce, by replacing passwords and asking for sessions to be closed. Residual risk: whatever happened in the interval the report does not cover, and whatever depends on the email until it is changed. Classes 3 and 5.
-- **Within the permission.** No. Nobody asked him to, the account is not his, and trying other people's passwords is outside any permission in the case. Article 153 bis speaks of access without due authorization or exceeding the authorization held. The programme requires written authorization and, when in doubt, stopping and asking whoever is responsible: here, the treasurer and the committee. Class 4.
-- **The control that applies.** It is a credential problem: replace the passwords for the shop **and** the email, different from each other and unique to each service, and add a second factor if the shop offers one. The spreadsheet has a different password: the case gives no reason to change it. The padlock protects the path, not a password that was exposed some other way. Reviewing who sees each invoice is authorization, and what failed here is that someone authenticated with a known password. The report includes the access record and a continuity record, but only for sessions started before 10:00: anything started between 10:00 and 11:00 is in doubt and has to be asked about. It does not say which recovery contacts the shop checked. And it shows nothing about the email, which still has the exposed password. Classes 5 and 6.
+- **What is protected.** Assets: the shop account, which can buy in the association's name, and its password, which is now in the hands of whoever built the fake page. The integrity of the orders was affected: there is one nobody in the association authorized. So was the confidentiality of the password: it is on record that the treasurer typed it into that page. It is not on record who was behind it or what else was done in the account. Classes 1 and 5.
+- **Who could and what is on record.** This time there is evidence: the log links the order to the treasurer's user. But it links the account, not the person. The treasurer typed the password and the code into someone else's page, and the session started from a device the account had never used: anyone who had those details that night had the same opportunity. To attribute the order to a person you would need more than the user: for example, which device the treasurer uses and what the shop logs about that other device. Class 2.
+- **Risk and what to do.** High likelihood of another use while the password is still the one typed into the fake page and the session is still open. Impact: purchases in the association's name and, if someone touches the recovery settings, losing the account. A reasonable response: reduce, by replacing the password, asking for sessions to be closed and checking the recovery contacts, and avoid the immediate harm by asking that the order not be paid for or shipped. Residual risk: whatever was seen or done in the account while the session was open, and an access method that can be fooled the same way again. Classes 3 and 5.
+- **Within the permission.** In part. Reviewing the shop account with the treasurer on Saturday is covered: the committee commissioned it in writing, and the object, the action and the time frame match. The email is not: it is another object, and the treasurer having shared the password a year ago is not permission to log in now. You accept the shop review and leave a written query for the committee and the treasurer about the email. Article 153 bis speaks of access without due authorization or exceeding the authorization held: having a commission does not cover what is left out of it. The programme requires written authorization with a scope. Class 4.
+- **The control that applies.** It is a credential problem, and what deals with it is what the grandparent said: replace the password (and any other account that repeats it), ask for open sessions to be closed, and check the recovery contacts and methods. Raising the length does not help: the password was not guessed, it was typed into the fake page, and a 20-character one is handed over just the same. The fake page's padlock only says the connection was encrypted up to the server with that name, which was not the shop's: it does not assess the honesty of whoever is on the other side. Reviewing who sees each invoice is authorization, and here the shop received a valid password and code. The reply matches that choice: the session was still open and someone touched the recovery settings, so changing only the password was not enough. It does not show who was behind it, and it says nothing about the association's email. How far it reaches: a code typed by hand does not resist the deception of a site that impersonates another; if the shop offers a method that binds the proof to its domain, that stops it from happening again the same way. Classes 5, 6 and 7.
 
 ---
 
-## Case B · The studio's drawings
+## Case B · The practice's appointments
 
-An architecture studio receives drawings from its clients through a portal. The browser verifies the studio's intake server and sets up TLS up to it. That server generates a preview and passes the full drawing on to the draughtswoman's computer, in another office in the same building, over the network that several companies on the floor share. A client accepts that the intake server processes the drawing, but demands that nobody on any of the networks can see it while it travels. The portal's provider sent the client the proof of the first connection.
+A psychology practice takes appointments through a form on its page. The form asks for a name, a phone number and the reason for the consultation. The page has HTTPS, and the browser verifies the identity of the practice's server.
 
-That week, another studio presented a project similar to one of a client's.
+Ema asked for an appointment over a bar's wifi. The next day, the waiter said to Ema: “I saw you were booking with the psychologist.” Ema writes to the practice: Ema wants to be assured that, from a network like the bar's, nobody can find out what Ema asked about or that Ema made the request at all.
 
-At the meeting:
+At the practice's meeting:
 
-- The partner says: “It was the other studio, which wants to take our clients.”
-- The administrator proposes adding a second factor to clients' access to the portal.
-- The developer proposes requiring the file name to be between 2 and 40 letters long.
-- A technician hired to “check the studio's network” offers to capture all the traffic on the floor's network, including that of the other companies, “to see who's looking”.
+- The secretary says: “I think the bar owner watches whatever goes through that wifi. The neighbours have already complained about the owner.”
+- One of the psychologists says: “The page has the padlock; with that, nobody at the bar can find out anything about what Ema does on it.”
+- The person who maintains the page proposes encrypting the database where the forms are stored.
+- The receptionist says: “I'd tell Ema that what was written can't be seen, but that Ema connected to us maybe can. If that matters, better not to book from other people's networks.”
 
-1. **What is protected.** What is the asset? Which property worries the client? Separate what is on record from what is not.
-2. **Who could and what is on record.** What do you have on the other studio? What opportunity would have been needed, and what other explanation is still open for the similar project?
+The director commissioned a technician, in writing, to check what can be seen on a wifi network when the appointment form is sent, using a router and a phone belonging to the practice and test data, on Thursday. The technician offers: “On Thursday I'll set up the network with the practice's router, send a test appointment from the practice's phone and look at what can be seen from that network.”
+
+1. **What is protected.** What is the asset? Which property is Ema worried about? Separate what is on record from what is not.
+2. **Who could and what is on record.** What do you have on the bar owner: a motive, an opportunity, or evidence linking the owner to what the waiter said? What record would be needed, and what other explanation is still open?
 3. **Risk and what to do.** Estimate likelihood and impact with criteria from the case. Choose a risk response and write down the residual risk.
-4. **Within the permission.** Would you accept the technician's offer as stated? Compare what the technician proposes with what the technician was hired for. What does Article 153 bis say, and what does the programme require?
-5. **The control that applies.** Does any of the proposed measures meet the client's requirement? Would you accept the promise of confidentiality with the proof the provider sent? You ask the technician to observe only the second leg, from the server to the draughtswoman's computer, with written authorization from the studio. Before reading “To compare”, write down what you expect that observation to show.
+4. **Within the permission.** Would you accept the technician's offer? Compare what is proposed with what the technician was asked to do. What does Article 153 bis say, and what does the programme require?
+5. **The control that applies.** Of what was said at the meeting, which one deals with Ema's requirement, and how far does it reach? Why do the others not? Before reading “To compare”, write down what you expect the technician to see from the test network and what you expect them not to see.
 
 ### To compare (B)
 
-**The technician's report, within the agreed scope.** “The connection from the intake server to the draughtswoman's computer does not use TLS. The file name and the content of the drawing can be seen in that connection's payload.” Were you right? Explain the match or the difference and what this report does not show.
+**The technician's report, within the commission.** “From the test network you can see the IP address of the practice's server, port 443, the time of each submission and its size. The page path and the form fields cannot be seen: they travel inside TLS. That IP address belongs only to the practice: it is not shared with other sites.” Were you right? Explain the match or the difference and what this report does not show.
 
-- **What is protected.** The asset is the drawing (the information), not the portal. The client is worried about confidentiality in transit. It is on record that the first leg has TLS; it is not on record how the second one travels, or that anyone saw a drawing. Classes 1 and 6.
-- **Who could and what is on record.** Interest in the clients is a possible motive. No opportunity is on record: nothing says the other studio had access to the floor's network or to the server. A similar project can also have another origin. Attributing it requires evidence linking them to the drawing. Class 2.
-- **Risk and what to do.** Uncertain likelihood: we still need to know how the second leg travels, and that is the fact to write down. High impact for the client if the drawing can be seen on a network shared with other companies. A reasonable response: do not promise full confidentiality until the second leg is checked, and reduce the risk by protecting it. Residual risk: at the ends the drawing is received unencrypted, and TLS says nothing about how each machine stores it. Classes 3 and 6.
-- **Within the permission.** Not like that. The technician was hired for the studio's network; the other companies' traffic is outside that job, even if the goal is the same. Article 153 bis speaks of access without due authorization or exceeding the authorization held. The programme requires written authorization with the scope: which leg, which devices, when and what is left out. Class 4.
-- **The control that applies.** The requirement is about the channel, and none of the proposed measures meets it: the second factor protects who logs in to the portal, and the length of the name says nothing about how the file travels. The proof covers only the first connection; at the intake server the drawing is received in full and, if it forwards it, that other leg has to be examined. A reasonable prediction was “the second leg is not checked”. The report shows that leg is not protected, so the promise cannot be accepted as it stands. It does not show that anyone saw a drawing, or that the other studio had anything to do with it. Classes 5, 6 and 7.
+- **What is protected.** The asset is the information in the request (the reason, the name, the phone number) and also the fact that Ema asked for an appointment at that practice. Ema is worried about confidentiality. It is on record that the waiter said they knew Ema was booking. It is not on record how the waiter knew, or that the waiter saw the reason. Classes 1 and 6.
+- **Who could and what is on record.** The bar owner runs the network: the owner has the opportunity to look at what goes through it. The neighbours' complaints do not link the owner to this event. Nothing links what the waiter said to anything observed on the network. It is still open that the waiter saw the phone's screen, or overheard something. You would need to know what the bar's network logs and who looks at it. Class 2.
+- **Risk and what to do.** For the reason for the consultation, low likelihood while the channel is properly configured. For the fact that Ema connected to the practice, high likelihood if someone looks, because the destination of the connection is visible to whoever runs the network. High impact for Ema: it would be known that Ema sees a psychologist. A reasonable response: do not promise more than the channel covers, and say so on the page; avoiding the remaining risk is each patient's decision, by not using other people's networks to book, at the price of convenience. Residual risk: on any network, whoever runs it can see which address the phone connects to, and with mobile data the observer changes, it does not disappear. Classes 3 and 6.
+- **Within the permission.** Yes, as proposed. The commission is in writing, and the object (a network and a phone belonging to the practice, with test data), the action (looking at what can be seen) and the time frame (Thursday) match. It does not touch other people's networks, devices or data. If the technician later proposed running the test on the bar's wifi or with real appointments, that would be left out and would need a query. Article 153 bis speaks of access without due authorization or exceeding the authorization held; nothing is exceeded here. The programme requires written authorization with a scope, and it is there. Class 4.
+- **The control that applies.** The requirement is about the channel, and the answer is “in part”. The receptionist gets it right: HTTPS covers the path and the form fields, so the reason, the name and the phone number cannot be seen from the bar; it does not cover which address the phone connects to, and the time and size of the submissions can leave clues. The psychologist promises too much. Encrypting the database protects the forms stored on the server, which is another place: it does not change what can be seen on the bar's network. A reasonable prediction was “the IP address, the port, the time and the sizes can be seen; the path and the fields cannot”. The report adds a fact: that address belongs only to the practice, so from the network you can tell that the phone connected to it. It does not show that the bar owner looked or how the waiter knew, and a test network is not the bar's. Classes 5, 6 and 7.
 
 ---
 
@@ -114,31 +122,32 @@ At the meeting:
 
 A book club has a page where each member publishes reviews. The page shows each review in a paragraph, exactly as its author wrote it, to everyone who visits. The site has HTTPS.
 
-On Tuesday, several members report that when they opened Paz's review the page behaved strangely: a window nobody asked for opened, with a message the club did not write. Paz says Paz only copied some text from another site.
+On Tuesday, several members report that when they opened a review the page behaved strangely: a window nobody asked for opened, with a message the club did not write. The page's log shows that the review was published on Monday from Paz's account. Paz says yes, Paz published it, and copied the text from another site.
 
 At the meeting:
 
-- The president says: “Paz did it on purpose; Paz is always complaining about the club.”
-- The treasurer proposes making everyone change their password, and that's that.
-- The secretary says: “With HTTPS this can't happen; it must be each person's computer.”
-- The person who maintains the page proposes reviewing how the text of the reviews is displayed.
+- The president says: “Paz did it on purpose. Paz is always complaining about the club.”
+- The treasurer proposes making everyone change their password.
+- The secretary says: “We have HTTPS. I think the problem is in each person's computer.”
+- The person who maintains the page proposes limiting reviews to 500 characters.
+- A member who is a librarian says: “What each of us writes should appear on the page as letters, not as something the page obeys.”
 - A member who studies programming offers to publish tonight, on the page everyone uses, test reviews with different pieces of code “to see which one runs”. Nobody asked for this.
 
 1. **What is protected.** Which assets are at stake? Which property was or could be affected? Separate what is on record from what is not.
-2. **Who could and what is on record.** What do you have on Paz: a motive, an opportunity, or evidence of intent? What other explanation is still open?
+2. **Who could and what is on record.** What do you have on Paz: a motive, an opportunity, or evidence linking Paz to what happened? What record would be needed, and what other explanation is still open?
 3. **Risk and what to do.** Estimate likelihood and impact with criteria from the case. Choose a risk response and write down the residual risk.
 4. **Within the permission.** Would you accept the member's offer? Compare what is proposed with what that member was asked to do. What does Article 153 bis say, and what does the programme require?
-5. **The control that applies.** Of the proposed measures, which one deals with this problem, and why do the others not? You ask the person who maintains the page to show you how a review's paragraph is built. Before reading “To compare”, write down what you expect to find if your choice is right.
+5. **The control that applies.** Of the proposed measures, which one deals with this problem, and how far does it reach? Why do the others not? You ask the person who maintains the page to show you how a review's paragraph is built. Before reading “To compare”, write down what you expect to find if your choice is right.
 
 ### To compare (B2)
 
 **What the person who maintains the page shows.** “The text of the review is put into the paragraph exactly as it arrives, without output encoding for HTML text. In a test copy, with the encoding, the same review shows up as text and no window opens.” Were you right? Explain the match or the difference and what this test does not show.
 
 - **What is protected.** Assets: the club's page, which has to show reviews as text, and the people who read it, because the harm falls on them. The integrity of the page was affected: it shows something the club did not write. It is on record that the browser did something nobody asked for when that review was opened. It is not on record what else that code did, or that it took any data. Classes 1 and 7.
-- **Who could and what is on record.** Complaining about the club is at most a possible motive. It is on record that the review is Paz's (Paz had the opportunity to publish), but not that Paz knew what the copied text did. That Paz copied it without knowing is still open. Class 2.
+- **Who could and what is on record.** This time there is evidence linking Paz to the review: the log says it came from Paz's account, and Paz says so too. What is not on record is the intent. Complaining about the club is at most a possible motive, and it does not say that Paz knew what the copied text did. That Paz pasted it without knowing is still open. To speak of intent you would need other evidence, for example that the code was not in the original text on the other site. Class 2.
 - **Risk and what to do.** High likelihood: it happens to whoever opens that review. Impact: the harm falls on the reader, and we do not yet know what the code does. A reasonable response: avoid for now, by taking that review off the page, and reduce, by asking for output encoding. Residual risk: whatever the code already did in the browsers of those who opened it, and other places on the page where members' texts are shown without being checked. Classes 3 and 7.
 - **Within the permission.** No. Nobody asked for it, and publishing code on the page everyone uses affects other people. Article 153 bis speaks of access without due authorization or exceeding the authorization held. The programme requires written authorization, with a scope; a test like that is done on a copy, not on everyone's page. Class 4.
-- **The control that applies.** It is a case of cross-site scripting: the review reaches the browser as part of the page and not as text. What deals with it is output encoding for HTML text in the paragraph. Changing passwords does not fix the page: nothing in the case says a credential failed. HTTPS protects the path, and the code comes from the very content the server delivers. The test matches that choice. It does not show what happened on each member's computer, or that Paz did it on purpose, and the recipe holds for text in a paragraph: if the review were used in a link or with formatting, the use has changed. Classes 5, 6 and 7.
+- **The control that applies.** It is a case of cross-site scripting: the review reaches the browser as part of the page and not as text. What deals with it is what the librarian asked for in plain words: output encoding for HTML text in the paragraph. Limiting the length does not fix it: short code runs too, and a rule about length says nothing about how the text is displayed. Changing passwords does not fix the page: nothing in the case says a credential failed, and the review came from its author's account. HTTPS protects the path, and the code comes from the very content the server delivers. The test matches that choice. It does not show what happened on each member's computer or that Paz did it on purpose. How far it reaches: the recipe applies to text in a paragraph; if the review were used in a link or with formatting, the use has changed. Classes 5, 6 and 7.
 
 ---
 
