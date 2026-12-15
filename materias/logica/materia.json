@@ -12,7 +12,7 @@
     "Complejidad básica"
   ],
   "horas": 80,
-  "proyecto": "Un programa que encuentra caminos de ataque en un grafo dado de un dominio de prueba, acompañado de la demostración de por qué funciona. Publicá el proyecto en un repositorio con un informe de verificación que detalle la evidencia de cada resultado. Si recibiste ayuda, indicá qué pediste, qué descartaste y por qué, y cómo comprobaste lo que aceptaste. Lo revisan dos pares que ya aprobaron la materia.",
+  "proyecto": "Un algoritmo que encuentra caminos de ataque en un grafo dado de un dominio de prueba. Podés presentarlo en pseudocódigo con una traza a mano o como programa. En ambos casos, demostrá por qué funciona. Publicá el proyecto en un repositorio con un informe de verificación que detalle la evidencia de cada resultado. Si recibiste ayuda, indicá qué pediste, qué descartaste y por qué, y cómo comprobaste lo que aceptaste. Lo revisan dos pares que ya aprobaron la materia.",
   "evaluacion_sin_ia": "Examen escrito de demostraciones, sin asistencia. En el oral sin asistencia, resolver parte de un desafío elegido al azar con una instancia nueva, explicar una decisión, predecir el efecto de un cambio y comprobarlo. El oral incluye preguntas de dos materias anteriores.",
   "clases": [
     {
@@ -78,17 +78,17 @@
     {
       "numero": 13,
       "titulo": "Alcanzabilidad y ciclos",
-      "practica": "Buscar la definición de alcanzabilidad en Algorithms en inglés, §4.2. Programar la búsqueda en el grafo dado y probarla con un ciclo y un nodo aislado."
+      "practica": "Buscar la definición de alcanzabilidad en Algorithms en inglés, §4.2. Describir la búsqueda de caminos en pseudocódigo y hacer una traza a mano sobre el grafo dado. Probar qué pasa con un ciclo y con un nodo aislado."
     },
     {
       "numero": 14,
-      "titulo": "Cuánto trabajo hace el programa",
+      "titulo": "Cuánto trabajo hace la búsqueda",
       "practica": "Leer la notación asintótica en Mathematics for Computer Science en inglés, §13.7. Contar nodos y aristas examinados en dos grafos y comparar cómo crece el costo."
     },
     {
       "numero": 15,
       "titulo": "Por qué funciona la búsqueda",
-      "practica": "Releer en inglés el criterio de alcanzabilidad de Algorithms, §4.2. Demostrar que cada camino devuelto es válido, que se detectan los destinos alcanzables y que el programa termina."
+      "practica": "Releer en inglés el criterio de alcanzabilidad de Algorithms, §4.2. Demostrar que cada camino devuelto es válido, que se detectan los destinos alcanzables y que la búsqueda termina."
     },
     {
       "numero": 16,

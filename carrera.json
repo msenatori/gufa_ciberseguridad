@@ -28,9 +28,7 @@
       "titulo": "Lógica y matemática discreta",
       "bloque": "Base común",
       "paso": 2,
-      "requiere": [
-        "programacion"
-      ]
+      "requiere": []
     },
     {
       "id": "escritura",
