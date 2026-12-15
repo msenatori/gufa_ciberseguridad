@@ -24,9 +24,9 @@
       "tipo": "opcion",
       "enunciado": "Caso ficticio. Un taller recibe un reclamo de dinero tras perder un listado. ¿Qué podés inferir del mensaje?",
       "opciones": [
-        "Que el remitente borró la lista",
-        "Que el borrado fue intencional",
-        "Que hay un indicio de interés económico"
+        "Que hay indicios de quién borró la lista",
+        "Que hay indicios de un borrado deliberado",
+        "Que hay indicios de interés económico"
       ],
       "correcta": 2,
       "explicacion": "El pedido de dinero sugiere un motivo. No vincula a quien escribió con la pérdida."

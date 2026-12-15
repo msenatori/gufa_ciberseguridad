@@ -4,7 +4,14 @@ lab=$(cd "$(dirname "$0")" && pwd)
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 cd "$tmp"
+mkdir trabajo
 sh "$lab/preparar.sh"
+cp trabajo/serie serie-inicial
+if sh "$lab/preparar.sh"; then
+    echo "Se sobrescribió un intento anterior." >&2
+    exit 1
+fi
+cmp serie-inicial trabajo/serie
 cd trabajo
 rechazar() {
     if sh "$lab/check.sh"; then

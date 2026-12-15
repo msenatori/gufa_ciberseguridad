@@ -1,4 +1,4 @@
-# ¿Qué cubre el permiso? (5 min)
+# ¿Qué cubre el permiso? (8 min)
 
 **Caso ficticio resuelto.** Una biblioteca deja que el equipo de compras consulte el catálogo interno para reponer libros. Una bibliotecaria le pide que incluya el historial de préstamos, también restringido. Compras tiene un permiso. ¿Alcanza?
 

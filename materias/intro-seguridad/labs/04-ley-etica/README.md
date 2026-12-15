@@ -23,4 +23,20 @@ Antes de comprobar, anotá tu predicción. Desde `trabajo/`:
 sh ../check.sh
 ```
 
-Si falla, revisá la primera diferencia indicada. El control no lee tu redacción ni registra aceptación. Mantenimiento: `sh probar.sh` desde el laboratorio usa una carpeta temporal y la elimina al salir.
+Si falla, revisá la primera diferencia indicada. El control no lee tu redacción ni registra aceptación.
+
+## Contenedor opcional
+
+Como alternativa a Python local, empezá desde la carpeta del laboratorio sin una ronda abierta. Descargar la imagen base puede requerir red. La práctica corre sin red y solo comparte la carpeta de trabajo.
+
+```sh
+docker build -t feria-local .
+mkdir -p trabajo
+docker run --rm -it --network none --user "$(id -u):$(id -g)" -v "$PWD/trabajo:/feria/trabajo" feria-local
+```
+
+Dentro del contenedor ejecutá `sh preparar.sh` con la carpeta vacía. Si funciona, seguí con `cd trabajo` y `cat pedidos.txt`. Editá `trabajo/ficha.txt` desde afuera. Anotá tu predicción y corré `sh ../check.sh` dentro del contenedor. Salí con `exit`. Para retomar la misma ronda, repetí solo el comando `docker run` y entrá en `trabajo` sin volver a preparar.
+
+## Mantenimiento
+
+Desde la carpeta del laboratorio, `sh probar.sh` usa una carpeta temporal y la elimina al salir. Con la imagen ya construida, la misma prueba corre con `docker run --rm --network none --user "$(id -u):$(id -g)" feria-local bash probar.sh`.

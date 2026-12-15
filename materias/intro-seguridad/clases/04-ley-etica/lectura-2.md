@@ -1,4 +1,4 @@
-# Un permiso que otra persona pueda interpretar (5 min)
+# Un permiso que otra persona pueda interpretar (6 min)
 
 **Caso ficticio.** En el teatro queda una nota: «Controlen las reservas del viernes». Para la boletería, viernes es el día de la función. Para administración, es el día del control. Con esa frase nadie puede decidir si el trabajo del jueves entra en el encargo.
 

@@ -12,9 +12,9 @@
       "tipo": "opcion",
       "enunciado": "Caso ficticio. Un archivo restringido tiene sala y depósito digitales. Hay autorización solo para sala. ¿Qué distinción del primer párrafo importa al evaluar el paso al depósito?",
       "opciones": [
-        "Exceder un permiso existente",
-        "Carecer de cualquier permiso",
-        "Omitir una firma exigida por el artículo"
+        "Exceder el permiso que ya se tiene",
+        "No tener permiso para ninguna sección",
+        "Omitir una firma exigida por la norma"
       ],
       "correcta": 0,
       "explicacion": "El permiso de sala existe. El punto a examinar es su límite, no la falta de una firma. Esto no resuelve por sí solo el caso penal."
@@ -25,8 +25,8 @@
       "enunciado": "Caso ficticio. Alguien subraya solo «organismo público» en el segundo párrafo. ¿Qué falta leer antes de sacar una conclusión?",
       "explicacion": "Identificar a la entidad no describe lo ocurrido. Cotejá ambos párrafos del artículo 153 bis, incorporado por el artículo 5º de la Ley 26.388.",
       "opciones": [
-        "Solo el plazo de la pena",
-        "El cargo de quien dio permiso",
+        "La duración de la pena y el cargo de quien dio el permiso",
+        "La titularidad del sistema y el cargo de quien pidió acceso",
         "La condición de perjuicio y el supuesto del primer párrafo"
       ],
       "correcta": 2

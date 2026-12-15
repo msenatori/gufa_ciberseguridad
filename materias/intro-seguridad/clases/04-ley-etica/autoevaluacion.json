@@ -48,9 +48,9 @@
     {
       "id": "final-6",
       "tipo": "abierta",
-      "enunciado": "Caso ficticio. Una mutual recibe un reclamo de pago que incluye el total exacto del balance. ¿Qué prueba ese acierto sobre quién lo obtuvo?",
-      "respuesta_modelo": "Muestra que el mensaje contiene un dato correcto. No identifica a quien obtuvo el dato ni cómo lo hizo.",
-      "explicacion": "Una cifra puede circular por varias vías. Atribuir el acceso al remitente requiere evidencia adicional."
+      "enunciado": "Caso ficticio. Una sala de cine vende entradas numeradas. Si se interrumpe la venta, una cobertura reintegra la mitad de la recaudación perdida. ¿Qué respuesta al riesgo eligió la sala y qué le queda por resolver antes de la próxima función?",
+      "respuesta_modelo": "Comparte el costo de las ventas perdidas. Todavía absorbe la otra mitad y necesita una forma de asignar butacas mientras dure el corte.",
+      "explicacion": "El reintegro parcial reparte la pérdida. No transfiere todo ese costo ni evita que se venda dos veces la misma butaca si se improvisa otro registro."
     },
     {
       "id": "final-7",

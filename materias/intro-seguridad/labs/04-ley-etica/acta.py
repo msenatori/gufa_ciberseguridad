@@ -32,16 +32,20 @@ def preparar():
     numero = secrets.randbits(64)
     rol, cuadro, anexo, inicio, fin, pedidos = caso(numero)
     carpeta = Path("trabajo")
-    carpeta.mkdir(mode=0o700)
-    (carpeta / "serie").write_text(str(numero), encoding="ascii")
-    with (carpeta / "pedidos.txt").open("w", encoding="utf-8") as salida:
+    # El contenedor recibe una carpeta vacía montada por quien estudia.
+    carpeta.mkdir(mode=0o700, exist_ok=True)
+    if carpeta.is_symlink() or any(carpeta.iterdir()):
+        raise FileExistsError
+    with (carpeta / "serie").open("x", encoding="ascii") as serie:
+        serie.write(str(numero))
+    with (carpeta / "pedidos.txt").open("x", encoding="utf-8") as salida:
         print("Feria ficticia · jornada 1 · hora local", file=salida)
         print(f"Mesa autoriza a {rol} a contar filas de {cuadro}.", file=salida)
         print(f"Excluir {anexo}. Desde {hora(inicio)} hasta antes de {hora(fin)}.", file=salida)
         print("Pedido | equipo | cuadro | tarea | hora | nota", file=salida)
         for i, (equipo, objeto, tarea, minuto, estado) in enumerate(pedidos, 1):
             print(i, equipo, objeto, tarea, hora(minuto), estado, sep=" | ", file=salida)
-    with (carpeta / "ficha.txt").open("w", encoding="utf-8") as ficha:
+    with (carpeta / "ficha.txt").open("x", encoding="utf-8") as ficha:
         print("autoriza equipo tarea cuadro excluido desde hasta aviso", file=ficha)
         for i in range(1, len(pedidos) + 1):
             print(i, "decision motivo", file=ficha)
@@ -78,6 +82,6 @@ try:
     else:
         sys.exit("Usá preparar o comprobar.")
 except FileExistsError:
-    sys.exit("Ya existe trabajo/. Conservá tu intento antes de preparar otro.")
+    sys.exit("Usá una carpeta trabajo/ propia y vacía. Conservá el intento anterior.")
 except (OSError, ValueError):
     sys.exit("Revisá la carpeta y el formato de los archivos del ejercicio.")

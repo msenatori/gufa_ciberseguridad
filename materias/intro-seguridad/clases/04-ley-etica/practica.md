@@ -1,6 +1,6 @@
 **Ayuda permitida:** sin ayuda. Usá solo la clase y su laboratorio. Escribí a mano tu decisión antes de comprobarla. No abras la solución ni los programas de mantenimiento.
 
-# ¿Qué le encargó Mesa al equipo? (196 min)
+# ¿Qué le encargó Mesa al equipo? (191 min)
 
 **Caso ficticio.** En una feria se mezclaron las planillas de dos puestos. Mesa es el rol responsable de ambos cuadros y puede autorizar la revisión. Quiere saber cuántas filas tiene uno de ellos. Tu trabajo termina en el papel: redactá una autorización de prueba ficticia y clasificá pedidos. No hay planillas que abrir, filas que contar ni mensajes que enviar. No uses nombres, firmas, cuentas ni datos reales.
 
@@ -20,7 +20,7 @@ Encabezala «Ficticia, solo para el ejercicio». Escribí desde el rol de Mesa. 
 
 Tapá el enunciado y leé tu autorización como si fueras el relevo. ¿Podés resolver con ella un pedido que llega justo al cierre? Si tuviste que adivinar, conservá la primera frase y redactá una más precisa.
 
-## 4. Defendé cada decisión (46 min)
+## 4. Defendé cada decisión (41 min)
 
 Cada fila es un futuro alternativo. Para cada pedido escribí número, decisión, cláusula aplicable y dato que la sostiene. Si frenás, redactá la consulta mínima sin volcar información del cuadro. Si encaja, indicá qué cambio invertiría la decisión. No ejecutes ningún pedido.
 

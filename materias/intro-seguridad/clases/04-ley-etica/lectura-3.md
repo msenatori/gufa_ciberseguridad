@@ -1,4 +1,4 @@
-# Un relevo a mitad del trabajo (5 min)
+# Un relevo a mitad del trabajo (6 min)
 
 **Caso ficticio.** En una feria, Coordinación delegó en Mesa Azul la comparación de dos recuentos impresos de entradas. La nota permite informar a Coordinación solo la diferencia. El turno sigue vigente. Mesa Azul se retira y Mesa Verde se ofrece a terminar. Ambas mesas dependen de la misma coordinación.
 

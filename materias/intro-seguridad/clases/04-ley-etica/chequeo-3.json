@@ -12,9 +12,9 @@
       "tipo": "opcion",
       "enunciado": "Caso ficticio. Un equipo recibe una nota que cubre el pedido. Luego recibe una revocación del mismo responsable. ¿Qué registra?",
       "opciones": [
-        "Que sigue hasta el cierre del plazo original",
+        "Que sigue hasta el fin del plazo original",
         "Que frena y pide aclaración por escrito",
-        "Que termina solo la parte que empezó"
+        "Que completa la tarea que ya había iniciado"
       ],
       "correcta": 1,
       "explicacion": "El plazo original no anula la revocación. Empezar antes tampoco permite continuar después."
@@ -22,12 +22,12 @@
     {
       "id": "c3-3",
       "tipo": "opcion",
-      "enunciado": "Caso ficticio. Una participante completó las pantallas pero no escribió su decisión sobre el modelo. ¿Qué evidencia falta?",
+      "enunciado": "Caso ficticio. Una participante leyó el código de conducta del ejercicio. Completó las pantallas y la ficha pasó el control: ¿qué evidencia falta para conocer su postura?",
       "explicacion": "El avance registra una interacción. No dice qué compromiso asumió.",
       "opciones": [
-        "La salida del verificador",
-        "Una captura del progreso",
-        "Su declaración explícita para el ejercicio"
+        "El resultado de la revisión de la ficha",
+        "El registro de los pasos completados",
+        "La declaración escrita de su decisión"
       ],
       "correcta": 2
     }
