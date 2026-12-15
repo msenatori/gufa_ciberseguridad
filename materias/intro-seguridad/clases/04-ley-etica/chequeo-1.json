@@ -3,9 +3,9 @@
     {
       "id": "c1-1",
       "tipo": "abierta",
-      "enunciado": "Caso ficticio. Volvé al problema de la apertura de RTVE o a su alternativa. Un adulto tiene una foto familiar. ¿Qué decisión queda pendiente antes de difundirla y por qué no alcanza ese ejemplo para aplicar el artículo 153 bis?",
-      "respuesta_modelo": "Queda considerar el consentimiento de quien aparece y la audiencia. No se describe un acceso a un sistema o dato restringido.",
-      "explicacion": "Publicar y acceder son actos distintos. La conversación sobre privacidad no es una interpretación de la ley argentina."
+      "enunciado": "Sin mirar tus apuntes, pensá en el dato y el posible destinatario que anotaste en la apertura o en la alternativa escrita. Alguien afirma que el posible destinatario infringió el artículo 153 bis. ¿Alcanza la evidencia para sostenerlo? Justificá con tu ejemplo y el primer párrafo del artículo.",
+      "respuesta_modelo": "Por ejemplo: no alcanza. La familia registra siestas. Mencionar a una empresa de publicidad como posible destinataria no demuestra que haya recibido ese registro. Aun si se probara el envío, eso solo no demostraría que alguien accedió a sabiendas a un sistema o dato informático de acceso restringido sin la debida autorización o excediendo la que tenía.",
+      "explicacion": "Preguntá qué datos se compartieron, con quién y para qué. Esa pregunta sobre privacidad es distinta de establecer quién accedió a qué y con qué autorización. La charla no interpreta la ley argentina."
     },
     {
       "id": "c1-2",
