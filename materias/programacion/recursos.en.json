@@ -1,0 +1,29 @@
+{
+  "original": "5f4d1ea36799",
+  "recursos": {
+    "python": {
+      "titulo": "El tutorial de Python (The Python Tutorial, 3.14)",
+      "por_que": "Consult types and control flow in chapters 3 and 4, functions in 4 and data structures in 5. To read files and handle errors, follow chapters 7 and 8."
+    },
+    "cs50p": {
+      "titulo": "CS50’s Introduction to Programming with Python (no edition stated)",
+      "por_que": "Relate «Exceptions» to «File I/O» to decide what to do with an invalid line. In «Unit Tests», review how to automatically test a Python function."
+    },
+    "terminal": {
+      "titulo": "The Missing Semester of Your CS Education (2020)",
+      "por_que": "Use the January 13 and 14 sessions to practice the Linux command line with local files and the January 22 session to review Git."
+    },
+    "git": {
+      "titulo": "Pro Git (2nd edition)",
+      "por_que": "In chapter 2, review how to record changes in Git and look up the history to locate the version that passed the tests."
+    },
+    "cs50x": {
+      "titulo": "CS50’s Introduction to Computer Science (CS50x 2026)",
+      "por_que": "Compare a C program from week 1 with its Python version from week 6. Go back to week 4 to follow a pointer in memory."
+    },
+    "sistemas": {
+      "titulo": "Computer Systems: A Programmer’s Perspective (3rd edition)",
+      "por_que": "Draw the call stack of a C function with §3.7.1 and distinguish a pointer from the value it points to with §3.10.1. The authors' site offers the table of contents and the preface. The full book is paid."
+    }
+  }
+}

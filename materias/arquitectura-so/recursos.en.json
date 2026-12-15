@@ -1,0 +1,29 @@
+{
+  "original": "b58ad125a09a",
+  "recursos": {
+    "cpu": {
+      "titulo": "Computation Structures (MIT 6.004, 2017)",
+      "por_que": "Relate CPU instructions to their execution in units 9 and 13. Use units 14 and 16 to distinguish cache and virtual memory."
+    },
+    "ostep": {
+      "titulo": "Operating Systems: Three Easy Pieces (version 1.10)",
+      "por_que": "Compare processes and threads in chapters 4 and 26. On Linux, follow the system calls in chapter 5 and review files, directories and permissions in chapter 39, in particular §39.16."
+    },
+    "windows": {
+      "titulo": "Windows Internals, Part 1 (7th edition)",
+      "por_que": "Compare process, thread and memory management in Windows with what you observed in Linux. Consult chapters 3 to 5. Microsoft Press shows the table of contents and sells the full book."
+    },
+    "contenedores": {
+      "titulo": "What is a container? (2026)",
+      "por_que": "In «Containers versus virtual machines», distinguish what is shared and what is isolated with containers and with virtualization in virtual machines."
+    },
+    "bash": {
+      "titulo": "The Missing Semester of Your CS Education: Shell Tools and Scripting (2020)",
+      "por_que": "Consult «Shell Scripting» to turn Linux administration tasks into a Bash script with parameters and check the result."
+    },
+    "powershell": {
+      "titulo": "PowerShell 101 (2026 update)",
+      "por_que": "In chapter 9 of PowerShell 101, use «Parameters» and «Advanced functions» to organize a Windows administration script. The introduction credits the original book by Mike F. Robbins."
+    }
+  }
+}

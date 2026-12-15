@@ -1,0 +1,33 @@
+{
+  "original": "2b31de8ecea2",
+  "recursos": {
+    "escritura": {
+      "titulo": "Technical Writing Essentials (2nd edition, 2026)",
+      "por_que": "Review what to include in a technical report in §7.6. In §8.3, «Using Visual Aids», notice how to explain during the oral presentation what a chart shows and why it matters."
+    },
+    "resumen": {
+      "titulo": "Technical Writing (2017)",
+      "por_que": "Use §10.3 to decide what someone who will only read the executive summary needs to know. Review in §2.3 what information each audience needs."
+    },
+    "reproduccion": {
+      "titulo": "Cómo informar de fallos de forma efectiva (How to Report Bugs Effectively, 2006 revision)",
+      "por_que": "To document a reproducible finding, consult «Enséñame a mostrar por mí mismo» (“Show me how to show myself”) and check whether another person can repeat your steps. Link only."
+    },
+    "riesgo": {
+      "titulo": "Crisis & Emergency Risk Communication Manual (2024 table of contents)",
+      "por_que": "Read «Messages and Audiences» to communicate risk without alarming. Check whether each version of the notice makes clear whom it affects and what to do. Link only, because of the third-party exceptions."
+    },
+    "audiencia": {
+      "titulo": "Technical Writing One (2025 introduction)",
+      "por_que": "Read the course documentation in English, in particular «Audience» and «Documents». Identify the intended reader and adapt a technical notice to two audiences."
+    },
+    "presentacion": {
+      "titulo": "The Craft of Research (5th edition)",
+      "por_que": "Use chapter 16 to prepare the oral presentation and §12.6 to justify which evidence from the technical report supports your finding. The publisher's page offers the table of contents, not the full text of the commercial book."
+    },
+    "avisos": {
+      "titulo": "Mozilla Foundation Security Advisories (no edition stated)",
+      "por_que": "Read «Impact key» and the headers of the notices in English to communicate risk without alarming. Identify the product, the fixed version and the impact before writing for each audience."
+    }
+  }
+}
