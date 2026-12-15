@@ -40,7 +40,7 @@
       "url": "https://www.rfc-editor.org/rfc/rfc8446.html",
       "licencia": "IETF Trust, TLP 5.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "En inglés, §1, §5.4 y E.3. Contrastá las garantías del canal con las pistas que deja el tamaño.",
+      "por_que": "En inglés, §§1, 5.2, 5.4 y E.3. Contrastá la respuesta ante un registro alterado con las pistas que deja el tamaño.",
       "tipo": "documento",
       "revisado": null
     },

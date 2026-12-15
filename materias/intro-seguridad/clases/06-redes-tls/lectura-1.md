@@ -1,12 +1,12 @@
 # La segunda copia
 
-## Apertura · 4 min
+## Apertura (4 min)
 
 **Caso ficticio.** Se agrega una novedad al reclamo de la imprenta. La clienta había marcado «tapa azul». Esas dos palabras aparecen en una copia que guardó el taller. En la hoja del encargado de red figuran seis líneas de números. Él insiste en que nunca vio el formulario.
 
-Trabajá sin ayuda. Dibujá dos recorridos posibles para esas dos palabras. En uno, el encargado lee el pedido; en el otro, acierta el tipo de trabajo sin leerlo. Rodeá el punto en que buscarías una diferencia. Guardá ambos dibujos sin resolver todavía el reclamo.
+Dibujá dos recorridos posibles para esas dos palabras. En uno, el encargado lee el pedido; en el otro, acierta el tipo de trabajo sin leerlo. Rodeá el punto en que buscarías una diferencia. Guardá ambos dibujos sin resolver todavía el reclamo.
 
-## Una prueba con dos testigos · 8 min
+## Una prueba con dos testigos (8 min)
 
 Un archivo de una escuela de música recibe reservas por una página web. Este segundo caso también es ficticio. Hay una sola conexión entre el navegador y el servidor de reservas. El navegador es el programa que usa quien pide turno; el servidor es el programa que recibe el pedido. En el medio hay una red. Queremos decidir **a qué testigo le consta el nombre del instrumento**.
 

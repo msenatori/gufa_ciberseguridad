@@ -1,4 +1,4 @@
-# La huella de un envío · 8 min
+# La huella de un envío (8 min)
 
 La decisión de este bloque es **qué dato podés copiar en un informe como observado**. Vamos a acercarnos a una de esas líneas de números.
 
@@ -10,7 +10,7 @@ Llamamos **carga de TCP** a los datos que siguen a esa cabecera. Un paquete incl
 
 ## Leer una fila
 
-Un byte es una unidad de datos. En la tabla usamos dos signos hexadecimales por byte, con cifras del 0 al 9 y letras de la a a la f. Para esta actividad solo necesitás comparar grupos. Por ejemplo, en nuestro código de letras, M vale `4d`, A vale `41` y R vale `52`. La palabra MAR ocupa tres bytes: `4d 41 52`. Cambiar la manera de escribirlos no los oculta.
+Un byte es una unidad de datos. En la tabla, cada grupo de dos signos representa un byte. Por ejemplo, en nuestro código de letras, M vale `4d`, A vale `41` y R vale `52`. La palabra MAR ocupa tres bytes: `4d 41 52`. Cambiar la manera de escribirlos no los oculta.
 
 | Fila | Origen | Destino | Carga completa |
 | --- | --- | --- | --- |

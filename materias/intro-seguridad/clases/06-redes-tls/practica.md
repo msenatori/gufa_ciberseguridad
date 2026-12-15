@@ -18,13 +18,15 @@ Dividí la hoja en dos. A la izquierda poné fila, puerto de origen, destino, by
 
 ## 2. Reconstruí la vista intermedia (35 min)
 
-**Con herramientas ya disponibles.** Desde la carpeta de la materia, entrá en `labs/06-redes-tls`. Leé su README y ejecutá `sh preparar.sh` en una copia local limpia. Sin iniciar captura y con resolución de nombres desactivada, abrí en Wireshark (visor de paquetes) el archivo `trabajo/mesa.pcap` mediante Archivo → Abrir. Si no tenés el visor, usá `trabajo/mesa.txt`. No abras aún `extremos.txt`.
+Cada grupo de dos signos representa un byte en hexadecimal. Se usan las cifras del 0 al 9 y las letras de la a a la f. Contá grupos, no signos.
+
+**Con herramientas ya disponibles.** Desde la carpeta de la materia, entrá en `labs/06-redes-tls`. Leé su README y ejecutá `sh preparar.sh` en una copia local limpia. En Wireshark (visor de paquetes), sin iniciar captura, entrá en Ver → Resolución de nombres y desmarcá las opciones de resolución de direcciones de red, transporte y MAC. Después abrí el archivo `trabajo/mesa.pcap` mediante Archivo → Abrir. Si no tenés el visor, usá `trabajo/mesa.txt`. No abras aún `extremos.txt`.
 
 Solo en Wireshark, desplegá IP y TCP en cada fila. Leé las direcciones, los puertos y la longitud de datos TCP (`tcp.len`), no el largo total. En estos paquetes fabricados la carga empieza después de 40 bytes de cabeceras, desplazamiento hexadecimal 0028. Podés seleccionar los datos para ubicarlos en el panel de bytes. No dependas de que el visor rotule el protocolo de aplicación.
 
 En `mesa.txt` las cabeceras ya se omitieron: leé las direcciones y el puerto de destino en el encabezado, y el puerto de origen y la longitud en cada fila. Los grupos que siguen son la carga. En cualquiera de las dos vistas verificá el conteo a mano en una fila larga y una corta.
 
-**En papel.** Tapá la sección 4. En la tabla siguiente, que proviene de una ejecución local, los grupos después de la tercera columna son toda la carga. Tapá primero la longitud y contá los grupos; destapala para contrastar. El origen de todas las filas es 127.0.0.1 y la columna «origen» da su puerto.
+**En papel.** En la tabla siguiente, que proviene de una ejecución local, los grupos después de la tercera columna son toda la carga. Tapá primero la longitud y contá los grupos; destapala para contrastar. El origen de todas las filas es 127.0.0.1 y la columna «origen» da su puerto.
 
 ```text
 127.0.0.1 → 127.0.0.2:55000 | fila origen bytes carga(hex)
@@ -38,7 +40,7 @@ En `mesa.txt` las cabeceras ya se omitieron: leé las direcciones y el puerto de
 
 En ambos recorridos, copiá en tu hoja los primeros y últimos dos grupos de cada fila. Antes del siguiente paso, predecí qué filas quedarían si ocultaras las que llevan hasta cuatro bytes de carga. Si usás el visor, contrastá la longitud y esos grupos con la tabla local antes de pasar al filtro.
 
-> **Consulta posterior:** Sharpe, Warnicke y Lamping, [Wireshark User’s Guide](https://www.wireshark.org/docs/wsug_html/), §§5.2, 6.3 y 7.9, GNU GPL (cap. 13). Solo enlace, sin reproducir el manual. Procedimiento y muestras propios.
+> **Consulta posterior:** Sharpe, Warnicke y Lamping, [Wireshark User’s Guide](https://www.wireshark.org/docs/wsug_html/), §§5.2, 6.3 y 7.9, GNU GPL (cap. 13). Solo enlace, sin reproducir el manual. Procedimiento y muestras propios. Para profundizar, buscá la longitud de carga (tcp.len) y el puerto de origen (tcp.srcport) en la [referencia de campos TCP de Wireshark](https://www.wireshark.org/docs/dfref/t/tcp.html) (solo enlace).
 
 **Para retomar.** Guardá la hoja con los seis puertos y tu predicción sobre el filtro. Retomá con la misma ronda, sin generarla de nuevo, y probá la selección.
 
@@ -52,17 +54,7 @@ Buscá en **cada carga**, sin unir filas, las secuencias `4c 55 4e 41` (LUNA) y 
 
 ## 4. Cruzá con los extremos (30 min)
 
-Predecí qué palabra y modo debería devolver cada puerto, marcando dudas. Recién ahora abrí `trabajo/extremos.txt` o destapá esta hoja **solo para la ronda impresa**:
-
-```text
-origen modo recibido
-52817 TLSv1.3 LUNA
-51882 directo LUNA
-53777 directo RAMA
-52684 inverso LUNA
-51346 TLSv1.3 RAMA
-53300 inverso RAMA
-```
+Predecí qué palabra y modo debería devolver cada puerto, marcando dudas. Recién ahora abrí `trabajo/extremos.txt`. Si trabajás en papel, consultá la **Hoja de recepción (solo ronda impresa)** al final de la práctica y volvé a este paso.
 
 Uní las dos hojas por puerto de origen, no por orden. Verificá que cada puerto figure una vez por hoja. Para cada fila anotá si aparece literalmente la palabra **recibida** en los bytes observados. Conservá una discrepancia o el intento más difícil de refutar. Elegí dos filas de igual longitud con palabras distintas y dos que entreguen lo mismo de maneras diferentes. Escribí qué permite descartar cada contraste y qué sigue abierto.
 
@@ -70,7 +62,7 @@ Uní las dos hojas por puerto de origen, no por orden. Verificá que cada puerto
 
 ## 5. Verificá la reconstrucción (21 min)
 
-Armá seis líneas en orden de fila, sin títulos: `fila puerto_origen bytes_carga literal modo recibido`. Usá `si` o `no` sin tilde, copiá modo y marca tal como figuran en recepción y separá con espacios. Antes de comprobar, anotá el resultado esperado y el primer campo que revisarías si falla.
+Armá seis líneas en orden de fila, sin títulos: `fila puerto_origen bytes_carga literal modo recibido`. Usá `si` o `no` sin tilde, copiá modo y marca tal como figuran en recepción y separá con espacios. El control ignora las líneas en blanco. Antes de comprobar, anotá el resultado esperado y el primer campo que revisarías si falla.
 
 En la ronda local escribí esas líneas en `trabajo/respuestas.txt` y corré `sh check.sh`. Si falla, conservá el primer intento y corregí una discrepancia por vez. En papel, ocultá las respuestas, rehacé el cruce desde recepción hacia las cargas en orden inverso y compará los seis campos de cada línea. En ambos casos guardá un registro de diferencias, incluso si no hubo ninguna. El control de campos no evalúa tu explicación.
 
@@ -83,3 +75,15 @@ Diseñá una prueba mínima para cada propuesta: identificar el modo por el puer
 Guardá en el paso tu matriz de seis filas, dos contrastes, la predicción y el resultado del control, y ambos dictámenes. Antes de ver la referencia, adelantá qué objeción podría hacerte otra persona. No subas archivos, claves ni información personal.
 
 **Para retomar.** Conservá tu objeción junto al dictamen. Cuando retomes, compará tu entrega con la referencia y anotá qué revisarías antes de pasar al parte.
+
+## Hoja de recepción (solo ronda impresa)
+
+```text
+origen modo recibido
+52817 TLSv1.3 LUNA
+51882 directo LUNA
+53777 directo RAMA
+52684 inverso LUNA
+51346 TLSv1.3 RAMA
+53300 inverso RAMA
+```

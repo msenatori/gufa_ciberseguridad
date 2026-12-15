@@ -1,4 +1,4 @@
-# El límite del canal · 8 min
+# El límite del canal (8 min)
 
 **Decisión:** aceptar o rechazar una promesa de confidencialidad para una persona concreta.
 

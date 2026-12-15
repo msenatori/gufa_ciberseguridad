@@ -16,10 +16,10 @@ El turno usó un filtro de pantalla para cargas de al menos cuatro bytes. El pue
 Hay **tres errores** en el parte. Antes de comprobar, elegí los renglones que discutirías. Para cada error citá la evidencia que lo refuta, una corrección y la prueba mínima con estas filas o con tu laboratorio. Defendé también dos renglones que mantendrías. No necesitás crear otra ronda.
 
 1. Para cotejar B con D anotamos la misma marca recibida y dos cargas de distinto orden.
-2. Para cotejar B con C anotamos igual longitud de carga y puertos de origen diferentes.
+2. En C, la búsqueda de LUNA en orden directo da cero coincidencias en los cuatro bytes.
 3. El registro de C acredita la llegada de LUNA al invertir los cuatro grupos del envío.
-4. La búsqueda de LUNA en F exige mirar también los grupos que quedaron fuera del parte.
+4. En B y D coincide el puerto de destino, pero los dos puertos de origen son distintos.
 5. El informe del turno cuenta dos envíos visibles luego de aplicar el filtro de tamaño.
 6. Comparando longitud y prefijo de A y F podemos adjudicar la marca LUNA a esta última.
-7. La comparación de C y E permite proponer la misma marca con distinto orden de salida.
+7. Comparando C y E podemos proponer LUNA para ambas pese al orden diferente de partida.
 8. Los cuatro grupos visibles en A coinciden con los de F hasta el límite de la muestra.

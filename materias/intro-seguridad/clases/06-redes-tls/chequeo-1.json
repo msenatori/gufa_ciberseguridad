@@ -24,7 +24,7 @@
       "tipo": "abierta",
       "enunciado": "Caso ficticio. El resumen de envíos de una radio conserva solo el día. ¿Qué falta para decidir si el operador tuvo acceso al título del tema al registrar el envío?",
       "respuesta_modelo": "Conocer qué datos recibió el operador antes de armar el resumen.",
-      "explicacion": "Confundir resumen y entrada elimina la posibilidad de que haya omitido campos. Repaso previsto: clase 09."
+      "explicacion": "Pedí el registro de lo que recibió el operador antes de armar el resumen. El resumen pudo omitir el título aun si estaba a la vista del operador. Repaso previsto: clase 09."
     }
   ]
 }

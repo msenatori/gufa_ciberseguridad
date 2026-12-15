@@ -1,7 +1,7 @@
 {
   "id": "intro-seguridad/06",
   "titulo": "Redes en una clase: qué viaja y para qué sirve TLS",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "estado": "borrador",
   "objetivos": [
     "Distinguir el contenido de un envío de los datos que permiten seguirlo",
@@ -53,13 +53,13 @@
       "id": "previa",
       "tipo": "pregunta_previa",
       "titulo": "El reclamo · 8 min",
-      "texto": "Caso ficticio. Una imprenta recibe un pedido reservado por la web. El encargado de la red acierta la hora y el tipo de trabajo. La clienta quiere suspender los pedidos: cree que él leyó el formulario. Sin ayuda, decidí qué harías hoy. Anotá una explicación rival y qué dato te llevaría a cambiar la medida. Usá solo el caso.",
+      "texto": "Caso ficticio. Una imprenta recibe un pedido reservado por la web. El encargado de la red acierta la hora y el tipo de trabajo. La clienta quiere suspender los pedidos: cree que él leyó el formulario. Decidí qué harías hoy. Anotá una explicación rival y qué dato te llevaría a cambiar la medida. Usá solo el caso.",
       "sin_ia": true
     },
     {
       "id": "repaso",
       "tipo": "autoevaluacion",
-      "titulo": "Repaso · sin ayuda · 5 min",
+      "titulo": "Repaso · 5 min",
       "archivo": "repaso.json",
       "sin_ia": true
     },
@@ -72,7 +72,7 @@
     {
       "id": "chequeo-1",
       "tipo": "autoevaluacion",
-      "titulo": "Desde dónde mirás · sin ayuda · 6 min",
+      "titulo": "Desde dónde mirás · 6 min",
       "archivo": "chequeo-1.json",
       "sin_ia": true
     },
@@ -85,7 +85,7 @@
     {
       "id": "chequeo-2",
       "tipo": "autoevaluacion",
-      "titulo": "Qué anotar · sin ayuda · 6 min",
+      "titulo": "Qué anotar · 6 min",
       "archivo": "chequeo-2.json",
       "sin_ia": true
     },
@@ -98,7 +98,7 @@
     {
       "id": "chequeo-3",
       "tipo": "autoevaluacion",
-      "titulo": "Hasta dónde llega · sin ayuda · 6 min",
+      "titulo": "Hasta dónde llega · 6 min",
       "archivo": "chequeo-3.json",
       "sin_ia": true
     },
@@ -122,7 +122,7 @@
     {
       "id": "autoevaluacion",
       "tipo": "autoevaluacion",
-      "titulo": "Casos nuevos · sin ayuda · 25 min",
+      "titulo": "Casos nuevos · 25 min",
       "archivo": "autoevaluacion.json",
       "sin_ia": true
     },

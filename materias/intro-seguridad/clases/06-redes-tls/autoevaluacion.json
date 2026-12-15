@@ -15,9 +15,9 @@
     {
       "id": "final-2",
       "tipo": "abierta",
-      "enunciado": "Caso ficticio. Un consorcio registra una apertura de puerta con una cuenta compartida y quiere sancionar al vecino que la creó. ¿Qué impugnarías y qué prueba independiente pedirías?",
-      "respuesta_modelo": "Impugnaría la atribución individual. Pediría un registro autorizado que vincule a una persona concreta con esa apertura.",
-      "explicacion": "Usar una credencial que varias personas conocen no identifica a quien la presentó. Crear la cuenta es otro hecho. Repaso previsto: clase 09."
+      "enunciado": "Caso ficticio. Un portal de turnos registra un cambio indebido desde una cuenta que usan tres personas. La conexión fue por HTTPS con el certificado del portal verificado. Para decidir quién hizo el cambio, ¿qué revisarías primero: el canal o la autenticación de la cuenta? Justificá tu elección y pedí una prueba concreta.",
+      "respuesta_modelo": "Revisaría la autenticación. Verificar el portal no identifica a quien usó la cuenta compartida. Pediría una constancia de confirmación individual vinculada a ese cambio.",
+      "explicacion": "Para atribuir el cambio importa cómo se autenticó la persona (clase 05). HTTPS permite verificar el portal y protege el trayecto, pero la cuenta compartida no distingue a sus tres usuarios. Buscá, por ejemplo, una confirmación personal de esa operación. Sin ella u otra prueba equivalente, dejá la autoría abierta. El cambio por sí solo no demuestra que haya fallado ninguno de los dos controles. Repaso previsto: clase 09."
     },
     {
       "id": "final-3",
@@ -43,7 +43,7 @@
       "tipo": "abierta",
       "enunciado": "Caso ficticio. Dos puestos de una feria enviaron comprobantes desde la misma dirección al mismo destino. En el mismo intervalo usaron puertos de origen 50210 y 50410, respectivamente. Un acta anota 50410 como puerto de destino, sin dato de origen. ¿A cuál imputarías el envío? Escribí la comprobación mínima.",
       "respuesta_modelo": "A ninguno todavía. Pediría el puerto de origen de ese envío en el intervalo y lo cruzaría con los puestos.",
-      "explicacion": "El número coincide, pero los lados de la conexión no son intercambiables. El destino era común. Repaso previsto: clase 10."
+      "explicacion": "Con ese dato no podés imputar el envío a ningún puesto. Buscá el puerto de origen en el acta corregida o en el registro completo de ese intervalo y comparalo con los de ambos puestos. El número de destino no lo reemplaza. Repaso previsto: clase 10."
     }
   ]
 }
