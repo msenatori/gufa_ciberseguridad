@@ -99,5 +99,8 @@
       "titulo": "Cierre",
       "practica": "Entrega del proyecto y evaluación oral sin IA"
     }
+  ],
+  "desafios": [
+    { "numero": 1, "titulo": "Auditar el servidor de un taller", "clases": [1, 2, 3], "carpeta": "01-auditar-taller" }
   ]
 }
