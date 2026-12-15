@@ -202,6 +202,23 @@ Una clase empieza con una cara y una voz que plantean el problema, y con una lis
 
 **Cuando cambia el español,** la traducción se actualiza en el mismo pull request o queda marcada como desactualizada hasta que alguien la ponga al día.
 
+**Nada de traducción automática en el sitio.** Cada versión la escribió y la revisó una persona. Si una clase todavía no está en un idioma, el sitio muestra la versión en español o en inglés, nunca una traducción generada al vuelo.
+
+### Aportá un idioma
+
+El español y el inglés son obligatorios. **Cualquier otro idioma es bienvenido**: si querés que la carrera se pueda estudiar en portugués, chino, francés o el idioma que hables, podés traducirla vos, de a una clase por vez.
+
+1. **Elegí qué traducir.** Empezá por una clase o un desafío que ya esté `revisado` o `publicado` en español. Una clase entera en un pull request, aunque sea una sola, sirve más que media carrera a medio hacer. Si querés avisar que estás con un idioma, abrí un issue con el título «Traducción al <idioma>», así nadie repite el trabajo.
+2. **Creá los archivos.** Cada archivo traducido va al lado del original, con el mismo nombre y el código del idioma antes de la extensión: `lectura.pt.md`, `chequeo-1.pt.json`. El código es el de dos letras de la norma ISO 639-1 (`pt`, `zh`, `fr`).
+   <!-- FORMATO-IDIOMAS: confirmar los nombres de archivo y qué campos de clase.json y de los JSON de preguntas se traducen cuando se mergee el soporte de idiomas de la app. -->
+3. **Marcá de qué versión sale.** Al principio de cada archivo traducido anotá de qué versión del original partiste (la `version` de la clase y el commit del archivo en español). Con eso la app avisa cuando el original cambió y la traducción quedó vieja.
+   <!-- FORMATO-IDIOMAS: reemplazar por el campo exacto que lee la app. -->
+4. **Traducí desde el español**, con las reglas de arriba: fiel, sin agregar datos, con las mismas fuentes y los términos del oficio de tu idioma. Si encontrás un error en el original, abrí un issue o un pull request aparte para el español: así lo corregimos para todos.
+5. **Buscá quien la revise.** Hace falta otra persona que lea bien el español y tu idioma, y que compare párrafo por párrafo. Puede ser alguien que conozcas: nombrala en el pull request. Si no conocés a nadie, decilo y la buscamos entre quienes estudian la carrera.
+6. **Abrí el pull request** con el título «Traducción al <idioma>: <clase>». Contá de qué versión partiste, quién revisó y qué términos te costó traducir y cómo los resolviste. El validador tiene que pasar igual que con una clase nueva (sección 8).
+
+Una traducción a un idioma nuevo no bloquea nada: se publica cuando está revisada, y si el original cambia después, queda marcada como desactualizada hasta que alguien la ponga al día. Gracias por sumarte.
+
 ## 5. Reglas de contenido
 
 **Objetivos.** De uno a cinco, con un verbo que se pueda observar: identificar, clasificar, comprobar, explicar, diseñar. Nada de "entender" o "conocer".
