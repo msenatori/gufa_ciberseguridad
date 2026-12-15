@@ -137,7 +137,7 @@ Una clase empieza con una cara y una voz que plantean el problema, y con una lis
 
 **Cómo elegirlos.**
 - Material existente, nunca hecho para la clase con datos inventados. La sección 4 dice qué se puede copiar y qué solo enlazar; un video de YouTube sin licencia abierta se enlaza o se incrusta con el reproductor oficial (sección 6), pero no se descarga ni se vuelve a subir.
-- **Idioma y subtítulos.** Se prefiere el original en inglés con **subtítulos en español y en inglés**, comprobados: una persona abre los subtítulos de los dos idiomas y confirma que existen, que se sincronizan y que dicen lo que se oye (no basta con que la plataforma ofrezca traducción automática). Si el video es en castellano, tiene que tener subtítulos en inglés comprobados o una alternativa en inglés: otro video que muestre lo mismo o un texto que resuma el tramo. El `para_que` dice en qué idioma está y qué subtítulos tiene.
+- **Idioma y subtítulos.** Se prefiere el original en inglés con **subtítulos en español y en inglés**, comprobados: una persona abre los subtítulos de los dos idiomas y confirma que existen, que se sincronizan y que dicen lo que se oye (no basta con que la plataforma ofrezca traducción automática). Si el video es en castellano, tiene que tener subtítulos en inglés comprobados o una alternativa en inglés: otro video que muestre lo mismo o un texto que resuma el tramo. La ficha del video en `recursos.json` dice `idioma` (el del audio) y `subtitulos` con los comprobados, por ejemplo `"subtitulos": ["en", "es"]`; el sitio lo muestra en el idioma de la página.
 - Un video sin subtítulos no va, aunque sea bueno: se busca otro o se deja la idea en el texto.
 - Sin música de fondo ni adornos que distraigan, una persona que explica o una pantalla que muestra el procedimiento, y que el tramo elegido se entienda sin ver el resto.
 - Una persona lo mira completo antes de proponerlo y pone la fecha en `revisado`.
@@ -188,7 +188,32 @@ Una clase empieza con una cara y una voz que plantean el problema, y con una lis
 
 **Toda clase y todo desafío se publican en español y en inglés.** El español es el idioma de partida: se escribe, se revisa y se aprueba primero en español, y la versión en inglés se traduce de esa.
 
-<!-- FORMATO-IDIOMAS: completar cuando se mergee en msenatori/gufa el soporte de dos idiomas: cómo se llama cada archivo traducido (por ejemplo lectura.en.md), qué archivos se traducen (Markdown, textos de clase.json, preguntas de autoevaluacion.json, consigna y rúbrica de un desafío) y cómo avisa la app que una traducción quedó vieja. -->
+**Cómo se guarda.** Cada traducción vive al lado de su original, en la misma carpeta, con el código del idioma antes de la extensión. La estructura (ids, orden de los pasos, respuestas correctas) está solo en el español; la traducción tiene solo texto.
+
+- **Markdown:** el archivo entero traducido, con la huella del original en el frontmatter. `lectura.md` → `lectura.en.md`, `consigna.md` → `consigna.en.md`, y así con cada `.md` que muestra el sitio (lecturas, práctica, error plantado, entrega, consigna y rúbrica de un desafío).
+
+  ```markdown
+  ---
+  original: d23f951a1d3b
+  ---
+  # Counting lines (7 min)
+  ```
+
+- **JSON:** un archivo hermano con `original` y solo los textos. `clase.json` → `clase.en.json`, `chequeo-1.json` → `chequeo-1.en.json`; también `materia.json`, `recursos.json`, `carrera.json` y `desafio.json`. Las listas con id (pasos, preguntas, bibliografía, recursos) se escriben como un objeto por id, así reordenar un paso no corre los textos:
+
+  ```json
+  {
+    "original": "c0dc64976718",
+    "titulo": "Risk: likelihood, impact and what to do about each risk",
+    "pasos": { "previa": { "titulo": "One test before opening", "texto": "..." } }
+  }
+  ```
+
+  Se traducen `titulo`, `objetivos`, `bibliografia.<ref>.para_que` y, de cada paso, `titulo`, `texto`, `pista` y `para_que`; de cada pregunta, `enunciado`, `opciones`, `explicacion` y `respuesta_modelo`; de cada ficha de recursos, `titulo` y `por_que`. Las `opciones` y los `objetivos` van por posición y con el mismo largo que en el español. La referencia completa, archivo por archivo, está en `docs/idiomas.md` del repo `gufa`.
+
+- **La huella.** `original` son los primeros 12 caracteres del SHA-256 del original en el momento de traducir (en un JSON, calculada solo sobre sus textos: cambiar `version`, `estado` o los minutos no la deja vieja). No se calcula a mano: desde `gufa`, `npm run traducir` lista qué falta o quedó viejo y con qué huella, y `npm run traducir -- --plantilla <archivo>` imprime un archivo para empezar.
+
+**Cómo avisa el sitio.** Si el original cambia, la huella deja de coincidir: el validador avisa sin fallar, y el sitio muestra la traducción con un aviso de que puede estar desactualizada. Lo que falta traducir se ve en español, con un aviso. El validador da error solo si una traducción no se puede leer o no tiene `original`. Cada clase dice en qué idiomas está.
 
 **Cómo se traduce.**
 - **Fiel al original.** Se traduce lo que dice la versión en español: no se agregan datos, ejemplos ni explicaciones, y no se saca nada. Si al traducir aparece un error o algo poco claro, se corrige primero en español y después se traduce.
@@ -210,9 +235,8 @@ El español y el inglés son obligatorios. **Cualquier otro idioma es bienvenido
 
 1. **Elegí qué traducir.** Empezá por una clase o un desafío que ya esté `revisado` o `publicado` en español. Una clase entera en un pull request, aunque sea una sola, sirve más que media carrera a medio hacer. Si querés avisar que estás con un idioma, abrí un issue con el título «Traducción al <idioma>», así nadie repite el trabajo.
 2. **Creá los archivos.** Cada archivo traducido va al lado del original, con el mismo nombre y el código del idioma antes de la extensión: `lectura.pt.md`, `chequeo-1.pt.json`. El código es el de dos letras de la norma ISO 639-1 (`pt`, `zh`, `fr`).
-   <!-- FORMATO-IDIOMAS: confirmar los nombres de archivo y qué campos de clase.json y de los JSON de preguntas se traducen cuando se mergee el soporte de idiomas de la app. -->
-3. **Marcá de qué versión sale.** Al principio de cada archivo traducido anotá de qué versión del original partiste (la `version` de la clase y el commit del archivo en español). Con eso la app avisa cuando el original cambió y la traducción quedó vieja.
-   <!-- FORMATO-IDIOMAS: reemplazar por el campo exacto que lee la app. -->
+   Los JSON llevan solo los textos, como se explica en «Cómo se guarda». Si el idioma es nuevo, sumalo al final de `"idiomas"` en `carrera.json` (por ejemplo `["es", "en", "pt"]`): el sitio arma `/pt/` solo. La interfaz del sitio (botones, menús) se traduce aparte, en `site/src/textos/<idioma>.json` del repo `gufa`; mientras falte, se ve en español.
+3. **Marcá de qué versión sale.** Cada archivo traducido lleva `original` con la huella del archivo en español del que partiste: en el frontmatter si es Markdown, como primer campo si es JSON. `npm run traducir -- --idioma <código>` te la da y te arma la plantilla. Con eso el sitio avisa cuando el original cambió y la traducción quedó vieja.
 4. **Traducí desde el español**, con las reglas de arriba: fiel, sin agregar datos, con las mismas fuentes y los términos del oficio de tu idioma. Si encontrás un error en el original, abrí un issue o un pull request aparte para el español: así lo corregimos para todos.
 5. **Buscá quien la revise.** Hace falta otra persona que lea bien el español y tu idioma, y que compare párrafo por párrafo. Puede ser alguien que conozcas: nombrala en el pull request. Si no conocés a nadie, decilo y la buscamos entre quienes estudian la carrera.
 6. **Abrí el pull request** con el título «Traducción al <idioma>: <clase>». Contá de qué versión partiste, quién revisó y qué términos te costó traducir y cómo los resolviste. El validador tiene que pasar igual que con una clase nueva (sección 8).
@@ -283,7 +307,7 @@ Lo que se enlaza como paso de una clase, y cada obra de la bibliografía, tiene 
 
 No pegues reproductores (`<iframe>`) ni HTML dentro de los archivos Markdown: un video va siempre como paso `recurso`, así lleva su ficha, su licencia y el modo privacidad. El validador avisa si un Markdown trae un `<iframe>`.
 
-Cada ficha dice quién lo hizo (`autor`), la `licencia`, el `idioma`, la fecha en que una persona abrió el link y confirmó que sirve (`revisado`, o `null` si falta) y **por qué vale la pena** (`por_que`). El link tiene que ser `https`.
+Cada ficha dice quién lo hizo (`autor`), la `licencia`, el `idioma`, la fecha en que una persona abrió el link y confirmó que sirve (`revisado`, o `null` si falta) y **por qué vale la pena** (`por_que`). Un video dice además qué subtítulos comprobados tiene (`subtitulos`, por ejemplo `["en", "es"]`). El link tiene que ser `https`.
 
 ## 7. Antes de proponer la clase
 
