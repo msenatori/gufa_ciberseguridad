@@ -30,6 +30,28 @@ Se propone una apertura en papel: distinguir lo que acredita un comprobante de l
 
 La radio del barrio plantea una decisión antes de leer. Para esta clase se consideró [Caleb Barlow, TED, charla 2668](https://www.ted.com/talks/caleb_barlow_where_is_cybercrime_really_coming_from), 02:32–04:35. Los créditos humanos de ambas pistas constan arriba y se verificaron por obra en la API de TED. Los textos [inglés](https://hls.ted.com/talks/2668/subtitles/en/full.vtt) y [español](https://hls.ted.com/talks/2668/subtitles/es/full.vtt) difieren: en 02:57 cambia la acción cuestionada de hacer clic a recibir el correo y en 03:56 cambia la persona del relato. No se comprobó sincronía ni fidelidad con voz e imagen. No se incorpora el video ni se adapta la charla. [Política de TED](https://www.ted.com/about/our-organization/our-policies-terms/ted-talks-usage-policy).
 
+## Clase 09 · Apertura escrita
+
+La clase abre con la biblioteca de herramientas, un caso ficticio. Que una herramienta aparezca en el catálogo no indica si se puede retirar.
+
+**Créditos.** El 15 de diciembre de 2026 se consultó en la [API de TED](https://gql.ted.com/graphql) cada obra e idioma mediante `translation(videoId, language)`, con el campo `name.full` de traducción y revisión. Los nombres se conservan como los devuelve TED.
+
+| Obra | Pista en inglés | Pista en español: traducción y revisión |
+|---|---|---|
+| [Ryan Pullen, TEDxUniversityofBristol](https://www.ted.com/talks/ryan_pullen_how_clicking_a_single_link_can_cost_millions) · 125796 | [243964](https://hls.ted.com/talks/125796/subtitles/en/full.vtt) · ambos campos nulos | [246717](https://hls.ted.com/talks/125796/subtitles/es/full.vtt) · Raúl Higareda y Sebastian Betti |
+| [James Lyne, TED2013](https://www.ted.com/talks/james_lyne_everyday_cybercrime_and_what_you_can_do_about_it) · 1820 | [60520](https://hls.ted.com/talks/1820/subtitles/en/full.vtt) · ambos campos nulos | [60526](https://hls.ted.com/talks/1820/subtitles/es/full.vtt) · Lidia Camara de la Fuente y Ciro Gomez |
+
+Las dos pistas en inglés existen. Los campos nulos no identifican a quien hizo la transcripción ni prueban que sea automática. Los créditos tampoco certifican la sincronía con la voz.
+
+**Pullen.** El relato inicial sobre ransomware no acredita la vía de entrada del incidente estudiado. Se consultaron las pistas, sin comprobar la reproducción ni su fidelidad con el audio.
+
+**Lyne, 03:49–07:41.** La [crónica de TED de 2013](https://blog.ted.com/how-to-spy-on-hackers-james-lyne-at-ted2013/) identifica al orador con la empresa de seguridad Sophos. El ejemplo histórico no permite inferir la frecuencia actual de esas vías de entrada. Se descartó el tramo por dos motivos:
+
+- A las 06:29 de los archivos de subtítulos, la pista inglesa se refiere a una publicación web y la española a un correo. La diferencia cambia el canal que la clase pide distinguir.
+- En el reproductor observado, cortar a las 07:41 dejaba inconclusa la explicación: a las 07:42 todavía continuaba y a las 07:46 ya había cambiado el tema. Se observaron momentos puntuales con ambas pistas y sin sonido. No se puede generalizar esa diferencia de reloj ni certificar sincronía o fidelidad con la voz.
+
+Solo se enlazan las fuentes, sin insertar ni adaptar las obras. La [política de TED](https://www.ted.com/about/our-organization/our-policies-terms/ted-talks-usage-policy) distingue el uso ocasional del curricular regular, que puede requerir otra licencia.
+
 ## Cómo repetir la revisión de las clases 01 a 05
 
 1. Buscá la referencia de `apertura` en [recursos.json](recursos.json). Compará la consigna y la alternativa de `clase.json` con `clase.en.json` y el primer chequeo: `c1-4` en la clase 01 y `c1-1` en las demás. En las clases 02 a 05, revisá también la misma referencia en la bibliografía.

@@ -69,7 +69,8 @@
     {
       "numero": 9,
       "titulo": "Malware y ransomware: cómo entran y qué hacen",
-      "practica": "Línea de tiempo de un incidente público a partir de su informe"
+      "practica": "Línea de tiempo de un incidente público a partir de su informe",
+      "carpeta": "09-malware"
     },
     {
       "numero": 10,
