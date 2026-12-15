@@ -8,6 +8,7 @@
   "materias": [
     {
       "id": "pensamiento-critico",
+      "desde": "msenatori/gufa_base",
       "numero": 1,
       "titulo": "Pensamiento crítico y argumentación",
       "bloque": "Base común",
@@ -17,6 +18,7 @@
     },
     {
       "id": "programacion",
+      "desde": "msenatori/gufa_base",
       "numero": 2,
       "titulo": "Programación y computación",
       "bloque": "Base común",
@@ -25,6 +27,7 @@
     },
     {
       "id": "logica",
+      "desde": "msenatori/gufa_base",
       "numero": 3,
       "titulo": "Lógica y matemática discreta",
       "bloque": "Base común",
@@ -33,6 +36,7 @@
     },
     {
       "id": "escritura",
+      "desde": "msenatori/gufa_base",
       "numero": 4,
       "titulo": "Escritura y comunicación técnica",
       "bloque": "Base común",
