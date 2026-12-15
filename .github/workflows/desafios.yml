@@ -1,0 +1,69 @@
+name: Desafíos
+
+# Los pull requests pueden venir de forks y corren código ajeno: por eso
+# pull_request y no pull_request_target, sin secretos y con permiso de solo lectura.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  buscar:
+    name: Lista de desafíos
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      pruebas: ${{ steps.buscar.outputs.pruebas }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Buscar desafíos
+        id: buscar
+        run: |
+          shopt -s nullglob
+          pruebas='[]'
+          for desafio in materias/*/desafios/*/; do
+            desafio=${desafio%/}
+            [[ -f "$desafio/desafio.json" ]] || { echo "::error::$desafio no tiene desafio.json"; exit 1; }
+            modos=(linux)
+            if [[ -f "$desafio/entorno/Dockerfile" ]]; then modos+=(docker); fi
+            for modo in "${modos[@]}"; do
+              pruebas=$(jq -c --arg d "$desafio" --arg m "$modo" '. + [{desafio: $d, modo: $m}]' <<< "$pruebas")
+            done
+          done
+          echo "pruebas=$pruebas" | tee -a "$GITHUB_OUTPUT"
+
+  desafio:
+    name: ${{ matrix.prueba.desafio }} (${{ matrix.prueba.modo }})
+    needs: buscar
+    # Sin desafíos se saltea y el workflow termina bien.
+    if: ${{ needs.buscar.outputs.pruebas != '' && needs.buscar.outputs.pruebas != '[]' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        prueba: ${{ fromJSON(needs.buscar.outputs.pruebas || '[]') }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Controles del desafío
+        env:
+          DESAFIO: ${{ matrix.prueba.desafio }}
+          MODO: ${{ matrix.prueba.modo }}
+        run: |
+          if [[ $MODO == linux ]]; then
+            # Sin red: un espacio de nombres de red vacío, y adentro otra vez el usuario común.
+            sudo unshare --net -- sudo -u "$(id -un)" --preserve-env=GITHUB_RUN_ID,PATH \
+              .github/probar-desafio.sh "$DESAFIO" "$MODO"
+          else
+            # Docker necesita red para construir la imagen; las instancias corren con --network none.
+            .github/probar-desafio.sh "$DESAFIO" "$MODO"
+          fi
