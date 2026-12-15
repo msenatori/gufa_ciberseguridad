@@ -127,6 +127,7 @@ Una clase empieza con una cara y una voz que plantean el problema, y con una lis
   - **Para profundizar**: una o dos lecturas o videos para después de la clase, con una línea de qué agregan.
   
   Autor, título, tipo, idioma y licencia salen de la ficha; en la clase solo se escribe el `para_que`. No repitas la bibliografía en Markdown.
+- Entre dos obras parecidas, se prefiere la que tiene **edición en los dos idiomas**. Si una obra base existe solo en un idioma, el `para_que` lo dice.
 
 **Videos dentro de un bloque.**
 - Solo cuando mostrar es mejor que contar: un procedimiento, una herramienta en uso, un proceso que cambia con el tiempo. No se usa un video para decir lo mismo que el texto.
@@ -136,7 +137,8 @@ Una clase empieza con una cara y una voz que plantean el problema, y con una lis
 
 **Cómo elegirlos.**
 - Material existente, nunca hecho para la clase con datos inventados. La sección 4 dice qué se puede copiar y qué solo enlazar; un video de YouTube sin licencia abierta se enlaza o se incrusta con el reproductor oficial (sección 6), pero no se descarga ni se vuelve a subir.
-- En castellano cuando exista uno de calidad comparable. Si está en otro idioma, el `para_que` lo dice y aclara si tiene subtítulos en castellano, después de comprobarlo.
+- **Idioma y subtítulos.** Se prefiere el original en inglés con **subtítulos en español y en inglés**, comprobados: una persona abre los subtítulos de los dos idiomas y confirma que existen, que se sincronizan y que dicen lo que se oye (no basta con que la plataforma ofrezca traducción automática). Si el video es en castellano, tiene que tener subtítulos en inglés comprobados o una alternativa en inglés: otro video que muestre lo mismo o un texto que resuma el tramo. La ficha del video en `recursos.json` dice `idioma` (el del audio) y `subtitulos` con los comprobados, por ejemplo `"subtitulos": ["en", "es"]`; el sitio lo muestra en el idioma de la página.
+- Un video sin subtítulos no va, aunque sea bueno: se busca otro o se deja la idea en el texto.
 - Sin música de fondo ni adornos que distraigan, una persona que explica o una pantalla que muestra el procedimiento, y que el tramo elegido se entienda sin ver el resto.
 - Una persona lo mira completo antes de proponerlo y pone la fecha en `revisado`.
 
@@ -182,6 +184,65 @@ Una clase empieza con una cara y una voz que plantean el problema, y con una lis
 - **Los casos ficticios se marcan como ficticios**, en el mismo lugar donde aparecen. Nadie tiene que preguntarse si ese comercio o ese ataque existieron.
 - Si no encontrás la licencia, tratalo como sin licencia abierta.
 
+### En dos idiomas
+
+**Toda clase y todo desafío se publican en español y en inglés.** El español es el idioma de partida: se escribe, se revisa y se aprueba primero en español, y la versión en inglés se traduce de esa.
+
+**Cómo se guarda.** Cada traducción vive al lado de su original, en la misma carpeta, con el código del idioma antes de la extensión. La estructura (ids, orden de los pasos, respuestas correctas) está solo en el español; la traducción tiene solo texto.
+
+- **Markdown:** el archivo entero traducido, con la huella del original en el frontmatter. `lectura.md` → `lectura.en.md`, `consigna.md` → `consigna.en.md`, y así con cada `.md` que muestra el sitio (lecturas, práctica, error plantado, entrega, consigna y rúbrica de un desafío).
+
+  ```markdown
+  ---
+  original: d23f951a1d3b
+  ---
+  # Counting lines (7 min)
+  ```
+
+- **JSON:** un archivo hermano con `original` y solo los textos. `clase.json` → `clase.en.json`, `chequeo-1.json` → `chequeo-1.en.json`; también `materia.json`, `recursos.json`, `carrera.json` y `desafio.json`. Las listas con id (pasos, preguntas, bibliografía, recursos) se escriben como un objeto por id, así reordenar un paso no corre los textos:
+
+  ```json
+  {
+    "original": "c0dc64976718",
+    "titulo": "Risk: likelihood, impact and what to do about each risk",
+    "pasos": { "previa": { "titulo": "One test before opening", "texto": "..." } }
+  }
+  ```
+
+  Se traducen `titulo`, `objetivos`, `bibliografia.<ref>.para_que` y, de cada paso, `titulo`, `texto`, `pista` y `para_que`; de cada pregunta, `enunciado`, `opciones`, `explicacion` y `respuesta_modelo`; de cada ficha de recursos, `titulo` y `por_que`. Las `opciones` y los `objetivos` van por posición y con el mismo largo que en el español. La referencia completa, archivo por archivo, está en `docs/idiomas.md` del repo `gufa`.
+
+- **La huella.** `original` son los primeros 12 caracteres del SHA-256 del original en el momento de traducir (en un JSON, calculada solo sobre sus textos: cambiar `version`, `estado` o los minutos no la deja vieja). No se calcula a mano: desde `gufa`, `npm run traducir` lista qué falta o quedó viejo y con qué huella, y `npm run traducir -- --plantilla <archivo>` imprime un archivo para empezar.
+
+**Cómo avisa el sitio.** Si el original cambia, la huella deja de coincidir: el validador avisa sin fallar, y el sitio muestra la traducción con un aviso de que puede estar desactualizada. Lo que falta traducir se ve en español, con un aviso. El validador da error solo si una traducción no se puede leer o no tiene `original`. Cada clase dice en qué idiomas está.
+
+**Cómo se traduce.**
+- **Fiel al original.** Se traduce lo que dice la versión en español: no se agregan datos, ejemplos ni explicaciones, y no se saca nada. Si al traducir aparece un error o algo poco claro, se corrige primero en español y después se traduce.
+- **Las mismas fuentes.** Las atribuciones, los links y las citas son los mismos. Si una fuente tiene edición oficial en el otro idioma, la versión traducida puede enlazar esa edición, siempre que diga lo mismo; si no, enlaza la original.
+- **Los casos ficticios siguen marcados como ficticios**, y los nombres de personas y comercios ficticios no se cambian.
+- **Términos técnicos.** Se usa el término del oficio en cada idioma. La primera vez que aparece un término en la versión en español va con su equivalente en inglés entre paréntesis, por ejemplo integridad (*integrity*), y en la versión en inglés no hace falta el español.
+- **Lo que tiene que funcionar igual:** las preguntas tienen las mismas opciones, en el mismo orden y con la misma correcta; los comandos, nombres de archivo y salidas de un laboratorio no se traducen.
+- **Las fuentes adaptadas mantienen su licencia.** Traducir es adaptar: solo se traduce lo que la tabla de arriba permite adaptar. Lo que solo se enlaza sigue solo enlazado, en los dos idiomas.
+
+**Quién la verifica.** Una persona que lee bien los dos idiomas compara la traducción con el español, párrafo por párrafo, antes de publicarla: que no falte ni sobre nada, que los términos sean los del oficio y que los datos, cifras y respuestas correctas coincidan. No puede ser quien tradujo. Una traducción entra con el mismo `estado` que tenía el español y, mientras nadie la verificó, la clase no pasa a `revisada`.
+
+**Cuando cambia el español,** la traducción se actualiza en el mismo pull request o queda marcada como desactualizada hasta que alguien la ponga al día.
+
+**Nada de traducción automática en el sitio.** Cada versión la escribió y la revisó una persona. Si una clase todavía no está en un idioma, el sitio muestra la versión en español o en inglés, nunca una traducción generada al vuelo.
+
+### Aportá un idioma
+
+El español y el inglés son obligatorios. **Cualquier otro idioma es bienvenido**: si querés que la carrera se pueda estudiar en portugués, chino, francés o el idioma que hables, podés traducirla vos, de a una clase por vez.
+
+1. **Elegí qué traducir.** Empezá por una clase o un desafío que ya esté `revisado` o `publicado` en español. Una clase entera en un pull request, aunque sea una sola, sirve más que media carrera a medio hacer. Si querés avisar que estás con un idioma, abrí un issue con el título «Traducción al <idioma>», así nadie repite el trabajo.
+2. **Creá los archivos.** Cada archivo traducido va al lado del original, con el mismo nombre y el código del idioma antes de la extensión: `lectura.pt.md`, `chequeo-1.pt.json`. El código es el de dos letras de la norma ISO 639-1 (`pt`, `zh`, `fr`).
+   Los JSON llevan solo los textos, como se explica en «Cómo se guarda». Si el idioma es nuevo, sumalo al final de `"idiomas"` en `carrera.json` (por ejemplo `["es", "en", "pt"]`): el sitio arma `/pt/` solo. La interfaz del sitio (botones, menús) se traduce aparte, en `site/src/textos/<idioma>.json` del repo `gufa`; mientras falte, se ve en español.
+3. **Marcá de qué versión sale.** Cada archivo traducido lleva `original` con la huella del archivo en español del que partiste: en el frontmatter si es Markdown, como primer campo si es JSON. `npm run traducir -- --idioma <código>` te la da y te arma la plantilla. Con eso el sitio avisa cuando el original cambió y la traducción quedó vieja.
+4. **Traducí desde el español**, con las reglas de arriba: fiel, sin agregar datos, con las mismas fuentes y los términos del oficio de tu idioma. Si encontrás un error en el original, abrí un issue o un pull request aparte para el español: así lo corregimos para todos.
+5. **Buscá quien la revise.** Hace falta otra persona que lea bien el español y tu idioma, y que compare párrafo por párrafo. Puede ser alguien que conozcas: nombrala en el pull request. Si no conocés a nadie, decilo y la buscamos entre quienes estudian la carrera.
+6. **Abrí el pull request** con el título «Traducción al <idioma>: <clase>». Contá de qué versión partiste, quién revisó y qué términos te costó traducir y cómo los resolviste. El validador tiene que pasar igual que con una clase nueva (sección 8).
+
+Una traducción a un idioma nuevo no bloquea nada: se publica cuando está revisada, y si el original cambia después, queda marcada como desactualizada hasta que alguien la ponga al día. Gracias por sumarte.
+
 ## 5. Reglas de contenido
 
 **Objetivos.** De uno a cinco, con un verbo que se pueda observar: identificar, clasificar, comprobar, explicar, diseñar. Nada de "entender" o "conocer".
@@ -190,6 +251,7 @@ Una clase empieza con una cara y una voz que plantean el problema, y con una lis
 - Corta: que se lea en 20 a 30 minutos sumando todos los bloques. Si no entra, son dos clases.
 - En bloques de 5 a 10 minutos, cada uno con su chequeo (sección 3).
 - En castellano claro, de vos a vos. Términos en inglés solo cuando son los que se usan en el oficio, y explicados la primera vez.
+- La versión en inglés, en inglés claro y directo (*you*), con las mismas frases cortas.
 - Ejemplos cotidianos y cercanos: un comercio de barrio, un consultorio, tu celular.
 - Cerrá con "Para llevarte" (tres o cuatro ideas).
 
@@ -245,7 +307,7 @@ Lo que se enlaza como paso de una clase, y cada obra de la bibliografía, tiene 
 
 No pegues reproductores (`<iframe>`) ni HTML dentro de los archivos Markdown: un video va siempre como paso `recurso`, así lleva su ficha, su licencia y el modo privacidad. El validador avisa si un Markdown trae un `<iframe>`.
 
-Cada ficha dice quién lo hizo (`autor`), la `licencia`, el `idioma`, la fecha en que una persona abrió el link y confirmó que sirve (`revisado`, o `null` si falta) y **por qué vale la pena** (`por_que`). El link tiene que ser `https`.
+Cada ficha dice quién lo hizo (`autor`), la `licencia`, el `idioma`, la fecha en que una persona abrió el link y confirmó que sirve (`revisado`, o `null` si falta) y **por qué vale la pena** (`por_que`). Un video dice además qué subtítulos comprobados tiene (`subtitulos`, por ejemplo `["en", "es"]`). El link tiene que ser `https`.
 
 ## 7. Antes de proponer la clase
 
@@ -294,6 +356,8 @@ Quien mantiene la carrera revisa con esta lista:
 
 - [ ] El validador pasa.
 - [ ] La pregunta previa hace pensar y no se contesta con la lectura.
+- [ ] Está en español y en inglés, la traducción es fiel (sin datos ni fuentes de más o de menos) y la verificó otra persona que lee los dos idiomas.
+- [ ] Cada video tiene subtítulos comprobados en español y en inglés, o, si es en castellano, subtítulos en inglés o una alternativa en inglés.
 - [ ] La lectura va en bloques cortos, cada uno con su chequeo, y la ayuda disminuye de un bloque al siguiente.
 - [ ] Hay repaso de clases anteriores al principio y al menos una pregunta de una clase anterior en la autoevaluación final (salvo en la primera clase).
 - [ ] La autoevaluación final tiene casos nuevos y no repite preguntas de los chequeos.
