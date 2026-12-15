@@ -1,9 +1,9 @@
 ---
-original: 949f34a92f21
+original: 9825e55372d7
 ---
 # Audit a workshop's server
 
-**Help allowed:** documentation (manuals, each command's help and the classes) for the technical part, without AI assistants. The written part, without help.
+**Help allowed:** documentation (manuals, each command's help and the classes) for the technical part. The written part, without help and in your own words.
 
 **Fictional case.** A bicycle workshop keeps its orders, its deliveries, its stock, its backups and the sheet describing how each access is recovered on a small server. You receive it as a folder. The accounts, files, amounts and codes are made up. Someone warned that "something strange happened yesterday".
 
@@ -52,7 +52,7 @@ The tests tell you which property is not met, not how to fix it. To start again,
 
 It can be solved completely without paying anything or creating accounts, and the commented solution is in `solucion/`. Try it before looking at it: reading it first takes away exactly the practice the challenge came to give you. If you get stuck, first review the topic you need: class 1 introduces hashes and the recovery map; class 2 works on group and other permissions and the comparison with the change log; class 3 teaches how to extract a file from a copy and how to count losses in cascade with alternative paths. Before running `--verificar`, write down what you expect to happen and compare.
 
-## Written part (no AI, up to 400 words)
+## Written part (up to 400 words)
 
 Write it for whoever runs the workshop:
 

@@ -41,7 +41,7 @@ Desde la carpeta del laboratorio usá Bash, tar, gzip, awk, sed y sha256sum (o `
 
 ## Investigar
 
-Trabajá a mano, sin IA. Antes de mirar cada salida, anotá qué esperás encontrar; después compará y explicá las diferencias. Para cada hallazgo guardá archivo, comando, salida relevante, qué demuestra y qué **no** demuestra.
+Escribí vos cada comando. Antes de mirar cada salida, anotá qué esperás encontrar; después compará y explicá las diferencias. Para cada hallazgo guardá archivo, comando, salida relevante, qué demuestra y qué **no** demuestra.
 
 ```sh
 bash preparar.sh

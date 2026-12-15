@@ -1,6 +1,6 @@
 # Rúbrica de la parte escrita
 
-**Auditar el servidor de un taller.** Informe para quien atiende el taller, sin IA, de hasta 400 palabras. Se aprueba con "logrado" o "destacado" en los tres criterios. Los ejemplos son de una instancia ficticia; los nombres cambian en cada una.
+**Auditar el servidor de un taller.** Informe para quien atiende el taller, de hasta 400 palabras. Se aprueba con "logrado" o "destacado" en los tres criterios. Los ejemplos son de una instancia ficticia; los nombres cambian en cada una.
 
 ## Prioridad
 

@@ -1,5 +1,5 @@
 ---
-original: acfa7ed33347
+original: 03f45cf0925f
 ---
 # Bicycle workshop: investigating a folder
 
@@ -44,7 +44,7 @@ From the lab folder, use Bash, tar, gzip, awk, sed and sha256sum (or `shasum -a 
 
 ## Investigate
 
-Work by hand, without AI. Before looking at each output, write down what you expect to find; then compare and explain the differences. For each finding keep the file, command, relevant output, what it proves and what it does **not** prove.
+Type each command yourself. Before looking at each output, write down what you expect to find; then compare and explain the differences. For each finding keep the file, command, relevant output, what it proves and what it does **not** prove.
 
 ```sh
 bash preparar.sh

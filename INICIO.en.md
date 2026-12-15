@@ -1,5 +1,5 @@
 ---
-original: 9be382ad5cc1
+original: 9cfd9d9e6098
 ---
 # Cybersecurity for a world of agents
 
@@ -22,6 +22,6 @@ The program's values are being written. When they are ready, they will appear he
 ## Program rules
 
 - Only attack what is yours or what you have written authorization for.
-- First things are done by hand and without AI. Agents come in later, to scale what you already know how to do.
+- First things are done by hand: from memory, without help and in your own words. Agents come in later, to scale what you already know how to do.
 - Every result comes with its evidence.
 - The material is built from sources that exist and are cited. What has no source does not go in.

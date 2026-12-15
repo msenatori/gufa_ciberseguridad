@@ -1,11 +1,11 @@
 ---
-original: 51032a15b3e8
+original: ecfd6ee53037
 ---
 # What does your inventory depend on?
 
 **For the lab in step 5 you need Linux or macOS.**
 
-Work by hand, without AI. Use a fictional profile or generic names. Do not paste secrets, account numbers, third parties' data or screenshots of your accounts. Estimate: 160 minutes, not counting installation.
+**Help allowed:** no help. This is the first time you do this: work it out from memory and in your own words. Use a fictional profile or generic names. Do not paste secrets, account numbers, third parties' data or screenshots of your accounts. Estimate: 160 minutes, not counting installation.
 
 ## 1. Locate twelve assets (40 min)
 

@@ -1,6 +1,6 @@
 # Auditar el servidor de un taller
 
-**Ayuda permitida:** documentación (manuales, la ayuda de cada comando y las clases) en la parte técnica, sin asistentes de IA. La parte escrita, sin ayuda.
+**Ayuda permitida:** documentación (manuales, la ayuda de cada comando y las clases) en la parte técnica. La parte escrita, sin ayuda y con tus palabras.
 
 **Caso ficticio.** Un taller de bicicletas guarda en un servidor chico sus pedidos, sus entregas, su stock, sus copias de seguridad y la ficha de cómo se recupera cada acceso. Lo recibís como una carpeta. Las cuentas, los archivos, los importes y los códigos son inventados. Alguien avisó que "algo raro pasó ayer".
 
@@ -49,7 +49,7 @@ Las pruebas te dicen qué propiedad no se cumple, no cómo arreglarla. Para empe
 
 Se resuelve completo sin pagar nada ni crear cuentas, y la solución comentada está en `solucion/`. Intentalo antes de mirarla: leerla antes te saca justo la práctica que vino a darte el desafío. Si te trabás, repasá primero el tema que necesites: la clase 1 presenta las huellas y el mapa de recuperación; la clase 2 trabaja los permisos de grupo y de otros y el cotejo con el registro de cambios; la clase 3 enseña a extraer un archivo de una copia y a contar pérdidas en cascada con vías alternativas. Antes de correr `--verificar`, anotá qué esperás que pase y compará.
 
-## Parte escrita (sin IA, hasta 400 palabras)
+## Parte escrita (hasta 400 palabras)
 
 Escribila para quien atiende el taller:
 

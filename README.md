@@ -16,7 +16,7 @@ Está en construcción. Ya están el plan de la carrera, el de la primera materi
 ## Reglas de la carrera
 
 - Solo se ataca lo propio o lo que tiene autorización escrita.
-- Lo primero se hace a mano y sin IA. Los agentes entran después, para escalar lo que ya sabés hacer.
+- Lo primero se hace a mano: de memoria, sin ayuda y con tus palabras. Los agentes entran después, para escalar lo que ya sabés hacer.
 - Todo resultado lleva su evidencia.
 - El material se arma con fuentes que existen y se citan. Lo que no tiene fuente no va.
 

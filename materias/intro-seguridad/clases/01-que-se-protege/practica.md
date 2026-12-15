@@ -2,7 +2,7 @@
 
 **Para el laboratorio del paso 5 necesitás Linux o macOS.**
 
-Trabajá a mano, sin IA. Usá un perfil ficticio o nombres genéricos. No pegues secretos, números de cuenta, datos de terceros ni capturas de tus cuentas. Estimación: 160 minutos sin instalación.
+**Ayuda permitida:** sin ayuda. Es la primera vez que hacés esto: trabajalo de memoria y con tus palabras. Usá un perfil ficticio o nombres genéricos. No pegues secretos, números de cuenta, datos de terceros ni capturas de tus cuentas. Estimación: 160 minutos sin instalación.
 
 ## 1. Ubicá doce activos (40 min)
 

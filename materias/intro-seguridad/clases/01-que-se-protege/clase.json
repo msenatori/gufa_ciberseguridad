@@ -1,7 +1,7 @@
 {
   "id": "intro-seguridad/01",
   "titulo": "Qué se protege: confidencialidad, integridad, disponibilidad y activos",
-  "version": "0.6.1",
+  "version": "0.6.2",
   "estado": "publicada",
   "objetivos": [
     "Clasificar consecuencias por propiedad de seguridad",
