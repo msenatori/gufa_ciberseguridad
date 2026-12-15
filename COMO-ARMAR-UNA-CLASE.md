@@ -33,6 +33,7 @@ materias/<id>/
 ```
 
 - `<id>` es el `id` de la materia en `carrera.json`, por ejemplo `intro-seguridad`. Una materia sin carpeta en `materias/` figura en el plan como planificada.
+- Las materias con `"desde": "msenatori/gufa_base"` en `carrera.json` son comunes a varias carreras: su carpeta está en [gufa_base](https://github.com/msenatori/gufa_base), con la misma estructura, y sus clases se proponen allá.
 - Lo que usa una materia queda adentro de su carpeta: sus rutas no salen de ahí.
 - Los JSON no necesitan `$schema`: el validador sabe qué esquema le toca a cada archivo por su nombre.
 - `NN` es el número de la clase con dos dígitos (`01`, `02`...). El `id` de la clase es `<id de la materia>/<NN>`, por ejemplo `intro-seguridad/01`.
@@ -325,6 +326,8 @@ Cada ficha dice quién lo hizo (`autor`), la `licencia`, el `idioma`, la fecha e
    cd gufa && npm install
    npm run validar -- ../gufa_ciberseguridad
    ```
+
+   La carrera usa materias comunes de `gufa_base`: cloná también ese repo al lado (`git clone https://github.com/msenatori/gufa_base`), porque el validador las busca ahí.
    Tiene que terminar en `Contenido válido`. Los avisos no lo frenan: marcan lo que falta revisar. Si la clase tiene laboratorio, corré también su `probar.sh`.
 
    Por ahora el repo de la app es privado. Si no tenés acceso, abrí el pull request igual y avisalo: el validador lo corre quien mantiene la carrera.
