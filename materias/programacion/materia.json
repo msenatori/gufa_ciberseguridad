@@ -1,0 +1,100 @@
+{
+  "id": "programacion",
+  "titulo": "Programación y computación",
+  "version": "0.1.0",
+  "objetivo": "Escribir y leer programas chicos sin ayuda y entender qué hace la máquina.",
+  "contenidos": [
+    "Tipos, control de flujo y funciones en Python",
+    "Archivos y manejo de errores en Python",
+    "Línea de comandos de Linux",
+    "Control de versiones con Git",
+    "Estructuras de datos básicas",
+    "Nociones de C y memoria: punteros y pila",
+    "Pruebas automáticas"
+  ],
+  "horas": 80,
+  "proyecto": "Un analizador de logs en Python con pruebas automáticas. Escribí a mano tanto el programa como las pruebas antes de usar cualquier ayuda. Publicá el proyecto en un repositorio con un informe de verificación que detalle la evidencia de cada resultado. Si recibiste ayuda, indicá qué pediste, qué descartaste y por qué, y cómo comprobaste lo que aceptaste. Lo revisan dos pares que ya aprobaron la materia.",
+  "evaluacion_sin_ia": "Sin asistencia, programar en una máquina y explicar código ajeno línea por línea.",
+  "clases": [
+    {
+      "numero": 1,
+      "titulo": "La terminal de Linux",
+      "practica": "Ubicar y leer archivos de práctica en un directorio local o en los primeros niveles de OverTheWire Bandit"
+    },
+    {
+      "numero": 2,
+      "titulo": "Archivos bajo control de versiones",
+      "practica": "Resolver un ejercicio local de manejo de archivos o un desafío General Skills de picoCTF y guardar apuntes propios en Git sin publicar soluciones"
+    },
+    {
+      "numero": 3,
+      "titulo": "Qué tipo tiene cada dato",
+      "practica": "Identificar textos y números en una línea de log ficticia y convertir un campo numérico en Python"
+    },
+    {
+      "numero": 4,
+      "titulo": "Decisiones en el programa",
+      "practica": "Clasificar una entrada según su estado y anticipar la salida para un valor desconocido"
+    },
+    {
+      "numero": 5,
+      "titulo": "Bucles y contadores",
+      "practica": "Recorrer varias entradas y comparar el total con un conteo a mano"
+    },
+    {
+      "numero": 6,
+      "titulo": "Una función para leer una línea",
+      "practica": "Separar la lectura de campos del conteo y explicar qué recibe y devuelve cada función"
+    },
+    {
+      "numero": 7,
+      "titulo": "Listas y diccionarios",
+      "practica": "Elegir cómo guardar los registros y cómo contar apariciones por categoría"
+    },
+    {
+      "numero": 8,
+      "titulo": "Un archivo de principio a fin",
+      "practica": "Leer un log local línea por línea y comprobar el resultado con un archivo vacío"
+    },
+    {
+      "numero": 9,
+      "titulo": "Errores de lectura y de formato",
+      "practica": "Distinguir un archivo ausente de una línea incompleta y definir cómo informar cada caso"
+    },
+    {
+      "numero": 10,
+      "titulo": "Pruebas automáticas en Python",
+      "practica": "Escribir pruebas para una entrada válida, una incompleta y otra vacía"
+    },
+    {
+      "numero": 11,
+      "titulo": "Primera versión del analizador",
+      "practica": "Integrar a mano el lector y los contadores y ejecutar las pruebas sin ayuda"
+    },
+    {
+      "numero": 12,
+      "titulo": "Qué hace la máquina con un programa en C",
+      "practica": "Compilar un contador pequeño y comparar la salida con la versión en Python"
+    },
+    {
+      "numero": 13,
+      "titulo": "Direcciones y punteros",
+      "practica": "Dibujar en papel dónde se guarda una variable y qué contiene un puntero a ella"
+    },
+    {
+      "numero": 14,
+      "titulo": "La pila de llamadas",
+      "practica": "Seguir dos llamadas a una función y anotar cuándo deja de existir cada variable local"
+    },
+    {
+      "numero": 15,
+      "titulo": "Una versión que se puede comprobar",
+      "practica": "Ejecutar las pruebas desde una copia del repositorio y registrar el resultado junto con la versión de Git"
+    },
+    {
+      "numero": 16,
+      "titulo": "Lectura y escritura sin asistencia",
+      "practica": "Presentar el analizador, programar una variante en la máquina y explicar código ajeno línea por línea"
+    }
+  ]
+}
