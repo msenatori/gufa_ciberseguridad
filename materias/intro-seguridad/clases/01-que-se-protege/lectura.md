@@ -1,4 +1,4 @@
-# Decidir qué pérdida atender primero (7 min)
+# Activos y pérdidas: ¿qué atendés primero? (7 min)
 
 **Caso resuelto · Taller ficticio.** Inés coordina un taller de bicicletas. Hoy tiene dos avisos: el cartel electrónico se apagó y alguien cambió sin permiso un importe del tarifario que usa el mostrador. Hay una hoja con los precios aprobados. Sigamos la decisión de Inés.
 
