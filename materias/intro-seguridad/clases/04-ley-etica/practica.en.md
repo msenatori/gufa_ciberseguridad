@@ -1,9 +1,9 @@
 ---
-original: 7f94599e3239
+original: e354fc332145
 ---
 **Help allowed:** no help. Use only the class and its lab. Write your decision by hand before checking it. Do not open the solution or the maintenance programs.
 
-# What did Mesa ask the team to do? (191 min)
+# What did Mesa ask the team to do? (183 min)
 
 **Fictional case.** At a fair, the spreadsheets of two stalls got mixed up. Mesa is the role responsible for both tables and can authorize the review. It wants to know how many rows one of them has. Your work ends on paper: draft a fictional testing authorization and classify requests. There are no spreadsheets to open, rows to count or messages to send. Do not use real names, signatures, accounts or data.
 
@@ -17,7 +17,7 @@ Follow the README of the lab `materias/intro-seguridad/labs/04-ley-etica` until 
 
 Make two columns: what Mesa allows and what it leaves out. For each limit, write down a minimal change that would force you to ask. Separate what comes from the note from these conditions of the exercise: keep only the total on a local sheet, give it only to Mesa within the fiction and discard it at closing.
 
-## 3. Draft the authorization (45 min)
+## 3. Draft the authorization (37 min)
 
 Head it «Fictional, for the exercise only». Write from Mesa's role. Include goal, authority of the role, team, table, task, exclusions, day and time with both ends. Make clear where the result goes, when to stop and whom to ask. Require a new written confirmation from Mesa before reconsidering any change. Do not add permissions for convenience.
 
