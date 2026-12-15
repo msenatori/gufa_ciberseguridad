@@ -1,5 +1,5 @@
 {
-  "original": "f79ff41b4126",
+  "original": "8f9611d114ff",
   "titulo": "Introduction to security and threat modeling",
   "objetivo": "Think like an attacker and like a defender from the first week.",
   "contenidos": [
@@ -38,7 +38,7 @@
     },
     "6": {
       "titulo": "Networks in one class: what travels and what TLS is for",
-      "practica": "Look at your own traffic with Wireshark"
+      "practica": "Examine your own synthetic traffic with Wireshark or its equivalent table and justify what each observer can see"
     },
     "7": {
       "titulo": "Common web attacks, at an intuitive level",
