@@ -9,13 +9,15 @@ Ayuda permitida: Sin ayuda. Usá tus predicciones y elegí una sola vía: las do
 **Colección.** Antes de ejecutar o destapar la primera salida, releé tu predicción y anotá qué recuento la contradiría. Si trabajás en la computadora, ejecutá `python3 comparar.py coleccion`. Si trabajás en papel, destapá solo estas líneas:
 
 ```text
-Dibujo con marcas: 'D'Ávila'
+Concatenada: SELECT COUNT(*) FROM catalogo WHERE coleccion = 'D'Ávila'
+Respuesta de SQLite: rechazo (near "Ávila": syntax error)
 Plantilla: SELECT COUNT(*) FROM catalogo WHERE coleccion = ?
 Parámetro: D'Ávila
 Cantidad: 2
+Filas del catálogo: 3
 ```
 
-El dibujo representa la concatenación, es decir, pegar fragmentos de texto. No es una consulta que se ejecute. La segunda línea es la plantilla que sí usa SQLite, una base de datos que en este ejemplo vive en memoria. La plantilla pide contar las filas de la colección indicada. Rodeá las marcas del dibujo y uní el signo `?` con el valor de la tercera línea. Contrastá el recuento con el catálogo. ¿Dónde se conserva el nombre entero como dato? ¿Qué resultado no podés atribuir al dibujo?
+SQLite es una base de datos que en este ejemplo vive en memoria, con los tres cuadernos de la predicción. Antes de las consultas, el programa la deja en modo de solo lectura. La primera línea es la consulta concatenada, es decir, armada pegando fragmentos de texto. El programa se la pasa a la base, y la segunda línea es su respuesta, en inglés: rechaza la consulta por un error de sintaxis cerca de «Ávila». La tercera línea es la plantilla que pide contar las filas de la colección indicada. Rodeá las marcas de la primera línea y uní el signo `?` con el valor de la cuarta. Contrastá el recuento con el catálogo y con la última línea. ¿Dónde se conserva el nombre entero como dato? ¿Qué te dice el rechazo sobre dónde terminó el valor para la base? Con otro valor, el texto pegado podría no fallar y pedir otra cosa: ¿qué no te permite concluir este error?
 
 **Nota.** Antes de ejecutar o destapar la segunda salida, releé qué signos marcaste. Si trabajás en la computadora, ejecutá `python3 comparar.py nota`. En papel, destapá ahora el resto:
 

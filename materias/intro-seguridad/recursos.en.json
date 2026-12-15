@@ -1,6 +1,42 @@
 {
-  "original": "cb1fac990493",
+  "original": "0afc099c25e9",
   "recursos": {
+    "consulta-python": {
+      "titulo": "sqlite3 — DB-API 2.0 interfaz para bases de datos SQLite (sqlite3 — DB-API 2.0 interface for SQLite databases)",
+      "por_que": "In Cursor.execute, tell the statement apart from the parameters the database receives."
+    },
+    "texto-python": {
+      "titulo": "html — HyperText Markup Language support",
+      "por_que": "In English, look up which characters html.escape transforms when preparing text for HTML."
+    },
+    "url-python": {
+      "titulo": "urllib.parse — Parse URLs into components",
+      "por_que": "In the Spanish section on quote, observe how the treatment of a piece of data changes when it is part of a URL path."
+    },
+    "tienda-owasp": {
+      "titulo": "OWASP Juice Shop",
+      "por_que": "In English, read only the institutional overview to compare the purpose of a training shop with that of these cards. There is no need to open the application."
+    },
+    "registro-web-owasp": {
+      "titulo": "Implementar Registro y Monitoreo de Seguridad (Implement Security Logging and Monitoring)",
+      "por_que": "Offers criteria for logging decisions without storing sensitive data and for limiting who can read the log."
+    },
+    "acceso-web-owasp": {
+      "titulo": "Aplicar Controles de Acceso (Enforce Access Controls)",
+      "por_que": "Compare one person's permission for two operations on the same order."
+    },
+    "consultas-web-owasp": {
+      "titulo": "Acceso Seguro a Bases de Datos (Secure Database Access)",
+      "por_que": "Find where the instruction ends and what place the searched value takes."
+    },
+    "salida-web-owasp": {
+      "titulo": "Codificar y Escapar Datos (Encode and Escape Data)",
+      "por_que": "Tell apart how a piece of data is presented depending on what it is used for."
+    },
+    "datos-web-owasp": {
+      "titulo": "C3: Validate all Input & Handle Exceptions",
+      "por_que": "In English, contrast the consequences of interpreting data as instructions in two different destinations."
+    },
     "claves-rtve": {
       "titulo": "Francisco Valencia: «Las contraseñas no se deben de repetir» (Francisco Valencia: “Passwords should not be repeated”)",
       "por_que": "Compare the decisions of the manufacturer and of whoever uses the device."
