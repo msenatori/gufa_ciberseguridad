@@ -2,7 +2,7 @@
 
 Cualquiera puede sumar una clase a esta carrera, o mejorar una que ya existe, sin pedirle permiso a nadie: se arma siguiendo estas reglas y se propone por pull request.
 
-Las reglas existen por una razón: **una clase de GUFA tiene que formar pensamiento propio, no delegarlo en un modelo**. Por eso la forma está fija y el validador la controla; lo que un programa no puede juzgar lo mira una persona. En la sección 7 está qué controla cada uno.
+Las reglas existen por una razón: **una clase de GUFA tiene que formar pensamiento propio, no delegarlo en un modelo**. Por eso la forma está fija y el validador la controla; lo que un programa no puede juzgar lo mira una persona. En la sección 8 está qué controla cada uno.
 
 ## 1. Dónde va cada cosa
 
@@ -15,7 +15,8 @@ materias/<id>/
   recursos.json                # videos y artículos externos, con su licencia
   clases/<NN-nombre-corto>/
     clase.json                 # los pasos de la clase, en orden
-    lectura.md
+    lectura.md                 # o lectura-1.md, lectura-2.md... si la lectura va en bloques
+    chequeo-1.json             # opcional: preguntas cortas después de un bloque de lectura
     practica.md
     solucion-practica.md       # opcional, se muestra recién después de escribir lo propio
     error.md
@@ -43,17 +44,21 @@ materias/<id>/
 | Paso | Obligatorio | Para qué | Campos |
 |---|---|---|---|
 | `pregunta_previa` | Sí, y **primero** | Pensar antes de leer. Lo que escribís queda guardado para compararlo al final | `texto`, `sin_ia: true` |
-| `lectura` | Sí, antes de la práctica | El texto de la clase, propio o adaptado con su fuente | `archivo` |
+| `lectura` | Sí, antes de la práctica. Puede haber varias | El texto de la clase, propio o adaptado con su fuente. En bloques cortos, cada uno seguido de un chequeo (sección 3) | `archivo` |
 | `recurso` | No | Un video o artículo externo de `recursos.json`, con para qué verlo y, si es video, qué tramo | `ref`, `para_que`; opcionales: `desde`, `hasta` |
 | `practica` | Sí | Hacer algo concreto, a mano | `archivo`; opcionales: `entrega`, `solucion`, `lab`, `verifica` |
 | `error_plantado` | Sí | Un texto o código con fallas escondidas que hay que encontrar. Entrena a no creer algo solo porque suena bien | `archivo`, `solucion`; opcional: `pista` |
-| `autoevaluacion` | Sí | Preguntas con explicación que se ve recién después de contestar | `archivo`, `sin_ia: true` |
+| `autoevaluacion` | Sí. Puede haber varias | Preguntas con explicación que se ve recién después de contestar. Se usa también para el repaso del principio y los chequeos entre bloques (sección 3) | `archivo`, `sin_ia: true` |
 | `entrega` | Sí, una sola y **última** | Lo que queda en el progreso, con el informe de verificación | `plantilla`; opcional: `va_a: "progreso"` |
 
 Además, todos los pasos llevan:
 
 - `id`: un nombre corto en minúsculas, único dentro de la clase (`previa`, `lectura`, `inventario`). **No lo cambies después de publicar**: el progreso de cada persona se guarda con ese `id`.
 - `titulo`: opcional, lo que se lee en la cabecera del paso.
+
+En la autoevaluación:
+
+- Si la clase tiene varios pasos `autoevaluacion`, **el `id` de cada pregunta tiene que ser único en toda la clase**, no solo en su archivo: el progreso guarda cada respuesta por clase y por `id` de pregunta. Usá un prefijo por paso (`rep-1`, `c1-1`, `final-1`).
 
 En la práctica:
 
@@ -65,7 +70,58 @@ La clase también tiene un `estado`: `borrador` mientras se escribe, `revisada` 
 
 El esquema completo está en `schemas/clase.schema.json`, en el repo de la app.
 
-## 3. De dónde sale el material
+## 3. El formato: una clase en ciclos
+
+Una clase de GUFA no es una lectura larga con preguntas al final. Es una serie de ciclos cortos de **leer poco, recuperar sin mirar y recibir una explicación**, que arranca recordando clases anteriores y termina con casos nuevos. Cada decisión de este formato sale de técnicas de estudio con buena evidencia:
+
+| Técnica | Qué hace quien estudia | Dónde va en la clase |
+|---|---|---|
+| Recuperar de memoria | Contesta sin apuntes y después compara | Repaso inicial, chequeos entre bloques, autoevaluación final |
+| Espaciar | Vuelve a un tema en días distintos, no todo seguido | Repaso inicial y preguntas de clases anteriores en la autoevaluación final |
+| Preguntar antes de explicar | Predice o decide antes de leer la respuesta | Pregunta previa y la primera pregunta de cada chequeo |
+| Ejemplos que se retiran | Ve un caso resuelto, después completa uno, después resuelve solo | Los bloques de lectura, en ese orden |
+| Intercalar | Distingue casos parecidos sin que le digan cuál regla aplica | Autoevaluación final y error plantado |
+| Explicar el porqué | Justifica una decisión con evidencia | Práctica y entrega |
+
+> **Fuente:** Dunlosky y colegas (2013), [Improving Students' Learning With Effective Learning Techniques](https://acs.ist.psu.edu/ist521/dunloskyRMNW13.pdf), y Pashler y colegas (2007), [Organizing Instruction and Study to Improve Student Learning](https://ies.ed.gov/ncee/wwc/Docs/PracticeGuide/20072004.pdf), guía de práctica del IES. Recuperar y espaciar tienen la evidencia más fuerte; intercalar y retirar ejemplos dependen más del material. Ninguna de las dos promete que lo aprendido se use en un contexto muy distinto: por eso la autoevaluación final pide casos nuevos.
+
+### La secuencia
+
+| # | Paso | Tipo | Tiempo orientativo | Qué tiene que pasar |
+|---|---|---|---|---|
+| 1 | Pregunta previa | `pregunta_previa` | 5 a 10 min | Predecir o decidir algo del caso de la clase, antes de leer nada |
+| 2 | Repaso | `autoevaluacion` (`id: repaso`) | 5 min | Dos o tres preguntas de **clases anteriores**: una de la clase anterior y, si existe, una de dos o tres clases atrás. No va en la primera clase de la carrera |
+| 3 | Bloques de lectura | `lectura` + `autoevaluacion`, alternados | 20 a 30 min en total | Dos o tres bloques de 5 a 10 minutos. Cada uno termina con un chequeo de dos o tres preguntas |
+| 4 | Recursos | `recurso` | lo que dure el tramo | Opcional. El `para_que` pide una decisión o una comparación, no "mirá" |
+| 5 | Práctica | `practica` | el grueso de la clase | A mano, con evidencia. Antes de correr el verificador, anotar qué se espera que diga |
+| 6 | Error plantado | `error_plantado` | 15 a 20 min | Errores parecidos a aciertos, para contrastar |
+| 7 | Autoevaluación final | `autoevaluacion` | 15 a 25 min | Casos nuevos, intercalados, y al menos una pregunta de una clase anterior |
+| 8 | Entrega | `entrega` | 20 a 30 min | Una decisión revisada y la prueba que la cambió |
+
+Los pasos 1, 3 y 8 siguen el orden que exige el validador (sección 8). El repaso, los chequeos y la autoevaluación final son pasos `autoevaluacion` comunes: el sitio ya muestra la explicación recién después de contestar y no deja avanzar sin responder, así que este formato no necesita cambios en la app.
+
+### Los bloques de lectura
+
+- Cada bloque enseña **una sola decisión** y termina con su chequeo. Si un bloque necesita dos chequeos, son dos bloques.
+- Los bloques van de más ayuda a menos: el primero muestra un caso **resuelto** y explica cada paso; el segundo da un caso parecido con **una razón para completar**; el último pide **decidir sin ayuda**.
+- Dentro de un bloque no se escribe la respuesta justo debajo de la pregunta: el sitio no la oculta. Las preguntas que tienen respuesta van al chequeo, donde la explicación aparece después de contestar.
+- El "Para llevarte" va al final del último bloque.
+- Para no romper el progreso de quien ya hizo la clase, el primer bloque conserva el `id` que tenía la lectura (`lectura`); los siguientes llevan `id` nuevos (`lectura-2`, `lectura-3`).
+
+### Los chequeos
+
+- Dos o tres preguntas, sin IA y sin volver a la lectura. Al menos una es de **decidir en un caso**, no de repetir una definición.
+- La primera pregunta del chequeo puede adelantarse a lo que el bloque siguiente explica: equivocarse ahí está bien, la explicación lo dice.
+- La explicación dice cuál es el error más probable y qué había que mirar para no cometerlo.
+- No reutilices en la autoevaluación final una pregunta de un chequeo: si se acierta por haberla visto hace diez minutos, no mide nada.
+
+### El repaso y el espaciado entre clases
+
+- El repaso pregunta lo de clases anteriores que se va a usar en esta. Si no hay nada que usar, pregunta lo más importante de la clase anterior.
+- Al escribir una clase, escribí también **dos preguntas de repaso para las clases que vienen**, con su explicación, en la descripción del pull request bajo el título "Para el repaso". Quien escriba la clase siguiente las toma de ahí.
+- Las preguntas de repaso no son copias de la autoevaluación: el mismo criterio, otro caso.
+
+## 4. De dónde sale el material
 
 **El material se arma buscando y compaginando lo que ya existe y se puede usar. No se inventan datos.** Escribir de cero es para lo que une las partes: la explicación propia, las preguntas y las consignas.
 
@@ -84,12 +140,13 @@ El esquema completo está en `schemas/clase.schema.json`, en el repo de la app.
 - **Los casos ficticios se marcan como ficticios**, en el mismo lugar donde aparecen. Nadie tiene que preguntarse si ese comercio o ese ataque existieron.
 - Si no encontrás la licencia, tratalo como sin licencia abierta.
 
-## 4. Reglas de contenido
+## 5. Reglas de contenido
 
 **Objetivos.** De uno a cinco, con un verbo que se pueda observar: identificar, clasificar, comprobar, explicar, diseñar. Nada de "entender" o "conocer".
 
 **Lectura.**
-- Corta: que se lea en 15 a 25 minutos. Si no entra, son dos clases.
+- Corta: que se lea en 20 a 30 minutos sumando todos los bloques. Si no entra, son dos clases.
+- En bloques de 5 a 10 minutos, cada uno con su chequeo (sección 3).
 - En castellano claro, de vos a vos. Términos en inglés solo cuando son los que se usan en el oficio, y explicados la primera vez.
 - Ejemplos cotidianos y cercanos: un comercio de barrio, un consultorio, tu celular.
 - Cerrá con "Para llevarte" (tres o cuatro ideas).
@@ -97,6 +154,8 @@ El esquema completo está en `schemas/clase.schema.json`, en el repo de la app.
 **Práctica.**
 - La primera vez que se hace algo, se hace **a mano y sin IA**. El agente aparece en clases posteriores, cuando la persona ya sabe hacerlo y puede detectar sus errores.
 - Tiene que producir **evidencia**: un comando y su salida, un archivo, un diagrama. La práctica pide anotar cómo se comprobó cada resultado.
+- Antes de comprobar algo (correr el verificador, abrir la solución, mirar una salida), la consigna pide **anotar qué se espera ver**. Después, comparar y explicar la diferencia.
+- Cada hallazgo se escribe con lo que la evidencia **no** demuestra.
 - Si tiene laboratorio, corre **en la computadora de quien estudia**, sin exponer nada a internet (`--network none` cuando se puede), con un `README.md` que explique cómo levantarlo, un verificador (`check.sh`) que diga si se resolvió y un `probar.sh` que lo resuelva de punta a punta para quien mantiene la clase.
 - Si el laboratorio tiene respuestas, que no se puedan leer a simple vista (por ejemplo, guardadas como huellas) y que cambien en cada corrida.
 - **Nunca** se practica contra sistemas de terceros sin autorización escrita. Las plataformas externas (picoCTF, PortSwigger, TryHackMe...) solo se enlazan; no se copian sus retos.
@@ -105,22 +164,26 @@ El esquema completo está en `schemas/clase.schema.json`, en el repo de la app.
 - Al menos un error que no sea obvio, escrito con el mismo tono seguro que el resto. Un buen error plantado se parece a lo que escribiría un asistente de IA: ordenado, convincente y equivocado.
 - El enunciado dice cuántos errores hay.
 - La solución explica por qué está mal y qué hacía falta para darse cuenta.
+- Poné al lado de cada error algo correcto que se le parezca, para que haya que distinguirlos y no solo detectar lo raro.
 
 **Autoevaluación.**
 - Al menos tres preguntas. Mezclá opción múltiple con alguna abierta.
 - Cada pregunta tiene su explicación, que se muestra después de contestar. La explicación enseña: no dice solo "es la B".
 - Las opciones incorrectas son errores que alguien comete de verdad, no relleno.
+- La autoevaluación final usa **casos que no aparecieron** en la clase y mezcla los temas sin anunciar cuál toca.
+- Incluye al menos una pregunta de una clase anterior, salvo en la primera clase de la carrera.
 
 **Entrega.**
 - La plantilla siempre incluye la comparación con la pregunta previa y un **informe de verificación**: qué hizo la persona sola, qué consultó, si usó IA para qué y cómo comprobó cada resultado.
+- En la comparación con la pregunta previa pide **una decisión que haya cambiado y la prueba que la cambió**, no solo "qué aprendí".
 
-## 5. Recursos externos
+## 6. Recursos externos
 
 Lo que se enlaza como paso de una clase tiene su ficha en `recursos.json`. Un video de YouTube se puede mostrar con el reproductor oficial, en modo privacidad mejorada, si su ficha dice `"embebible": true`; marcá en el paso desde qué minuto.
 
 Cada ficha dice quién lo hizo (`autor`), la `licencia`, el `idioma`, la fecha en que una persona abrió el link y confirmó que sirve (`revisado`, o `null` si falta) y **por qué vale la pena** (`por_que`). El link tiene que ser `https`.
 
-## 6. IA para armar clases
+## 7. IA para armar clases
 
 Podés usar agentes para escribir borradores, generar variantes de errores plantados o probar laboratorios. Pero:
 
@@ -128,10 +191,10 @@ Podés usar agentes para escribir borradores, generar variantes de errores plant
 - Otro agente o persona tiene que poder resolver la práctica **sin ver la solución**. Si no puede, la clase vuelve a escribirse.
 - En el pull request contá qué partes hizo un agente y cómo las verificaste.
 
-## 7. Cómo proponer la clase
+## 8. Cómo proponer la clase
 
 1. Hacé un fork de este repo y una rama.
-2. Armá la clase con la estructura de la sección 1 y ponele `carpeta` en `materia.json`.
+2. Armá la clase con la estructura de la sección 1 y el formato de la sección 3 y ponele `carpeta` en `materia.json`.
 3. Cloná el repo de la app al lado de este y corré el validador:
    ```sh
    git clone https://github.com/msenatori/gufa
@@ -161,7 +224,7 @@ Si algo de esto no se cumple, el validador falla y el sitio no se arma:
 - Una práctica con `solucion` tiene `entrega: true`.
 - Si hay `lab`, la carpeta existe, tiene `README.md` y `probar.sh`, y el script de `verifica` existe y está adentro.
 - La autoevaluación tiene al menos tres preguntas, sin repetir `id`, todas con explicación. Las de opción marcan como correcta una que existe y las abiertas traen `respuesta_modelo`.
-- Cada recurso citado tiene su ficha, con todos los datos de la sección 5, y solo se embeben videos de YouTube.
+- Cada recurso citado tiene su ficha, con todos los datos de la sección 6, y solo se embeben videos de YouTube.
 
 ### Qué mira una persona
 
@@ -169,6 +232,11 @@ Quien mantiene la carrera revisa con esta lista:
 
 - [ ] El validador pasa.
 - [ ] La pregunta previa hace pensar y no se contesta con la lectura.
+- [ ] La lectura va en bloques cortos, cada uno con su chequeo, y la ayuda disminuye de un bloque al siguiente.
+- [ ] Hay repaso de clases anteriores al principio y al menos una pregunta de una clase anterior en la autoevaluación final (salvo en la primera clase).
+- [ ] La autoevaluación final tiene casos nuevos y no repite preguntas de los chequeos.
+- [ ] La práctica pide anotar qué se espera antes de comprobar.
+- [ ] Los tiempos suman los `minutos` de la clase: si se agregó algo, se dice qué se recortó.
 - [ ] Cada dato verificable tiene fuente y los casos ficticios están marcados.
 - [ ] Lo adaptado tiene una licencia que lo permite y su atribución por sección: autor, link, licencia y cambios.
 - [ ] La práctica se puede hacer a mano y produce evidencia.
@@ -179,7 +247,7 @@ Quien mantiene la carrera revisa con esta lista:
 - [ ] Lo que tiene NC, ND o no tiene licencia abierta está solo enlazado.
 - [ ] Nada pide atacar sistemas de terceros.
 
-## 8. Versiones
+## 9. Versiones
 
 Cada clase tiene su `version` (`1.0.0`). Si cambiás algo menor, como una errata o un link, subí el último número. Si cambia lo que se pide hacer, subí el del medio. Si la clase es otra, el primero. El progreso de cada persona guarda con qué versión hizo la clase.
 
