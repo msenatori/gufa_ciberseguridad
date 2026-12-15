@@ -8,7 +8,7 @@ En una copia local, sin conexión y sin privilegios especiales, con Python 3.8 o
 2. Aplicá la regla de lectura de la práctica. Anotá motivos, límites y predicción antes de comprobar.
 3. Ejecutá `sh check.sh`. Escribí el número de ronda y después seis letras S o N juntas en orden de fila. Cada letra indica permitir o denegar respectivamente. Si hay diferencias, revisá las filas indicadas con tu hoja. Un acierto no comprueba el razonamiento.
 
-4. Después del tramo 7, con las dos predicciones escritas, ejecutá primero `python3 comparar.py coleccion` y después `python3 comparar.py nota`. Antes de cada comando releé tu predicción. Compará las líneas de texto con tu hoja. La primera comparación usa SQLite en memoria y una búsqueda parametrizada. La segunda solo imprime texto. No abras la salida en un navegador.
+4. Después del tramo 7, con las dos predicciones escritas, ejecutá primero `python3 comparar.py coleccion` y después `python3 comparar.py nota`. Antes de cada comando releé tu predicción. Compará las líneas de texto con tu hoja. La primera comparación le pasa a una base SQLite en memoria y de solo lectura la consulta concatenada, que la base rechaza, y después la parametrizada, con los mismos datos ficticios. La segunda solo imprime texto. No abras la salida en un navegador.
 
 Para mantenimiento, `sh probar.sh` genera una ronda, reconstruye las decisiones a partir de lo impreso y comprueba también desacuerdo y formato inválido. `verificar.py` contrasta los seis motivos en mil semillas y ambas salidas con la hoja impresa. No uses los programas de mantenimiento como referencia del ejercicio.
 

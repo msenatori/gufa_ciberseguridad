@@ -51,10 +51,12 @@ def output(mode, expected):
 if __name__ == "__main__":
     coverage()
     output("coleccion", [
-        "Dibujo con marcas: 'D'Ávila'",
+        "Concatenada: SELECT COUNT(*) FROM catalogo WHERE coleccion = 'D'Ávila'",
+        'Respuesta de SQLite: rechazo (near "Ávila": syntax error)',
         "Plantilla: SELECT COUNT(*) FROM catalogo WHERE coleccion = ?",
         "Parámetro: D'Ávila",
         "Cantidad: 2",
+        "Filas del catálogo: 3",
     ])
     output("nota", [
         "Literal: Papel & tinta: quedan < 20",

@@ -8,7 +8,8 @@ Ayuda permitida: Sin ayuda. Anotá las dos predicciones a mano antes de ejecutar
 
 **Colección.** El catálogo tiene tres cuadernos, uno por fila. Las colecciones son `D'Ávila`, `Norte` y `D'Ávila`. Querés contar los que pertenecen a `D'Ávila`.
 
-- Dibujá cómo quedaría el nombre si alguien lo pegara entre dos apóstrofos para marcar dónde empieza y termina el valor. Si la segunda marca cerrara el texto, ¿hasta dónde llegarías? Solo trabajá con el dibujo.
+- Dibujá cómo quedaría el nombre si alguien lo pegara entre dos apóstrofos para marcar dónde empieza y termina el valor. Si la segunda marca cerrara el texto, ¿hasta dónde llegarías?
+- Imaginá que la operación de contar se arma pegando ese dibujo al final del texto de la consulta. Predecí qué haría la base con ese texto: contar dos, contar otro número o rechazarlo. Anotá qué parte del dibujo justifica tu predicción.
 - En otra hoja, dejá un hueco para el valor en la operación de contar por colección. Pasá el nombre completo en una tarjeta aparte. Predecí cuántos cuadernos contará la base y qué parte de la tarjeta justifica tu predicción.
 
 **Nota.** La dedicatoria de muestra dice `Papel & tinta: quedan < 20`. Se necesita como texto común de un párrafo. Marcá qué signos de la frase esperás que cambien al preparar el texto para HTML y qué significado querés conservar. No hace falta memorizar el nombre de cada signo codificado.
