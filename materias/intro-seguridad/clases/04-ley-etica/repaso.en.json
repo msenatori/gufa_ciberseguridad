@@ -1,0 +1,28 @@
+{
+  "original": "e7dcf9c0217e",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. At a flower shop, email and calendar depend on the phone. Orders can be recovered with either of the two. For delivery, the orders or a password on paper are enough. If the phone is lost, how many additional accesses are lost?",
+      "opciones": [
+        "Two",
+        "Three",
+        "Four"
+      ],
+      "explicacion": "Email and calendar fall, and then orders, which is counted once. Delivery keeps the paper alternative."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. An optician's shop has two copies of a prescription. Only Monday's matches the approved hash. What would you check before using it?",
+      "respuesta_modelo": "I would recover Monday's copy separately, verify the extraction and the hash, and compare the prescription with the original order.",
+      "explicacion": "The hash shows a match with the approved version, not that the original entry was correct."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A workshop receives a demand for money after losing a list. What can you infer from the message?",
+      "opciones": [
+        "That there are signs of who deleted the list",
+        "That there are signs of a deliberate deletion",
+        "That there are signs of economic interest"
+      ],
+      "explicacion": "The demand for money suggests a motive. It does not link whoever wrote to the loss."
+    }
+  }
+}
