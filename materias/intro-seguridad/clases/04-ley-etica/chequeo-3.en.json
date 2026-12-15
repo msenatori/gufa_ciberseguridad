@@ -1,0 +1,28 @@
+{
+  "original": "18293b88fec7",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. What message would you leave for Mesa Verde at the fair?",
+      "respuesta_modelo": "Leave the handover pending. The note names Mesa Azul. Let's ask Coordination for a written modification that includes Verde.",
+      "explicacion": "Reporting to the same coordination does not make the tables interchangeable."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A team receives a note that covers the request. Then it receives a revocation from the same person responsible. What does it record?",
+      "opciones": [
+        "That it continues until the end of the original period",
+        "That it stops and asks for clarification in writing",
+        "That it completes the task it had already started"
+      ],
+      "explicacion": "The original period does not cancel the revocation. Starting earlier does not allow continuing afterwards either."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A participant read the exercise's code of conduct. She completed the screens and the form passed the check: what evidence is missing to know her position?",
+      "opciones": [
+        "The result of the form's review",
+        "The record of the completed steps",
+        "The written statement of her decision"
+      ],
+      "explicacion": "Progress records an interaction. It does not say what commitment she took on."
+    }
+  }
+}

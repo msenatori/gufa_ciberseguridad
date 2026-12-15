@@ -1,6 +1,22 @@
 {
-  "original": "d21234854c86",
+  "original": "0c791ffcb02e",
   "recursos": {
+    "fotos-familia": {
+      "titulo": "Soraya y Javi Hoyos reflexionan sobre la práctica del «sharenting» en redes sociales (Soraya and Javi Hoyos reflect on the practice of “sharenting” on social media)",
+      "por_que": "Distinguish having an image from deciding who can see it."
+    },
+    "penal-153-bis": {
+      "titulo": "Código Penal de la Nación Argentina, Ley 11.179, texto actualizado (Criminal Code of the Argentine Nation, Law 11.179, updated text)",
+      "por_que": "Read the two paragraphs of Article 153 bis and find what it says about exceeding."
+    },
+    "ley-26388": {
+      "titulo": "Ley 26.388, texto original (Law 26.388, original text)",
+      "por_que": "Follow the incorporation of Article 153 bis in Article 5."
+    },
+    "limites-nist": {
+      "titulo": "Technical Guide to Information Security Testing and Assessment, SP 800-115",
+      "por_que": "Appendix B, page B-1: contrast the people responsible and the limits of an agreement with your draft."
+    },
     "plan": {
       "titulo": "Su plan de seguridad (Your Security Plan)",
       "por_que": "Choose what to protect and compare likelihood with impact."

@@ -1,0 +1,28 @@
+{
+  "original": "227d8f20711d",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. Complete the theater case: why do you leave the correction to Sol pending at 10:20?",
+      "respuesta_modelo": "Comparing was authorized, not changing the total.",
+      "explicacion": "The time and the table match, but the action requested is a different one. A difference does not grant permission to correct it."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A radio station asks for a review of the count «for Monday». Which addition makes clear when the work can be done?",
+      "opciones": [
+        "The report is delivered the following Tuesday from 9:00 and before 10:00, local time.",
+        "The count covers the data from Monday from 9:00 and before 10:00, local time.",
+        "The review is done the following Tuesday from 9:00 and before 10:00, local time."
+      ],
+      "explicacion": "The date of the data and the date of the report may differ from the review shift."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. At a club, the person who hands out the sheets offers to extend the deadline. What fact would you look for before treating it as a change?",
+      "opciones": [
+        "Whether they are able to extend the deadline and left the change in writing",
+        "Whether they handed out the original note and noted the new closing date",
+        "Whether they know about the delay and logged the request for an extension"
+      ],
+      "explicacion": "Handing out a note does not mean being able to modify it. When in doubt, the request stays pending."
+    }
+  }
+}

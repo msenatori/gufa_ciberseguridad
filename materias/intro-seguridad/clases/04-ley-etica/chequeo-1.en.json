@@ -1,0 +1,28 @@
+{
+  "original": "848840304ae6",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. Go back to the problem in the RTVE opening or its alternative. An adult has a family photo. What decision is still pending before sharing it, and why is that example not enough to apply Article 153 bis?",
+      "respuesta_modelo": "The consent of the person who appears and the audience still have to be considered. No access to a restricted system or data is described.",
+      "explicacion": "Posting and accessing are different acts. The conversation about privacy is not an interpretation of Argentine law."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A restricted archive has a digital reading room and a digital storage area. There is authorization only for the reading room. Which distinction in the first paragraph matters when assessing the move into storage?",
+      "opciones": [
+        "Exceeding the permission already held",
+        "Having no permission for any section",
+        "Leaving out a signature the law requires"
+      ],
+      "explicacion": "The reading-room permission exists. The point to examine is its limit, not a missing signature. This alone does not settle the criminal case."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. Someone underlines only «organismo público» (“public body”; our own translation) in the second paragraph. What else needs reading before drawing a conclusion?",
+      "opciones": [
+        "The length of the sentence and the position of whoever gave permission",
+        "The ownership of the system and the position of whoever asked for access",
+        "The condition of harm and the situation described in the first paragraph"
+      ],
+      "explicacion": "Identifying the entity does not describe what happened. Compare both paragraphs of Article 153 bis, incorporated by Article 5 of Law 26.388."
+    }
+  }
+}
