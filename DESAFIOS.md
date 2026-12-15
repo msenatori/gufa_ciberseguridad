@@ -127,6 +127,7 @@ Una **trampa** es un atajo que alguien va a intentar: cerrar todos los permisos 
 - Se puede resolver completo sin pagar nada ni crear cuentas. **La corrección no usa IA**: ni `verificar.sh`, ni el CI, ni el servidor que corrige usan modelos, agentes ni servicios pagos. Ningún desafío exige un servicio pago (guía de clases, sección 5, "El sitio no usa IA; quien estudia, puede").
 - No nombra las pruebas ni las trampas.
 - Puede decir dónde está la solución y sugerir intentarlo antes de mirarla.
+- Se publica en español y en inglés con las reglas de traducción de la guía de clases (sección 4, "En dos idiomas"): `consigna.md`, `rubrica.md` y `explicacion.md` se traducen; los comandos, nombres de archivo y mensajes que comparan las pruebas, no. Los mensajes de `verificar.sh` salen en el idioma de quien resuelve, con el mismo sentido en los dos. La parte escrita y el oral se pueden hacer en cualquiera de los dos idiomas, y la rúbrica se aplica igual.
 
 ## 4. Todo abierto, también la solución
 
@@ -242,5 +243,6 @@ Un programa puede comprobar que el archivo quedó restaurado. No puede juzgar si
 - [ ] La rúbrica tiene un ejemplo por nivel, incluido uno convincente sin evidencia y uno breve con evidencia.
 - [ ] La consigna dice qué ayuda vale y se puede resolver sin pagar ni crear cuentas.
 - [ ] Los casos son ficticios y están marcados; lo adaptado tiene licencia y atribución.
+- [ ] Consigna, rúbrica y explicación están en los dos idiomas, verificadas por otra persona, y las pruebas dan el mismo resultado en los dos.
 - [ ] Nada se hace contra sistemas de terceros: todo corre local y sin red.
 - [ ] La corrección no usa IA, y nada exige un servicio pago.

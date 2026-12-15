@@ -127,6 +127,7 @@ Una clase empieza con una cara y una voz que plantean el problema, y con una lis
   - **Para profundizar**: una o dos lecturas o videos para después de la clase, con una línea de qué agregan.
   
   Autor, título, tipo, idioma y licencia salen de la ficha; en la clase solo se escribe el `para_que`. No repitas la bibliografía en Markdown.
+- Entre dos obras parecidas, se prefiere la que tiene **edición en los dos idiomas**. Si una obra base existe solo en un idioma, el `para_que` lo dice.
 
 **Videos dentro de un bloque.**
 - Solo cuando mostrar es mejor que contar: un procedimiento, una herramienta en uso, un proceso que cambia con el tiempo. No se usa un video para decir lo mismo que el texto.
@@ -136,7 +137,8 @@ Una clase empieza con una cara y una voz que plantean el problema, y con una lis
 
 **Cómo elegirlos.**
 - Material existente, nunca hecho para la clase con datos inventados. La sección 4 dice qué se puede copiar y qué solo enlazar; un video de YouTube sin licencia abierta se enlaza o se incrusta con el reproductor oficial (sección 6), pero no se descarga ni se vuelve a subir.
-- En castellano cuando exista uno de calidad comparable. Si está en otro idioma, el `para_que` lo dice y aclara si tiene subtítulos en castellano, después de comprobarlo.
+- **Idioma y subtítulos.** Se prefiere el original en inglés con **subtítulos en español y en inglés**, comprobados: una persona abre los subtítulos de los dos idiomas y confirma que existen, que se sincronizan y que dicen lo que se oye (no basta con que la plataforma ofrezca traducción automática). Si el video es en castellano, tiene que tener subtítulos en inglés comprobados o una alternativa en inglés: otro video que muestre lo mismo o un texto que resuma el tramo. El `para_que` dice en qué idioma está y qué subtítulos tiene.
+- Un video sin subtítulos no va, aunque sea bueno: se busca otro o se deja la idea en el texto.
 - Sin música de fondo ni adornos que distraigan, una persona que explica o una pantalla que muestra el procedimiento, y que el tramo elegido se entienda sin ver el resto.
 - Una persona lo mira completo antes de proponerlo y pone la fecha en `revisado`.
 
@@ -182,6 +184,24 @@ Una clase empieza con una cara y una voz que plantean el problema, y con una lis
 - **Los casos ficticios se marcan como ficticios**, en el mismo lugar donde aparecen. Nadie tiene que preguntarse si ese comercio o ese ataque existieron.
 - Si no encontrás la licencia, tratalo como sin licencia abierta.
 
+### En dos idiomas
+
+**Toda clase y todo desafío se publican en español y en inglés.** El español es el idioma de partida: se escribe, se revisa y se aprueba primero en español, y la versión en inglés se traduce de esa.
+
+<!-- FORMATO-IDIOMAS: completar cuando se mergee en msenatori/gufa el soporte de dos idiomas: cómo se llama cada archivo traducido (por ejemplo lectura.en.md), qué archivos se traducen (Markdown, textos de clase.json, preguntas de autoevaluacion.json, consigna y rúbrica de un desafío) y cómo avisa la app que una traducción quedó vieja. -->
+
+**Cómo se traduce.**
+- **Fiel al original.** Se traduce lo que dice la versión en español: no se agregan datos, ejemplos ni explicaciones, y no se saca nada. Si al traducir aparece un error o algo poco claro, se corrige primero en español y después se traduce.
+- **Las mismas fuentes.** Las atribuciones, los links y las citas son los mismos. Si una fuente tiene edición oficial en el otro idioma, la versión traducida puede enlazar esa edición, siempre que diga lo mismo; si no, enlaza la original.
+- **Los casos ficticios siguen marcados como ficticios**, y los nombres de personas y comercios ficticios no se cambian.
+- **Términos técnicos.** Se usa el término del oficio en cada idioma. La primera vez que aparece un término en la versión en español va con su equivalente en inglés entre paréntesis, por ejemplo integridad (*integrity*), y en la versión en inglés no hace falta el español.
+- **Lo que tiene que funcionar igual:** las preguntas tienen las mismas opciones, en el mismo orden y con la misma correcta; los comandos, nombres de archivo y salidas de un laboratorio no se traducen.
+- **Las fuentes adaptadas mantienen su licencia.** Traducir es adaptar: solo se traduce lo que la tabla de arriba permite adaptar. Lo que solo se enlaza sigue solo enlazado, en los dos idiomas.
+
+**Quién la verifica.** Una persona que lee bien los dos idiomas compara la traducción con el español, párrafo por párrafo, antes de publicarla: que no falte ni sobre nada, que los términos sean los del oficio y que los datos, cifras y respuestas correctas coincidan. No puede ser quien tradujo. Una traducción entra con el mismo `estado` que tenía el español y, mientras nadie la verificó, la clase no pasa a `revisada`.
+
+**Cuando cambia el español,** la traducción se actualiza en el mismo pull request o queda marcada como desactualizada hasta que alguien la ponga al día.
+
 ## 5. Reglas de contenido
 
 **Objetivos.** De uno a cinco, con un verbo que se pueda observar: identificar, clasificar, comprobar, explicar, diseñar. Nada de "entender" o "conocer".
@@ -190,6 +210,7 @@ Una clase empieza con una cara y una voz que plantean el problema, y con una lis
 - Corta: que se lea en 20 a 30 minutos sumando todos los bloques. Si no entra, son dos clases.
 - En bloques de 5 a 10 minutos, cada uno con su chequeo (sección 3).
 - En castellano claro, de vos a vos. Términos en inglés solo cuando son los que se usan en el oficio, y explicados la primera vez.
+- La versión en inglés, en inglés claro y directo (*you*), con las mismas frases cortas.
 - Ejemplos cotidianos y cercanos: un comercio de barrio, un consultorio, tu celular.
 - Cerrá con "Para llevarte" (tres o cuatro ideas).
 
@@ -294,6 +315,8 @@ Quien mantiene la carrera revisa con esta lista:
 
 - [ ] El validador pasa.
 - [ ] La pregunta previa hace pensar y no se contesta con la lectura.
+- [ ] Está en español y en inglés, la traducción es fiel (sin datos ni fuentes de más o de menos) y la verificó otra persona que lee los dos idiomas.
+- [ ] Cada video tiene subtítulos comprobados en español y en inglés, o, si es en castellano, subtítulos en inglés o una alternativa en inglés.
 - [ ] La lectura va en bloques cortos, cada uno con su chequeo, y la ayuda disminuye de un bloque al siguiente.
 - [ ] Hay repaso de clases anteriores al principio y al menos una pregunta de una clase anterior en la autoevaluación final (salvo en la primera clase).
 - [ ] La autoevaluación final tiene casos nuevos y no repite preguntas de los chequeos.
