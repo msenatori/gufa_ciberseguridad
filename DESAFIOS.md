@@ -114,7 +114,8 @@ Una **trampa** es un atajo que alguien va a intentar: cerrar todos los permisos 
 - Plantea **un problema y su contexto** (casos ficticios marcados como ficticios), no una lista de pasos.
 - Dice qué tiene que quedar al final y dónde: qué archivo de respuestas, con qué formato y qué cambios en el entorno.
 - Dice qué **no** se puede tocar ("no borres registros", "no cambies los permisos de quien hace repartos más allá de lo necesario").
-- Dice qué cuenta como trabajo propio: la parte automática admite consultar documentación; la parte escrita es sin IA, igual que la autoevaluación de las clases.
+- Empieza con **"Ayuda permitida:"**, con los niveles de la guía de clases (sección 5). En la parte técnica vale **documentación**, no asistentes: el desafío demuestra lo que la persona sabe hacer. La excepción son los desafíos cuyo objetivo es usar o verificar un agente, en materias posteriores; ahí la consigna dice qué asistente vale y qué se comprueba sin él. La parte escrita es siempre sin ayuda.
+- Se puede resolver completo sin pagar nada ni crear cuentas.
 - No nombra las pruebas ni las trampas.
 
 ## 4. El problema del repo público
@@ -145,8 +146,11 @@ Un programa puede comprobar que el archivo quedó restaurado. No puede juzgar si
 - **Qué se pide.** Un informe corto, de hasta 400 palabras: qué encontraste, qué priorizarías y por qué, con qué evidencia y **qué no demuestra** esa evidencia. Sin IA.
 - **La rúbrica** (`rubrica.md`) es **analítica**: de tres a cuatro criterios, cada uno con tres niveles ("todavía no", "logrado", "destacado") descriptos en una línea observable y con **un ejemplo de respuesta** para cada nivel. Los criterios salen de los objetivos que las pruebas no pueden medir.
 - **Quién corrige.** Dos pares que ya aprobaron ese desafío, por separado. Antes de corregir por primera vez, cada par corrige los ejemplos de la rúbrica y compara con el nivel que tienen asignado. Si los dos pares no coinciden en un criterio, decide quien mantiene la carrera. Quien mantiene la carrera también revisa una muestra de las correcciones.
-- **Qué recibe quien entrega.** El nivel en cada criterio y una frase por criterio que diga qué faltó o qué estuvo bien.
-- **El oral sin IA** de cada materia ya está en `materia.json`. Además de su consigna, toma un desafío al azar de la materia, con una instancia nueva, y pide explicar en voz alta una decisión.
+- **Ejemplos para calibrar.** Entre los ejemplos de la rúbrica hay al menos uno **convincente pero sin evidencia** (que tiene que quedar en "todavía no") y uno **breve pero con evidencia suficiente** (que llega a "logrado"). Así se corrige lo que se demuestra, no cómo suena.
+- **Qué recibe quien entrega.** El nivel en cada criterio y, por criterio, una devolución que nombra **una decisión, una evidencia y un siguiente paso**. La devolución no reescribe la solución.
+- **Lo que no se hace.** No se baja un nivel por estilo, fluidez o largo, ni se usa un detector de texto generado. Si una corrección parece injusta, se pide revisión a quien mantiene la carrera.
+- **El oral sin IA** de cada materia ya está en `materia.json`. Además de su consigna, toma un desafío al azar de la materia, con una instancia nueva, y sigue tres pasos: **explicar** una decisión, **predecir** qué cambia si se altera una condición (otro rol, otra copia, otra dependencia) y **comprobarlo** en el entorno. Hay repregunta: si una respuesta queda corta, se pide el porqué. Los criterios del oral se publican; las preguntas no. Si no se aprueba, se dice qué competencia practicar y se puede volver a rendir con otra instancia.
+- **Accesibilidad.** El oral se puede dar por escrito en vivo o con otra modalidad equivalente y supervisada cuando alguien lo necesita. Lo que se evalúa es el razonamiento técnico, no la velocidad al hablar ni la producción de un video. Una grabación preparada no reemplaza el oral.
 
 ## 6. Por qué así
 
@@ -157,6 +161,9 @@ Un programa puede comprobar que el archivo quedó restaurado. No puede juzgar si
 | Mensajes que dicen qué propiedad falla | Hattie y Timperley (2007), [The Power of Feedback](https://doi.org/10.3102/003465430298487): sirve la devolución sobre la tarea y cómo encararla, no la que solo dice bien o mal | La devolución no dice cómo arreglarlo, para no resolverlo por la persona |
 | Corrección automática solo de lo verificable | Messer, Brown y Kölling (2024), [Automated Grading and Feedback Tools for Programming Education: A Systematic Review](https://doi.org/10.1145/3636515): la mayoría de las herramientas corrigen si funciona, pocas evalúan calidad | Por eso la parte escrita va siempre |
 | Desafío después de práctica guiada | Alfieri, Brooks, Aldrich y Tenenbaum (2011), [Does discovery-based instruction enhance learning?](https://doi.org/10.1037/a0021017): descubrir sin guía rinde menos que con guía | El desafío evalúa; no se usa para enseñar algo nuevo |
+| Comprobar sin ayuda lo que se practicó con ayuda | Bastani y colegas (2025), [Generative AI without guardrails can harm learning](https://doi.org/10.1073/pnas.2422633122): con un asistente sin salvaguardas la práctica mejora, pero al retirarlo el rendimiento cae por debajo del grupo sin asistente. Shen y Tamkin (2026, v3), [How AI Impacts Skill Formation](https://arxiv.org/abs/2601.20245): menos comprensión inmediata al aprender una biblioteca nueva con asistente | Matemática escolar y una tarea de programación breve. Otros estudios con tutores diseñados encuentran mejoras: lo decisivo es medir aparte lo que se hace sin ayuda |
+| Decir qué ayuda vale en cada actividad | University of Waterloo, [Integrating GenAI in Assessments](https://uwaterloo.ca/centre-for-teaching-excellence/catalogs/tip-sheets/integrating-generative-artificial-intelligence-genai), y Carnegie Mellon, [Generative AI Tools FAQ](https://www.cmu.edu/teaching/technology/aitools/) | Guías institucionales, no estudios de efecto. Una regla clara no garantiza que se cumpla |
+| Oral con repregunta, reintento y alternativas accesibles | Cornell, [AI-Resistant Assessment Approaches](https://teaching.cornell.edu/generative-artificial-intelligence/ai-resistant-assessment-approaches) | Guía institucional. Cuesta horas de personas: hay que medirlas antes de escalar |
 | Rúbrica analítica con ejemplos | Jonsson y Svingby (2007), [The use of scoring rubrics](https://doi.org/10.1016/j.edurev.2007.05.002): más confiable con rúbricas analíticas, ejemplos y práctica de quienes corrigen | Confiable para decidir "logrado o no", menos para notas finas: por eso no hay notas |
 | Corrección entre pares | Double, McGrane y Hopfenbeck (2020), [The Impact of Peer Assessment on Academic Performance](https://doi.org/10.1007/s10648-019-09510-3): mejora el rendimiento de quien corrige y de quien es corregido | Necesita calibración y un desempate |
 | Criterios a la vista desde el principio | Sadler (1989), [Formative assessment and the design of instructional systems](https://doi.org/10.1007/BF00117714); Black y Wiliam (1998), [Assessment and Classroom Learning](https://doi.org/10.1080/0969595980050102) | Publicar la rúbrica no publica la solución |
@@ -218,6 +225,7 @@ Bosquejo en texto: todavía no corre.
 - [ ] Pasan los controles: la solución pasa, no hacer nada falla, las trampas fallan y las semillas cambian las respuestas.
 - [ ] La consigna plantea un problema, no pasos, y dice qué no se puede tocar.
 - [ ] Ni la solución ni las pruebas decisivas están en este repo.
-- [ ] La rúbrica tiene un ejemplo por nivel.
+- [ ] La rúbrica tiene un ejemplo por nivel, incluido uno convincente sin evidencia y uno breve con evidencia.
+- [ ] La consigna dice qué ayuda vale y se puede resolver sin pagar ni crear cuentas.
 - [ ] Los casos son ficticios y están marcados; lo adaptado tiene licencia y atribución.
 - [ ] Nada se hace contra sistemas de terceros: todo corre local y sin red.
