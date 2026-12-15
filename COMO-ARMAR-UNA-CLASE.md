@@ -2,6 +2,8 @@
 
 Cualquiera puede sumar una clase a esta carrera, o mejorar una que ya existe, sin pedirle permiso a nadie: se arma siguiendo estas reglas y se propone por pull request.
 
+Para armar un desafío, la tarea con la que se demuestra que se domina una unidad, mirá [DESAFIOS.md](DESAFIOS.md).
+
 Las reglas existen por una razón: **una clase de GUFA tiene que formar pensamiento propio, no delegarlo en un modelo**. Por eso la forma está fija y el validador la controla; lo que un programa no puede juzgar lo mira una persona. En la sección 8 está qué controla cada uno.
 
 ## 1. Dónde va cada cosa

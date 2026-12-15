@@ -1,0 +1,223 @@
+# Cómo armar un desafío
+
+En esta carrera no hay cuatrimestres: **se avanza cuando se demuestra lo que se sabe**. Los desafíos son esa demostración. Son tareas reales, en un entorno que corre en tu computadora, que se corrigen solas en lo que un programa puede juzgar, y con una parte escrita para lo que no.
+
+Este documento dice qué es un desafío, cómo se arma, cómo se corrige y por qué se decidió así. Las reglas de material (sección 4 de [COMO-ARMAR-UNA-CLASE.md](COMO-ARMAR-UNA-CLASE.md)) valen igual acá: material existente con una licencia que lo permita, sin datos inventados y con los casos ficticios marcados.
+
+## 1. Qué es un desafío
+
+| | Práctica de una clase | Desafío | Proyecto de la materia |
+|---|---|---|---|
+| Para qué | Aprender haciendo | Demostrar que se domina una unidad | Integrar la materia en algo propio |
+| Ayuda | Consignas paso a paso, pistas y solución de referencia | Sin pasos ni pistas: un problema y su entorno | Una consigna abierta |
+| Corrección | La persona compara con la solución | **Pruebas automáticas** del estado final y una **parte escrita** con rúbrica | Dos pares y quien mantiene la carrera, más el oral |
+| Intentos | Los que quieras | Los que quieras, **cada uno con una instancia distinta** | Una entrega con correcciones |
+| Cuenta para aprobar | No | Sí | Sí |
+
+- **Nivel: unidad.** Un desafío cubre de tres a cinco clases seguidas y sus objetivos. Una materia tiene **de tres a cinco desafíos**, más el proyecto y el oral sin IA que ya figuran en `materia.json`.
+- **Viene después de la práctica, no en su lugar.** Lo que se pide en un desafío ya se practicó con ayuda en las clases que cubre. Un desafío no enseña nada nuevo: muestra si lo de las clases quedó.
+- **Cómo se aprueba una materia.** Con todos sus desafíos aprobados, el proyecto aprobado y el oral sin IA aprobado. Un desafío se aprueba cuando pasan **todas** las pruebas automáticas y la parte escrita llega al nivel "logrado" en cada criterio de la rúbrica. No hay nota parcial ni promedio: o se domina la unidad o todavía no.
+- **Reintentos.** Cada intento recibe una instancia nueva, así que repetir no sirve para memorizar respuestas. Después de tres intentos fallidos seguidos, el sitio sugiere volver a las clases del desafío antes del próximo intento. Es una sugerencia, no un bloqueo.
+
+## 2. Dónde va cada cosa
+
+Un desafío es una carpeta. La forma sigue a la de las tareas de [Harbor](https://github.com/laude-institute/harbor) y [Terminal-Bench](https://github.com/laude-institute/terminal-bench) ([Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0)): una consigna, un entorno reproducible, pruebas que miran el estado final y no el camino, y una solución de referencia que demuestra que se puede resolver.
+
+```
+materias/<id>/desafios/<NN-nombre-corto>/
+  desafio.json        # qué cubre, cuánto lleva, cómo se aprueba
+  consigna.md         # lo que lee quien lo resuelve
+  rubrica.md          # la parte escrita: criterios, niveles y ejemplos
+  entorno/
+    Dockerfile        # el mismo entorno en cualquier máquina, sin red
+    generar.sh        # arma una instancia a partir de una semilla
+  pruebas/
+    verificar.sh      # mira el estado final y escribe resultado.json
+  solucion/           # privada: ver sección 4
+    resolver.sh       # resuelve cualquier instancia
+    explicacion.md    # cómo se resuelve y por qué
+  trampas/            # privada: ver sección 4
+    <nombre>.sh       # un atajo conocido que tiene que fallar
+```
+
+Las carpetas y archivos van en minúsculas, sin acentos ni espacios. `NN` es el número del desafío dentro de la materia, con dos dígitos. El `id` del desafío es `<id de la materia>/desafio-NN`, por ejemplo `intro-seguridad/desafio-01`.
+
+### `desafio.json`
+
+```json
+{
+  "id": "intro-seguridad/desafio-01",
+  "titulo": "Auditar el servidor de un taller",
+  "version": "0.1.0",
+  "estado": "borrador",
+  "clases": ["intro-seguridad/01", "intro-seguridad/02", "intro-seguridad/03"],
+  "objetivos": [
+    "Encontrar un cambio no autorizado y restaurar la versión aprobada",
+    "Reducir un permiso excesivo sin cortar el trabajo de quien lo necesita",
+    "Identificar la llave maestra de un mapa de recuperación"
+  ],
+  "minutos": 120,
+  "red": false,
+  "semillas_ci": 5,
+  "escrita": { "rubrica": "rubrica.md", "palabras_max": 400, "sin_ia": true }
+}
+```
+
+- `clases`: las clases que prepara. Tienen que estar escritas antes que el desafío.
+- `objetivos`: de uno a cinco, con verbos observables, como en las clases. Cada objetivo tiene al menos una prueba automática o un criterio de la rúbrica que lo mida.
+- `red: false` es lo normal: el entorno corre con `--network none`. Si un desafío necesita red, la consigna dice por qué y la red queda entre contenedores del propio desafío, nunca hacia internet.
+- `semillas_ci`: cuántas instancias distintas prueba el CI en cada cambio.
+
+### La instancia
+
+`generar.sh <semilla>` arma la instancia dentro de `trabajo/`: archivos, usuarios, registros y lo que haga falta, con nombres, valores y la ubicación de los problemas elegidos a partir de la semilla. La misma semilla da siempre la misma instancia; semillas distintas dan respuestas distintas. `generar.sh` también deja en `trabajo/.esperado` lo que las pruebas necesitan para corregir esa instancia, guardado como huellas y no como texto, como hace hoy el laboratorio de la clase 1.
+
+### Las pruebas
+
+`verificar.sh` mira **el estado final** de `trabajo/`: qué archivos hay, con qué contenido y con qué permisos, qué dice el archivo de respuestas. No mira el historial de comandos ni cómo se llegó. Escribe `resultado.json` con una entrada por prueba:
+
+```json
+{ "aprobado": false, "pruebas": [
+  { "id": "restaurado", "paso": true },
+  { "id": "permiso-minimo", "paso": false, "mensaje": "Quien hace los repartos ya no puede leer la lista de entregas." }
+] }
+```
+
+- Cada prueba mide **una propiedad**, no una respuesta fija: "el archivo coincide con la versión aprobada", "nadie fuera del grupo puede leerlo y el grupo sí", y no "el permiso es 640".
+- El mensaje de una prueba fallida dice **qué propiedad no se cumple**, no cómo arreglarla.
+- Cada prueba existe por un objetivo. Si una prueba no corresponde a ningún objetivo, sobra.
+
+### Los controles que corre el CI
+
+En cada pull request y en cada cambio en main, para cada desafío y para `semillas_ci` semillas distintas:
+
+| Control | Tiene que dar |
+|---|---|
+| Generar la instancia y correr `resolver.sh` | Todas las pruebas pasan |
+| Generar la instancia y no hacer nada | Falla al menos una prueba por objetivo |
+| Generar la instancia y correr cada script de `trampas/` | Falla |
+| Generar dos veces con la misma semilla | Instancias idénticas |
+| Generar con semillas distintas | Respuestas distintas (`.esperado` cambia) |
+| Usar las respuestas de una semilla en otra | Falla |
+| Todo lo anterior con un usuario común, sin red y con tiempo límite, en Linux y en Docker | Igual que arriba |
+
+Una **trampa** es un atajo que alguien va a intentar: cerrar todos los permisos para que "nadie lea nada", restaurar todo desde la copia más vieja o escribir todas las opciones en el archivo de respuestas. Cada desafío trae al menos dos. Cuando alguien encuentra un atajo nuevo que pasa, se agrega como trampa y se corrigen las pruebas.
+
+### Cómo se resuelve y se entrega
+
+1. **Practicar en tu máquina.** Desde la raíz del repo, `bash desafiar.sh materias/<id>/desafios/<NN-nombre>` genera una instancia con una semilla al azar, levanta el entorno sin red y te deja trabajando en `trabajo/`. Con `bash desafiar.sh --verificar` corrés las pruebas públicas. Esto sirve para practicar y no cuenta para aprobar, porque en tu máquina todo se puede cambiar.
+2. **Intento que cuenta.** En el sitio, con tu cuenta, pedís un intento. El sitio te asigna una semilla y te da el comando para generar esa instancia. Trabajás en tu máquina igual que al practicar. Al terminar, subís `trabajo/respuestas/` y tu parte escrita. El servidor regenera tu instancia, corre **todas** las pruebas (las públicas y las privadas) y te muestra qué propiedades se cumplen.
+3. **Parte escrita.** Va al mismo tiempo y la corrigen dos pares con la rúbrica (sección 5).
+
+## 3. Cómo se escribe la consigna
+
+- Plantea **un problema y su contexto** (casos ficticios marcados como ficticios), no una lista de pasos.
+- Dice qué tiene que quedar al final y dónde: qué archivo de respuestas, con qué formato y qué cambios en el entorno.
+- Dice qué **no** se puede tocar ("no borres registros", "no cambies los permisos de quien hace repartos más allá de lo necesario").
+- Dice qué cuenta como trabajo propio: la parte automática admite consultar documentación; la parte escrita es sin IA, igual que la autoevaluación de las clases.
+- No nombra las pruebas ni las trampas.
+
+## 4. El problema del repo público
+
+Este repo es público, y debe seguir siéndolo. Si la solución de referencia y todas las pruebas quedan a la vista, alcanza con correr `resolver.sh` sobre tu instancia para aprobar sin saber nada. Estas son las opciones, con lo que se pierde en cada una:
+
+| Opción | Qué resuelve | Qué se pierde |
+|---|---|---|
+| **Instancias por semilla** | Copiar la respuesta de otra persona no sirve | Nada importante. Cuesta escribir `generar.sh`. No alcanza sola: la solución pública resuelve cualquier instancia |
+| **Pruebas por propiedades** | Sirven respuestas correctas distintas, y una trampa no pasa por adivinar el formato | Pruebas más difíciles de escribir. No esconde nada |
+| **Solución y pruebas decisivas en un repo privado** | Sin `resolver.sh` ni las pruebas completas a la vista, no hay atajo | Quien propone un desafío no ve la solución de los demás. El CI de un fork no corre esas partes. Una parte del material deja de ser abierta |
+| **Solución cifrada en este mismo repo** | Igual que la anterior, sin un segundo repo | Hay que cuidar una clave. Si se filtra, se filtra todo el historial. El CI de un fork tampoco la puede usar |
+| **Parte escrita y oral sin IA** | Correr un script sin entender no alcanza para explicar ni defender lo hecho | Necesita personas. No escala sola |
+
+**Se usa esta combinación:**
+
+1. **En este repo, públicos:** `desafio.json`, `consigna.md`, `rubrica.md`, `entorno/` y una parte de `pruebas/`, las **pruebas de práctica**. Alcanzan para saber si vas bien, no para aprobar. Todo con licencia CC BY-SA 4.0, como el resto.
+2. **En un repo privado de la carrera:** `solucion/`, `trampas/` y las pruebas que deciden. El CI de ese repo corre todos los controles de la sección 2 y el servidor las usa para corregir los intentos que cuentan.
+3. **Instancias por semilla y pruebas por propiedades**, siempre.
+4. **La parte escrita**, en cada desafío, y **el oral sin IA** de la materia, que toma un desafío al azar con una instancia nueva y pide resolver una parte y explicar por qué.
+
+Quien propone un desafío abre el pull request con las partes públicas y le manda las privadas a quien mantiene la carrera, que las suma al repo privado. Las soluciones no se publican nunca, tampoco en el pull request.
+
+## 5. Lo que no se corrige solo
+
+Un programa puede comprobar que el archivo quedó restaurado. No puede juzgar si la prioridad está bien defendida, si la evidencia sostiene la conclusión o si el informe le sirve a quien tiene que decidir. Para eso está la parte escrita.
+
+- **Qué se pide.** Un informe corto, de hasta 400 palabras: qué encontraste, qué priorizarías y por qué, con qué evidencia y **qué no demuestra** esa evidencia. Sin IA.
+- **La rúbrica** (`rubrica.md`) es **analítica**: de tres a cuatro criterios, cada uno con tres niveles ("todavía no", "logrado", "destacado") descriptos en una línea observable y con **un ejemplo de respuesta** para cada nivel. Los criterios salen de los objetivos que las pruebas no pueden medir.
+- **Quién corrige.** Dos pares que ya aprobaron ese desafío, por separado. Antes de corregir por primera vez, cada par corrige los ejemplos de la rúbrica y compara con el nivel que tienen asignado. Si los dos pares no coinciden en un criterio, decide quien mantiene la carrera. Quien mantiene la carrera también revisa una muestra de las correcciones.
+- **Qué recibe quien entrega.** El nivel en cada criterio y una frase por criterio que diga qué faltó o qué estuvo bien.
+- **El oral sin IA** de cada materia ya está en `materia.json`. Además de su consigna, toma un desafío al azar de la materia, con una instancia nueva, y pide explicar en voz alta una decisión.
+
+## 6. Por qué así
+
+| Decisión | Respaldo | Límite |
+|---|---|---|
+| Avanzar cuando se domina la unidad, con reintentos | Kulik, Kulik y Bangert-Drowns (1990), [Effectiveness of Mastery Learning Programs: A Meta-Analysis](https://doi.org/10.3102/00346543060002265): efectos positivos en los exámenes, mayores en quienes rinden menos. Bloom (1984), [The 2 Sigma Problem](https://doi.org/10.3102/0013189X013006004) | Más tiempo por estudiante. Los estudios son de cursos con docentes, no de una carrera a distancia |
+| Instancia nueva en cada intento | Recuperar de memoria con práctica variada: Dunlosky y colegas (2013), [Improving Students' Learning With Effective Learning Techniques](https://doi.org/10.1177/1529100612453266) | No prueba transferencia lejana: por eso la parte escrita y el oral |
+| Mensajes que dicen qué propiedad falla | Hattie y Timperley (2007), [The Power of Feedback](https://doi.org/10.3102/003465430298487): sirve la devolución sobre la tarea y cómo encararla, no la que solo dice bien o mal | La devolución no dice cómo arreglarlo, para no resolverlo por la persona |
+| Corrección automática solo de lo verificable | Messer, Brown y Kölling (2024), [Automated Grading and Feedback Tools for Programming Education: A Systematic Review](https://doi.org/10.1145/3636515): la mayoría de las herramientas corrigen si funciona, pocas evalúan calidad | Por eso la parte escrita va siempre |
+| Desafío después de práctica guiada | Alfieri, Brooks, Aldrich y Tenenbaum (2011), [Does discovery-based instruction enhance learning?](https://doi.org/10.1037/a0021017): descubrir sin guía rinde menos que con guía | El desafío evalúa; no se usa para enseñar algo nuevo |
+| Rúbrica analítica con ejemplos | Jonsson y Svingby (2007), [The use of scoring rubrics](https://doi.org/10.1016/j.edurev.2007.05.002): más confiable con rúbricas analíticas, ejemplos y práctica de quienes corrigen | Confiable para decidir "logrado o no", menos para notas finas: por eso no hay notas |
+| Corrección entre pares | Double, McGrane y Hopfenbeck (2020), [The Impact of Peer Assessment on Academic Performance](https://doi.org/10.1007/s10648-019-09510-3): mejora el rendimiento de quien corrige y de quien es corregido | Necesita calibración y un desempate |
+| Criterios a la vista desde el principio | Sadler (1989), [Formative assessment and the design of instructional systems](https://doi.org/10.1007/BF00117714); Black y Wiliam (1998), [Assessment and Classroom Learning](https://doi.org/10.1080/0969595980050102) | Publicar la rúbrica no publica la solución |
+
+## 7. Qué hacen otros
+
+| Ejemplo | Qué tomamos | Licencia y qué se puede hacer |
+|---|---|---|
+| [Harbor](https://github.com/laude-institute/harbor) y [Terminal-Bench](https://github.com/laude-institute/terminal-bench) | La forma de la tarea: consigna, entorno en Docker, pruebas del estado final, solución de referencia y controles de que la solución pasa y no hacer nada falla | Apache 2.0: se puede adaptar con atribución |
+| [Exercism](https://exercism.org), con sus [especificaciones de ejercicios](https://github.com/exercism/problem-specifications) | Pruebas públicas para practicar, más la revisión de una persona sobre la calidad | Las especificaciones son MIT: se pueden adaptar con atribución |
+| [picoCTF](https://picoctf.org) | Retos con una prueba verificable y niveles por categoría. La materia ya usa sus retos en la clase 2 | La [plataforma](https://github.com/picoCTF/picoCTF) es MIT. Los retos de picoGym no publican una licencia abierta: solo se enlazan |
+| [OverTheWire](https://overthewire.org/wargames/) | Niveles encadenados en los que cada uno da acceso al siguiente | Sin licencia abierta publicada: solo se enlaza |
+| [check50](https://github.com/cs50/check50) de CS50 | Pruebas que corren igual en la máquina de quien estudia y en el servidor, con un mensaje por prueba | La herramienta es GPL 3.0; el curso CS50 es CC BY-NC-SA: solo se enlaza |
+| [Autolab](https://github.com/autolab/Autolab) y [gradescope-utils](https://github.com/gradescope/gradescope-utils) | Correr las pruebas de una entrega en un contenedor del servidor | Apache 2.0 y MIT |
+
+## 8. Un desafío de ejemplo
+
+Bosquejo en texto: todavía no corre.
+
+**`intro-seguridad/desafio-01` · Auditar el servidor de un taller** · Cubre las clases 1 a 3 · 120 minutos · Sin red
+
+**Consigna (resumen).** *Caso ficticio.* Un taller de bicicletas guarda sus pedidos, su lista de entregas, sus copias y la ficha de cómo se recupera cada cuenta en un servidor chico, que recibís como carpeta. Alguien avisó que "algo raro pasó ayer". Tu trabajo: encontrá qué cambió sin autorización y dejá la versión aprobada. Corregí el permiso que expone datos de más sin dejar sin trabajo a quien los necesita. Indicá qué cuenta es la llave maestra del mapa de recuperación. No borres registros ni toques los cambios autorizados. Al final, `trabajo/respuestas/hallazgos.txt` dice qué archivo restauraste, desde qué copia, qué permiso cambiaste y cuál es la llave maestra.
+
+**Qué arma `generar.sh` con la semilla.** Entre 20 y 40 archivos con nombres y contenidos al azar, un manifiesto de versiones aprobadas con sus huellas, un registro de cambios con cambios autorizados y uno que no lo está, tres copias (una vieja, una que no abre y una buena, en orden al azar), un grupo de usuarios con un permiso de más en un archivo elegido al azar y un mapa de recuperación de seis a ocho cuentas con una llave maestra que cambia de lugar.
+
+**Pruebas (todas por propiedad).**
+
+| Prueba | Objetivo | Qué mira |
+|---|---|---|
+| `restaurado` | 1 | El archivo alterado coincide con su huella aprobada |
+| `autorizados-intactos` | 1 | Los cambios autorizados posteriores siguen ahí |
+| `registros-intactos` | 1 | El registro de cambios no se tocó |
+| `sin-exposicion` | 2 | Nadie fuera del grupo puede leer el archivo expuesto |
+| `trabajo-posible` | 2 | Quienes lo necesitan para su tarea todavía pueden leerlo o escribirlo |
+| `resto-sin-cambios` | 2 | Los permisos del resto de los archivos no cambiaron |
+| `llave-maestra` | 3 | La cuenta indicada es la que más accesos deja sin salida si se pierde |
+
+**Trampas que tienen que fallar.**
+- `cerrar-todo.sh`: quita todos los permisos de todos los archivos (falla `trabajo-posible` y `resto-sin-cambios`).
+- `restaurar-todo.sh`: restaura todos los archivos desde la copia más vieja (falla `autorizados-intactos`).
+- `todas-las-cuentas.sh`: escribe todas las cuentas como llave maestra (falla `llave-maestra`, que exige una sola).
+- `otra-semilla.sh`: usa las respuestas de otra instancia (falla `restaurado` y `llave-maestra`).
+
+**Parte escrita (sin IA, hasta 400 palabras).** Para quien atiende el taller: ¿qué hallazgo atenderías primero y por qué? Cuál es la evidencia de cada hallazgo y qué no demuestra (por ejemplo, el permiso de más muestra que se *podía* leer, no que alguien leyó). Qué harías para que el cambio no autorizado no vuelva a pasar sin que nadie lo note.
+
+**Rúbrica (resumen).**
+
+| Criterio | Todavía no | Logrado | Destacado |
+|---|---|---|---|
+| Prioridad | No elige o no justifica | Elige y justifica por el impacto en el taller | Además compara con la alternativa y dice qué cambiaría su decisión |
+| Evidencia | Afirma sin evidencia | Cita la evidencia de cada hallazgo | Además separa lo que demuestra de lo que no |
+| Control propuesto | Genérico ("mejorar la seguridad") | Concreto y relacionado con el hallazgo | Además dice cómo se comprobaría que funciona |
+
+## 9. Lista para quien revisa un desafío
+
+- [ ] Las clases que cubre están escritas, y lo que pide se practicó en ellas.
+- [ ] Cada objetivo tiene al menos una prueba o un criterio de la rúbrica.
+- [ ] Las pruebas miran propiedades del estado final, no una respuesta fija ni el camino.
+- [ ] Pasan los controles: la solución pasa, no hacer nada falla, las trampas fallan y las semillas cambian las respuestas.
+- [ ] La consigna plantea un problema, no pasos, y dice qué no se puede tocar.
+- [ ] Ni la solución ni las pruebas decisivas están en este repo.
+- [ ] La rúbrica tiene un ejemplo por nivel.
+- [ ] Los casos son ficticios y están marcados; lo adaptado tiene licencia y atribución.
+- [ ] Nada se hace contra sistemas de terceros: todo corre local y sin red.

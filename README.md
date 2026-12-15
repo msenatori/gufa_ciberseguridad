@@ -9,6 +9,7 @@ Está en construcción. Ya están el plan de la carrera, el de la primera materi
 - `carrera.json`: las 27 materias y el proyecto final, con su orden sugerido y sus correlativas.
 - `materias/<id>/`: una carpeta por materia, con su plan (`materia.json`), sus recursos externos (`recursos.json`), sus clases y sus laboratorios. La primera es `materias/intro-seguridad/`.
 - [COMO-ARMAR-UNA-CLASE.md](COMO-ARMAR-UNA-CLASE.md): las reglas para sumar o mejorar una clase. Cualquiera puede proponer una por pull request.
+- [DESAFIOS.md](DESAFIOS.md): qué es un desafío, cómo se arma y cómo se corrige. Los desafíos son la forma de demostrar lo que sabés para avanzar.
 
 ## Reglas de la carrera
 
