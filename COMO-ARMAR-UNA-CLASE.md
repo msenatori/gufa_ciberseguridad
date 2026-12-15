@@ -25,6 +25,7 @@ materias/<id>/
     error-solucion.md
     autoevaluacion.json
     entrega.md                 # plantilla de lo que se entrega
+  evaluacion/                  # kit para comprobar la materia sin profesor (DESAFIOS.md, sección 10)
   labs/<NN-nombre-corto>/      # opcional: laboratorio que corre en la máquina de quien estudia
     README.md
     check.sh
@@ -155,7 +156,7 @@ Una clase empieza con una cara y una voz que plantean el problema, y con una lis
 
 ### Los chequeos
 
-- Dos o tres preguntas, sin IA y sin volver a la lectura. Al menos una es de **decidir en un caso**, no de repetir una definición.
+- Dos o tres preguntas, de memoria y sin volver a la lectura. Al menos una es de **decidir en un caso**, no de repetir una definición.
 - La primera pregunta del chequeo puede adelantarse a lo que el bloque siguiente explica: equivocarse ahí está bien, la explicación lo dice.
 - La explicación dice cuál es el error más probable y qué había que mirar para no cometerlo.
 - No reutilices en la autoevaluación final una pregunta de un chequeo: si se acierta por haberla visto hace diez minutos, no mide nada.
@@ -273,7 +274,7 @@ Una traducción a un idioma nuevo no bloquea nada: se publica cuando está revis
 - Una regla de "sin ayuda" en casa ordena la práctica; no prueba que se cumplió. Lo que demuestra que alguien sabe hacerlo solo es la variante sin ayuda del cierre (abajo) y, para aprobar, los desafíos y el oral ([DESAFIOS.md](DESAFIOS.md)). Nunca se usa un detector de texto generado para acusar a nadie.
 
 **Práctica.**
-- La primera vez que se hace algo, se hace **a mano y sin IA**. El agente aparece en clases posteriores, cuando la persona ya sabe hacerlo y puede detectar sus errores.
+- La primera vez que se hace algo, se hace **a mano**: de memoria, sin ayuda y con sus propias palabras. La consigna lo dice con su línea "Ayuda permitida", no con una etiqueta "sin IA" en cada paso. El agente aparece en clases posteriores, cuando la persona ya sabe hacerlo y puede detectar sus errores.
 - **Si una práctica permite asistente**, la clase cierra con una **variante sin ayuda**: un caso nuevo y corto, en la autoevaluación final, donde hay que predecir el resultado, justificarlo y decir qué evidencia lo contradiría. La variante cambia la relación entre las piezas (otro rol, otra dependencia), no solo los nombres.
 - Tiene que producir **evidencia**: un comando y su salida, un archivo, un diagrama. La práctica pide anotar cómo se comprobó cada resultado.
 - Antes de comprobar algo (correr el verificador, abrir la solución, mirar una salida), la consigna pide **anotar qué se espera ver**. Después, comparar y explicar la diferencia.
