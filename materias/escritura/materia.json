@@ -1,0 +1,59 @@
+{
+  "id": "escritura",
+  "titulo": "Escritura y comunicación técnica",
+  "version": "0.1.0",
+  "objetivo": "Escribir hallazgos que otra persona pueda reproducir y que quien decide entienda.",
+  "contenidos": [
+    "Lectura de documentación técnica en inglés",
+    "Hallazgos reproducibles",
+    "Informe técnico",
+    "Resumen ejecutivo",
+    "Comunicación del riesgo sin alarmar",
+    "Exposición oral"
+  ],
+  "horas": 40,
+  "proyecto": "El informe de un hallazgo propio en dos versiones, técnica y ejecutiva. Las dos forman parte del mismo proyecto que el dossier de Pensamiento crítico y argumentación. Publicá el proyecto en un repositorio con un informe de verificación que detalle la evidencia de cada resultado. Si recibiste ayuda, indicá qué pediste, qué descartaste y por qué, y cómo comprobaste lo que aceptaste. Lo revisan dos pares que ya aprobaron la materia.",
+  "evaluacion_sin_ia": "Redactar en vivo y sin asistencia un informe a partir de la evidencia que se entrega en el momento.",
+  "clases": [
+    {
+      "numero": 1,
+      "titulo": "Cómo leer documentación en inglés",
+      "practica": "Leer un aviso de seguridad público en inglés y ubicar el producto, las condiciones y el alcance"
+    },
+    {
+      "numero": 2,
+      "titulo": "Qué necesita quien reproduce el hallazgo",
+      "practica": "Elegir un hallazgo propio del dossier y preparar un archivo local con las fuentes y los pasos para verificarlo"
+    },
+    {
+      "numero": 3,
+      "titulo": "Un aviso para dos públicos",
+      "practica": "Reescribir avisos de seguridad públicos para quien administra el sistema y para quien decide qué hacer"
+    },
+    {
+      "numero": 4,
+      "titulo": "La versión técnica",
+      "practica": "Pedir a otra persona que repita la verificación con el informe y corregir el primer paso ambiguo"
+    },
+    {
+      "numero": 5,
+      "titulo": "El resumen ejecutivo",
+      "practica": "Escribir la versión ejecutiva con el impacto, la decisión pendiente y la evidencia que la justifica"
+    },
+    {
+      "numero": 6,
+      "titulo": "Riesgo e incertidumbre",
+      "practica": "Comparar ambas versiones y corregir frases que exageren el riesgo u oculten una limitación"
+    },
+    {
+      "numero": 7,
+      "titulo": "La exposición oral",
+      "practica": "Presentar el hallazgo y responder una objeción señalando el pasaje que respalda la respuesta"
+    },
+    {
+      "numero": 8,
+      "titulo": "Redacción en vivo",
+      "practica": "Entregar las dos versiones del proyecto común y redactar sin asistencia un informe con evidencia nueva"
+    }
+  ]
+}
