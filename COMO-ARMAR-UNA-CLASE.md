@@ -286,6 +286,7 @@ Una traducción a un idioma nuevo no bloquea nada: se publica cuando está revis
 - El enunciado dice cuántos errores hay.
 - La solución explica por qué está mal y qué hacía falta para darse cuenta.
 - Poné al lado de cada error algo correcto que se le parezca, para que haya que distinguirlos y no solo detectar lo raro.
+- **Que no se resuelva por la forma.** Si las afirmaciones parecidas van de a pares (salen del mismo dato o repiten la misma frase), no pongas exactamente un error en cada par: quien lo nota encuentra los errores sin razonar. Dejá al menos un par con las dos correctas (o las dos equivocadas) y al menos un error en una afirmación sin pareja. Antes de entregarlo, probá la estrategia del atajo: si elegir «uno de cada par», «la más larga» o «la que repite la frase de la consigna» encuentra todos los errores, cambialo.
 - Para cada error, la consigna pide la **evidencia que lo refuta** y, si hay laboratorio, **la prueba mínima** que lo muestra. La solución explica también por qué la alternativa correcta no tiene el mismo defecto.
 - Si el error sale de una respuesta real de un asistente, se guarda ya escrito en `error.md`, con la fecha en que se obtuvo. La clase no depende de que un asistente vuelva a equivocarse igual.
 
@@ -373,6 +374,7 @@ Quien mantiene la carrera revisa con esta lista:
 - [ ] La práctica se puede hacer a mano y produce evidencia.
 - [ ] El laboratorio, si hay, corre local y su `probar.sh` pasa.
 - [ ] El error plantado no es obvio y su solución enseña.
+- [ ] El error plantado no se resuelve por la forma: ningún atajo (uno por par, la más larga) encuentra todos los errores.
 - [ ] Las explicaciones de la autoevaluación enseñan algo.
 - [ ] La plantilla de entrega trae la comparación con la pregunta previa y el informe de verificación.
 - [ ] Lo que tiene NC, ND o no tiene licencia abierta está solo enlazado.
