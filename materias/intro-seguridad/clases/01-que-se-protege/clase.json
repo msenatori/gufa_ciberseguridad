@@ -1,7 +1,7 @@
 {
   "id": "intro-seguridad/01",
   "titulo": "Qué se protege: confidencialidad, integridad, disponibilidad y activos",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "estado": "borrador",
   "objetivos": [
     "Clasificar consecuencias por propiedad de seguridad",
@@ -12,12 +12,53 @@
   ],
   "requiere": [],
   "minutos": 300,
+  "bibliografia": [
+    {
+      "ref": "plan",
+      "grupo": "base",
+      "para_que": "En «¿Qué quiero proteger?», separá lo que perderías con el celular de lo que alguien podría consultar desde él."
+    },
+    {
+      "ref": "impacto",
+      "grupo": "base",
+      "para_que": "En inglés, páginas 1 a 3, ejemplo 1. Compará el daño de alterar información pública con el de dejarla fuera de servicio."
+    },
+    {
+      "ref": "agencia",
+      "grupo": "base",
+      "para_que": "En inglés, escenario 1 («Hijacked Email Assistant»). Identificá qué permiso sobra si la tarea es resumir correos."
+    },
+    {
+      "ref": "factor",
+      "grupo": "base",
+      "para_que": "En el apartado sobre códigos de respaldo, identificá dónde guardarlos para poder entrar si perdés el teléfono."
+    },
+    {
+      "ref": "copias",
+      "grupo": "base",
+      "para_que": "En «Recuperación de la práctica», buscá qué tendrías que probar antes de confiar en una copia."
+    },
+    {
+      "ref": "gestion-riesgos",
+      "grupo": "profundizar",
+      "para_que": "En la página 14 (§ 4.1), distinguí la información de sus soportes. ¿Qué cambia al pasar los precios del cartel al papel y qué riesgos siguen presentes?"
+    }
+  ],
   "pasos": [
     {
       "id": "previa",
       "tipo": "pregunta_previa",
       "texto": "Caso ficticio: dejaste el celular en un colectivo. Anotá tres preocupaciones concretas y por qué te importa cada una. No incluyas datos personales.",
       "sin_ia": true
+    },
+    {
+      "id": "apertura",
+      "tipo": "recurso",
+      "titulo": "¿Cómo seguís si se cae el sistema? (5 min)",
+      "ref": "respaldo-papel",
+      "desde": "00:00",
+      "hasta": "02:32",
+      "para_que": "En la entrevista completa a Esther Paniagua, fijate en cómo seguir trabajando mientras se resuelve una caída. Ubicá en RTVE el minuto 01:23 y prestá especial atención hasta el 01:45. Alternativa en texto: un equipo vuelve al papel sin saber qué hacer primero; otro ya acordó los pasos a seguir. En el taller ficticio de Inés se apagó el cartel de precios. ¿Qué tendría que saber quien atiende para seguir dando presupuestos?"
     },
     {
       "id": "lectura",

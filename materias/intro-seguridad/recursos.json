@@ -12,14 +12,26 @@
       "revisado": null
     },
     {
-      "id": "triada",
-      "titulo": "Seguridad de la información",
-      "autor": "Colaboradores de Wikipedia",
-      "url": "https://es.wikipedia.org/wiki/Seguridad_de_la_informaci%C3%B3n",
-      "licencia": "CC-BY-SA-4.0",
+      "id": "respaldo-papel",
+      "titulo": "Esther Paniagua, experta en ciberseguridad, explica qué ha pasado para llegar a un fallo informático global",
+      "autor": "RTVE, Telediario 2",
+      "url": "https://www.rtve.es/play/videos/telediario-2/esther-paniagua-explica-fallo-global-microsoft/16192489/",
+      "licencia": "sin-licencia-abierta-verificada",
       "idioma": "es",
-      "por_que": "Compará las tres propiedades con los ejemplos del taller.",
-      "tipo": "articulo",
+      "por_que": "Contrastá improvisar con papel y seguir un procedimiento acordado durante una caída.",
+      "tipo": "video",
+      "embebible": false,
+      "revisado": null
+    },
+    {
+      "id": "gestion-riesgos",
+      "titulo": "Gestión de riesgos. Una guía de aproximación para el empresario",
+      "autor": "INCIBE",
+      "url": "https://www.incibe.es/sites/default/files/contenidos/guias/doc/guia_ciberseguridad_gestion_riesgos_metad.pdf",
+      "licencia": "sin-licencia-abierta-verificada",
+      "idioma": "es",
+      "por_que": "La página 14 relaciona la información y sus soportes con la confidencialidad, la integridad y la disponibilidad.",
+      "tipo": "documento",
       "revisado": null
     },
     {
@@ -97,39 +109,6 @@
       "idioma": "en",
       "por_que": "Consultá el glosario y la sección sobre riesgo.",
       "tipo": "documento",
-      "revisado": null
-    },
-    {
-      "id": "cifrado",
-      "titulo": "Data Integrity: Identifying and Protecting Assets Against Ransomware and Other Destructive Events, SP 1800-25A",
-      "autor": "Jennifer Cawthra y otros, NCCoE/NIST y MITRE",
-      "url": "https://www.nccoe.nist.gov/publication/1800-25/VolA/index.html",
-      "licencia": "sin-licencia-abierta-verificada",
-      "idioma": "en",
-      "por_que": "Contrastá las dos consecuencias de cifrar sin permiso.",
-      "tipo": "documento",
-      "revisado": null
-    },
-    {
-      "id": "linea",
-      "titulo": "Criminals Increasing SIM Swap Schemes to Steal Millions of Dollars from US Public",
-      "autor": "FBI IC3",
-      "url": "https://www.ic3.gov/PSA/2022/PSA220208",
-      "licencia": "sin-licencia-abierta-verificada",
-      "idioma": "en",
-      "por_que": "Leé qué puede ocurrir cuando la recuperación depende de SMS.",
-      "tipo": "articulo",
-      "revisado": null
-    },
-    {
-      "id": "factura",
-      "titulo": "Business Email Compromise: The $55 Billion Scam",
-      "autor": "FBI IC3",
-      "url": "https://www.ic3.gov/PSA/2024/PSA240911",
-      "licencia": "sin-licencia-abierta-verificada",
-      "idioma": "en",
-      "por_que": "Buscá cómo verificar un cambio en el destino de un pago.",
-      "tipo": "articulo",
       "revisado": null
     },
     {

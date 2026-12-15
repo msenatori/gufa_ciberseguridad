@@ -12,4 +12,4 @@
 | 6 | Guardar un segundo disco en otro local para recuperar los pedidos si falla el primero | Disponibilidad |
 | 7 | Habilitar un canal alternativo para seguir recibiendo encargos si falla el principal | Integridad |
 | 8 | Habilitar un canal alternativo para cotejar encargos con el cliente y detectar cambios indebidos | Integridad |
-| 9 | Limitar quién puede consultar la lista de costos | Confidencialidad |
+| 9 | Restringir el acceso a la lista de costos para que solo el equipo de compras pueda leerla | Confidencialidad |
