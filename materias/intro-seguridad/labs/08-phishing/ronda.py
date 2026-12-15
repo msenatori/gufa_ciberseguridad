@@ -1,4 +1,4 @@
-"""Segunda edición de la cartelera ficticia. No lee ni guarda archivos."""
+"""Cartelera ficticia: cada salida se deduce de los datos y de su origen."""
 
 import random
 import re
@@ -8,20 +8,49 @@ import sys
 
 def tabla(numero):
     azar = random.Random(numero)
+    tipos = ["aviso", "confirmada", "pendiente", azar.choice(
+        ["aviso", "confirmada", "pendiente"]
+    )]
+    azar.shuffle(tipos)
     filas = []
-    for letra in "ABCD":
+    for letra, tipo in zip("ABCD", tipos):
         inicial, propuesta = azar.sample(range(9, 22), 2)
-        constancia = azar.choice([inicial, propuesta, None])
-        filas.append((letra, inicial, propuesta, constancia))
+        origen = "Aviso" if tipo == "aviso" else "Directorio"
+        hora = propuesta
+        if tipo == "pendiente":
+            hora = None
+        elif tipo == "confirmada":
+            hora = azar.choice([inicial, propuesta])
+        filas.append((letra, inicial, propuesta, hora, origen))
     return filas
+
+
+def consecuencia(inicial, propuesta, hora, origen, opcion):
+    salida = {"C": propuesta, "R": inicial, "E": None}[opcion]
+    if origen == "Aviso" or hora is None:
+        motivo = ("el contacto lo dio el propio aviso" if origen == "Aviso"
+                  else "el responsable no informó hora")
+        if salida is None:
+            return True, f"Hueco: {motivo}. Horario sin confirmar."
+        verbo = "Repetiste" if opcion == "R" else "Anunciaste"
+        return False, f"{verbo} las {salida} sin respaldo independiente: {motivo}."
+    if salida is None:
+        return False, f"Hueco: el público no recibió la hora confirmada de las {hora}."
+    if salida == hora:
+        return True, f"El público recibió la hora confirmada de las {hora}."
+    distancia = abs(salida - hora)
+    unidad = "hora" if distancia == 1 else "horas"
+    sentido = "antes" if salida < hora else "tarde"
+    return False, (f"Anunciaste las {salida}; la actividad es a las {hora}. "
+                   f"El público llegaría {distancia} {unidad} {sentido}.")
 
 
 def comprobar(filas, letras):
     aciertos = 0
-    for (fila, inicial, propuesta, constancia), opcion in zip(filas, letras):
-        salida = {"C": propuesta, "R": inicial, "E": None}[opcion]
-        print(fila, salida if salida is not None else "—")
-        aciertos += salida == constancia
+    for (fila, *datos), opcion in zip(filas, letras):
+        acierto, efecto = consecuencia(*datos, opcion)
+        print(f"{fila} {opcion}: {efecto}")
+        aciertos += acierto
     print(f"Coincidencias: {aciertos}/4")
     return 0 if aciertos == 4 else 1
 
@@ -43,9 +72,10 @@ def main(args):
     if verificar:
         return comprobar(filas, args[1])
     print("Ronda", numero)
-    print("Fila Inicial Propuesta Constancia")
-    for fila, inicial, propuesta, constancia in filas:
-        print(fila, inicial, propuesta, (constancia or "—") if args else "?")
+    print("Fila Inicial Propuesta Hora Origen")
+    for fila, inicial, propuesta, hora, origen in filas:
+        print(fila, inicial, propuesta, (hora or "—") if args else "?",
+              origen if args else "?")
     return 0
 
 

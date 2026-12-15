@@ -1,12 +1,12 @@
-# Segunda edición de la radio
+# El boletín de la radio
 
-Simulación documental ficticia para una persona. Solo requiere Bash y Python 3.9 o posterior. No usa red, cuentas, permisos especiales ni archivos de trabajo. Desde esta carpeta, con un usuario común:
+Simulación local ficticia, Bash y Python 3.9 o posterior. Sin red, cuentas, datos personales, archivos de trabajo ni privilegios. Desde esta carpeta, como usuario común:
 
-1. Ejecutá `python3 ronda.py`. Guardá el número y predecí qué horarios quedarán visibles.
-2. Usá `python3 ronda.py NUMERO` con las ocho cifras de la ronda para descubrir las constancias. Mantené la misma versión de Python durante la ronda.
-3. Elegí una letra por fila de A a D: C publica la propuesta confirmada, R conserva el horario inicial ratificado y E deja en espera la hora pendiente. Anotá qué esperás ver y por qué.
-4. Ejecutá `bash check.sh NUMERO LETRAS` con las cuatro letras en mayúscula, sin espacios. Compará tu salida y cambiá una decisión. El resultado indica coincidencias con la tabla, no si reconociste un fraude. Código 0: coincide todo; 1: hay diferencias; 2: entrada inválida.
+1. Corré `python3 ronda.py`. Conservá las ocho cifras y las horas. Predecí el resultado de dos anuncios distintos.
+2. Ejecutá `python3 ronda.py NUMERO` con esas cifras y la misma versión de Python. «Directorio» significa que la organización respondió por un contacto previo. «Aviso» indica que el propio mensaje proporcionó el contacto. Un guion significa que falta la hora.
+3. La regla del ejercicio exige una hora específica y una confirmación independiente. Para cada fila, elegí repetir la hora inicial (R), cambiar a la propuesta (C) o dejar el espacio en espera (E). Anotá la salida y el efecto que esperás por fila.
+4. Usá `bash check.sh NUMERO LETRAS`, con las cuatro letras en mayúscula y sin espacios, de A a D. Código 0: coinciden las cuatro decisiones; 1: hay diferencias; 2: formato inválido. Primero cambiá una decisión de origen «Aviso» y después una con hora confirmada por directorio. Antes de cada intento anotá su efecto esperado.
 
-En papel, usá las cuatro filas impresas del tramo 6. Cubrí las constancias hasta predecir y repetí el cotejo en orden inverso. Contá las celdas que coinciden, incluidos los huecos. Antes de cambiar una letra, anticipá el efecto en la cartelera y en esa cuenta. No hace falta instalar nada.
+En papel, usá la primera edición y después la hoja de respuestas de la clase. Guardá las letras antes de destapar la tabla de consecuencias. Cada fila representa una actividad distinta. El tiempo de llegada supone que el público siguiera el horario anunciado; si falta confirmación independiente no se calcula una demora.
 
-Con Docker opcional y la base ya disponible, prepará la imagen con `docker build --network none -t radio-local .` y entrá con `docker run --rm -it --network none --read-only --cap-drop ALL --security-opt no-new-privileges radio-local`. Repetí los mismos pasos. Para mantenimiento, `bash probar.sh` comprueba el recorrido completo y las entradas incorrectas.
+Con Docker opcional y la base ya disponible, usá `docker build --network none -t radio-local .` y `docker run --rm -it --network none --read-only --cap-drop ALL --security-opt no-new-privileges radio-local`. Para mantenimiento, `bash probar.sh` comprueba el recorrido, las decisiones de la edición impresa y las entradas inválidas.
