@@ -1,0 +1,30 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "tipo": "abierta",
+      "enunciado": "En el caso del hospital de la apertura, ¿qué dato usarías para sostener un posible motivo económico y cuál para describir el daño al servicio?",
+      "respuesta_modelo": "El pedido de dinero respalda la hipótesis de lucro. Las cirugías suspendidas muestran la interrupción.",
+      "explicacion": "Una cirugía suspendida describe un efecto, no un motivo. El pedido de dinero tampoco identifica por sí mismo a quien causó la interrupción."
+    },
+    {
+      "id": "c1-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una radio recibe un pedido de retirar un aviso. El mensaje denuncia que el aviso discrimina a un barrio. ¿Qué pondrías en el campo «objetivo»?",
+      "opciones": [
+        "Defender una causa barrial",
+        "Representar a los vecinos",
+        "Conseguir que se retire el aviso"
+      ],
+      "correcta": 2,
+      "explicacion": "Retirar el aviso es el resultado pedido. El reclamo sugiere una causa, pero no demuestra que quien lo envió represente a nadie."
+    },
+    {
+      "id": "c1-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Quien imprime las entradas se beneficia si se repite un sorteo. ¿Qué falta para vincularlo con un cambio de resultados?",
+      "respuesta_modelo": "Una evidencia de que intervino en el cambio, por ejemplo un registro de edición corroborado.",
+      "explicacion": "Cobrar por otra tirada da un motivo posible. Imprimir tampoco implica poder modificar el resultado."
+    }
+  ]
+}

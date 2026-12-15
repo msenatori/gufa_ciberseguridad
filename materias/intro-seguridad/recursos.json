@@ -121,6 +121,84 @@
       "por_que": "Contrastá los dos bloques de la CBU en la sección 1.",
       "tipo": "documento",
       "revisado": null
+    },
+    {
+      "id": "clinico",
+      "titulo": "Los datos sanitarios europeos, objetivo de los hackers",
+      "autor": "RTVE, Europa",
+      "url": "https://www.rtve.es/play/videos/europa/datos-sanitarios-europeos-objetivo-hackers-amenazas-son-constantes/16441214/",
+      "licencia": "sin-licencia-abierta-verificada",
+      "idioma": "es",
+      "por_que": "Escuchá al responsable del hospital y distinguí la interrupción de la exigencia económica.",
+      "tipo": "video",
+      "embebible": false,
+      "revisado": null
+    },
+    {
+      "id": "motivos",
+      "titulo": "Prepared Remarks of U.S. Attorney Preet Bharara: The Cyber Threat: Are Government and Industry ‘Outgunned’?",
+      "autor": "Preet Bharara, Fiscalía Federal del Distrito Sur de Nueva York, DOJ",
+      "url": "https://www.justice.gov/usao-sdny/speech/prepared-remarks-us-attorney-preet-bharara-citizens-crime-commission-cyber-threat",
+      "licencia": "dominio-publico",
+      "idioma": "en",
+      "por_que": "Compará los motivos de los actores que distingue el discurso de 2012.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "blue-stone",
+      "titulo": "Former IT Administrator Sentenced to More than 2 Years in Prison for Hacking into His Ex-Employer’s Computers, Deleting Their Files",
+      "autor": "Fiscalía Federal del Distrito Central de California, DOJ",
+      "url": "https://www.justice.gov/usao-cdca/pr/former-it-administrator-sentenced-more-2-years-prison-hacking-his-ex-employer-s",
+      "licencia": "dominio-publico",
+      "idioma": "en",
+      "por_que": "Distinguí el cambio de funciones de la evidencia judicial sobre la autoría.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "clases-unix",
+      "titulo": "path_resolution(7)",
+      "autor": "Linux man-pages",
+      "url": "https://man7.org/linux/man-pages/man7/path_resolution.7.html",
+      "licencia": "sin-licencia-abierta-verificada",
+      "idioma": "en",
+      "por_que": "Consultá cómo se elige la terna de permisos de una cuenta.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "chmod",
+      "titulo": "chmod(1)",
+      "autor": "David MacKenzie y Jim Meyering, GNU Coreutils",
+      "url": "https://man7.org/linux/man-pages/man1/chmod.1.html",
+      "licencia": "GPL-3.0-or-later (aviso de la ficha; solo enlace)",
+      "idioma": "en",
+      "por_que": "Identificá qué clase de usuarios modifica cada letra del modo simbólico.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "huellas",
+      "titulo": "sha256sum(1)",
+      "autor": "Ulrich Drepper, Scott Miller y David Madore, GNU Coreutils",
+      "url": "https://man7.org/linux/man-pages/man1/sha256sum.1.html",
+      "licencia": "GPL-3.0-or-later (aviso de la ficha; solo enlace)",
+      "idioma": "en",
+      "por_que": "Comprobá qué compara el comando cuando recibe una lista de huellas.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "general-skills",
+      "titulo": "Learners: Learning paths",
+      "autor": "Carnegie Mellon University, CyLab Security Academy",
+      "url": "https://cylabacademy.org/learners.html",
+      "licencia": "sin-licencia-abierta-verificada",
+      "idioma": "en",
+      "por_que": "Ubicá General Skills, la referencia opcional del plan, sin entrar a los retos.",
+      "tipo": "curso",
+      "revisado": null
     }
   ]
 }
