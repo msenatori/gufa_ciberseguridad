@@ -91,14 +91,43 @@ Una clase de GUFA no es una lectura larga con preguntas al final. Es una serie d
 |---|---|---|---|---|
 | 1 | Pregunta previa | `pregunta_previa` | 5 a 10 min | Predecir o decidir algo del caso de la clase, antes de leer nada |
 | 2 | Repaso | `autoevaluacion` (`id: repaso`) | 5 min | Dos o tres preguntas de **clases anteriores**: una de la clase anterior y, si existe, una de dos o tres clases atrás. No va en la primera clase de la carrera |
-| 3 | Bloques de lectura | `lectura` + `autoevaluacion`, alternados | 20 a 30 min en total | Dos o tres bloques de 5 a 10 minutos. Cada uno termina con un chequeo de dos o tres preguntas |
-| 4 | Recursos | `recurso` | lo que dure el tramo | Opcional. El `para_que` pide una decisión o una comparación, no "mirá" |
-| 5 | Práctica | `practica` | el grueso de la clase | A mano, con evidencia. Antes de correr el verificador, anotar qué se espera que diga |
-| 6 | Error plantado | `error_plantado` | 15 a 20 min | Errores parecidos a aciertos, para contrastar |
-| 7 | Autoevaluación final | `autoevaluacion` | 15 a 25 min | Casos nuevos, intercalados, y al menos una pregunta de una clase anterior |
-| 8 | Entrega | `entrega` | 20 a 30 min | Una decisión revisada y la prueba que la cambió |
+| 3 | Apertura | `recurso` (video) | 2 a 6 min | Un video corto que presenta el problema de la clase, no la respuesta. Recomendada. Debajo de él va la bibliografía de la clase (ver "Videos y bibliografía") |
+| 4 | Bloques de lectura | `lectura` + `autoevaluacion`, alternados, con algún `recurso` en el medio | 20 a 30 min en total, videos incluidos | Dos o tres bloques de 5 a 10 minutos. Cada uno termina con un chequeo de dos o tres preguntas. Un bloque puede tener un tramo de video que muestre lo que el texto no puede |
+| 5 | Recursos | `recurso` | lo que dure el tramo | Opcional. El `para_que` pide una decisión o una comparación, no "mirá" |
+| 6 | Práctica | `practica` | el grueso de la clase | A mano, con evidencia. Antes de correr el verificador, anotar qué se espera que diga |
+| 7 | Error plantado | `error_plantado` | 15 a 20 min | Errores parecidos a aciertos, para contrastar |
+| 8 | Autoevaluación final | `autoevaluacion` | 15 a 25 min | Casos nuevos, intercalados, y al menos una pregunta de una clase anterior |
+| 9 | Entrega | `entrega` | 20 a 30 min | Una decisión revisada y la prueba que la cambió. Al final, las lecturas para profundizar |
 
-Los pasos 1, 3 y 8 siguen el orden que exige el validador (sección 8). El repaso, los chequeos y la autoevaluación final son pasos `autoevaluacion` comunes: el sitio ya muestra la explicación recién después de contestar y no deja avanzar sin responder, así que este formato no necesita cambios en la app.
+Los pasos 1, 4 y 9 siguen el orden que exige el validador (sección 8). El repaso, los chequeos y la autoevaluación final son pasos `autoevaluacion` comunes: el sitio ya muestra la explicación recién después de contestar y no deja avanzar sin responder, así que este formato no necesita cambios en la app.
+
+### Videos y bibliografía
+
+Una clase empieza con una cara y una voz que plantean el problema, y con una lista corta de dónde sale lo que se va a estudiar. Los videos entran donde muestran algo que el texto no puede, no para repetir el texto en otro formato.
+
+**Apertura.**
+- Va después de la pregunta previa (y del repaso, si hay), para no contaminar lo que la persona escribe antes de saber nada.
+- Un video de 2 a 6 minutos, o un tramo de ese largo con `desde` y `hasta`. Presenta el problema o un caso real, no las respuestas de los chequeos.
+- El `para_que` dice qué observar: «Anotá qué se rompe en cada caso», no «Mirá este video».
+- **Bibliografía de la clase**, debajo de la apertura: de tres a seis obras, cada una con su ficha en `recursos.json`, en dos grupos:
+  - **Base**: lo que la clase usa o adapta. Son las mismas fuentes que se atribuyen al final de cada sección, reunidas en un solo lugar.
+  - **Para profundizar**: una o dos lecturas o videos para después de la clase, con una línea de qué agregan.
+  
+  Cada obra va con autor, título enlazado, tipo, idioma y una línea propia de para qué sirve. Mientras la app no tenga un lugar propio para la bibliografía, se escribe en Markdown al principio de `lectura.md`, bajo el título "Bibliografía de la clase", y "Para profundizar" se repite al final del último bloque, después de "Para llevarte".
+
+**Videos dentro de un bloque.**
+- Solo cuando mostrar es mejor que contar: un procedimiento, una herramienta en uso, un proceso que cambia con el tiempo. No se usa un video para decir lo mismo que el texto.
+- Va como paso `recurso` entre el bloque de lectura y su chequeo, o entre dos bloques. Un tramo de hasta 6 minutos, marcado con `desde` y `hasta`.
+- El chequeo que sigue pregunta también por lo que mostró el video: si nada del video entra en el chequeo, sobra.
+- El tiempo del video cuenta en los minutos del bloque: se recorta texto para que entre, no se suma.
+
+**Cómo elegirlos.**
+- Material existente, nunca hecho para la clase con datos inventados. La sección 4 dice qué se puede copiar y qué solo enlazar; un video de YouTube sin licencia abierta se enlaza o se incrusta con el reproductor oficial (sección 6), pero no se descarga ni se vuelve a subir.
+- En castellano cuando exista uno de calidad comparable. Si está en otro idioma, el `para_que` lo dice y aclara si tiene subtítulos en castellano, después de comprobarlo.
+- Sin música de fondo ni adornos que distraigan, una persona que explica o una pantalla que muestra el procedimiento, y que el tramo elegido se entienda sin ver el resto.
+- Una persona lo mira completo antes de proponerlo y pone la fecha en `revisado`.
+
+> **Fuente:** Brame (2016), [Effective Educational Videos: Principles and Guidelines for Maximizing Student Learning from Video Content](https://doi.org/10.1187/cbe.16-03-0125), *CBE—Life Sciences Education*, que resume los principios de aprendizaje multimedia de Richard Mayer (segmentar, señalar, quitar lo que sobra, no repetir en texto lo que se narra) y los aplica al video; Guo, Kim y Rubin (2014), [How video production affects student engagement](https://doi.org/10.1145/2556325.2566239), que en cursos de edX encontraron que el tiempo de visualización cae en videos de más de 6 minutos; y Noetel y colegas (2021), [Video Improves Learning in Higher Education: A Systematic Review](https://doi.org/10.3102/0034654321990713), donde el video sumado a la enseñanza existente mejoró el aprendizaje más que usado en su lugar. Para la bibliografía no hay evidencia de que mejore el aprendizaje por sí sola: está para que se sepa de dónde sale cada idea y se pueda seguir estudiando.
 
 ### Los bloques de lectura
 
@@ -179,7 +208,9 @@ Los pasos 1, 3 y 8 siguen el orden que exige el validador (sección 8). El repas
 
 ## 6. Recursos externos
 
-Lo que se enlaza como paso de una clase tiene su ficha en `recursos.json`. Un video de YouTube se puede mostrar con el reproductor oficial, en modo privacidad mejorada, si su ficha dice `"embebible": true`; marcá en el paso desde qué minuto.
+Lo que se enlaza como paso de una clase, y cada obra de la bibliografía, tiene su ficha en `recursos.json`. Un video de YouTube se puede mostrar con el reproductor oficial, en modo privacidad mejorada, si su ficha dice `"embebible": true` y quien lo subió permite insertarlo; marcá en el paso desde qué minuto (`desde`) y hasta cuál (`hasta`). Hoy el sitio arranca el video en `desde` y muestra `hasta` como texto, sin cortar ahí.
+
+No pegues reproductores (`<iframe>`) ni HTML dentro de los archivos Markdown: un video va siempre como paso `recurso`, así lleva su ficha, su licencia y el modo privacidad.
 
 Cada ficha dice quién lo hizo (`autor`), la `licencia`, el `idioma`, la fecha en que una persona abrió el link y confirmó que sirve (`revisado`, o `null` si falta) y **por qué vale la pena** (`por_que`). El link tiene que ser `https`.
 
@@ -236,6 +267,8 @@ Quien mantiene la carrera revisa con esta lista:
 - [ ] Hay repaso de clases anteriores al principio y al menos una pregunta de una clase anterior en la autoevaluación final (salvo en la primera clase).
 - [ ] La autoevaluación final tiene casos nuevos y no repite preguntas de los chequeos.
 - [ ] La práctica pide anotar qué se espera antes de comprobar.
+- [ ] Hay apertura con un video corto que plantea el problema y bibliografía de la clase (base y para profundizar), cada obra con su ficha.
+- [ ] Cada video dura hasta 6 minutos o se marca el tramo, dice qué observar, muestra algo que el texto no puede y el chequeo siguiente pregunta por él.
 - [ ] Los tiempos suman los `minutos` de la clase: si se agregó algo, se dice qué se recortó.
 - [ ] Cada dato verificable tiene fuente y los casos ficticios están marcados.
 - [ ] Lo adaptado tiene una licencia que lo permite y su atribución por sección: autor, link, licencia y cambios.
