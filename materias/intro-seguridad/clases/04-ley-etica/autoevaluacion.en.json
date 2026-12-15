@@ -23,9 +23,9 @@
     "final-4": {
       "enunciado": "Fictional case. A transport cooperative authorized Control to review log A or log B, its choice, only once. Control already chose B. There is time left. What does it decide about A?",
       "opciones": [
-        "It includes it because the note mentions both logs",
+        "It includes it because the note mentions both of the logs",
         "It reviews it if it brings both logs into a single report",
-        "It leaves it pending because it already used its only choice"
+        "It leaves it pending since it already used its only choice"
       ],
       "explicacion": "Alternatives do not add up. A single report does not turn two reviews into one."
     },
