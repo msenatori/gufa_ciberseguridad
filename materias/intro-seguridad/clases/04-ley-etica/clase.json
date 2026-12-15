@@ -1,0 +1,128 @@
+{
+  "id": "intro-seguridad/04",
+  "titulo": "Ley y ética desde el día uno: artículo 153 bis y autorización escrita",
+  "version": "0.2.0",
+  "estado": "borrador",
+  "objetivos": [
+    "Distinguir el texto del artículo 153 bis de la regla escrita de la carrera",
+    "Redactar una autorización ficticia con límites comprobables",
+    "Justificar cuándo frenar y documentar una decisión explícita sobre el código del ejercicio"
+  ],
+  "requiere": [
+    "intro-seguridad/01",
+    "intro-seguridad/02",
+    "intro-seguridad/03"
+  ],
+  "minutos": 300,
+  "bibliografia": [
+    {
+      "ref": "fotos-familia",
+      "grupo": "base",
+      "para_que": "Compará guardar una foto con difundirla."
+    },
+    {
+      "ref": "penal-153-bis",
+      "grupo": "base",
+      "para_que": "Buscá ARTICULO 153 BIS, entre el 153 y el 154. Leé ambos párrafos."
+    },
+    {
+      "ref": "ley-26388",
+      "grupo": "base",
+      "para_que": "Cotejá los dos párrafos incorporados por el artículo 5º, hasta antes del 6º."
+    },
+    {
+      "ref": "limites-nist",
+      "grupo": "profundizar",
+      "para_que": "En inglés, apéndice B, página B-1, apartados 1.1 a 1.3 y 2.1 a 2.2. Contrastá alcance, límites, responsables y horario."
+    }
+  ],
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Faltan dos minutos",
+      "texto": "Sin ayuda (6 min). Caso ficticio. En una cooperativa te encargan por escrito revisar el resumen de gastos antes del cierre. Faltan dos minutos y el total no da. Tesorería ofrece el detalle de cada socio. ¿Qué le contestás y qué dato cambiaría tu decisión? No uses información real.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Sin apuntes · 5 min",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "apertura",
+      "tipo": "recurso",
+      "titulo": "¿Quién decide sobre la foto? · 3 min",
+      "ref": "fotos-familia",
+      "desde": "00:00",
+      "hasta": "02:07",
+      "para_que": "Escuchá a Soraya y Javi Hoyos. Distinguí a quien decide publicar de quien aparece en la imagen. Anotá qué cambia al pasar del álbum familiar a una red social.\nAlternativa en texto: la ficha de RTVE plantea el consentimiento cuando los adultos comparten fotos de menores. Caso ficticio: una familia guarda una foto para el álbum y después quiere publicarla. Hacé la misma comparación sin buscar imágenes."
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "Dos usos · sin apuntes, 5 min",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "El turno · sin apuntes, 5 min",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "El relevo · sin apuntes, 5 min",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "acta",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/04-ley-etica",
+      "verifica": "labs/04-ley-etica/check.sh"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md"
+    },
+    {
+      "id": "autoevaluacion",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos · sin ayuda, 15 min",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

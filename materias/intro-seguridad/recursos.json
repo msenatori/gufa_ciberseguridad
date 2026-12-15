@@ -1,6 +1,51 @@
 {
   "recursos": [
     {
+      "id": "fotos-familia",
+      "titulo": "Soraya y Javi Hoyos reflexionan sobre la práctica del «sharenting» en redes sociales",
+      "autor": "RTVE, CAPTCHA. El videopodcast: Sobreviviendo a internet",
+      "url": "https://www.rtve.es/play/videos/captcha-el-videopodcast-sobreviviendo-a-internet/sharenting-compartir-imagenes-menores-consentimiento/16973254/",
+      "licencia": "Derechos reservados (solo enlace)",
+      "idioma": "es",
+      "por_que": "Distinguí tener una imagen de decidir quién puede verla.",
+      "tipo": "video",
+      "embebible": false,
+      "revisado": null
+    },
+    {
+      "id": "penal-153-bis",
+      "titulo": "Código Penal de la Nación Argentina, Ley 11.179, texto actualizado",
+      "autor": "Congreso de la Nación Argentina · Argentina.gob.ar",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/ley-11179-16546/actualizacion",
+      "licencia": "CC-BY-4.0",
+      "idioma": "es",
+      "por_que": "Leé los dos párrafos del artículo 153 bis y ubicá qué dice sobre el exceso.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "ley-26388",
+      "titulo": "Ley 26.388, texto original",
+      "autor": "Congreso de la Nación Argentina · Argentina.gob.ar",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/ley-26388-141790/texto",
+      "licencia": "CC-BY-4.0",
+      "idioma": "es",
+      "por_que": "Seguí la incorporación del artículo 153 bis en el artículo 5º.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "limites-nist",
+      "titulo": "Technical Guide to Information Security Testing and Assessment, SP 800-115",
+      "autor": "Karen Scarfone, Murugiah Souppaya, Amanda Cody y Angela Orebaugh · NIST",
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-115.pdf",
+      "licencia": "NIST Technical Series, posibles derechos de terceros (solo enlace)",
+      "idioma": "en",
+      "por_que": "Apéndice B, página B-1: contrastá responsables y límites de un acuerdo con tu borrador.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "plan",
       "titulo": "Su plan de seguridad",
       "autor": "Electronic Frontier Foundation",
