@@ -1,0 +1,83 @@
+{
+  "original": "0c62e50840d9",
+  "titulo": "Social engineering and phishing",
+  "objetivos": [
+    "Recognize signs of phishing in the fields of an email and explain what they do not show",
+    "Tell apart a request for credentials, a payment change and an action outside one's permission",
+    "Justify an independent check and write a report without exposing data"
+  ],
+  "bibliografia": {
+    "phishing-arg": {
+      "para_que": "In Spanish. Recognize what decision a message is trying to provoke and where to ask for guidance."
+    },
+    "phishing-ftc": {
+      "para_que": "In Spanish (the card opens the official Spanish translation; the original is the English edition, How To Recognize and Avoid Phishing Scams). After the practice, check your explanation against the real example and the section “Qué hacer si sospecha un ataque de phishing” (What To Do if You Suspect a Phishing Attack)."
+    },
+    "fraude-fincas": {
+      "para_que": "In Spanish. Compare the payroll fraud in illustration 15 (page 26) with the banking cases in illustrations 2 and 3 (pages 12 and 13)."
+    },
+    "campos-correo": {
+      "para_que": "In English, §§3.4 and 3.6.2. Tell apart the display name, the mailbox and the address suggested for replies."
+    },
+    "identidad-nist": {
+      "para_que": "In English, section on passwords. Identify why a password does not resist phishing on its own."
+    },
+    "dominios-documentacion": {
+      "para_que": "In English. Recognize the domains reserved for written examples."
+    },
+    "alerta-afip": {
+      "para_que": "In Spanish. Read the notice of July 1, 2024 as a historical document. Identify what could be cross-checked separately."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Before going on air · 8 min",
+      "texto": "Fictional case. You work at a neighborhood radio station. An email attributed to the club changes the time of a fair you are announcing today. What would you do with the announcement and with the email before the news bulletin? Write down one reason and what evidence would change your decision."
+    },
+    "repaso": {
+      "titulo": "Review · 5 min"
+    },
+    "lectura": {
+      "titulo": "From the bulletin to the email · 12 min"
+    },
+    "chequeo-1": {
+      "titulo": "The fields of the notice · 6 min"
+    },
+    "lectura-2": {
+      "titulo": "A payment that changes destination · 8 min"
+    },
+    "chequeo-2": {
+      "titulo": "Two paths · 6 min"
+    },
+    "lectura-3": {
+      "titulo": "The scholarship request · 8 min"
+    },
+    "chequeo-3": {
+      "titulo": "What goes in the report · 6 min"
+    },
+    "fichas": {
+      "titulo": "Two public emails · 40 min"
+    },
+    "prevision": {
+      "titulo": "Four different requests · 36 min"
+    },
+    "contraste": {
+      "titulo": "The radio: first edition · 18 min"
+    },
+    "emision": {
+      "titulo": "The radio: the bulletin goes out · 32 min"
+    },
+    "dictamen": {
+      "titulo": "Report for the next shift · 40 min"
+    },
+    "error": {
+      "titulo": "The sound archive email · 20 min"
+    },
+    "autoevaluacion": {
+      "titulo": "New cases · 25 min"
+    },
+    "entrega": {
+      "titulo": "Revised decision · 30 min"
+    }
+  }
+}

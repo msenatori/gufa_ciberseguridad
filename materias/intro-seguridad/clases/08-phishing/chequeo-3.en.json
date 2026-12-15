@@ -1,0 +1,24 @@
+{
+  "original": "3ad4304e5e63",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. At Brezal, the desk only publishes numbers and refers requests for names to the committee. Write the report on the email asking for the list. What would change if the committee confirmed it wrote it?",
+      "respuesta_modelo": "C: names are requested for a count. I refer it to the committee without handing over the list and check the sending in its log. If it confirms it, the origin is clear; I keep the referral.",
+      "explicacion": "C: names are requested for a count. I refer it to the committee without handing over the list and check the sending in its log. If it confirms it, the origin is clear; I keep the referral. The desk's authorization covers numbers. Recognizing whoever asks for more data does not widen that task. When you review a request for data, tell apart who asks for it and who may hand it over."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A workshop has two sites. Each one marks incoming requests with its own stamp. Two people share that stamp and someone else decides shift changes. A request for Friday bears the mark of the south site. What would you attribute to the south site on the basis of that mark?",
+      "opciones": [
+        "The approval of the shift request",
+        "The writing of the shift request",
+        "The receipt of the shift request"
+      ],
+      "explicacion": "The receipt belongs to the south site. The stamp is applied on arrival, not when the request is written or decided. In the next review, tell apart which part of the event the available record covers."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. An academy confirms a withdrawal through its register. The draft report attributes the decision to leave to the student. What would you correct?",
+      "respuesta_modelo": "I keep the recorded withdrawal and leave undetermined who requested it.",
+      "explicacion": "I keep the recorded withdrawal and leave undetermined who requested it. Knowing the result does not identify who requested it. A record of origin is missing. When you reconstruct what happened, write down two causes the record does not let you tell apart."
+    }
+  }
+}
