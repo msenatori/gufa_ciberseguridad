@@ -1,7 +1,7 @@
 {
   "id": "intro-seguridad/04",
   "titulo": "Ley y ética desde el día uno: artículo 153 bis y autorización escrita",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "estado": "borrador",
   "objetivos": [
     "Distinguir el texto del artículo 153 bis de la regla escrita de la carrera",
@@ -23,12 +23,12 @@
     {
       "ref": "penal-153-bis",
       "grupo": "base",
-      "para_que": "Buscá ARTICULO 153 BIS, entre el 153 y el 154. Leé ambos párrafos."
+      "para_que": "En español. Buscá ARTICULO 153 BIS, entre el 153 y el 154. Leé ambos párrafos."
     },
     {
       "ref": "ley-26388",
       "grupo": "base",
-      "para_que": "Cotejá los dos párrafos incorporados por el artículo 5º, hasta antes del 6º."
+      "para_que": "En español. Cotejá los dos párrafos incorporados por el artículo 5º, hasta antes del 6º."
     },
     {
       "ref": "limites-nist",
@@ -68,7 +68,7 @@
     {
       "id": "chequeo-1",
       "tipo": "autoevaluacion",
-      "titulo": "Dos usos · sin apuntes, 5 min",
+      "titulo": "Dos usos · sin apuntes, 3 min",
       "archivo": "chequeo-1.json",
       "sin_ia": true
     },
@@ -80,7 +80,7 @@
     {
       "id": "chequeo-2",
       "tipo": "autoevaluacion",
-      "titulo": "El turno · sin apuntes, 5 min",
+      "titulo": "El turno · sin apuntes, 3 min",
       "archivo": "chequeo-2.json",
       "sin_ia": true
     },
@@ -92,7 +92,7 @@
     {
       "id": "chequeo-3",
       "tipo": "autoevaluacion",
-      "titulo": "El relevo · sin apuntes, 5 min",
+      "titulo": "El relevo · sin apuntes, 4 min",
       "archivo": "chequeo-3.json",
       "sin_ia": true
     },
@@ -114,7 +114,7 @@
     {
       "id": "autoevaluacion",
       "tipo": "autoevaluacion",
-      "titulo": "Casos nuevos · sin ayuda, 15 min",
+      "titulo": "Casos nuevos · sin ayuda, 20 min",
       "archivo": "autoevaluacion.json",
       "sin_ia": true
     },
