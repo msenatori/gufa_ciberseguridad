@@ -214,13 +214,10 @@ No pegues reproductores (`<iframe>`) ni HTML dentro de los archivos Markdown: un
 
 Cada ficha dice quién lo hizo (`autor`), la `licencia`, el `idioma`, la fecha en que una persona abrió el link y confirmó que sirve (`revisado`, o `null` si falta) y **por qué vale la pena** (`por_que`). El link tiene que ser `https`.
 
-## 7. IA para armar clases
+## 7. Antes de proponer la clase
 
-Podés usar agentes para escribir borradores, generar variantes de errores plantados o probar laboratorios. Pero:
-
-- Una persona lee y revisa **todo** antes de proponerlo, y verifica cada dato contra su fuente.
-- Otro agente o persona tiene que poder resolver la práctica **sin ver la solución**. Si no puede, la clase vuelve a escribirse.
-- En el pull request contá qué partes hizo un agente y cómo las verificaste.
+- Leé y revisá **todo** antes de proponerlo, y verificá cada dato contra su fuente.
+- Otra persona tiene que poder resolver la práctica **sin ver la solución**. Si no puede, la clase vuelve a escribirse.
 
 ## 8. Cómo proponer la clase
 
@@ -238,7 +235,7 @@ Podés usar agentes para escribir borradores, generar variantes de errores plant
 4. Mirala en el sitio, desde `gufa`, con `npm run dev -w site` (queda en `http://localhost:4321`). Sin la API el progreso se guarda solo en el navegador, y alcanza para recorrerla.
 5. Abrí el pull request con:
    - qué clase es y de qué materia,
-   - qué partes hizo un agente y cómo las verificaste,
+   - de dónde sale el material y cómo verificaste cada dato contra su fuente,
    - la salida del validador.
 
 ### Qué controla el validador
