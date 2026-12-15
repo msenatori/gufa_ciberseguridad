@@ -1,0 +1,24 @@
+{
+  "original": "73ba8ed27589",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. In the opening you compared factory decisions with decisions made in use. A shop finds the same initial password on several devices. What document would let you attribute that match to the manufacturer?",
+      "opciones": [
+        "The shop's installation report",
+        "The distributor's usage record",
+        "The factory configuration record"
+      ],
+      "explicacion": "The factory record documents what left the manufacturer. A later report can confirm the match without pinning down where it came from."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. In March, a botanical garden's inventory showed that the plant nursery and the herbarium shared a password. In April the nursery's system was replaced. What document would you ask for to know whether they still shared it in May, without seeing any password?",
+      "respuesta_modelo": "I would ask for a May inventory that shows whether the two services were still using the same password, without including its value.",
+      "explicacion": "The March inventory describes the earlier situation. Replacing the system does not show that the reuse was removed, either. You need a record that compares both services after the change."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. The print shop requires a password to be renewed every month. What fact would justify requiring a change according to the NIST guide?",
+      "respuesta_modelo": "A confirmed exposure of that password.",
+      "explicacion": "The calendar does not prove compromise. The requirement for the verifier is triggered by evidence of compromise."
+    }
+  }
+}

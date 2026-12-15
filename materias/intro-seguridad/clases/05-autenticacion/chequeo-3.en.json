@@ -1,0 +1,24 @@
+{
+  "original": "6bd84c5994a9",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. At the radio station, R4 covers sessions started before 08:00, and the account holder recovered access at 09:00. What is missing to show that all sessions prior to the recovery were closed?",
+      "respuesta_modelo": "A record is missing that covers sessions started from 08:00 inclusive until before 09:00.",
+      "explicacion": "The time the report was issued does not extend the period covered. A time range without a record does not show that there were accesses in it, either."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. The recovery contact changed yesterday and the account holder does not recognize the change. What evidence should come first to review her identity?",
+      "opciones": [
+        "Earlier proof through another channel",
+        "A reply from yesterday's new contact",
+        "Confirmation the contact was registered"
+      ],
+      "explicacion": "The new contact is the data in question. Checking that it was registered or that it receives messages does not settle who controls the account. The provider decides which set of proofs is enough."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. The theater receives an alert about an unknown login. What channel would you use to clear it up without taking the notice as authentic?",
+      "respuesta_modelo": "I would ask the provider through the official channel known in advance.",
+      "explicacion": "The notice is a sign. Using the notice's own contact as the only reference leaves its origin unverified."
+    }
+  }
+}

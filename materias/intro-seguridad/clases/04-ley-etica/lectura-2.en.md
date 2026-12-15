@@ -13,14 +13,14 @@ Try another wording:
 
 Halfway through the rehearsal, someone copies the second note onto a card for the counter. The card says:
 
-> The Box Office checks the theater's capacity on Thursday from 10 to 11. Leave the result on a sheet. If in doubt, let us know.
+> The Box Office checks the theater's capacity on Thursday from 10 to 11. Leave the result on a sheet. If in doubt, let someone know.
 
 The card sounds reasonable. It keeps the general purpose, but «the theater's capacity» could include other halls. Whoever receives the card no longer knows which of the tables to look at. In a written assignment, the scope defines what work can be done to meet the goal. The expected result also matters: two people can compare the same numbers and leave very different reports.
 
 On your sheet, rebuild the card from Management's note. Instead of «the theater's capacity», name the table and the two values to compare. Before writing the rest, review these sentences:
 
 - «Leave the result on a sheet». Write two examples of what someone could understand by «result»: in one, name the starting values, and in the other, what you get by comparing them. Do not make up figures. Complete a reason: «I chose example … because Management indicated …». Quote the fragment that supports your choice.
-- «If in doubt, let us know». Imagine that at closing that sheet turns up in a drawer. What would the person who finds it need to know to tell a pending query from a result that should already have been discarded? Look in the note for where each piece of paper goes and point out any information that is not stated.
+- «If in doubt, let someone know». Imagine that at closing that sheet turns up in a drawer. What would the person who finds it need to know to tell a pending query from a result that should already have been discarded? Look in the note for where each piece of paper goes and point out any information that is not stated.
 
 Finish the card. Use one line for the result and another for the query. Each one has to make clear what to do with the paper and when. If an instruction is missing, leave the question in the margin instead of making it up.
 
