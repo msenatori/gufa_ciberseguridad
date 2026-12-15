@@ -1,0 +1,174 @@
+{
+  "id": "intro-seguridad/08",
+  "titulo": "Ingeniería social y phishing",
+  "version": "1.2.0",
+  "estado": "borrador",
+  "objetivos": [
+    "Reconocer indicios de phishing en los campos de un correo y explicar qué no demuestran",
+    "Distinguir un pedido de credenciales, un cambio de pago y una acción fuera del permiso",
+    "Justificar una comprobación independiente y escribir un parte sin exponer datos"
+  ],
+  "requiere": [
+    "intro-seguridad/01",
+    "intro-seguridad/02",
+    "intro-seguridad/03",
+    "intro-seguridad/04",
+    "intro-seguridad/05",
+    "intro-seguridad/06",
+    "intro-seguridad/07"
+  ],
+  "minutos": 300,
+  "bibliografia": [
+    {
+      "ref": "phishing-arg",
+      "grupo": "base",
+      "para_que": "En español. Reconocé qué decisión intenta provocar un mensaje y dónde pedir orientación."
+    },
+    {
+      "ref": "phishing-ftc",
+      "grupo": "base",
+      "para_que": "Después de la práctica, cotejá tu explicación con el ejemplo real y el apartado sobre sospechas."
+    },
+    {
+      "ref": "fraude-fincas",
+      "grupo": "base",
+      "para_que": "En español. Compará el fraude de nómina de la ilustración 15 (página 26) con los casos bancarios de las ilustraciones 2 y 3 (páginas 12 y 13)."
+    },
+    {
+      "ref": "campos-correo",
+      "grupo": "base",
+      "para_que": "En inglés, §§3.4 y 3.6.2. Distinguí el nombre visible, el buzón y la dirección sugerida para responder."
+    },
+    {
+      "ref": "identidad-nist",
+      "grupo": "base",
+      "para_que": "En inglés, sección sobre contraseñas. Identificá por qué una contraseña no resiste por sí sola el phishing."
+    },
+    {
+      "ref": "dominios-documentacion",
+      "grupo": "base",
+      "para_que": "En inglés. Reconocé los dominios reservados para ejemplos escritos."
+    },
+    {
+      "ref": "alerta-afip",
+      "grupo": "profundizar",
+      "para_que": "Leé el aviso del 1 de julio de 2024 como documento histórico. Identificá qué podía cotejarse por separado."
+    }
+  ],
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Antes de salir al aire · 8 min",
+      "sin_ia": true,
+      "texto": "Caso ficticio. Trabajás en una radio barrial. Un correo atribuido al club cambia la hora de una feria que anunciás hoy. ¿Qué harías con el anuncio y con el correo antes del boletín? Anotá una razón y qué prueba cambiaría tu decisión."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Repaso · 5 min",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Del boletín al correo · 12 min",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "Los campos del aviso · 6 min",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Un pago que cambia de destino · 8 min",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "Dos recorridos · 6 min",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "El pedido de becas · 8 min",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Lo que queda en el parte · 6 min",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "fichas",
+      "tipo": "practica",
+      "titulo": "Dos correos públicos · 40 min",
+      "archivo": "fichas.md",
+      "entrega": true
+    },
+    {
+      "id": "prevision",
+      "tipo": "practica",
+      "titulo": "Cuatro pedidos distintos · 36 min",
+      "archivo": "prevision.md",
+      "entrega": true,
+      "solucion": "constancias.md"
+    },
+    {
+      "id": "contraste",
+      "tipo": "practica",
+      "titulo": "La radio: primera edición · 18 min",
+      "archivo": "contraste.md",
+      "entrega": true
+    },
+    {
+      "id": "emision",
+      "tipo": "practica",
+      "titulo": "La radio: salida del boletín · 32 min",
+      "archivo": "emision.md",
+      "entrega": true,
+      "lab": "labs/08-phishing",
+      "verifica": "labs/08-phishing/check.sh",
+      "solucion": "consecuencias.md"
+    },
+    {
+      "id": "dictamen",
+      "tipo": "practica",
+      "titulo": "Parte para el turno siguiente · 40 min",
+      "archivo": "dictamen.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El correo del archivo sonoro · 20 min",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md"
+    },
+    {
+      "id": "autoevaluacion",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos · 25 min",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Decisión revisada · 30 min",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

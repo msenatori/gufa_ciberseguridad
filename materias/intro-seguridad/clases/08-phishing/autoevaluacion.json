@@ -1,0 +1,56 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En un hospital, el convenio permite al personal de guardia reservar una sala de su sector durante el turno. El pedido llega por un canal protegido. La jefa de guardia está identificada y pide reservar en su sector de 15 a 16. Su turno va de 8 a 16 y no tiene prórroga. ¿Autorizarías la reserva? Justificá qué dato decide y qué cambiaría si la reserva fuera de 16 a 17.",
+      "respuesta_modelo": "Sí, la reserva de 15 a 16 queda dentro del sector y del turno de la solicitante. Para empezar a las 16 necesitaría otro permiso que cubra ese período.",
+      "explicacion": "Sí, la reserva de 15 a 16 queda dentro del sector y del turno de la solicitante. Para empezar a las 16 necesitaría otro permiso que cubra ese período. Importan la operación, el sector y el intervalo autorizado. Identidad y transporte se mantienen aunque cambie la hora. El cargo por sí solo no extiende el turno. Cuando revises un permiso con horario, comprobá si sigue vigente al actuar."
+    },
+    {
+      "id": "final-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una productora recibe por correo un enlace de pago. El número de factura del asunto ya figura saldado en su libro, pero el importe del aviso es distinto. Antes de elegir, anotá qué harías con el enlace y el pago. ¿Qué comparación aclararía si se debe otro pago?",
+      "opciones": [
+        "Contrastar la factura con los ajustes del emisor",
+        "Contrastar la factura con pagos del mismo importe",
+        "Contrastar la factura con el recibo ya archivado"
+      ],
+      "correcta": 0,
+      "explicacion": "Contrastaría esa factura con las rectificaciones del emisor por un contacto previo e independiente, sin usar el enlace ni pagar mientras se aclara. El mismo número con otro importe merece revisión. Las copias del pago anterior y otros importes parecidos no prueban una deuda nueva. Reportaría la diferencia, no un fraude confirmado. Cuando dibujes el recorrido de un pago, buscá el registro que explica la diferencia."
+    },
+    {
+      "id": "final-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una imprenta recibe una corrección de la tirada de un libro. Su registro exige comparar la dirección declarada en De con la de la editorial antes de cambiar la orden.\n\n```text\nSIMULACIÓN · SIN ENVÍO\nDirectorio previo: edicion@lino.example.org\nDe: \"edicion@lino.example.org\" <avisos@tinta.example.com>\nAsunto: Tirada de abril\nCuerpo: Se indica una cantidad distinta de ejemplares.\n```\n\n¿Qué parte del recuadro decide la comparación y por qué? ¿Qué harías con la orden, cómo comprobarías la corrección y qué no prueba el resultado del cotejo?",
+      "respuesta_modelo": "La dirección entre signos angulares termina en `.com` y no coincide con la del directorio, que termina en `.org`. Dejaría el cambio pendiente y consultaría a la editorial por el directorio previo para cotejar la orden corregida. La diferencia no prueba fraude ni identifica al autor.",
+      "explicacion": "La dirección entre signos angulares termina en `.com` y no coincide con la del directorio, que termina en `.org`. Dejaría el cambio pendiente y consultaría a la editorial por el directorio previo para cotejar la orden corregida. La diferencia no prueba fraude ni identifica al autor. Lo que está entre comillas ocupa el lugar del nombre visible, aunque parezca una dirección. Solo una corrección aprobada para esa tirada justificaría modificar la orden. Al comparar identificaciones, tapá el nombre visible y repetí el cotejo con la dirección que queda."
+    },
+    {
+      "id": "final-4",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una beca termina al hacerse efectiva la baja. Un aviso indica el día 9. El acta firmada el 8 dispone la baja desde el 12 y se archiva el 14. ¿Qué fecha corresponde contrastar con el 9?",
+      "opciones": [
+        "El 8, por la firma de la resolución",
+        "El 12, por la vigencia de la medida",
+        "El 14, por el registro de la medida"
+      ],
+      "correcta": 1,
+      "explicacion": "El 12 es la fecha de efecto. La firma deja fecha de decisión y el archivo deja fecha de registro. Ninguna de esas dos fechas fija el fin de la beca. Cuando reconstruyas lo ocurrido, separá la fecha del registro de la fecha en que cambió la situación."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En una planta, una circular cambia el recorrido de evacuación. La circular indica a quién consultar. La planta ya contaba con un directorio vigente del área de seguridad. El plan anterior acaba de vencer. Escribí una decisión documental, a quién elevarla y qué no podés afirmar. No hay emergencia en curso.",
+      "respuesta_modelo": "Dejo pendiente la actualización y la elevo a seguridad por el directorio institucional previo. No afirmo que siga vigente el recorrido anterior ni que la circular sea falsa.",
+      "explicacion": "Dejo pendiente la actualización y la elevo a seguridad por el directorio institucional previo. No afirmo que siga vigente el recorrido anterior ni que la circular sea falsa. El documento vencido no resuelve el cambio. El contacto propuesto no da una comprobación independiente; corresponde pedir el plan vigente al área responsable. Cuando revises un permiso vencido, ubicá a quién consultar por otra vía."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un museo recibió una nota sobre un traslado. La bitácora registra que alguien consultó la ficha de la obra. ¿Qué podés afirmar con esa evidencia? ¿Qué constancia adicional permitiría concluir que la obra llegó a destino?",
+      "respuesta_modelo": "Solo consta la consulta. Un recibo de la sede de destino, obtenido de su archivo e identificado con la obra y la fecha, permitiría acreditar la recepción.",
+      "explicacion": "Solo consta la consulta. Un recibo de la sede de destino, obtenido de su archivo e identificado con la obra y la fecha, permitiría acreditar la recepción. Consultar una ficha deja evidencia de una lectura, no de la entrega física. Tampoco demuestra que la obra siga en origen. Cuando reconstruyas un traslado, buscá qué prueba distingue una consulta de un movimiento."
+    }
+  ]
+}

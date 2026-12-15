@@ -1,0 +1,30 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En Brezal, la mesa solo publica cantidades y deriva al comité los pedidos de nombres. Redactá el parte por el correo que solicita la lista. ¿Qué cambiaría si el comité confirmara su autoría?",
+      "respuesta_modelo": "C: solicitan nombres para un recuento. Derivo al comité sin entregar la lista y contrasto la emisión en su registro. Si la confirma, queda claro el origen; mantengo la derivación.",
+      "explicacion": "C: solicitan nombres para un recuento. Derivo al comité sin entregar la lista y contrasto la emisión en su registro. Si la confirma, queda claro el origen; mantengo la derivación. La autorización de la mesa cubre cantidades. Reconocer a quien pide más datos no amplía esa tarea. Cuando revises un pedido de datos, distinguí quién los pide de quién puede entregarlos."
+    },
+    {
+      "id": "c3-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un taller tiene dos sedes. Cada una marca los pedidos al entrar con un sello propio. Dos personas comparten ese sello y otra decide los cambios de turno. En una solicitud para el viernes aparece la marca del local sur. ¿Qué atribuirías al sur por esa marca?",
+      "opciones": [
+        "La aprobación del pedido de turno",
+        "La redacción del pedido de turno",
+        "La recepción del pedido de turno"
+      ],
+      "correcta": 2,
+      "explicacion": "La recepción corresponde al sur. El sello se pone al entrar, no al redactar ni al resolver la solicitud. En el próximo repaso, distinguí qué parte del hecho cubre el registro disponible."
+    },
+    {
+      "id": "c3-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una academia confirma por su registro una baja. En el borrador del parte se atribuye al estudiante la decisión de irse. ¿Qué corregirías?",
+      "respuesta_modelo": "Conservo la baja registrada y dejo sin determinar quién la pidió.",
+      "explicacion": "Conservo la baja registrada y dejo sin determinar quién la pidió. Conocer el resultado no identifica al solicitante. Falta una constancia de origen. Cuando reconstruyas lo ocurrido, anotá dos causas que el registro no permita distinguir."
+    }
+  ]
+}

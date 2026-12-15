@@ -1,0 +1,30 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un correo de una supuesta mensajería cita la fecha correcta de una visita. Quien escribe dice que estuvo en la reunión. Solo tenés la invitación con la fecha. ¿Qué registrarías como comprobado y qué queda abierto?",
+      "respuesta_modelo": "Coinciden las fechas. No se verificaron la asistencia ni la identidad de quien escribe.",
+      "explicacion": "Coinciden las fechas. No se verificaron la asistencia ni la identidad de quien escribe. Una invitación describe el plan, no la asistencia. Otro lector pudo conocer la fecha. En el próximo repaso, probá con alguien que conoce la hora de llegada de un archivo."
+    },
+    {
+      "id": "c1-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un fabricante emitió una garantía para una caldera. Un aviso atribuido a ese fabricante da por realizada una revisión. Ambos papeles llevan el mismo número de serie. ¿Qué identifica ese dato al cotejarlos?",
+      "opciones": [
+        "La serie identifica al emisor del aviso",
+        "La serie identifica el equipo registrado",
+        "La serie identifica el trabajo realizado"
+      ],
+      "correcta": 1,
+      "explicacion": "El equipo mencionado es el mismo. El número se asigna a la caldera y se puede copiar: no certifica quién emitió el aviso ni que se haya trabajado en ella. En el próximo repaso, probá esta distinción con el nombre de un banco en un correo."
+    },
+    {
+      "id": "c1-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. La administración de un edificio recibió una nota con el logotipo habitual y una corrección de expensas. Escribí dos explicaciones compatibles con la imagen.",
+      "respuesta_modelo": "Pudo emitirla la administración o pudo usar la imagen alguien con una copia anterior.",
+      "explicacion": "Pudo emitirla la administración o pudo usar la imagen alguien con una copia anterior. La coincidencia visual admite ambos orígenes. No resuelve el importe. Cuando compares identificaciones, preguntate qué rasgos se pueden copiar."
+    }
+  ]
+}

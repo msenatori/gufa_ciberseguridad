@@ -1,0 +1,25 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En Junco, De coincide con el contrato vigente, pero las respuestas irían a otro dominio. Completá «Consultaría por el contacto del contrato porque…». ¿Qué preguntarías y quién aprueba?",
+      "respuesta_modelo": "Consultaría por el contacto del contrato porque se eligió antes del correo. Preguntaría si el taller pidió ese cambio para la próxima liquidación. Aprueba la oficina de pagos.",
+      "explicacion": "Consultaría por el contacto del contrato porque se eligió antes del correo. Preguntaría si el taller pidió ese cambio para la próxima liquidación. Aprueba la oficina de pagos. Responder al correo dejaría la elección del destino en manos de quien lo escribió. Confirmar la solicitud no sustituye la aprobación. En el próximo repaso, probá el mismo criterio con el contacto que propone un aviso de interrupción."
+    },
+    {
+      "id": "c2-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una peña recibe un cambio de recorrido. Una compañera lo reenvía y otra lo imprime. ¿Cuántas fuentes distintas respaldan el cambio? ¿Qué sumarías?",
+      "respuesta_modelo": "Una. Sumaría el recorrido que la organización aprobó para esa fecha, obtenido por el circuito habitual.",
+      "explicacion": "Una. Sumaría el recorrido que la organización aprobó para esa fecha, obtenido por el circuito habitual. Hay tres ejemplares pero un origen. Una impresión no constituye corroboración separada. Cuando dibujes el recorrido de un dato, seguí cada copia hasta su fuente."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un puesto sanitario cambió de sede. Conservás un directorio oficial vencido y una copia vigente en el archivo municipal. ¿Cuál usarías para consultar sobre los turnos de mañana y por qué?",
+      "respuesta_modelo": "El directorio municipal vigente porque se obtuvo aparte y corresponde a la sede actual.",
+      "explicacion": "El directorio municipal vigente porque se obtuvo aparte y corresponde a la sede actual. Un contacto previo puede quedar desactualizado. Hay que comprobar tanto procedencia como vigencia. Cuando dibujes el recorrido de un pedido, marcá qué directorio sigue vigente."
+    }
+  ]
+}

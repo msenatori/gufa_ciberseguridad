@@ -1,6 +1,72 @@
 {
   "recursos": [
     {
+      "id": "campos-correo",
+      "titulo": "Internet Message Format (RFC 5322)",
+      "autor": "P. Resnick, RFC Editor",
+      "url": "https://www.rfc-editor.org/rfc/rfc5322#section-3.6.2",
+      "licencia": "IETF Trust, 2008; solo enlace",
+      "idioma": "en",
+      "por_que": "Leé las secciones 3.4 y 3.6.2 para distinguir la dirección declarada del destino de una respuesta. Derechos al final del documento.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "dominios-documentacion",
+      "titulo": "Example Domains",
+      "autor": "Internet Assigned Numbers Authority (IANA)",
+      "url": "https://www.iana.org/help/example-domains",
+      "licencia": "Solo enlace. IANA permite emplear los dominios en documentación.",
+      "idioma": "en",
+      "por_que": "Diferenciá un ejemplo de documentación de un servicio que habría que visitar.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "phishing-arg",
+      "titulo": "¿Qué es el phishing?",
+      "autor": "Argentina.gob.ar, Con Vos en la Web",
+      "url": "https://www.argentina.gob.ar/justicia/convosenlaweb/situaciones/phishing",
+      "licencia": "CC-BY-4.0",
+      "idioma": "es",
+      "por_que": "Distinguí el propósito de la solicitud de su apariencia. Licencia del texto salvo excepción: https://www.argentina.gob.ar/terminos-y-condiciones",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "phishing-ftc",
+      "titulo": "Cómo reconocer y evitar las estafas de phishing",
+      "autor": "Federal Trade Commission (FTC), Estados Unidos",
+      "url": "https://consumidor.ftc.gov/articulos/como-reconocer-y-evitar-las-estafas-de-phishing",
+      "licencia": "solo-enlace",
+      "idioma": "es",
+      "por_que": "El ejemplo muestra qué revisar antes de consultar a la entidad. La regla general de dominio público federal no cubre necesariamente gráficos de terceros: https://www.ftc.gov/policy-notices/website-policy",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "fraude-fincas",
+      "titulo": "Ciberseguridad en el sector de los administradores de fincas",
+      "autor": "Instituto Nacional de Ciberseguridad de España (INCIBE), en colaboración con el Colegio de Administradores de Fincas de León",
+      "url": "https://www.incibe.es/sites/default/files/contenidos/guias/doc/guia_ciberseguridad_administradores_fincas.pdf",
+      "licencia": "solo-enlace",
+      "idioma": "es",
+      "por_que": "Contrastá el fraude de nómina con el bancario. Permiso condicionado a integridad y uso no comercial; no reproducimos ni transformamos capturas. https://www.incibe.es/incibe/aviso-legal",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "alerta-afip",
+      "titulo": "Phishing: La AFIP alerta por estafas con correos falsos y redes sociales",
+      "autor": "AFIP, Argentina.gob.ar",
+      "url": "https://www.argentina.gob.ar/noticias/phishing-la-afip-alerta-por-estafas-con-correos-falsos-y-redes-sociales",
+      "licencia": "CC-BY-4.0",
+      "idioma": "es",
+      "por_que": "Compará el canal declarado en 2024 con el que propone una comunicación. No uses contactos históricos. Texto salvo excepción: https://www.argentina.gob.ar/terminos-y-condiciones",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
       "id": "consulta-python",
       "titulo": "sqlite3 — DB-API 2.0 interfaz para bases de datos SQLite",
       "autor": "Python Software Foundation",
