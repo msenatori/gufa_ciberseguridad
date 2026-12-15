@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En una florería, correo y agenda dependen del celular. Los pedidos se recuperan con cualquiera de los dos. Para reparto sirven los pedidos o una clave en papel. Si se pierde el celular, ¿cuántos accesos adicionales se pierden?",
+      "opciones": [
+        "Dos",
+        "Tres",
+        "Cuatro"
+      ],
+      "correcta": 1,
+      "explicacion": "Caen correo y agenda y después pedidos, que se cuenta una vez. Reparto conserva la alternativa en papel."
+    },
+    {
+      "id": "rep-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una óptica tiene dos copias de una medida. Solo la del lunes coincide con la huella aprobada. ¿Qué comprobarías antes de usarla?",
+      "respuesta_modelo": "Recuperaría la del lunes por separado, verificaría la extracción y la huella y cotejaría la medida con la orden original.",
+      "explicacion": "La huella acredita coincidencia con la versión aprobada, no que la carga original fuera correcta."
+    },
+    {
+      "id": "rep-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un taller recibe un reclamo de dinero tras perder un listado. ¿Qué podés inferir del mensaje?",
+      "opciones": [
+        "Que el remitente borró la lista",
+        "Que el borrado fue intencional",
+        "Que hay un indicio de interés económico"
+      ],
+      "correcta": 2,
+      "explicacion": "El pedido de dinero sugiere un motivo. No vincula a quien escribió con la pérdida."
+    }
+  ]
+}

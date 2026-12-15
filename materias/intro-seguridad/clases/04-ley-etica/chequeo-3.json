@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. ¿Qué mensaje dejarías a Mesa Verde en la feria?",
+      "respuesta_modelo": "Dejen pendiente el relevo. La nota nombra a Mesa Azul. Pidamos a Coordinación una modificación escrita que incluya a Verde.",
+      "explicacion": "Depender de la misma coordinación no vuelve intercambiables a las mesas."
+    },
+    {
+      "id": "c3-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un equipo recibe una nota que cubre el pedido. Luego recibe una revocación del mismo responsable. ¿Qué registra?",
+      "opciones": [
+        "Que sigue hasta el cierre del plazo original",
+        "Que frena y pide aclaración por escrito",
+        "Que termina solo la parte que empezó"
+      ],
+      "correcta": 1,
+      "explicacion": "El plazo original no anula la revocación. Empezar antes tampoco permite continuar después."
+    },
+    {
+      "id": "c3-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una participante completó las pantallas pero no escribió su decisión sobre el modelo. ¿Qué evidencia falta?",
+      "explicacion": "El avance registra una interacción. No dice qué compromiso asumió.",
+      "opciones": [
+        "La salida del verificador",
+        "Una captura del progreso",
+        "Su declaración explícita para el ejercicio"
+      ],
+      "correcta": 2
+    }
+  ]
+}

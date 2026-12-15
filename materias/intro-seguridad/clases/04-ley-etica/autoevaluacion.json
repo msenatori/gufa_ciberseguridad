@@ -1,0 +1,75 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un museo tiene una nota para comparar cantidades por sala. En la reunión quieren publicar la lista de obras. ¿Qué le responderías al comité y qué podría cambiar tu respuesta?",
+      "respuesta_modelo": "Dejaría la publicación pendiente. Comparar cantidades no cubre difundir el detalle. Reconsideraría con una ampliación escrita del responsable que incluya esa acción y audiencia.",
+      "explicacion": "Que los datos provengan del mismo museo no equipara ambos usos."
+    },
+    {
+      "id": "final-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un vivero conserva dos copias idénticas de los envíos. Ambas muestran una dirección equivocada. ¿Qué prueba aporta algo distinto?",
+      "opciones": [
+        "Cotejar la dirección con la orden original aprobada",
+        "Cotejar la dirección de la primera copia con la segunda",
+        "Verificar que las dos copias incluyan los mismos envíos"
+      ],
+      "correcta": 0,
+      "explicacion": "La redundancia puede conservar un error. Hace falta una referencia independiente para contrastar el dato."
+    },
+    {
+      "id": "final-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. El director de una escuela sostiene que la exigencia de escribir el permiso figura literalmente en el artículo 153 bis. ¿Cómo verificarías la afirmación?",
+      "respuesta_modelo": "Leería ambos párrafos del texto actualizado y los cotejaría con el artículo 5º de la Ley 26.388. La forma escrita es regla de la carrera, no una frase del artículo.",
+      "explicacion": "Documentar permite contrastar el alcance. Ni esa utilidad ni la existencia de una nota prueban legalidad."
+    },
+    {
+      "id": "final-4",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una cooperativa de transporte autorizó a Control a revisar el parte A o el B, a elección, una sola vez. Control ya eligió B. Queda tiempo. ¿Qué decide sobre A?",
+      "opciones": [
+        "Lo incluye porque la nota menciona ambos partes",
+        "Lo revisa si reúne ambos partes en un solo informe",
+        "Lo deja pendiente porque ya usó su única elección"
+      ],
+      "correcta": 2,
+      "explicacion": "Las alternativas no se acumulan. Un solo informe no convierte dos revisiones en una."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una editorial recibe una ficha sin errores y un texto que omite el destino del informe. ¿Qué conclusión podés defender?",
+      "respuesta_modelo": "Los campos controlados coinciden. Falta aclarar a quién se entrega el informe antes de dar por cerrado el documento.",
+      "explicacion": "Una comprobación limitada a campos no puede decidir sobre una cláusula ausente de esos campos."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una mutual recibe un reclamo de pago que incluye el total exacto del balance. ¿Qué prueba ese acierto sobre quién lo obtuvo?",
+      "respuesta_modelo": "Muestra que el mensaje contiene un dato correcto. No identifica a quien obtuvo el dato ni cómo lo hizo.",
+      "explicacion": "Una cifra puede circular por varias vías. Atribuir el acceso al remitente requiere evidencia adicional."
+    },
+    {
+      "id": "final-7",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una orquesta recibe dos notas vigentes del mismo responsable para el mismo ensayo, con límites incompatibles y sin orden de prioridad. ¿Cómo procede?",
+      "opciones": [
+        "Aplica la nota más amplia porque las dos siguen vigentes",
+        "Deja la decisión en espera y pide una aclaración por escrito",
+        "Combina los permisos porque los dio el mismo responsable"
+      ],
+      "correcta": 1,
+      "explicacion": "No hay un criterio para elegir cuál prevalece. Sumar permisos inventa un tercer acuerdo."
+    },
+    {
+      "id": "final-8",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una asociación permite conservar solo la cantidad de asistentes. La relatoría propone guardar también iniciales para justificar el número. Redactá una respuesta.",
+      "respuesta_modelo": "Dejo fuera las iniciales y comunico solo la cantidad. Si hace falta otro respaldo, pido revisar primero el alcance.",
+      "explicacion": "Acortar los nombres no convierte la lista en una cantidad. La necesidad de evidencia no amplía el permiso."
+    }
+  ]
+}

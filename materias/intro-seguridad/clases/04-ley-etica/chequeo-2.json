@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Completá el caso del teatro: ¿por qué dejás pendiente la corrección de Sol a las 10:20?",
+      "respuesta_modelo": "Se autorizó comparar, no cambiar el total.",
+      "explicacion": "El horario y el cuadro coinciden, pero la acción pedida es otra. Una diferencia no concede permiso para corregirla."
+    },
+    {
+      "id": "c2-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una radio pide revisar el conteo «del lunes». ¿Qué agregado aclara cuándo se puede trabajar?",
+      "opciones": [
+        "El informe se entrega el martes siguiente desde las 9:00 y antes de las 10:00, hora local.",
+        "El conteo cubre los datos del lunes desde las 9:00 y antes de las 10:00, hora local.",
+        "La revisión se hace el martes siguiente desde las 9:00 y antes de las 10:00, hora local."
+      ],
+      "correcta": 2,
+      "explicacion": "La fecha de los datos y la del informe pueden diferir del turno de revisión."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En un club, quien reparte las hojas ofrece ampliar el plazo. ¿Qué dato buscarías antes de tomarlo como cambio?",
+      "explicacion": "Repartir una nota no implica poder modificarla. Ante la duda se mantiene pendiente el pedido.",
+      "opciones": [
+        "Si puede ampliar el plazo y dejó el cambio por escrito",
+        "Si repartió la nota original y anotó la nueva fecha de cierre",
+        "Si conoce el retraso y registró el pedido de prórroga"
+      ],
+      "correcta": 0
+    }
+  ]
+}
