@@ -1,0 +1,30 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "tipo": "abierta",
+      "enunciado": "Depósito ficticio. Norte tiene -rw-rw----. Solo mesa, la dueña, corrige la lista. Ruta pertenece al grupo y debe leer. Escribí el comando mínimo y el modo resultante.",
+      "respuesta_modelo": "chmod g-w norte.csv deja -rw-r-----.",
+      "explicacion": "El grupo conserva r. Quitar también la lectura impediría despachar y quitar permisos a otros no resolvería la escritura del grupo."
+    },
+    {
+      "id": "c3-2",
+      "tipo": "opcion",
+      "enunciado": "Depósito ficticio. Sur tiene -rw----r--. Ruta pertenece al grupo, visita no. Ninguna es dueña. ¿Quién puede leer según estos bits?",
+      "opciones": [
+        "Ambas cuentas",
+        "Solo visita",
+        "Solo ruta"
+      ],
+      "correcta": 1,
+      "explicacion": "Ruta usa la terna central, que está vacía. La última terna permite leer a visita; no funciona como segunda oportunidad para ruta."
+    },
+    {
+      "id": "c3-3",
+      "tipo": "abierta",
+      "enunciado": "Depósito ficticio. El lunes ruta tenía escritura. El martes aparece un dato incorrecto. ¿Qué pondrías en el informe sobre la intervención de ruta?",
+      "respuesta_modelo": "La cuenta podía editar el lunes. Falta evidencia de que lo hizo y del momento del cambio.",
+      "explicacion": "El modo observado un día no enumera las operaciones realizadas ni garantiza que siguiera igual al siguiente."
+    }
+  ]
+}

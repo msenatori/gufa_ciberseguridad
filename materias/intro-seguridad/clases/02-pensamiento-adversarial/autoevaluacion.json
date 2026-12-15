@@ -1,0 +1,68 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una lista de becas sigue exacta y disponible. La oficina confirmó que se envió a una persona ajena sin permiso. ¿Qué propiedad falló?",
+      "opciones": [
+        "Integridad",
+        "Disponibilidad",
+        "Confidencialidad"
+      ],
+      "correcta": 2,
+      "explicacion": "El envío indebido expuso la lista. No hace falta alterar ni borrar datos para perder confidencialidad."
+    },
+    {
+      "id": "final-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una agrupación reclama que se suspenda un festival por el ruido. Esa tarde desaparece la grilla. Redactá un parte de dos frases que distinga objetivo, motivo posible y autoría.",
+      "respuesta_modelo": "La agrupación pide suspender el festival, quizá para proteger el descanso del barrio. Falta evidencia que la vincule con la desaparición de la grilla.",
+      "explicacion": "Que la desaparición favorezca a alguien no prueba que haya intervenido. Incluso podría tratarse de un error de publicación."
+    },
+    {
+      "id": "final-3",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. La cooperativa aprobó una nueva versión de precios.csv. La huella actual no coincide ni con el cierre ni con la versión aprobada. ¿Qué recomendarías?",
+      "opciones": [
+        "Suspender el uso de esa versión y consultar a quien aprueba precios.",
+        "Usarla porque el nombre figura en el registro.",
+        "Volver al cierre sin consultar porque es anterior al cambio."
+      ],
+      "correcta": 0,
+      "explicacion": "El registro cubre una versión precisa. El cierre tampoco es necesariamente el precio vigente: se aprobó un cambio posterior."
+    },
+    {
+      "id": "final-4",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En una sala de ensayo, la dueña de turnos.csv también pertenece al grupo. El modo es -r--rw-r--. Ella solo consulta, el grupo corrige y nadie más debería leer. ¿Puede editar la dueña según esos bits? ¿Qué cambiarías en una copia y cómo verificarías el resultado?",
+      "respuesta_modelo": "No: usa r--. Con chmod o-r turnos.csv espero -r--rw---- en ls -l. El grupo conserva lectura y escritura.",
+      "explicacion": "La pertenencia al grupo no agrega escritura a la dueña. Quitar la escritura del grupo afectaría los cambios de turno sin resolver la exposición."
+    },
+    {
+      "id": "final-5",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Un buzón recibe una amenaza de publicar fotos si no se paga. La revisión del archivo muestra la misma huella que ayer. ¿Qué conclusión defendés?",
+      "opciones": [
+        "La huella descarta que alguien haya copiado las fotos.",
+        "Hay un pedido de dinero; la huella no confirma ni descarta una lectura.",
+        "La amenaza confirma que quien escribe ya tiene las fotos."
+      ],
+      "correcta": 1,
+      "explicacion": "Leer puede dejar intacto el contenido. La amenaza permite hablar de una exigencia, no de posesión comprobada."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una tienda recibe por error el listado interno de otro local. ¿Qué explicación considerarías antes de hablar de espionaje y qué dato pedirías al responsable?",
+      "respuesta_modelo": "Un envío al destinatario equivocado. Pediría al responsable que coteje el destinatario previsto con el registrado.",
+      "explicacion": "La pérdida de confidencialidad puede ser accidental. Incluso un envío a la dirección equivocada no basta para decidir si hubo intención."
+    },
+    {
+      "id": "final-7",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Al revisar una editorial encontrás un manuscrito sin cambios frente al cierre, pero el grupo conserva escritura aunque solo corrige en papel. ¿Qué decisión tomarías y qué comprobarías después?",
+      "respuesta_modelo": "En la copia quitaría la escritura del grupo con chmod g-w manuscrito.txt si ese es el archivo. Revisaría que el grupo conserve la lectura y repetiría el cotejo de contenido.",
+      "explicacion": "Que la versión coincida no justifica mantener permisos innecesarios. Corregir el modo tampoco debería alterar las palabras del manuscrito."
+    }
+  ]
+}

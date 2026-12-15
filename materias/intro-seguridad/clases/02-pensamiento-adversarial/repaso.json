@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. En una boletería, la lista de asientos abre y solo la ve el personal autorizado. Alguien cambió sin permiso una fila reservada. ¿Qué propiedad se perdió?",
+      "opciones": [
+        "Disponibilidad",
+        "Integridad",
+        "Confidencialidad"
+      ],
+      "correcta": 1,
+      "explicacion": "Todavía se puede consultar la lista. El problema es que la fila ya no refleja la reserva aprobada."
+    },
+    {
+      "id": "rep-2",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un club guarda una lista y su huella de cierre por separado. La huella de hoy difiere de la de ayer. ¿Qué sabés y qué falta revisar?",
+      "respuesta_modelo": "Los contenidos difieren. Falta revisar si el cambio estaba autorizado.",
+      "explicacion": "Una huella distinta permite detectar una diferencia, pero no dice si el club la pidió."
+    },
+    {
+      "id": "rep-3",
+      "tipo": "opcion",
+      "enunciado": "Una farmacia ficticia necesita que el turno consulte, sin editar, el horario. ¿Qué permiso justificarías?",
+      "explicacion": "La tarea es consultar. Que editar resulte cómodo no significa que sea necesario.",
+      "opciones": [
+        "Lectura y escritura",
+        "Solo lectura",
+        "Solo escritura"
+      ],
+      "correcta": 1
+    }
+  ]
+}

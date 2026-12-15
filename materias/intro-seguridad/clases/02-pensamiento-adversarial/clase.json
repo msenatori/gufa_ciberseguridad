@@ -1,0 +1,147 @@
+{
+  "id": "intro-seguridad/02",
+  "titulo": "Pensamiento adversarial: quién ataca y por qué",
+  "version": "0.1.0",
+  "estado": "borrador",
+  "objetivos": [
+    "Distinguir la relación con un activo del objetivo y el motivo de una acción",
+    "Contrastar hipótesis de autoría con indicios y explicaciones alternativas",
+    "Corregir permisos de grupo y otros sin interrumpir tareas autorizadas",
+    "Justificar qué cambio queda pendiente al comparar huellas con un registro"
+  ],
+  "requiere": [
+    "intro-seguridad/01"
+  ],
+  "minutos": 300,
+  "bibliografia": [
+    {
+      "ref": "plan",
+      "grupo": "base",
+      "para_que": "En «¿De quién quiero protegerlo?», buscá cómo considerar también un daño accidental."
+    },
+    {
+      "ref": "clinico",
+      "grupo": "base",
+      "para_que": "Separá lo que sufrió el hospital de lo que se pedía a cambio de no publicar datos."
+    },
+    {
+      "ref": "motivos",
+      "grupo": "base",
+      "para_que": "En inglés, viñetas tras «Part of the problem». Contrastá el interés económico con el de una causa."
+    },
+    {
+      "ref": "blue-stone",
+      "grupo": "base",
+      "para_que": "En inglés, párrafos 3 a 5. Identificá qué aporta el veredicto que no aporta el puesto de trabajo."
+    },
+    {
+      "ref": "clases-unix",
+      "grupo": "base",
+      "para_que": "En inglés, «Permissions». Revisá cuándo se aplica el último grupo de tres bits."
+    },
+    {
+      "ref": "chmod",
+      "grupo": "base",
+      "para_que": "En inglés, «Description». Compará quitar un permiso con reemplazar todos los de una clase."
+    },
+    {
+      "ref": "huellas",
+      "grupo": "base",
+      "para_que": "En inglés, opción -c. Reconocé qué lista se usa como referencia en cada pasada."
+    },
+    {
+      "ref": "general-skills",
+      "grupo": "profundizar",
+      "para_que": "En inglés, «Learning paths». Ubicá el itinerario introductorio de General Skills. No hace falta registrarse ni resolver retos."
+    }
+  ],
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "texto": "Imprenta ficticia. Ayer cambiaron al responsable de despacho. Hoy sobran cajas en dos listas y llegó una nota anónima: «Paguen y les digo qué lista usar». Tenés que decidir qué comunicar al turno entrante. Escribí tu mensaje, a quién le atribuirías el cambio, si a alguien, y qué dato te haría corregirlo. Sin ayuda ni datos reales.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de volver a la imprenta",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "apertura",
+      "tipo": "recurso",
+      "titulo": "¿Qué buscaban en el hospital?",
+      "ref": "clinico",
+      "desde": "00:00",
+      "hasta": "03:18",
+      "para_que": "Escuchá al responsable de seguridad. Anotá por separado una consecuencia y un indicio de lo que se buscaba.\nAlternativa en texto: según RTVE, el Hospital Clínic suspendió cirugías y hubo un pedido de dinero a cambio de no divulgar datos."
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "El hospital y una radio",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "Un reclamo y una promesa",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Las dos listas del depósito",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "imprenta",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "lab": "labs/02-pensamiento-adversarial",
+      "verifica": "labs/02-pensamiento-adversarial/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Separá lo que figura en cada registro de lo que alguien tendría que haber visto."
+    },
+    {
+      "id": "autoevaluacion",
+      "tipo": "autoevaluacion",
+      "titulo": "Decisiones en otros turnos",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

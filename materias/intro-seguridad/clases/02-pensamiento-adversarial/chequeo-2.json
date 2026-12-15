@@ -1,0 +1,30 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "tipo": "abierta",
+      "enunciado": "Biblioteca ficticia. Completá el parte: «Dejaría la autoría del cambio en las reservas sin confirmar porque…». Citá un límite del cuaderno y otro de la firma.",
+      "respuesta_modelo": "El cuaderno registra consultas, no ediciones, y cualquiera pudo escribir el nombre del turno.",
+      "explicacion": "Incluso una firma auténtica vincularía al firmante con la hoja. Faltaría vincularlo con el cambio en las reservas."
+    },
+    {
+      "id": "c2-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una empresa recibió la promesa de recuperar sus pedidos. ¿Qué aceptarías como prueba de que los recuperó?",
+      "opciones": [
+        "El equipo abrió los pedidos recuperados y los cotejó con el cierre aprobado.",
+        "La empresa recibió un recibo con el compromiso de devolución.",
+        "El equipo recibió una carpeta con el número esperado de pedidos."
+      ],
+      "correcta": 0,
+      "explicacion": "La promesa y el recuento dejan abierta la posibilidad de que los archivos sean inútiles. Abrir y cotejar prueba algo concreto sobre esos pedidos, no sobre todas las copias."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "abierta",
+      "enunciado": "En el caso Blue Stone, ¿qué dato permite ir más allá de una sospecha basada en las funciones anteriores?",
+      "respuesta_modelo": "La fiscalía informa que el jurado declaró culpable al empleado.",
+      "explicacion": "El relato sobre el enojo explica la hipótesis de represalia. El veredicto es el dato que respalda la atribución judicial."
+    }
+  ]
+}

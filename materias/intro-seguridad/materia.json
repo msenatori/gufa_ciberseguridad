@@ -27,7 +27,8 @@
     {
       "numero": 2,
       "titulo": "Pensamiento adversarial: quién ataca y por qué",
-      "practica": "Primeros desafíos General Skills de picoCTF"
+      "practica": "Auditar copias de una imprenta ficticia y contrastar dos hipótesis de autoría. General Skills de picoCTF queda como referencia opcional.",
+      "carpeta": "02-pensamiento-adversarial"
     },
     {
       "numero": 3,
