@@ -13,7 +13,7 @@
   ],
   "horas": 80,
   "proyecto": "Un algoritmo que encuentra caminos de ataque en un grafo dado de un dominio de prueba. Podés presentarlo en pseudocódigo con una traza a mano o como programa. En ambos casos, demostrá por qué funciona. Publicá el proyecto en un repositorio con un informe de verificación que detalle la evidencia de cada resultado. Si recibiste ayuda, indicá qué pediste, qué descartaste y por qué, y cómo comprobaste lo que aceptaste. Lo revisan dos pares que ya aprobaron la materia.",
-  "evaluacion_sin_ia": "Examen escrito de demostraciones, sin asistencia. En el oral sin asistencia, resolver parte de un desafío elegido al azar con una instancia nueva, explicar una decisión, predecir el efecto de un cambio y comprobarlo. El oral incluye preguntas de dos materias anteriores.",
+  "evaluacion_sin_ia": "Examen escrito de demostraciones, sin asistencia. En el oral sin asistencia, resolver parte de un desafío elegido al azar con una instancia nueva, explicar una decisión, predecir el efecto de un cambio y comprobarlo. El oral incluye preguntas de dos materias ya cursadas; si cursaste menos de dos, por cada materia que falte se pregunta sobre una unidad distinta de Lógica que ya estudiaste.",
   "clases": [
     {
       "numero": 1,
