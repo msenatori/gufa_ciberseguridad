@@ -42,7 +42,7 @@ cat ../antes.txt
 
 If you need to review the syntax after your attempt, use `man sha256sum` or `man shasum` if they are available. If you do not have `sha256sum`, replace it in the three lines with `shasum -a 256`. Run them one at a time: a difference may produce a warning and an error status. If a file is missing or cannot be read, stop and check the folder.
 
-Here `cierre.txt` and `cambios.txt` are manifests. The second one contains only the versions approved after the closing; it does not include rejected requests. For each list, build a row with the name, match with the closing, presence in cambios, match with the approved version and decision. Use «not listed» where appropriate. Check that `antes.txt` has four complete hashes, one per file. Keep it unchanged: it is your reference from before adjusting permissions.
+Here `cierre.txt` and `cambios.txt` are manifests. The second one contains only the versions approved after the closing; it does not include rejected requests. For each list, build a row with the name, match with the closing, presence in cambios, match with the approved version and decision. Use “not listed” where appropriate. Check that `antes.txt` has four complete hashes, one per file. Keep it unchanged: it is your reference from before adjusting permissions.
 
 Identify the approved change and the pending one. Which part of D3 could you verify? Distinguish a difference in content from a difference in the number of boxes. If you want to count, read the current rows with `cat *.csv`: you did not receive the closing rows.
 

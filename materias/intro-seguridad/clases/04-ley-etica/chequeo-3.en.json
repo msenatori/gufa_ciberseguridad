@@ -7,7 +7,7 @@
       "explicacion": "Reporting to the same coordination does not make the tables interchangeable."
     },
     "c3-4": {
-      "enunciado": "Fictional case. A warehouse receives a box with an intake stamp. The delivery note says «Received at 9:00». The inspection checkbox is empty. What can you record with that evidence?",
+      "enunciado": "Fictional case. A warehouse receives a box with an intake stamp. The delivery note says “Received at 9:00”. The inspection checkbox is empty. What can you record with that evidence?",
       "opciones": [
         "The box came in and it is unknown whether it was inspected.",
         "The box came in and the planned inspection was left pending.",

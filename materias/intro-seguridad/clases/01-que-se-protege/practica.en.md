@@ -27,7 +27,7 @@ Use low, moderate and high according to the consequences in the reading. Justify
 
 ## 3. Follow the arrows (20 min)
 
-Draw the dependencies, marking simultaneous requirements and alternatives. Choose up to three master keys and justify their reach. Choose one relation «A lets you recover B» (in the drawing, B → A). Before testing it, write down what you expect to lose. Cross out A and go through each alternative for B: is it still available on time, or did it also depend on A? Compare with your prediction. Look for a cycle and for an asset with no known recovery. If there is none, explain how you checked.
+Draw the dependencies, marking simultaneous requirements and alternatives. Choose up to three master keys and justify their reach. Choose one relation “A lets you recover B” (in the drawing, B → A). Before testing it, write down what you expect to lose. Cross out A and go through each alternative for B: is it still available on time, or did it also depend on A? Compare with your prediction. Look for a cycle and for an asset with no known recovery. If there is none, explain how you checked.
 
 ## 4. Choose one change (20 min)
 

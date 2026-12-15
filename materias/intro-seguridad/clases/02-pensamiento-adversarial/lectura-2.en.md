@@ -15,7 +15,7 @@ Try telling the case twice, first with the facts in the first paragraph and then
 
 ## The signature on the complaint
 
-**Fictional case.** A library replaces the person who puts together the calendar. Two reservations disappear. Someone leaves a sheet signed «The previous shift» demanding a return to the winter schedule. The previous shift included four people. The library's logbook only records who used the room, not who modified the calendar.
+**Fictional case.** A library replaces the person who puts together the calendar. Two reservations disappear. Someone leaves a sheet signed “The previous shift” demanding a return to the winter schedule. The previous shift included four people. The library's logbook only records who used the room, not who modified the calendar.
 
 A coworker started the shift report:
 

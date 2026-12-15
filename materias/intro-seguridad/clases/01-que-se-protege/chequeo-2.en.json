@@ -2,7 +2,7 @@
   "original": "5618ffc700f8",
   "preguntas": {
     "c2-1": {
-      "enunciado": "Fictional case. The correct list arrives late at the workshop. There is a printout from yesterday, and an address changed today. Complete: «Before leaving I would check the printed address against today's authorized change because ___».",
+      "enunciado": "Fictional case. The correct list arrives late at the workshop. There is a printout from yesterday, and an address changed today. Complete: “Before leaving I would check the printed address against today's authorized change because ___”.",
       "respuesta_modelo": "Before leaving I would check the printed address against today's authorized change because an old address could take the order to another house.",
       "explicacion": "The mistake is confusing having something at hand with having the version you need. The delay prevents using the current list on time; it does not prove an improper alteration."
     },

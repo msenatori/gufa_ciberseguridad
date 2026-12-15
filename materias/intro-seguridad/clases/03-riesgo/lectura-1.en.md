@@ -9,7 +9,7 @@ To decide whether it is worth paying for another connection, separate two questi
 
 ## A worked row
 
-At this store, for the next month, an event that repeats every week under the same conditions has high likelihood. If it happened once in the month, they consider it medium. If it did not happen and there is a tested barrier, low. Without enough indicators they write «uncertain» and the missing information. These are the case's criteria, not percentages.
+At this store, for the next month, an event that repeats every week under the same conditions has high likelihood. If it happened once in the month, they consider it medium. If it did not happen and there is a tested barrier, low. Without enough indicators they write “uncertain” and the missing information. These are the case's criteria, not percentages.
 
 For impact they use the counter as the measure. Low: they fix the problem without losing sales. Medium: they lose some but keep serving customers. High: a shift is suspended.
 
@@ -27,6 +27,6 @@ The manager writes down how many sales she could not complete during the trial. 
 
 When the price on the board gets erased, she writes it again. She decides to **accept** that delay as long as she can look up the list without stopping the till. If she takes out coverage that reimburses part of the losses, she **shares** that cost. If she shifts an entire specific cost by contract, she **transfers** it. No reimbursement brings the connection back.
 
-A matrix gathers the rows to compare them. Before choosing the first one, agree on what harm the business cannot afford. There is no need to make up a multiplication between «high» and «medium».
+A matrix gathers the rows to compare them. Before choosing the first one, agree on what harm the business cannot afford. There is no need to make up a multiplication between “high” and “medium”.
 
 > **Source:** [Managing Information Security Risk, pp. 51 and 52 of the PDF](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-39.pdf), Joint Task Force Transformation Initiative, NIST, public domain in the U.S. Abridged summary of the risk responses with the store's own decisions.

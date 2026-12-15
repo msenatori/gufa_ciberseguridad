@@ -8,10 +8,10 @@
   ],
   "bibliografia": {
     "cifrado-eff": {
-      "para_que": "In Spanish (the card opens the Spanish edition; there is an official English edition, What Should I Know About Encryption?). Follow a message to where transport encryption ends."
+      "para_que": "In Spanish (the card opens the official Spanish translation; the original is the English edition, What Should I Know About Encryption?). Follow a message to where transport encryption ends."
     },
     "metadatos-eff": {
-      "para_que": "In Spanish (the card opens the Spanish edition; there is an official English edition, Why Communication Metadata Matters). Separate what is communicated from the clues the communication leaves."
+      "para_que": "In Spanish (the card opens the official Spanish translation; the original is the English edition, Why Communication Metadata Matters). Separate what is communicated from the clues the communication leaves."
     },
     "tcp-rfc": {
       "para_que": "In English, §3.1. Find the ports before the data."

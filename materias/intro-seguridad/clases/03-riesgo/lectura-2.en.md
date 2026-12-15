@@ -15,7 +15,7 @@ original: 0c44fb10a801
 
 A row is a path. Within that row you need **everything**. Between rows for the same access, **one** complete row is enough. The dash indicates that the recovery does not depend on the other accesses on the map.
 
-Complete in your notes: «Without the card, the first path is cut. To decide whether I can recover tickets, I still have to check…». Keep the reason for the check.
+Complete in your notes: “Without the card, the first path is cut. To decide whether I can recover tickets, I still have to check…”. Keep the reason for the check.
 
 ## The second pass
 

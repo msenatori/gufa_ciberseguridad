@@ -15,9 +15,9 @@ The schedule helps locate people during the shift. The report records what Mesa 
 
 ## Reconstruct the state of the work
 
-Make a short timeline with three entries: receipt of the papers, comparison and communication of the result. For each entry, write down the source and the sentence that shows it happened. If you cannot find it, write «not recorded». Keep «did not happen» for when you have an express statement to that effect. There is no need to calculate anything.
+Make a short timeline with three entries: receipt of the papers, comparison and communication of the result. For each entry, write down the source and the sentence that shows it happened. If you cannot find it, write “not recorded”. Keep “did not happen” for when you have an express statement to that effect. There is no need to calculate anything.
 
-Someone proposes adding to the report: «Since the first sheet is already reviewed, the second still has to be compared and everything delivered together». Decide whether you would accept that sentence in the record. Write a version you could defend before Coordination in two or three sentences. Next to each change, state whether the problem was in what was taken for granted or in what was proposed for delivery. Save the decision about the handover for the check.
+Someone proposes adding to the report: “Since the first sheet is already reviewed, the second still has to be compared and everything delivered together”. Decide whether you would accept that sentence in the record. Write a version you could defend before Coordination in two or three sentences. Next to each change, state whether the problem was in what was taken for granted or in what was proposed for delivery. Save the decision about the handover for the check.
 
 To contrast the role of the people doing the work with that of the contacts, you can look at Scarfone and colleagues, [NIST SP 800-115](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-115.pdf), Appendix B, page B-1, section 2.1 (in English). It is a professional guide, not an Argentine law. [NIST permissions](https://www.nist.gov/open/license): link only. The fair's documents and the criterion for recording what is stated are our own.
 
