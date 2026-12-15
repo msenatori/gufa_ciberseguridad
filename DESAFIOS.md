@@ -123,8 +123,8 @@ Una **trampa** es un atajo que alguien va a intentar: cerrar todos los permisos 
 - Plantea **un problema y su contexto** (casos ficticios marcados como ficticios), no una lista de pasos.
 - Dice qué tiene que quedar al final y dónde: qué archivo de respuestas, con qué formato y qué cambios en el entorno.
 - Dice qué **no** se puede tocar ("no borres registros", "no cambies los permisos de quien hace repartos más allá de lo necesario").
-- Empieza con **"Ayuda permitida:"**, con los niveles de la guía de clases (sección 5). En la parte técnica vale **documentación**, no asistentes: el desafío demuestra lo que la persona sabe hacer. La excepción son los desafíos cuyo objetivo es usar o verificar un agente, en materias posteriores; ahí la consigna dice qué asistente vale y qué se comprueba sin él. La parte escrita es siempre sin ayuda.
-- Se puede resolver completo sin pagar nada ni crear cuentas.
+- Empieza con **"Ayuda permitida:"**, con los niveles de la guía de clases (sección 5). En la parte técnica vale **documentación**, no asistentes: el desafío demuestra lo que la persona sabe hacer. La excepción son los desafíos cuyo objetivo es verificar un agente, en materias posteriores; ahí el entorno trae lo que hace falta (salidas guardadas de un agente, un simulador o un modelo abierto que corre localmente) y la consigna dice qué se comprueba sin él. La parte escrita es siempre sin ayuda.
+- Se puede resolver completo sin pagar nada ni crear cuentas. **Ningún desafío, prueba ni corrección usa un modelo o agente de IA pago ni una API con clave**: ni el entorno, ni `verificar.sh`, ni el CI, ni el servidor que corrige (guía de clases, sección 5, "Nada de servicios de IA pagos").
 - No nombra las pruebas ni las trampas.
 - Puede decir dónde está la solución y sugerir intentarlo antes de mirarla.
 
@@ -243,3 +243,4 @@ Un programa puede comprobar que el archivo quedó restaurado. No puede juzgar si
 - [ ] La consigna dice qué ayuda vale y se puede resolver sin pagar ni crear cuentas.
 - [ ] Los casos son ficticios y están marcados; lo adaptado tiene licencia y atribución.
 - [ ] Nada se hace contra sistemas de terceros: todo corre local y sin red.
+- [ ] Nada usa ni necesita un modelo o agente de IA pago, ni una API con clave.

@@ -197,9 +197,16 @@ Una clase empieza con una cara y una voz que plantean el problema, y con una lis
 - La consigna de cada práctica empieza con una línea **"Ayuda permitida:"** que dice cuál de estos niveles vale:
   - **Sin ayuda**: solo lo que la clase te dio.
   - **Documentación**: manuales, la ayuda de un comando, la referencia de una herramienta. Sirve para buscar cómo se usa algo, no para que te den la respuesta.
-  - **Asistente permitido**: un asistente de IA puede proponer, pero la persona decide, comprueba y anota qué aceptó y qué descartó.
+  - **Asistente permitido**: si la persona ya usa un asistente de IA, puede usarlo como ayuda opcional. El asistente propone; la persona decide, comprueba y anota qué aceptó y qué descartó. La práctica nunca lo necesita.
 - La pregunta previa, los chequeos, la autoevaluación y la primera vez que se hace algo son siempre **sin ayuda**.
 - Toda práctica se puede hacer completa **sin pagar nada ni crear cuentas**. Un asistente nunca es requisito.
+
+**Nada de servicios de IA pagos.** Ninguna clase, práctica, laboratorio, desafío ni función del sitio usa ni necesita un modelo o agente de IA pago, ni una API que pida clave o cuenta. Esto incluye el material de las materias que estudian modelos y agentes (`modelos-ia`, `agentes`, `seguridad-modelos`, `seguridad-agentes`, `agentes-en-operaciones`). Cuando se planifiquen, trabajan con:
+- material abierto: documentación, informes y artículos que se puedan leer gratis;
+- **registros o salidas ya guardadas** de agentes y modelos, incluidas en la clase con su fecha y su contexto, para analizarlas, encontrarles errores o reproducir un ataque sin llamar a ningún servicio;
+- **simuladores** propios que imiten el comportamiento que se estudia, con casos ficticios;
+- **modelos abiertos que corren localmente y gratis**, en la computadora de quien estudia y sin red, cuando la práctica lo necesite. La clase dice qué modelo usar, de dónde se descarga, con qué licencia, cuánta memoria pide y qué hacer si la computadora no alcanza: siempre hay una alternativa con salidas guardadas.
+
 - Una regla de "sin ayuda" en casa ordena la práctica; no prueba que se cumplió. Lo que demuestra que alguien sabe hacerlo solo es la variante sin ayuda del cierre (abajo) y, para aprobar, los desafíos y el oral ([DESAFIOS.md](DESAFIOS.md)). Nunca se usa un detector de texto generado para acusar a nadie.
 
 **Práctica.**
@@ -306,6 +313,7 @@ Quien mantiene la carrera revisa con esta lista:
 - [ ] La plantilla de entrega trae la comparación con la pregunta previa y el informe de verificación.
 - [ ] Lo que tiene NC, ND o no tiene licencia abierta está solo enlazado.
 - [ ] Nada pide atacar sistemas de terceros.
+- [ ] Nada usa ni necesita un modelo o agente de IA pago, ni una API con clave: lo que se estudia de agentes sale de material abierto, salidas guardadas, simuladores o modelos abiertos locales.
 
 ## 9. Versiones
 
