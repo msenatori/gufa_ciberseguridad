@@ -13,87 +13,104 @@
   ],
   "horas": 80,
   "proyecto": "Un programa que encuentra caminos de ataque en un grafo dado de un dominio de prueba, acompañado de la demostración de por qué funciona. Publicá el proyecto en un repositorio con un informe de verificación que detalle la evidencia de cada resultado. Si recibiste ayuda, indicá qué pediste, qué descartaste y por qué, y cómo comprobaste lo que aceptaste. Lo revisan dos pares que ya aprobaron la materia.",
-  "evaluacion_sin_ia": "Examen escrito de demostraciones, sin asistencia.",
+  "evaluacion_sin_ia": "Examen escrito de demostraciones, sin asistencia. En el oral sin asistencia, resolver parte de un desafío elegido al azar con una instancia nueva, explicar una decisión, predecir el efecto de un cambio y comprobarlo. El oral incluye preguntas de dos materias anteriores.",
   "clases": [
     {
       "numero": 1,
       "titulo": "Proposiciones y conectores",
-      "practica": "Completar una tabla de verdad a mano y contrastarla con la corrección automática"
+      "practica": "Revisar los conectores en la parte II de forall x: Calgary en inglés. Completar a mano una tabla de verdad de la parte III y contrastarla con la corrección automática."
     },
     {
       "numero": 2,
       "titulo": "Implicaciones y contraejemplos",
-      "practica": "Buscar una asignación que haga falsa una implicación y explicar el resultado"
+      "practica": "Identificar el antecedente y el consecuente de un condicional en la parte II de forall x: Calgary en inglés y buscar una asignación que haga falsa la implicación."
     },
     {
       "numero": 3,
       "titulo": "Predicados y cuantificadores",
-      "practica": "Expresar una condición sobre un conjunto finito y escribir su negación"
+      "practica": "Leer las partes V y VI de forall x: Calgary en inglés para interpretar cuantificadores. Expresar una condición sobre un conjunto finito y escribir su negación."
     },
     {
       "numero": 4,
       "titulo": "Conjuntos de elementos",
-      "practica": "Representar dos conjuntos de nodos y calcular su unión, intersección y diferencia"
+      "practica": "Reconocer la notación de conjuntos en Discrete Mathematics de Levin en inglés, §5.1. Calcular unión, intersección y diferencia de dos conjuntos de nodos."
     },
     {
       "numero": 5,
       "titulo": "Relaciones entre pares",
-      "practica": "Decidir si una relación dada es simétrica o transitiva y justificarlo con pares concretos"
+      "practica": "Consultar las propiedades de las relaciones en Discrete Mathematics de Levin en inglés, §2.6. Decidir si una relación es simétrica o transitiva y justificarlo con pares concretos."
     },
     {
       "numero": 6,
       "titulo": "Cuándo una relación es función",
-      "practica": "Comprobar si cada entrada tiene exactamente una imagen y revisar el resultado con autocorrección"
+      "practica": "Buscar la definición de función en Discrete Mathematics de Levin en inglés, §5.2. Verificar que cada entrada tenga una única imagen y revisar el resultado con autocorrección."
     },
     {
       "numero": 7,
       "titulo": "El paso inductivo",
-      "practica": "Demostrar una identidad de sumas y distinguir el caso base de la hipótesis"
+      "practica": "Distinguir el caso base de la hipótesis en Discrete Mathematics de Levin en inglés, §4.5. Demostrar una identidad de sumas."
     },
     {
       "numero": 8,
       "titulo": "Inducción fuerte",
-      "practica": "Revisar una demostración incompleta y señalar qué casos anteriores necesita"
+      "practica": "Comparar las dos formas de inducción en Discrete Mathematics de Levin en inglés, §§4.5–4.6. Señalar qué casos anteriores necesita una demostración incompleta."
     },
     {
       "numero": 9,
       "titulo": "Restos y congruencias",
-      "practica": "Agrupar números por su resto y verificar a mano las clases obtenidas"
+      "practica": "Identificar «Remainder Classes» en Discrete Mathematics de Levin en inglés, §6.2. Agrupar números por su resto y verificar a mano las clases obtenidas."
     },
     {
       "numero": 10,
       "titulo": "Cálculo modular",
-      "practica": "Resolver congruencias pequeñas y comprobar los resultados con ejercicios de corrección automática"
+      "practica": "Consultar las operaciones modulares de Mathematics for Computer Science en inglés, §8.6. Resolver congruencias pequeñas con autocorrección y justificar una de ellas por inducción."
     },
     {
       "numero": 11,
       "titulo": "Del dominio de prueba al grafo",
-      "practica": "Leer el grafo de ataque dado en un archivo local e identificar nodos y aristas dirigidas"
+      "practica": "Revisar la notación de grafos dirigidos de Mathematics for Computer Science en inglés, capítulo 9. Leer en un archivo local el grafo de ataque dado del dominio de prueba e identificar nodos y aristas."
     },
     {
       "numero": 12,
       "titulo": "Qué cuenta como camino",
-      "practica": "Comprobar dos secuencias de nodos y justificar en qué paso una deja de ser válida"
+      "practica": "Distinguir recorrido y camino en Mathematics for Computer Science en inglés, §9.2. Comprobar dos secuencias de nodos y justificar dónde una deja de ser válida."
     },
     {
       "numero": 13,
       "titulo": "Alcanzabilidad y ciclos",
-      "practica": "Programar la búsqueda en el grafo dado y probarla con un ciclo y un nodo aislado"
+      "practica": "Buscar la definición de alcanzabilidad en Algorithms en inglés, §4.2. Programar la búsqueda en el grafo dado y probarla con un ciclo y un nodo aislado."
     },
     {
       "numero": 14,
       "titulo": "Cuánto trabajo hace el programa",
-      "practica": "Contar nodos y aristas examinados en dos grafos y comparar cómo crece el costo"
+      "practica": "Leer la notación asintótica en Mathematics for Computer Science en inglés, §13.7. Contar nodos y aristas examinados en dos grafos y comparar cómo crece el costo."
     },
     {
       "numero": 15,
       "titulo": "Por qué funciona la búsqueda",
-      "practica": "Demostrar que cada camino devuelto es válido, que se detectan los destinos alcanzables y que el programa termina"
+      "practica": "Releer en inglés el criterio de alcanzabilidad de Algorithms, §4.2. Demostrar que cada camino devuelto es válido, que se detectan los destinos alcanzables y que el programa termina."
     },
     {
       "numero": 16,
-      "titulo": "Demostraciones sin asistencia",
-      "practica": "Entregar el programa con su justificación y resolver por escrito demostraciones nuevas"
+      "titulo": "Repaso integrador",
+      "practica": "Reconocer la hipótesis de una demostración por inducción en Discrete Mathematics de Levin en inglés, §4.5. Intercalar preguntas de todas las unidades con casos nuevos y ensayar el oral sin ayuda con otra instancia."
+    }
+  ],
+  "desafios": [
+    {
+      "numero": 1,
+      "titulo": "Comprobar una proposición y negar un enunciado cuantificado",
+      "clases": [1, 2, 3]
+    },
+    {
+      "numero": 2,
+      "titulo": "Decidir si una relación entre conjuntos es una función",
+      "clases": [4, 5, 6]
+    },
+    {
+      "numero": 3,
+      "titulo": "Justificar una congruencia por inducción",
+      "clases": [7, 8, 9, 10]
     }
   ]
 }

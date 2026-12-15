@@ -3,7 +3,7 @@
     {
       "id": "filosofia",
       "titulo": "Introduction to Philosophy (2022)",
-      "autor": "Nathan Smith, OpenStax",
+      "autor": "Nathan Smith y otros, OpenStax",
       "url": "https://openstax.org/books/introduction-philosophy/pages/2-2-overcoming-cognitive-biases-and-engaging-in-critical-reflection",
       "licencia": "CC-BY-NC-SA-4.0",
       "idioma": "en",
@@ -29,7 +29,7 @@
       "url": "https://ocw.mit.edu/courses/15-279-management-communication-for-undergraduates-fall-2012/pages/lecture-notes/",
       "licencia": "CC-BY-NC-SA-4.0",
       "idioma": "en",
-      "por_que": "Consultá el programa de la sesión 6 para revisar cómo se construye un argumento antes de defender la conclusión. La licencia general del curso no cubre los PDF de terceros marcados [T].",
+      "por_que": "En la sesión 6, «Persuasion», ubicá las premisas y la conclusión con «Constructing a Logical Argument». Los PDF marcados [T] son de terceros y quedan fuera de la licencia general del curso. Solo enlace.",
       "tipo": "curso",
       "revisado": null
     },

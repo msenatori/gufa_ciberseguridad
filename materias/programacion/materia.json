@@ -14,87 +14,109 @@
   ],
   "horas": 80,
   "proyecto": "Un analizador de logs en Python con pruebas automáticas. Escribí a mano tanto el programa como las pruebas antes de usar cualquier ayuda. Publicá el proyecto en un repositorio con un informe de verificación que detalle la evidencia de cada resultado. Si recibiste ayuda, indicá qué pediste, qué descartaste y por qué, y cómo comprobaste lo que aceptaste. Lo revisan dos pares que ya aprobaron la materia.",
-  "evaluacion_sin_ia": "Sin asistencia, programar en una máquina y explicar código ajeno línea por línea.",
+  "evaluacion_sin_ia": "Sin asistencia, programar en una máquina y explicar código ajeno línea por línea. En el oral sin asistencia, resolver parte de un desafío elegido al azar con una instancia nueva, explicar una decisión, predecir el efecto de un cambio y comprobarlo. Si ya se aprobaron al menos dos materias, el oral incluye preguntas de dos de ellas.",
   "clases": [
     {
       "numero": 1,
       "titulo": "La terminal de Linux",
-      "practica": "Ubicar y leer archivos de práctica en un directorio local o en los primeros niveles de OverTheWire Bandit"
+      "practica": "Buscar cómo recorrer directorios en «Course Overview + The Shell» de The Missing Semester en inglés. Ubicar y leer archivos locales o de los primeros niveles de OverTheWire Bandit."
     },
     {
       "numero": 2,
       "titulo": "Archivos bajo control de versiones",
-      "practica": "Resolver un ejercicio local de manejo de archivos o un desafío General Skills de picoCTF y guardar apuntes propios en Git sin publicar soluciones"
+      "practica": "Consultar «Version Control (Git)» de The Missing Semester en inglés para registrar apuntes propios sobre un ejercicio local de archivos o un reto General Skills de picoCTF distinto de los de Introducción. No publicar soluciones."
     },
     {
       "numero": 3,
       "titulo": "Qué tipo tiene cada dato",
-      "practica": "Identificar textos y números en una línea de log ficticia y convertir un campo numérico en Python"
+      "practica": "Identificar los tipos de datos en «Functions, Variables» de CS50P en inglés y convertir un campo numérico de un registro ficticio en Python."
     },
     {
       "numero": 4,
       "titulo": "Decisiones en el programa",
-      "practica": "Clasificar una entrada según su estado y anticipar la salida para un valor desconocido"
+      "practica": "Revisar «Conditionals» de CS50P en inglés para clasificar entradas por estado y anticipar la salida ante un valor desconocido."
     },
     {
       "numero": 5,
       "titulo": "Bucles y contadores",
-      "practica": "Recorrer varias entradas y comparar el total con un conteo a mano"
+      "practica": "Buscar en «Loops» de CS50P en inglés cómo recorrer una lista. Contar las entradas y comparar con el total a mano."
     },
     {
       "numero": 6,
       "titulo": "Una función para leer una línea",
-      "practica": "Separar la lectura de campos del conteo y explicar qué recibe y devuelve cada función"
+      "practica": "Reconocer parámetros y valores de retorno en «Functions, Variables» de CS50P en inglés. Separar la lectura de campos del conteo."
     },
     {
       "numero": 7,
       "titulo": "Listas y diccionarios",
-      "practica": "Elegir cómo guardar los registros y cómo contar apariciones por categoría"
+      "practica": "Comparar listas y diccionarios en «Loops» de CS50P en inglés. Elegir cómo guardar los registros y contar apariciones por categoría."
     },
     {
       "numero": 8,
       "titulo": "Un archivo de principio a fin",
-      "practica": "Leer un log local línea por línea y comprobar el resultado con un archivo vacío"
+      "practica": "Localizar la lectura de líneas en «File I/O» de CS50P en inglés. Procesar un archivo local y repetir con uno vacío."
     },
     {
       "numero": 9,
       "titulo": "Errores de lectura y de formato",
-      "practica": "Distinguir un archivo ausente de una línea incompleta y definir cómo informar cada caso"
+      "practica": "Identificar en «Exceptions» de CS50P en inglés cómo distinguir errores. Decidir qué informar ante un archivo ausente y una línea incompleta."
     },
     {
       "numero": 10,
       "titulo": "Pruebas automáticas en Python",
-      "practica": "Escribir pruebas para una entrada válida, una incompleta y otra vacía"
+      "practica": "Leer «Unit Tests» de CS50P en inglés para reconocer qué comprueba una prueba. Escribir pruebas para una entrada válida, una incompleta y otra vacía."
     },
     {
       "numero": 11,
       "titulo": "Primera versión del analizador",
-      "practica": "Integrar a mano el lector y los contadores y ejecutar las pruebas sin ayuda"
+      "practica": "Revisar en «File I/O» de CS50P en inglés cómo se separan los campos. Integrar a mano el lector y los contadores y ejecutar las pruebas sin ayuda."
     },
     {
       "numero": 12,
-      "titulo": "Qué hace la máquina con un programa en C",
-      "practica": "Compilar un contador pequeño y comparar la salida con la versión en Python"
+      "titulo": "Una versión que se puede comprobar",
+      "practica": "Buscar cómo identificar una revisión en «Version Control (Git)» de The Missing Semester en inglés. Ejecutar las pruebas en una copia del repositorio y asociar el resultado a esa versión."
     },
     {
       "numero": 13,
-      "titulo": "Direcciones y punteros",
-      "practica": "Dibujar en papel dónde se guarda una variable y qué contiene un puntero a ella"
+      "titulo": "Qué hace la máquina con un programa en C",
+      "practica": "Contrastar los ejemplos en inglés de CS50x de las semanas 1 y 6. Compilar un contador en C y comparar la salida con su versión en Python."
     },
     {
       "numero": 14,
-      "titulo": "La pila de llamadas",
-      "practica": "Seguir dos llamadas a una función y anotar cuándo deja de existir cada variable local"
+      "titulo": "Direcciones y punteros",
+      "practica": "Leer «Pointers» de CS50x en inglés, semana 4. Dibujar dónde se guarda una variable y qué contiene un puntero a ella."
     },
     {
       "numero": 15,
-      "titulo": "Una versión que se puede comprobar",
-      "practica": "Ejecutar las pruebas desde una copia del repositorio y registrar el resultado junto con la versión de Git"
+      "titulo": "La pila de llamadas",
+      "practica": "Ubicar la pila en el esquema de memoria de CS50x en inglés, semana 4. Seguir dos llamadas y anotar cuándo deja de existir cada variable local."
     },
     {
       "numero": 16,
-      "titulo": "Lectura y escritura sin asistencia",
-      "practica": "Presentar el analizador, programar una variante en la máquina y explicar código ajeno línea por línea"
+      "titulo": "Repaso integrador",
+      "practica": "Identificar en «Unit Tests» de CS50P en inglés qué resultado se espera de una función y explicar una falla en código ajeno. Intercalar preguntas de todas las unidades con casos nuevos y ensayar el oral sin ayuda con otra instancia."
+    }
+  ],
+  "desafios": [
+    {
+      "numero": 1,
+      "titulo": "Clasificar registros desde la terminal y guardar los cambios en Git",
+      "clases": [1, 2, 3, 4, 5]
+    },
+    {
+      "numero": 2,
+      "titulo": "Procesar un archivo con funciones y manejar errores",
+      "clases": [6, 7, 8, 9]
+    },
+    {
+      "numero": 3,
+      "titulo": "Verificar una versión del analizador con pruebas automáticas",
+      "clases": [10, 11, 12]
+    },
+    {
+      "numero": 4,
+      "titulo": "Seguir los punteros y la pila de un programa en C",
+      "clases": [13, 14, 15]
     }
   ]
 }

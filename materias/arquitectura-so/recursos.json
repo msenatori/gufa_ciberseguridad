@@ -58,11 +58,11 @@
     {
       "id": "powershell",
       "titulo": "PowerShell 101 (actualización de 2026)",
-      "autor": "Mike F. Robbins, Microsoft Learn",
-      "url": "https://learn.microsoft.com/es-es/powershell/scripting/learn/ps101/09-functions?view=powershell-7.6",
+      "autor": "Microsoft Learn, a partir del libro de Mike F. Robbins",
+      "url": "https://learn.microsoft.com/en-us/powershell/scripting/learn/ps101/09-functions?view=powershell-7.6",
       "licencia": "CC-BY-4.0",
-      "idioma": "es",
-      "por_que": "En el capítulo 9, revisá «Parámetros» y «Funciones avanzadas» para organizar un script de administración de Windows en PowerShell.",
+      "idioma": "en",
+      "por_que": "En el capítulo 9 de PowerShell 101, usá «Parameters» y «Advanced functions» para organizar un script de administración de Windows. La introducción acredita el libro original de Mike F. Robbins.",
       "tipo": "documento",
       "revisado": null
     }

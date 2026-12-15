@@ -7,7 +7,7 @@
       "url": "https://pressbooks.bccampus.ca/technicalwriting2ed/",
       "licencia": "CC-BY-4.0",
       "idioma": "en",
-      "por_que": "Revisá qué incluir en un informe técnico en §§7.6–7.7. Prepará la exposición oral del hallazgo con §8.2.",
+      "por_que": "Revisá qué incluir en un informe técnico en §7.6. Prepará la exposición oral del hallazgo con §8.2.",
       "tipo": "documento",
       "revisado": null
     },
@@ -27,9 +27,9 @@
       "titulo": "Cómo informar de fallos de forma efectiva (revisión de 2006)",
       "autor": "Simon Tatham",
       "url": "https://www.chiark.greenend.org.uk/~sgtatham/bugs-es.html",
-      "licencia": "Licencia no confirmada; solo enlace",
+      "licencia": "OpenContent",
       "idioma": "es",
-      "por_que": "Para documentar un hallazgo reproducible, consultá «Enséñame a mostrar por mí mismo» y comprobá si otra persona puede repetir tus pasos.",
+      "por_que": "Para documentar un hallazgo reproducible, consultá «Enséñame a mostrar por mí mismo» y comprobá si otra persona puede repetir tus pasos. Solo enlace.",
       "tipo": "articulo",
       "revisado": null
     },
@@ -38,9 +38,9 @@
       "titulo": "Crisis & Emergency Risk Communication Manual (índice de 2024)",
       "autor": "Centers for Disease Control and Prevention",
       "url": "https://www.cdc.gov/cerc/php/cerc-manual/index.html",
-      "licencia": "Permiso no confirmado para todos los materiales; solo enlace",
+      "licencia": "sin-licencia-abierta",
       "idioma": "en",
-      "por_que": "Leé «Messages and Audiences» para comunicar riesgo sin alarmar. Revisá si cada versión del aviso deja claro a quién afecta y qué hacer.",
+      "por_que": "Leé «Messages and Audiences» para comunicar riesgo sin alarmar. Revisá si cada versión del aviso deja claro a quién afecta y qué hacer. Solo enlace por las excepciones de terceros.",
       "tipo": "documento",
       "revisado": null
     },
@@ -63,6 +63,17 @@
       "licencia": "sin-licencia-abierta",
       "idioma": "en",
       "por_que": "Usá el capítulo 16 para preparar la exposición oral y el §12.6 para justificar qué evidencia del informe técnico sostiene tu hallazgo. La ficha editorial ofrece el índice, no el texto completo del libro comercial.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "avisos",
+      "titulo": "Mozilla Foundation Security Advisories (sin edición indicada)",
+      "autor": "Mozilla Foundation",
+      "url": "https://www.mozilla.org/en-US/security/advisories/",
+      "licencia": "CC-BY-SA-3.0-or-later",
+      "idioma": "en",
+      "por_que": "Leé «Impact key» y las cabeceras de los avisos en inglés para comunicar el riesgo sin alarmar. Identificá el producto, la versión corregida y el impacto antes de escribir para cada público.",
       "tipo": "documento",
       "revisado": null
     }
