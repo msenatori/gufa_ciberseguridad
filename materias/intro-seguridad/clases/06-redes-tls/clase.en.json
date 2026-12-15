@@ -11,7 +11,7 @@
       "para_que": "In Spanish (the card opens the Spanish edition; there is an official English edition, What Should I Know About Encryption?). Follow a message to where transport encryption ends."
     },
     "metadatos-eff": {
-      "para_que": "In Spanish (the card opens the Spanish edition; there is an official English edition, Why Metadata Matters). Separate what is communicated from the clues the communication leaves."
+      "para_que": "In Spanish (the card opens the Spanish edition; there is an official English edition, Why Communication Metadata Matters). Separate what is communicated from the clues the communication leaves."
     },
     "tcp-rfc": {
       "para_que": "In English, §3.1. Find the ports before the data."
@@ -29,7 +29,7 @@
   "pasos": {
     "previa": {
       "titulo": "The complaint · 8 min",
-      "texto": "Fictional case. A print shop receives a confidential order through its website. The network manager guesses the time and the kind of job. The customer wants to suspend her orders: she thinks he read the form. Decide what you would do today. Write down a rival explanation and what fact would lead you to change the measure. Use only the case."
+      "texto": "Fictional case. A print shop receives an order booked through its website. The network manager guesses the time and the kind of job. The customer wants to suspend her orders: she thinks he read the form. Decide what you would do today. Write down a rival explanation and what fact would lead you to change the measure. Use only the case."
     },
     "repaso": {
       "titulo": "Review · 5 min"

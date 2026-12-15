@@ -15,7 +15,7 @@ At the endpoint where TLS terminates, the program can receive the original data.
 
 ## Individual ruling
 
-Fictional case. A cooperative offers to receive sketches through its portal. The browser verifies the intake server and establishes TLS up to it. The server makes thumbnails and passes them to another machine. An author agrees to let the intake process the drawing, but demands that nobody on either of the two networks can see it in transit. The provider attaches the record of the first connection.
+Fictional case. A cooperative offers to receive sketches through its portal. The browser verifies the intake server and establishes TLS up to it. The server makes thumbnails and passes them to another machine. An author agrees to let the intake process the drawing, but demands that nobody on either of the two networks can see it in transit. The provider attaches the proof of the first connection.
 
 Without going back to the text, spend four minutes issuing a ruling on the complete requirement. Hand in a drawing, a decision and an observation that would force you to revise it.
 
