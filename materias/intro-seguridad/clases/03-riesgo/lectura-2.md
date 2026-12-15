@@ -24,4 +24,4 @@ Para encontrar la **llave maestra** del ejercicio, empezá de cero con cada acce
 
 Probá el dibujo al revés: si falta cocina y todo lo demás sigue disponible, ¿por qué no se repite el mismo desastre?
 
-> **Fuente:** [Auditar el servidor de un taller, consigna 3](https://github.com/msenatori/gufa_ciberseguridad/blob/4589f54bc4ce06fb9d9637df4eee7f453c7fde11/materias/intro-seguridad/desafios/01-auditar-taller/consigna.md), GUFA, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). Adaptación del criterio de conteo a dos mapas ficticios. No hace falta abrir el desafío.
+Criterio de conteo y casos propios.

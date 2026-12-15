@@ -1,7 +1,21 @@
 # Lo que faltó comprobar
 
-**Caso ficticio.** En la nota 1, tapá el sello. Compras cae y caja también: la tarjeta cubre solo uno de los dos requisitos de caja. Al tachar ambas vías perdés pedidos. Son tres bajas adicionales. La nota 3 se sostiene porque la tarjeta por sí sola recupera reparto.
+**Caso ficticio.** Los errores están en las notas 2 y 3.
 
-En la nota 4, elegí una sola ruta que figure en el registro posterior. Extraela del paquete usado para la reparación a un nombre de ensayo nuevo con `tar -xOzf` y redirección. Comprobá que terminó bien. Compará su huella con la de esa misma ruta en el registro. Coincide con el cierre pero difiere de la actualización. Ese único contraejemplo alcanza: para conservar ambas actualizaciones hay que dejarlas donde están.
+## Nota 2: perder una vía no equivale a perder un acceso
 
-La nota 2 vale porque para la lista reparada no había aprobación posterior. Una comparación contra el cierre es útil cuando el cierre sigue siendo la referencia.
+Volvé al mapa completo y tapá solo compras. Pedidos conserva caja, que sigue contando con sello y tarjeta. Reparto conserva la tarjeta. El total correcto es cero bajas adicionales.
+
+En la nota 4 sí hay una baja. Sin tarjeta, caja pierde un requisito de su única vía. Compras todavía dispone del sello, así que sirve para recuperar tanto pedidos como reparto.
+
+## Nota 3: la tarjeta no alcanza para caja
+
+Tapá el sello. En la primera vuelta caen compras y caja: para caja necesitás la tarjeta **y** el sello. En la siguiente vuelta cae pedidos porque ya no queda ninguna de sus dos vías. Son tres bajas adicionales. Corregí el parte: sin el sello tampoco se puede recuperar pedidos.
+
+La nota 6 sí se sostiene. En reparto, la tarjeta sola es una vía completa. No hace falta que funcione compras.
+
+## Cómo contrastar las notas de archivos
+
+En la nota 1, buscá la ruta reparada en el registro: no figura. Compará su huella actual con la del cierre, que sigue siendo la referencia para esa lista.
+
+En la nota 5, extraé cada una de las otras dos listas del paquete elegido con `tar -xOzf`, cada una a un nombre nuevo de ensayo. Comprobá que las extracciones terminaron bien. Las huellas extraídas coinciden con el cierre y difieren de las del registro posterior. Las listas que conservaste en el almacén sí coinciden con ese registro.

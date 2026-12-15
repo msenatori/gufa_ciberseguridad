@@ -31,9 +31,9 @@
       "tipo": "opcion",
       "enunciado": "Caso ficticio. Una editorial extrae un capítulo cuya huella coincide con la aprobada, pero el comando termina con error. ¿Cómo sigue?",
       "opciones": [
-        "Reemplaza el libro entero",
-        "Publica el capítulo porque coincide",
-        "Conserva el original y repite con una copia íntegra"
+        "Restaura todo el libro desde el mismo paquete",
+        "Publica el capítulo porque coincide la huella",
+        "Conserva el original y repite la extracción"
       ],
       "correcta": 2,
       "explicacion": "El cotejo describe esos bytes, no el estado del paquete. El ensayo pide tanto una extracción satisfactoria como la versión correcta."

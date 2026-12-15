@@ -31,11 +31,6 @@
       "para_que": "En inglés, páginas 51 y 52 del PDF. Compará evitar una actividad con trasladar una parte de su costo."
     },
     {
-      "ref": "taller-cascada",
-      "grupo": "base",
-      "para_que": "Contrastá el conteo de la segunda lectura con el criterio del desafío 01, sin resolverlo todavía."
-    },
-    {
       "ref": "copias",
       "grupo": "base",
       "para_que": "Buscá la recomendación de volver a abrir y usar los archivos después de copiarlos."
@@ -78,10 +73,10 @@
       "ref": "apagon-comercios",
       "desde": "00:00",
       "hasta": "02:30",
-      "para_que": "Compará lo que hicieron los comercios durante el apagón. Anotá qué parte de la compra quedó pendiente cuando faltó efectivo.\nAlternativa en texto: según la ficha de RTVE, algunos supermercados cerraron durante el apagón. En comercios de barrio hubo clientes que se llevaron las compras para pagarlas después."
+      "para_que": "Compará lo que hicieron los comercios durante el apagón. Anotá qué parte de la compra quedó pendiente cuando faltó efectivo.\nAlternativa en texto: según la ficha de RTVE, muchas cadenas de supermercados cerraron durante el apagón. En comercios de barrio hubo clientes que se llevaron las compras para pagarlas después."
     },
     {
-      "id": "lectura-1",
+      "id": "lectura",
       "tipo": "lectura",
       "archivo": "lectura-1.md"
     },

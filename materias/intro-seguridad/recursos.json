@@ -102,17 +102,6 @@
       "revisado": null
     },
     {
-      "id": "taller-cascada",
-      "titulo": "Auditar el servidor de un taller",
-      "autor": "GUFA",
-      "url": "https://github.com/msenatori/gufa_ciberseguridad/blob/4589f54bc4ce06fb9d9637df4eee7f453c7fde11/materias/intro-seguridad/desafios/01-auditar-taller/consigna.md",
-      "licencia": "CC-BY-SA-4.0",
-      "idioma": "es",
-      "por_que": "Ubicá qué cuenta como pérdida adicional en la tercera consigna.",
-      "tipo": "practica",
-      "revisado": null
-    },
-    {
       "id": "respuestas-riesgo",
       "titulo": "Managing Information Security Risk: Organization, Mission, and Information System View, SP 800-39",
       "autor": "Joint Task Force Transformation Initiative, NIST",
