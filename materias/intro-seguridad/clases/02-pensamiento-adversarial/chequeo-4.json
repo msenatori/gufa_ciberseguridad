@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c4-1",
+      "tipo": "opcion",
+      "enunciado": "Teatro ficticio. Estas son las líneas por archivo de dos controles. funcion.txt contiene las huellas del cierre y revisiones.txt las actualizaciones aprobadas.\n\n```text\n$ sha256sum -c funcion.txt\nluces.csv: OK\nsonido.csv: FAILED\n\n$ sha256sum -c revisiones.txt\nsonido.csv: OK\n```\n\n¿Qué se comprobó sobre luces.csv?",
+      "opciones": [
+        "Coincidió con el cierre y con la revisión posterior.",
+        "Coincidió con el cierre y quedó fuera del segundo cotejo.",
+        "Coincidió con el cierre y falló en la revisión posterior."
+      ],
+      "correcta": 1,
+      "explicacion": "Solo aparece en la primera salida. El segundo control comparó sonido.csv; no dio ningún resultado sobre luces.csv."
+    },
+    {
+      "id": "c4-2",
+      "tipo": "opcion",
+      "enunciado": "Mismo teatro ficticio. Tomá las dos salidas anteriores. El manifiesto de revisiones contiene todas las actualizaciones vigentes. La dirección rechazó el pedido de cambiar luces. ¿Qué versiones pasarías a la cabina?",
+      "opciones": [
+        "Las dos del cierre, para mantener la programación original.",
+        "Sonido actualizado y luces en espera por el pedido rechazado.",
+        "Luces del cierre y sonido con la actualización aprobada."
+      ],
+      "correcta": 2,
+      "explicacion": "El rechazo no invalida la versión de luces que sigue coincidiendo con el cierre. Retroceder ambas listas descartaría la revisión de sonido que la dirección sí aprobó."
+    },
+    {
+      "id": "c4-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En un cine, la cartelera difiere del cierre. El único pedido posterior figura como rechazado, sin huella nueva. La cuenta de programación podía editar. ¿Qué harías antes de publicar y qué podés afirmar sobre la autoría?",
+      "respuesta_modelo": "Dejaría la versión pendiente y pediría a la dirección que confirme cuál publicar. La diferencia y el permiso no identifican a quien la editó.",
+      "explicacion": "El registro prueba que hubo un pedido, no que se autorizara el cambio observado. El permiso indica oportunidad y la huella muestra una diferencia; falta vincular la edición con alguien."
+    }
+  ]
+}

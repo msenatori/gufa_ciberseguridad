@@ -1,0 +1,30 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "tipo": "abierta",
+      "enunciado": "Biblioteca ficticia. Completá el parte: «Dejaría la autoría del cambio en las reservas sin confirmar porque…». Citá un límite del cuaderno y otro de la firma.",
+      "respuesta_modelo": "El cuaderno registra consultas, no ediciones, y cualquiera pudo escribir el nombre del turno.",
+      "explicacion": "Incluso una firma auténtica vincularía al firmante con la hoja. Faltaría vincularlo con el cambio en las reservas."
+    },
+    {
+      "id": "c2-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una empresa necesita recuperar los pedidos tal como estaban al cierre. ¿Qué evidencia respalda que lo logró?",
+      "opciones": [
+        "El equipo abrió cada pedido y verificó su contenido contra el cierre.",
+        "El equipo recibió una constancia de envío con la fecha del cierre.",
+        "El equipo contó los archivos y verificó los nombres contra el cierre."
+      ],
+      "correcta": 0,
+      "explicacion": "La constancia acredita un envío. El recuento y los nombres correctos tampoco alcanzan: un pedido puede conservar su nombre y tener otro importe. Hace falta comprobar el contenido."
+    },
+    {
+      "id": "c2-3",
+      "tipo": "abierta",
+      "enunciado": "En el caso Blue Stone, ¿qué dato permite ir más allá de una sospecha basada en las funciones anteriores?",
+      "respuesta_modelo": "La fiscalía informa que el jurado declaró culpable al empleado.",
+      "explicacion": "El relato sobre el enojo explica la hipótesis de represalia. El veredicto es el dato que respalda la atribución judicial."
+    }
+  ]
+}
