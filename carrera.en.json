@@ -1,11 +1,11 @@
 {
-  "original": "c2e0f1eb7ca8",
+  "original": "8dadc118fca9",
   "titulo": "Cybersecurity for a world of agents",
   "descripcion": "Trains someone who defends, attacks with permission and investigates systems where AI agents already work, and who verifies what those agents do instead of believing them. 27 subjects and a final project, with no semesters: you move forward when you show what you know.",
   "vertical": { "nombre": "Technology" },
   "materias": {
     "pensamiento-critico": { "titulo": "Critical thinking and argumentation", "bloque": "Common foundation" },
-    "programacion": { "titulo": "Programming and computing", "bloque": "Common foundation" },
+    "programacion": { "titulo": "Problem solving and programming", "bloque": "Common foundation" },
     "logica": { "titulo": "Logic and discrete mathematics", "bloque": "Common foundation" },
     "escritura": { "titulo": "Writing and technical communication", "bloque": "Common foundation" },
     "probabilidad": { "titulo": "Probability and statistics", "bloque": "Common foundation" },
