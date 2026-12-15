@@ -66,6 +66,15 @@ En la práctica:
 - `solucion` es una resolución de referencia. El sitio la muestra recién después de guardar el resultado, así que pide `entrega: true`.
 - `lab` es la carpeta del laboratorio (`labs/01-que-se-protege`) y `verifica`, el script que dice si se resolvió (`labs/01-que-se-protege/check.sh`). Las dos rutas son relativas a la materia y van juntas.
 
+La clase también puede tener una `bibliografia`: la lista de obras de la clase, cada una con su ficha en `recursos.json`. Cada obra lleva `ref` (el `id` de la ficha), `grupo` (`base` o `profundizar`) y `para_que` (una línea propia de para qué sirve). El sitio la muestra debajo de los objetivos, en dos listas: "Para empezar" (`base`) y "Para profundizar". Por ejemplo:
+
+```json
+"bibliografia": [
+  { "ref": "plan", "grupo": "base", "para_que": "La guía de la que sale el inventario de activos de la lectura." },
+  { "ref": "riesgo", "grupo": "profundizar", "para_que": "La introducción completa del NIST, para ver cómo se combinan probabilidad e impacto." }
+]
+```
+
 La clase también tiene un `estado`: `borrador` mientras se escribe, `revisada` cuando otra persona la leyó completa y `publicada` cuando está lista. El sitio muestra las tres, con una etiqueta en las que no están publicadas.
 
 El esquema completo está en `schemas/clase.schema.json`, en el repo de la app.
@@ -91,13 +100,13 @@ Una clase de GUFA no es una lectura larga con preguntas al final. Es una serie d
 |---|---|---|---|---|
 | 1 | Pregunta previa | `pregunta_previa` | 5 a 10 min | Predecir o decidir algo del caso de la clase, antes de leer nada |
 | 2 | Repaso | `autoevaluacion` (`id: repaso`) | 5 min | Dos o tres preguntas de **clases anteriores**: una de la clase anterior y, si existe, una de dos o tres clases atrás. No va en la primera clase de la carrera |
-| 3 | Apertura | `recurso` (video) | 2 a 6 min | Un video corto que presenta el problema de la clase, no la respuesta. Recomendada. Debajo de él va la bibliografía de la clase (ver "Videos y bibliografía") |
+| 3 | Apertura | `recurso` (video) | 2 a 6 min | Un video corto que presenta el problema de la clase, no la respuesta. Recomendada. La bibliografía de la clase no es un paso: va en `clase.json` y el sitio la muestra arriba, junto a los objetivos (ver "Videos y bibliografía") |
 | 4 | Bloques de lectura | `lectura` + `autoevaluacion`, alternados, con algún `recurso` en el medio | 20 a 30 min en total, videos incluidos | Dos o tres bloques de 5 a 10 minutos. Cada uno termina con un chequeo de dos o tres preguntas. Un bloque puede tener un tramo de video que muestre lo que el texto no puede |
 | 5 | Recursos | `recurso` | lo que dure el tramo | Opcional. El `para_que` pide una decisión o una comparación, no "mirá" |
 | 6 | Práctica | `practica` | el grueso de la clase | A mano, con evidencia. Antes de correr el verificador, anotar qué se espera que diga |
 | 7 | Error plantado | `error_plantado` | 15 a 20 min | Errores parecidos a aciertos, para contrastar |
 | 8 | Autoevaluación final | `autoevaluacion` | 15 a 25 min | Casos nuevos, intercalados, y al menos una pregunta de una clase anterior |
-| 9 | Entrega | `entrega` | 20 a 30 min | Una decisión revisada y la prueba que la cambió. Al final, las lecturas para profundizar |
+| 9 | Entrega | `entrega` | 20 a 30 min | Una decisión revisada y la prueba que la cambió |
 
 Los pasos 1, 4 y 9 siguen el orden que exige el validador (sección 8). El repaso, los chequeos y la autoevaluación final son pasos `autoevaluacion` comunes: el sitio ya muestra la explicación recién después de contestar y no deja avanzar sin responder, así que este formato no necesita cambios en la app.
 
@@ -109,11 +118,13 @@ Una clase empieza con una cara y una voz que plantean el problema, y con una lis
 - Va después de la pregunta previa (y del repaso, si hay), para no contaminar lo que la persona escribe antes de saber nada.
 - Un video de 2 a 6 minutos, o un tramo de ese largo con `desde` y `hasta`. Presenta el problema o un caso real, no las respuestas de los chequeos.
 - El `para_que` dice qué observar: «Anotá qué se rompe en cada caso», no «Mirá este video».
-- **Bibliografía de la clase**, debajo de la apertura: de tres a seis obras, cada una con su ficha en `recursos.json`, en dos grupos:
+**Bibliografía de la clase.**
+- Va en el campo `bibliografia` de `clase.json` (sección 2), no en la lectura. El sitio la muestra arriba de todo, debajo de los objetivos, para que se vea al empezar y se pueda volver a ella después.
+- De tres a seis obras, cada una con su ficha en `recursos.json`, en dos grupos:
   - **Base**: lo que la clase usa o adapta. Son las mismas fuentes que se atribuyen al final de cada sección, reunidas en un solo lugar.
   - **Para profundizar**: una o dos lecturas o videos para después de la clase, con una línea de qué agregan.
   
-  Cada obra va con autor, título enlazado, tipo, idioma y una línea propia de para qué sirve. Mientras la app no tenga un lugar propio para la bibliografía, se escribe en Markdown al principio de `lectura.md`, bajo el título "Bibliografía de la clase", y "Para profundizar" se repite al final del último bloque, después de "Para llevarte".
+  Autor, título, tipo, idioma y licencia salen de la ficha; en la clase solo se escribe el `para_que`. No repitas la bibliografía en Markdown.
 
 **Videos dentro de un bloque.**
 - Solo cuando mostrar es mejor que contar: un procedimiento, una herramienta en uso, un proceso que cambia con el tiempo. No se usa un video para decir lo mismo que el texto.
@@ -208,9 +219,9 @@ Una clase empieza con una cara y una voz que plantean el problema, y con una lis
 
 ## 6. Recursos externos
 
-Lo que se enlaza como paso de una clase, y cada obra de la bibliografía, tiene su ficha en `recursos.json`. Un video de YouTube se puede mostrar con el reproductor oficial, en modo privacidad mejorada, si su ficha dice `"embebible": true` y quien lo subió permite insertarlo; marcá en el paso desde qué minuto (`desde`) y hasta cuál (`hasta`). Hoy el sitio arranca el video en `desde` y muestra `hasta` como texto, sin cortar ahí.
+Lo que se enlaza como paso de una clase, y cada obra de la bibliografía, tiene su ficha en `recursos.json`. Un video de YouTube se puede mostrar con el reproductor oficial, en modo privacidad mejorada, si su ficha dice `"embebible": true` y quien lo subió permite insertarlo; marcá en el paso desde qué minuto (`desde`) y hasta cuál (`hasta`). El sitio arranca el video en `desde` y lo corta en `hasta`.
 
-No pegues reproductores (`<iframe>`) ni HTML dentro de los archivos Markdown: un video va siempre como paso `recurso`, así lleva su ficha, su licencia y el modo privacidad.
+No pegues reproductores (`<iframe>`) ni HTML dentro de los archivos Markdown: un video va siempre como paso `recurso`, así lleva su ficha, su licencia y el modo privacidad. El validador avisa si un Markdown trae un `<iframe>`.
 
 Cada ficha dice quién lo hizo (`autor`), la `licencia`, el `idioma`, la fecha en que una persona abrió el link y confirmó que sirve (`revisado`, o `null` si falta) y **por qué vale la pena** (`por_que`). El link tiene que ser `https`.
 
@@ -253,6 +264,7 @@ Si algo de esto no se cumple, el validador falla y el sitio no se arma:
 - Si hay `lab`, la carpeta existe, tiene `README.md` y `probar.sh`, y el script de `verifica` existe y está adentro.
 - La autoevaluación tiene al menos tres preguntas, sin repetir `id`, todas con explicación. Las de opción marcan como correcta una que existe y las abiertas traen `respuesta_modelo`.
 - Cada recurso citado tiene su ficha, con todos los datos de la sección 6, y solo se embeben videos de YouTube.
+- Cada obra de la `bibliografia` cita una ficha que existe, con `grupo` `base` o `profundizar` y su `para_que`, y ninguna ficha se cita dos veces.
 
 ### Qué mira una persona
 
