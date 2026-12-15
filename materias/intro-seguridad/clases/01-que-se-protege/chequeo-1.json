@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. Una persona ajena al taller leyó la lista de entregas sin permiso. Sigue intacta y disponible. ¿Qué pérdida atenderías?",
+      "opciones": [
+        "Una demora en el reparto",
+        "La divulgación de domicilios",
+        "Una modificación de domicilios"
+      ],
+      "correcta": 1,
+      "explicacion": "Que la lista siga funcionando no descarta una pérdida. Mirá quién leyó datos reservados: falló la confidencialidad."
+    },
+    {
+      "id": "c1-2",
+      "tipo": "opcion",
+      "enunciado": "Caso ficticio. El taller recibió una corrección autorizada de domicilio y la aplicó tal como se pidió. ¿Qué afirmarías?",
+      "opciones": [
+        "El cambio por sí solo no indica una pérdida",
+        "Se perdió integridad porque el texto cambió",
+        "Se perdió confidencialidad porque se editó la lista"
+      ],
+      "correcta": 0,
+      "explicacion": "Comparar dos versiones revela diferencias, no si eran indebidas. La autorización y la coincidencia con el pedido importan."
+    },
+    {
+      "id": "c1-3",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En el taller se apaga el cartel y se altera un precio sin permiso. ¿Qué dato permitió postergar la reparación del cartel y por qué?",
+      "respuesta_modelo": "Había una hoja vigente que permitía seguir mostrando precios. El importe alterado podía causar ventas a pérdida.",
+      "explicacion": "No basta decir que los precios son públicos. Eso no resuelve la interrupción: lo decisivo fue contar con un reemplazo útil."
+    }
+  ]
+}

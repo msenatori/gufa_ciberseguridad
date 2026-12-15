@@ -1,6 +1,10 @@
 # Qué cambió desde mi respuesta inicial
 
-¿Qué preocupación reformularía y por qué?
+Volvé a tu respuesta sobre el celular. Elegí una preocupación y completá:
+
+- A partir de esa preocupación, al principio habría decidido…
+- Ahora cambiaría esa decisión por…
+- La prueba concreta que me hizo cambiar fue… Lo que todavía no demuestra es…
 
 ## Inventario sin datos identificables
 
@@ -13,6 +17,8 @@ Diagrama, alternativas, llaves maestras, ciclos y pérdidas sin recuperación co
 Amenaza, debilidad, medida elegida, comprobación prevista y riesgo restante:
 
 ## Taller ficticio
+
+Antes de correr `check.sh` esperaba… El mensaje fue… La diferencia se explica por…
 
 Para cada hallazgo, anotá archivo, comando, salida relevante, conclusión y límite.
 

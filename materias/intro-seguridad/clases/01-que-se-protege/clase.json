@@ -1,7 +1,7 @@
 {
   "id": "intro-seguridad/01",
   "titulo": "Qué se protege: confidencialidad, integridad, disponibilidad y activos",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "estado": "borrador",
   "objetivos": [
     "Clasificar consecuencias por propiedad de seguridad",
@@ -25,16 +25,47 @@
       "archivo": "lectura.md"
     },
     {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "Chequeo 1 · De memoria",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "Chequeo 2 · De memoria",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Chequeo 3 · De memoria",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
       "id": "impacto",
       "tipo": "recurso",
       "ref": "impacto",
-      "para_que": "Contrastá las escalas de impacto y el ejemplo público en las páginas 1 a 3."
+      "para_que": "Taller ficticio: con la escala de las páginas 1 a 3, decidí si atender primero un importe alterado o el cartel apagado cuando hay un tarifario vigente en papel. Justificá el impacto."
     },
     {
       "id": "plan",
       "tipo": "recurso",
       "ref": "plan",
-      "para_que": "Elegí qué proteger. Compará cómo usa EFF la palabra riesgo (probabilidad) con el enfoque del NIST en la sección 6 (probabilidad e impacto)."
+      "para_que": "Taller ficticio: si solo podés revisar una cuenta hoy, elegí entre el correo que recupera pedidos y una cuenta de boletines. Justificá tu decisión con la probabilidad de acceso indebido (riesgo en la guía de EFF) y el impacto (en esta clase, el riesgo combina ambos)."
     },
     {
       "id": "inventario",
@@ -56,7 +87,8 @@
       "id": "autoevaluacion",
       "tipo": "autoevaluacion",
       "archivo": "autoevaluacion.json",
-      "sin_ia": true
+      "sin_ia": true,
+      "titulo": "Casos nuevos · De memoria"
     },
     {
       "id": "entrega",
