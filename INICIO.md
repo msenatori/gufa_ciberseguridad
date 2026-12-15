@@ -19,6 +19,6 @@ Los valores de la carrera se están escribiendo. Cuando estén, van a aparecer a
 ## Reglas de la carrera
 
 - Solo se ataca lo propio o lo que tiene autorización escrita.
-- Lo primero se hace a mano y sin IA. Los agentes entran después, para escalar lo que ya sabés hacer.
+- Lo primero se hace a mano: de memoria, sin ayuda y con tus palabras. Los agentes entran después, para escalar lo que ya sabés hacer.
 - Todo resultado lleva su evidencia.
 - El material se arma con fuentes que existen y se citan. Lo que no tiene fuente no va.

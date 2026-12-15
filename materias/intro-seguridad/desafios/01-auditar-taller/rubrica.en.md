@@ -1,9 +1,9 @@
 ---
-original: 2c3b4cd7dac1
+original: ed2abd634370
 ---
 # Rubric for the written part
 
-**Audit a workshop's server.** Report for whoever runs the workshop, without AI, up to 400 words. It passes with "achieved" or "outstanding" in all three criteria. The examples come from a fictional instance; the names change in each one.
+**Audit a workshop's server.** Report for whoever runs the workshop, up to 400 words. It passes with "achieved" or "outstanding" in all three criteria. The examples come from a fictional instance; the names change in each one.
 
 ## Priority
 

@@ -1,5 +1,5 @@
 {
-  "original": "8b49646e1f2f",
+  "original": "f79ff41b4126",
   "titulo": "Introduction to security and threat modeling",
   "objetivo": "Think like an attacker and like a defender from the first week.",
   "contenidos": [
@@ -78,7 +78,7 @@
     },
     "16": {
       "titulo": "Wrap-up",
-      "practica": "Project submission and oral exam without AI"
+      "practica": "Project submission and oral exam"
     }
   },
   "desafios": {
