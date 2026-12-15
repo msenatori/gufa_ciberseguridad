@@ -19,7 +19,7 @@ Para cada ficha armá tres filas: presentación, afirmación y acción. En cada 
 
 **Para retomar:** guardá las seis filas con su letra. Volvé por la acción propuesta en cada una.
 
-## 2. Dos informes breves (24 min)
+## 2. Dos informes breves (22 min)
 
 Para cada correo escribí un párrafo destinado a quien cubre tu turno. Incluí:
 
@@ -30,4 +30,4 @@ Para cada correo escribí un párrafo destinado a quien cubre tu turno. Incluí:
 
 Intercambiá los dos párrafos de lugar y tapá las letras. ¿Qué dato concreto permite devolver cada párrafo a su caso? Si solo dice «es sospechoso», reescribilo. Marcá qué afirmación depende del análisis institucional y cuál podés defender con la ficha.
 
-**Para retomar:** guardá los dos informes con sus filas. En la siguiente hoja empieza una simulación separada. No completes los casos públicos con datos de la radio.
+**Para retomar:** guardá los dos informes con sus filas. En la siguiente hoja empieza una simulación separada. No completes los casos públicos con datos de los recuadros ficticios.

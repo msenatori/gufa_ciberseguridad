@@ -12,13 +12,10 @@
 
 En ambos casos la clasificación pública proviene de la institución. Las fichas no permiten reconstruir la investigación ni identificar al autor.
 
-## Radio ficticia
+## Parte de referencia · simulaciones
 
-El directorio aporta una vía ajena al correo, no una decisión. En cada caso hace falta un documento de la entidad para esa actividad de hoy.
+- **A · Soporte de la escuela.** El nombre aparenta ser el del archivo; el dominio de De y el destino difieren del directorio. El buzón de respuesta cambia respecto de De. La presión por el cierre y el pedido de contraseña justifican reportar y no entregar el secreto. Soporte descarta ese trámite. No se conoce autor ni acceso efectivo. Incluso con el dominio esperado, no compartiría la contraseña.
+- **B · Oficina de pagos.** La referencia del contrato coincide con De, pero no con el dominio de respuesta. Un servicio de cobros externo podría explicar esa diferencia. El taller negó el pedido por la vía del contrato y no hay aprobación. Detendría el cambio y reportaría ambas constancias. No hay prueba de pérdida ni de quién escribió. Aunque el taller lo confirmara, la mesa no puede modificar cuentas y faltaría el aval de pagos.
+- **C · Comité de becas.** El cambio de buzón tiene una explicación confirmada. El registro acredita la emisión y la delegación de respuestas. Es un correo genuino en esta simulación. El permiso sigue limitado: derivo el pedido al comité sin entregar la lista. Si pidieran la cantidad pública, sí podría informarla por la vía establecida. Nada de esto certifica el contenido del archivo.
 
-- **Sala:** publicar la azul. El registro del teatro la asigna al concierto. Que la verde esté libre no implica que se haya reservado. La contradicción no distingue error de engaño.
-- **Plaza:** dejar la hora vacía. El parte de la compañía confirma la función pero no da hora de inicio. Las 18 corresponden a la llegada del elenco. Pediría el parte actualizado antes de anunciar las 19 o las 20.
-- **Patio:** publicar las 18 por el acta del club. El plano confirma el lugar, no la hora. Al tapar el horario del acta queda un hueco; no se recuperan automáticamente las 16. El aval alcanza para anunciar la hora aunque no conste quién escribió el primer correo.
-- **Lista:** consta que la coordinación pidió difundirla. No atribuirle por eso el primer pedido. Si bastara el aval del club, quedarían visibles hora y lista. El convenio solo cubre la hora de esas dos cosas. Para ampliar el encargo haría falta un permiso específico. Derivar a producción sin publicar la lista.
-
-En la segunda edición, cada hora publicada debe coincidir con la constancia de su propia fila. Cambiar una letra cambia esa celda, no las otras. El control prueba coherencia con la tabla, no la autenticidad de una comunicación real ni la calidad del razonamiento.
+F y A tienen en común la presión sobre una cuenta, pero F menciona datos de pago y no consta un pedido de contraseña. N y B implican redirigir dinero; una es una nómina y la otra una liquidación artística. El desmentido de Junco no existe en la ficha N. En ningún caso hace falta probar un enlace para fundamentar la decisión.

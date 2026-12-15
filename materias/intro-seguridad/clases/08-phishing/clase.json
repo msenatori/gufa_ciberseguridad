@@ -1,12 +1,12 @@
 {
   "id": "intro-seguridad/08",
   "titulo": "Ingeniería social y phishing",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "estado": "borrador",
   "objetivos": [
-    "Distinguir lo que muestra un correo de lo que afirma quien lo envía",
-    "Elegir una vía independiente para comprobar una solicitud sin exponerse",
-    "Escribir un reporte que explique los indicios, la decisión y lo que falta confirmar"
+    "Reconocer indicios de phishing en los campos de un correo y explicar qué no demuestran",
+    "Distinguir un pedido de credenciales, un cambio de pago y una acción fuera del permiso",
+    "Justificar una comprobación independiente y escribir un parte sin exponer datos"
   ],
   "requiere": [
     "intro-seguridad/01",
@@ -22,7 +22,7 @@
     {
       "ref": "phishing-arg",
       "grupo": "base",
-      "para_que": "Reconocé qué decisión intenta provocar un mensaje y dónde pedir orientación."
+      "para_que": "En español. Reconocé qué decisión intenta provocar un mensaje y dónde pedir orientación."
     },
     {
       "ref": "phishing-ftc",
@@ -32,7 +32,22 @@
     {
       "ref": "fraude-fincas",
       "grupo": "base",
-      "para_que": "Después de la práctica, compará la ilustración 15 de la página 26 con las de las páginas 12 y 13."
+      "para_que": "En español. Compará el fraude de nómina de la ilustración 15 (página 26) con los casos bancarios de las ilustraciones 2 y 3 (páginas 12 y 13)."
+    },
+    {
+      "ref": "campos-correo",
+      "grupo": "base",
+      "para_que": "En inglés, §§3.4 y 3.6.2. Distinguí el nombre visible, el buzón y la dirección sugerida para responder."
+    },
+    {
+      "ref": "identidad-nist",
+      "grupo": "base",
+      "para_que": "En inglés, sección sobre contraseñas. Identificá por qué una contraseña no resiste por sí sola el phishing."
+    },
+    {
+      "ref": "dominios-documentacion",
+      "grupo": "base",
+      "para_que": "En inglés. Reconocé los dominios reservados para ejemplos escritos."
     },
     {
       "ref": "alerta-afip",
@@ -58,20 +73,20 @@
     {
       "id": "lectura",
       "tipo": "lectura",
-      "titulo": "La radio · apertura y lectura · 12 min",
+      "titulo": "Del boletín al correo · 12 min",
       "archivo": "lectura-1.md"
     },
     {
       "id": "chequeo-1",
       "tipo": "autoevaluacion",
-      "titulo": "Una coincidencia · 6 min",
+      "titulo": "Los campos del aviso · 6 min",
       "archivo": "chequeo-1.json",
       "sin_ia": true
     },
     {
       "id": "lectura-2",
       "tipo": "lectura",
-      "titulo": "El origen de la consulta · 8 min",
+      "titulo": "Un pago que cambia de destino · 8 min",
       "archivo": "lectura-2.md"
     },
     {
@@ -84,7 +99,7 @@
     {
       "id": "lectura-3",
       "tipo": "lectura",
-      "titulo": "La decisión de la guardia · 8 min",
+      "titulo": "El pedido de becas · 8 min",
       "archivo": "lectura-3.md"
     },
     {
@@ -97,30 +112,39 @@
     {
       "id": "fichas",
       "tipo": "practica",
-      "titulo": "Dos correos públicos · 42 min",
+      "titulo": "Dos correos públicos · 40 min",
       "archivo": "fichas.md",
       "entrega": true
     },
     {
       "id": "prevision",
       "tipo": "practica",
-      "titulo": "El tablero de la radio · 34 min",
+      "titulo": "Tres pedidos distintos · 36 min",
       "archivo": "prevision.md",
-      "entrega": true
+      "entrega": true,
+      "solucion": "constancias.md"
     },
     {
       "id": "contraste",
       "tipo": "practica",
-      "titulo": "El archivo del turno · 50 min",
+      "titulo": "La radio: primera edición · 18 min",
       "archivo": "contraste.md",
+      "entrega": true
+    },
+    {
+      "id": "emision",
+      "tipo": "practica",
+      "titulo": "La radio: salida del boletín · 32 min",
+      "archivo": "emision.md",
       "entrega": true,
       "lab": "labs/08-phishing",
-      "verifica": "labs/08-phishing/check.sh"
+      "verifica": "labs/08-phishing/check.sh",
+      "solucion": "consecuencias.md"
     },
     {
       "id": "dictamen",
       "tipo": "practica",
-      "titulo": "Cambio de turno · 40 min",
+      "titulo": "Parte para el turno siguiente · 40 min",
       "archivo": "dictamen.md",
       "entrega": true,
       "solucion": "solucion-practica.md"
@@ -128,7 +152,7 @@
     {
       "id": "error",
       "tipo": "error_plantado",
-      "titulo": "El resumen del festival · 20 min",
+      "titulo": "El correo del archivo sonoro · 20 min",
       "archivo": "error.md",
       "solucion": "error-solucion.md"
     },

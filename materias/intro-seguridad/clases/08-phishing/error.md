@@ -1,25 +1,30 @@
-Ayuda permitida: Sin ayuda. Usá solo las hojas de la clase y, si querés, el comprobador local después del intento.
+Ayuda permitida: Sin ayuda. Usá solo las hojas de la clase.
 
-# El resumen del festival (20 min)
+# El correo del archivo sonoro (20 min)
 
-**Caso ficticio.** El festival mantiene un registro aprobado antes del fin de semana. Cada responsable puede confirmar su propia programación por ese registro. Para publicar una hora se necesita confirmación específica. La oficina de prensa puede informar cupos, no identificar asistentes.
+**Simulación D · Fonoteca Bruma.** Una compañera pasó los datos de un aviso a una ficha. El catálogo anterior al aviso identifica a Fonoteca Bruma por el dominio `bruma.example.org`. En el registro del lote 28 figuran doce pistas. La columna «última copia» dice martes. No consta el día de grabación.
 
-- **Escenario:** dos emisoras leyeron la misma circular. El archivo del responsable, consultado por el registro, ratifica las 21 de la circular.
-- **Puerta:** el responsable confirmó el lugar por el registro, pero dejó pendiente la hora. La cartelera del viernes indicaba las 17 para el sábado.
-- **Taller:** el contacto indicado en el aviso coincide con el del registro vigente. El equipo usó el registro para consultar y la tallerista negó el cambio de aula.
-- **Prensa:** la dirección confirmó por el registro el pedido de publicar nombres. No se modificó la función de prensa.
-- **Pases:** se documentó la recepción de una solicitud y la apertura de un expediente de revisión.
+```text
+D · SIMULACIÓN · SIN ENVÍO
+De: Fonoteca Bruma <archivo@bruma.example.com>
+Responder a: archivo@bruma.example.org
+Asunto: Lote 28
+Cuerpo: Se describe una selección de diez pistas del lote y se menciona el martes.
+Texto visible del enlace: Selección del lote 28
+Destino anotado: bruma.example.com
+Adjunto: seleccion-28.pdf (solo nombre)
+```
 
-El parte tiene **tres errores**:
+El parte de abajo tiene **tres errores**. Leé cada línea como una afirmación sobre el material disponible, no como una predicción. No abras nada.
 
-1. Para el escenario, las dos emisiones aportan una sola versión de la circular.
-2. Para la puerta, corresponde publicar las 17 hasta que llegue otra hora.
-3. Para el escenario, se pueden anunciar las 21 por la ratificación archivada.
-4. Para la puerta, se puede confirmar el lugar aunque falte definir la hora.
-5. Para el taller, el contacto coincidente invalida la consulta por el registro.
-6. Para prensa, el pedido confirmado habilita publicar la nómina del festival.
-7. Para los pases, queda documentado el comienzo del trámite de revisión.
+1. Dominio de la dirección de respuesta: el del catálogo de la fonoteca.
+2. Nombre y dominio del campo De: los del catálogo de la fonoteca.
+3. Cantidad de pistas del lote 28 según el registro de Bruma: doce.
+4. Fecha de grabación del lote según el registro de la fonoteca: martes.
+5. Cantidad de pistas de la selección según el resumen del aviso: diez.
+6. Dominio del destino anotado: el de la dirección del campo De.
+7. Cantidad de pistas perdidas según la diferencia de recuentos: dos.
 
-Antes de consultar la solución, anotá los tres números y predecí qué mostraría la prueba de cada uno. Hacé la prueba mínima con dos columnas en papel: dato respaldado y decisión propuesta. Tapá el dato que suponés decisivo y volvé a comparar. Para cada error citá la evidencia que lo refuta, corregí el parte y explicá qué sigue abierto. Defendé también dos líneas que conservarías.
+Antes de mirar la referencia, guardá tus tres números y predecí qué mostraría una prueba mínima por error. Hacé las pruebas tapando campos y cotejando las columnas pertinentes. Citá el dato que refuta cada conclusión o mostrale a tu compañera dos situaciones compatibles con los datos que llevan a resultados distintos. Corregí cada frase y defendé dos de las que conservarías.
 
-Si al guardar se pliega el bloque de práctica, volvé a abrirlo y buscá este paso para comparar tu respuesta con la solución.
+Si el bloque se pliega al guardar, volvé a abrir la práctica para ver la solución.

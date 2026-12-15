@@ -1,9 +1,9 @@
-# Corrección del parte ficticio
+# Qué se puede sostener · simulación D
 
-**2. Puerta.** La hora está pendiente. Tapá la cartelera anterior: la constancia del responsable sigue sin hora. Al destaparla solo recuperás un plan previo, no la ratificación exigida. Publicá el lugar y dejá la hora en espera; no anuncies las 17. La línea 4 se sostiene porque el lugar sí quedó confirmado. No se sabe si habrá cambio.
+**2. Nombre y dirección.** Tapá el nombre. El dominio de De termina en `.com` y el del catálogo en `.org`. El nombre coincide con la entidad, pero no ubica el buzón bajo ese dominio. La línea 1 sí compara el campo de respuesta; la 6 compara De con el destino. Ambas coinciden en lo que afirman, no en qué campos usan.
 
-**5. Taller.** Tapá el aviso: el registro previo todavía permite ubicar a la tallerista. Coincidir no es depender. La consulta por el registro contradice la mudanza y no identifica al autor del aviso. A diferencia de las dos emisiones de la línea 1, hay un origen independiente.
+**4. Dos fechas posibles.** Tapá la etiqueta de la columna y luego volvé a mostrarla. El martes corresponde a la última copia. Una grabación del lunes copiada el martes y otra grabada y copiada el martes encajan por igual. La fecha de grabación queda abierta. Que el día aparezca en el texto no aclara a qué hecho se refiere.
 
-**6. Prensa.** Tapá el pedido y leé la función asignada: permite informar cupos. Volvé a mostrar el pedido: acredita voluntad, no una modificación del permiso. Derivá la solicitud sin publicar nombres. No consta si habrá autorización posterior.
+**7. El conjunto y una parte.** Dibujá doce marcas y rodeá diez. Conservás las doce y obtenés ambos recuentos. También podría faltar material, pero la resta no lo demuestra. Las líneas 3 y 5 mantienen separado lo que cuenta cada fuente: el inventario del lote y la selección descrita en el resumen.
 
-**Las demás.** En 1 ambas emisoras usaron la misma circular. En 3 el respaldo viene del archivo del responsable, no del número de emisiones. En 4 se separan lugar y hora. En 7 abrir el expediente demuestra el inicio de la revisión, no su resultado.
+La comparación no identifica a quien escribió ni permite evaluar un archivo que no se examinó.

@@ -1,21 +1,27 @@
-Ayuda permitida: Sin ayuda. Usá solo las hojas de la clase y, si querés, el comprobador local después del intento.
+Ayuda permitida: Sin ayuda. Usá solo las hojas de la clase.
 
-# Cambio de turno
+# Parte para el turno siguiente
 
-## 7. El pedido adicional (18 min)
+## 7. Reconstruí el recorrido de cada pedido (22 min)
 
-**Simulación ficticia.** Para la feria de Patio, el club confirma por la vía del directorio que su coordinación pide también difundir la lista de personas inscriptas. El convenio permite a la radio anunciar horarios y lugares públicos. El protocolo manda derivar a producción las solicitudes fuera de ese alcance.
+**Simulaciones A, B y C.** Recuperá tus tres hojas y las constancias que aparecieron después de guardar las predicciones. Armá un parte para quien sigue de guardia, con una fila por mensaje:
 
-Dibujá una fila para la hora y otra para la lista. Separá cuatro cosas: qué avaló el club, de quién consta que salió cada pedido, qué autoriza el convenio y qué harías. Si falta la identidad de quien escribió, registrá «no consta». ¿Hace falta saber quién escribió para anunciar un horario aprobado por otra vía?
+| Caso | Campo que importa | Acción en juego | Fuente y dato nuevo | Decisión y motivo | Qué falta saber |
+|---|---|---|---|---|---|
+| A | | | | | |
+| B | | | | | |
+| C | | | | | |
 
-Predecí qué quedaría visible si publicaras todo lo que el club avala. Comprobalo con dos tarjetas que digan «hora» y «lista», sin datos de personas. Tapá lo que quede fuera del convenio. Explicá qué prueba exigirías para cambiar ese límite.
+En cada fila, anotá a qué área derivarías el caso por la vía interna. Compará el resultado con tu pronóstico sin borrar la versión anterior. No copies direcciones, mensajes completos ni datos de personas.
 
-**Para retomar:** guardá la tabla y las dos versiones de lo visible. Retomá por el parte para producción.
+Ahora probá la solidez del parte. En A, suponé que el dominio coincide con el directorio. En B, imaginá que el taller confirma la propuesta pero falta la aprobación de pagos. En C, cambiá el dato solicitado por la cantidad pública de plazas. Antes de comparar con la regla de cada caso, anotá qué decisión cambiaría. Explicá la diferencia con una frase por fila.
 
-## 8. Dejá un parte que se pueda discutir (22 min)
+**Para retomar:** guardá la tabla original y las tres variantes por separado. Volvé a las fichas públicas F y N.
 
-Escribí una nota de relevo para producción con una entrada por actividad y otra para la solicitud adicional. Indicá qué publicarías, qué derivarías y qué queda abierto. En cada entrada poné la clave, la fuente que permite decidir y una conclusión que todavía no se puede sacar. No incluyas copias ni datos personales.
+## 8. Pasá del ejemplo al informe (18 min)
 
-Ahora leé el parte como si te tocara el turno siguiente. Para cada decisión intentá señalar el renglón que la respalda. Si dos renglones compiten, explicá cuál tiene competencia para decidir y por qué. Registrá una corrección antes de abrir la referencia. Anticipá qué diferencia esperás encontrar entre tu nota y esa referencia.
+Elegí para F y para N el caso simulado que mejor ayude a explicar el riesgo. Señalá una semejanza y una diferencia que impida trasladar el diagnóstico completo. Si en una ficha no figura el destino, el contenido del adjunto o la dirección de respuesta, no los completes con los de la simulación.
 
-**Para retomar:** guardá el parte junto a los informes F y N y el resultado de la segunda edición. Después de comparar, marcá una decisión que revisarías o defenderías con una prueba concreta.
+Reescribí cada párrafo para que otra persona pueda decidir qué frenar y qué consultar. Dejá una referencia que permita encontrar la observación y una razón para no usar el contacto del aviso. Si revisás una afirmación, conservá la anterior al margen y anotá el dato que la cambió. Antes de abrir el modelo, predecí en qué decisión podría diferir de la tuya.
+
+**Para retomar:** conservá ambos párrafos, el parte y una corrección fundada para la entrega.

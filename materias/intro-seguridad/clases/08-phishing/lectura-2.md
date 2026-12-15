@@ -1,19 +1,22 @@
-# El origen de la consulta (8 min)
+# Un pago que cambia de destino (8 min)
 
-Un **canal independiente** (*independent channel*) se elige fuera de la comunicación en duda. Cambiar de aplicación no basta. Si el único motivo para confiar en el contacto es que lo señaló el propio mensaje, una respuesta favorable podría venir del mismo lugar.
+**Simulación B · Taller Junco.** Administrás los pagos de un ciclo de música. El contrato firmado antes del correo identifica a Junco por el dominio `junco.example.org`. El convenio exige que la oficina de pagos apruebe por escrito cada cambio de cuenta. Vos podés registrar consultas, no cambiar la cuenta.
 
-**Caso ficticio a completar.** Un teatro estudia cambiar el acceso de las delegaciones. En una hoja figuran tres caminos:
+```text
+B · SIMULACIÓN · SIN ENVÍO
+De: Taller Junco <administracion@junco.example.org>
+Responder a: cobros@junco.example.com
+Asunto: Liquidación del ciclo
+Cuerpo: Se propone cambiar la cuenta de cobro de la próxima función.
+Texto visible del enlace: junco.example.org
+Destino anotado: junco.example.org
+Adjunto: liquidacion.pdf (solo nombre)
+```
 
-- Una conversación iniciada desde la indicación del aviso.
-- El puesto de coordinación que figura en el plano oficial aprobado al abrir la temporada y sigue vigente.
-- Una copia del aviso que llegó por otra sección.
+El nombre y el dominio de De encajan con el contrato. Pero una respuesta iría a otra parte. Una explicación posible es que el taller haya delegado los cobros. Otra es que alguien esté intentando desviar el pago. El nombre del archivo no decide entre ambas.
 
-Dibujá los tres recorridos hacia atrás hasta el primer documento que identifica a quién consultar. En cada dibujo rodeá quién tenía la posibilidad de elegir el destino. Tachá mentalmente el aviso original: ¿qué dibujo todavía tiene un punto de partida?
+Un **canal independiente** (*independent channel*) parte de una referencia que no eligió el propio mensaje. En tu dibujo, poné de un lado el contacto del contrato vigente y del otro la dirección para respuestas. Imaginá que en ambos lados te dicen lo mismo. ¿Qué diferencia hay entre esas dos confirmaciones?
 
-Completá en el próximo chequeo: «Consultaría al puesto del plano porque …». No alcanza con decir que es más seguro. Explicá qué dependencia evitás.
+Completá en el chequeo: «Consultaría por el contacto del contrato porque…». Agregá qué preguntarías sobre esa liquidación y quién tendría que aprobar el cambio. No hace falta averiguar ningún número de cuenta.
 
-Una consulta útil tiene alcance. Saber que el teatro existe no aclara por qué puerta entra hoy una delegación. Definí el hecho exacto, quién está en condiciones de confirmarlo y para qué fecha. Si el registro solo llega hasta ayer, dejá abierta la posibilidad de un cambio de hoy.
-
-En esta clase todo se decide con papeles. No respondas mensajes, no abras enlaces ni adjuntos de ejemplos y no contactes a nadie.
-
-> **Fuente de la recomendación de contacto:** [FTC, Cómo reconocer y evitar las estafas de phishing](https://consumidor.ftc.gov/articulos/como-reconocer-y-evitar-las-estafas-de-phishing), apartado sobre sospechas. Solo enlace. El dibujo y el caso son propios.
+> **Fuente:** [FTC, Cómo reconocer y evitar las estafas de phishing](https://consumidor.ftc.gov/articulos/como-reconocer-y-evitar-las-estafas-de-phishing), apartado sobre sospechas. Solo enlace. El convenio y el caso son ficticios.

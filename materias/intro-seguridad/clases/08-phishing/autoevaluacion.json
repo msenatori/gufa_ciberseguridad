@@ -5,52 +5,52 @@
       "tipo": "abierta",
       "enunciado": "Caso ficticio. En un hospital, el convenio permite al personal de guardia reservar una sala de su sector durante el turno. El pedido llega por un canal protegido. La jefa de guardia está identificada y pide reservar en su sector de 15 a 16. Su turno va de 8 a 16 y no tiene prórroga. ¿Autorizarías la reserva? Justificá qué dato decide y qué cambiaría si la reserva fuera de 16 a 17.",
       "respuesta_modelo": "Sí, la reserva de 15 a 16 queda dentro del sector y del turno de la solicitante. Para empezar a las 16 necesitaría otro permiso que cubra ese período.",
-      "explicacion": "Importan la operación, el sector y el intervalo autorizado. Identidad y transporte se mantienen aunque cambie la hora. El cargo por sí solo no extiende el turno. Repaso previsto: clase 14."
+      "explicacion": "Sí, la reserva de 15 a 16 queda dentro del sector y del turno de la solicitante. Para empezar a las 16 necesitaría otro permiso que cubra ese período. Importan la operación, el sector y el intervalo autorizado. Identidad y transporte se mantienen aunque cambie la hora. El cargo por sí solo no extiende el turno. En defensa en capas, revisá la vigencia del permiso en el momento de actuar."
     },
     {
       "id": "final-2",
       "tipo": "opcion",
-      "enunciado": "Caso ficticio. Una imprenta compara dos archivos de 84 bytes. En la posición 17 uno contiene 41 y el otro 42 en hexadecimal. ¿Qué anotarías?",
+      "enunciado": "Caso ficticio. Una productora recibe por correo un enlace de pago. El número de factura del asunto ya figura saldado en su libro, pero el importe del aviso es distinto. Antes de elegir, anotá qué harías con el enlace y el pago. ¿Qué comparación aclararía si se debe otro pago?",
       "opciones": [
-        "Contenido diferente en las copias",
-        "Coincidencia de todos los valores",
-        "Menor longitud del segundo archivo"
+        "Contrastar la factura con los ajustes del emisor",
+        "Contrastar la factura con pagos del mismo importe",
+        "Contrastar la factura con el recibo ya archivado"
       ],
       "correcta": 0,
-      "explicacion": "Contenido diferente en las copias. Basta una posición distinta. El tamaño se conserva y no demuestra igualdad. Repaso previsto: clase 10."
+      "explicacion": "Contrastaría esa factura con las rectificaciones del emisor por un contacto previo e independiente, sin usar el enlace ni pagar mientras se aclara. El mismo número con otro importe merece revisión. Las copias del pago anterior y otros importes parecidos no prueban una deuda nueva. Reportaría la diferencia, no un fraude confirmado. Cuando dibujes flujos, seguí el pago hasta el asiento que permite conciliarlo."
     },
     {
       "id": "final-3",
       "tipo": "abierta",
       "enunciado": "Caso ficticio. Un observatorio recibe por correo una rectificación de coordenadas. La revista y el boletín coinciden, pero ambos citan esa misma rectificación. ¿Qué fuente buscarías y qué resultado te haría retirar el dato anterior?",
       "respuesta_modelo": "Buscaría el acta del equipo de medición en su archivo habitual. Una rectificación aprobada para ese objeto y fecha justificaría el reemplazo.",
-      "explicacion": "Las dos publicaciones remiten a un origen. La medición aprobada aporta otra base; no identifica por sí sola al autor del correo. Repaso previsto: clase 11."
+      "explicacion": "Buscaría el acta del equipo de medición en su archivo habitual. Una rectificación aprobada para ese objeto y fecha justificaría el reemplazo. Las dos publicaciones remiten a un origen. La medición aprobada aporta otra base; no identifica por sí sola al autor del correo. Al estudiar suplantación con STRIDE, buscá dos fuentes que no se copien entre sí."
     },
     {
       "id": "final-4",
       "tipo": "opcion",
-      "enunciado": "Caso ficticio. Una fundación recibe una notificación de baja de una beca. El acta de ese mismo día, obtenida del archivo central, confirma que la beca sigue activa. Se desconoce quién envió la notificación. ¿Qué registrarías?",
+      "enunciado": "Caso ficticio. Una beca termina al hacerse efectiva la baja. Un aviso indica el día 9. El acta firmada el 8 dispone la baja desde el 12 y se archiva el 14. ¿Qué fecha corresponde contrastar con el 9?",
       "opciones": [
-        "La oficina cambió la resolución",
-        "El aviso contradice el registro",
-        "La becaria renovó su matrícula"
+        "El 8, por la firma de la resolución",
+        "El 12, por la vigencia de la medida",
+        "El 14, por el registro de la medida"
       ],
       "correcta": 1,
-      "explicacion": "El aviso contradice el registro. La discrepancia no identifica a quien intervino ni explica cómo se produjo. Repaso previsto: clase 12."
+      "explicacion": "El 12 es la fecha de efecto. La firma deja fecha de decisión y el archivo deja fecha de registro. Ninguna de esas dos fechas fija el fin de la beca. Al construir árboles de ataque, distinguí fechas de registro y de efecto."
     },
     {
       "id": "final-5",
       "tipo": "abierta",
       "enunciado": "Caso ficticio. En una planta, una circular cambia el recorrido de evacuación. La circular indica a quién consultar. La planta ya contaba con un directorio vigente del área de seguridad. El plan anterior acaba de vencer. Escribí una decisión documental, a quién elevarla y qué no podés afirmar. No hay emergencia en curso.",
       "respuesta_modelo": "Dejo pendiente la actualización y la elevo a seguridad por el directorio institucional previo. No afirmo que siga vigente el recorrido anterior ni que la circular sea falsa.",
-      "explicacion": "El documento vencido no resuelve el cambio. El contacto propuesto no da una comprobación independiente; corresponde pedir el plan vigente al área responsable. Repaso previsto: clase 14."
+      "explicacion": "Dejo pendiente la actualización y la elevo a seguridad por el directorio institucional previo. No afirmo que siga vigente el recorrido anterior ni que la circular sea falsa. El documento vencido no resuelve el cambio. El contacto propuesto no da una comprobación independiente; corresponde pedir el plan vigente al área responsable. En defensa en capas, localizá el canal para elevar un cambio sin respaldo."
     },
     {
       "id": "final-6",
       "tipo": "abierta",
       "enunciado": "Caso ficticio. Un museo recibió una nota sobre un traslado. La bitácora registra que alguien consultó la ficha de la obra. ¿Qué podés afirmar con esa evidencia? ¿Qué constancia adicional permitiría concluir que la obra llegó a destino?",
       "respuesta_modelo": "Solo consta la consulta. Un recibo de la sede de destino, obtenido de su archivo e identificado con la obra y la fecha, permitiría acreditar la recepción.",
-      "explicacion": "Consultar una ficha deja evidencia de una lectura, no de la entrega física. Tampoco demuestra que la obra siga en origen. Repaso previsto: clase 12."
+      "explicacion": "Solo consta la consulta. Un recibo de la sede de destino, obtenido de su archivo e identificado con la obra y la fecha, permitiría acreditar la recepción. Consultar una ficha deja evidencia de una lectura, no de la entrega física. Tampoco demuestra que la obra siga en origen. Al construir árboles de ataque, buscá qué prueba distingue una consulta de un movimiento."
     }
   ]
 }

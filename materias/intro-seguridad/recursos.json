@@ -1,6 +1,28 @@
 {
   "recursos": [
     {
+      "id": "campos-correo",
+      "titulo": "Internet Message Format (RFC 5322)",
+      "autor": "P. Resnick, RFC Editor",
+      "url": "https://www.rfc-editor.org/rfc/rfc5322#section-3.6.2",
+      "licencia": "IETF Trust, 2008; solo enlace",
+      "idioma": "en",
+      "por_que": "Leé las secciones 3.4 y 3.6.2 para distinguir la dirección declarada del destino de una respuesta. Derechos al final del documento.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "dominios-documentacion",
+      "titulo": "Example Domains",
+      "autor": "Internet Assigned Numbers Authority (IANA)",
+      "url": "https://www.iana.org/help/example-domains",
+      "licencia": "Solo enlace. IANA permite emplear los dominios en documentación.",
+      "idioma": "en",
+      "por_que": "Diferenciá un ejemplo de documentación de un servicio que habría que visitar.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
       "id": "phishing-arg",
       "titulo": "¿Qué es el phishing?",
       "autor": "Argentina.gob.ar, Con Vos en la Web",
