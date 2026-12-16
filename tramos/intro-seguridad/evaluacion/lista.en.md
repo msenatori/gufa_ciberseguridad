@@ -1,5 +1,5 @@
 ---
-original: 012bf37c5a82
+original: c2000895ae75
 ---
 
 # Checklist for Introduction to Security
@@ -95,6 +95,6 @@ Outstanding:
 ## Where it comes from
 
 - The five criteria come from the contents of [the stage plan](../tramo.json) covered by classes 1 to 7 (confidentiality, integrity and availability; assets, threats and vulnerabilities; adversarial thinking; risk; common attacks; the law and authorization) and from what its final assessment asks: defending which threat you would deal with first. The fifth brings classes 5, 6 and 7 together because the cases ask you to choose between their controls. For that to keep holding, each pair of cases asks for two different controls: A, the permission on the web; A2, the credential; B, the channel; B2, the output on the web. Pair A does not ask for the channel and pair B does not ask for the credential: what secures the three classes one by one is the stage quiz's minimum per criterion. A future edit of the cases has to keep both things.
-- The three levels and the rule of grading only what is shown are those of the challenge rubrics ([GUFA's challenge guide](https://github.com/msenatori/gufa_ciberseguridad/blob/main/DESAFIOS.md), section 5).
-- Asking for the sentence that proves each box and writing down your confidence before comparing addresses a risk: a self-checklist without evidence can give false confidence. It is the rule of the validation kit in [GUFA's challenge guide](https://github.com/msenatori/gufa_ciberseguridad/blob/main/DESAFIOS.md), section 10.
+- The three levels and the rule of grading only what is shown are those of the challenge rubrics ([Paths To's challenge guide](https://github.com/pathsto/ciberseguridad/blob/main/DESAFIOS.md), section 5).
+- Asking for the sentence that proves each box and writing down your confidence before comparing addresses a risk: a self-checklist without evidence can give false confidence. It is the rule of the validation kit in [Paths To's challenge guide](https://github.com/pathsto/ciberseguridad/blob/main/DESAFIOS.md), section 10.
 - Feedback by criterion, saying what was missing and what to review instead of giving just a grade, follows Hattie and Timperley (2007), [The Power of Feedback](https://doi.org/10.3102/003465430298487).

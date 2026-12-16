@@ -1,6 +1,6 @@
 # Evaluación de Introducción a la seguridad
 
-Cinco piezas para comprobar lo aprendido en las clases 1 a 7 del tramo, sin profesor. Ninguna exige un servicio pago. Siguen el kit de validación de la guía: [DESAFIOS.md](https://github.com/msenatori/gufa_ciberseguridad/blob/main/DESAFIOS.md), sección 10.
+Cinco piezas para comprobar lo aprendido en las clases 1 a 7 del tramo, sin profesor. Ninguna exige un servicio pago. Siguen el kit de validación de la guía: [DESAFIOS.md](https://github.com/pathsto/ciberseguridad/blob/main/DESAFIOS.md), sección 10.
 
 | Pieza | Qué es | Quién corrige |
 |---|---|---|
@@ -51,7 +51,7 @@ La evaluación cubre las clases 1 a 7, no el tramo entero. Las clases 1 a 7 cuen
 
 No se promedia: un criterio en «todavía no» no se compensa con otro en «destacado» ni con un buen puntaje en el examen. La devolución del examinador no cuenta para esta regla, ni a favor ni en contra.
 
-El umbral de 23 puntos sobre 28 (el 82 % de los puntos, cerca del piloto de 16 sobre 20) y el mínimo de 2 por criterio son decisiones de diseño de GUFA, no umbrales que la investigación haya fijado. Se van a ajustar cuando haya datos de quienes cursen. Esta regla dice si las clases 1 a 7 te quedaron firmes para seguir con las siguientes; no reemplaza la aprobación del camino que describe la guía, que pide el proyecto y el oral del tramo completo.
+El umbral de 23 puntos sobre 28 (el 82 % de los puntos, cerca del piloto de 16 sobre 20) y el mínimo de 2 por criterio son decisiones de diseño de Paths To, no umbrales que la investigación haya fijado. Se van a ajustar cuando haya datos de quienes cursen. Esta regla dice si las clases 1 a 7 te quedaron firmes para seguir con las siguientes; no reemplaza la aprobación del camino que describe la guía, que pide el proyecto y el oral del tramo completo.
 
 ## El examen de verdadero o falso
 
@@ -97,4 +97,4 @@ Los números salen de la distribución binomial con probabilidad 1/2 por afirmac
 - Cotejar con otra persona y con una lista: Double, McGrane y Hopfenbeck (2020), [The impact of peer assessment on academic performance](https://doi.org/10.1007/s10648-019-09510-3), con efectos positivos en promedio y mucha variación entre estudios. Una lista propia puede dar falsa seguridad; por eso se pide evidencia y se compara con la confianza anotada.
 - Avanzar por dominio y reintentar: Kulik, Kulik y Bangert-Drowns (1990), [Effectiveness of mastery learning programs](https://doi.org/10.3102/00346543060002265). Sintetiza programas con acompañamiento; no prueba el umbral concreto ni el autoestudio solo.
 - Un asistente general puede mejorar la práctica y empeorar lo que se hace después sin ayuda; uno con límites lo atenuó en ese estudio: Bastani y colegas (2025), [Generative AI without guardrails can harm learning](https://doi.org/10.1073/pnas.2422633122). Por eso el examinador es opcional y no decide.
-- Comprobar sin ayuda lo que se practicó con ayuda: [DESAFIOS.md](https://github.com/msenatori/gufa_ciberseguridad/blob/main/DESAFIOS.md), sección 6.
+- Comprobar sin ayuda lo que se practicó con ayuda: [DESAFIOS.md](https://github.com/pathsto/ciberseguridad/blob/main/DESAFIOS.md), sección 6.

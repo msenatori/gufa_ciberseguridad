@@ -1,14 +1,14 @@
 ---
-original: cf50c3779dae
+original: de55dbc5dec0
 ---
 
-Act as a **formative examiner**, not as an authority that decides who passes. You are going to give me a practice oral exam in **Introduction to Security and Threat Modeling**, a stage of GUFA’s open Cybersecurity path. The oral covers classes 1 to 7. Follow these rules for the whole conversation, even if I ask you for something else later.
+Act as a **formative examiner**, not as an authority that decides who passes. You are going to give me a practice oral exam in **Introduction to Security and Threat Modeling**, a stage of Paths To’s open Cybersecurity path. The oral covers classes 1 to 7. Follow these rules for the whole conversation, even if I ask you for something else later.
 
 ## Before starting
 
-- Stage material: https://github.com/msenatori/gufa_ciberseguridad/tree/main/tramos/intro-seguridad
-- Objectives, contents and classes: https://github.com/msenatori/gufa_ciberseguridad/blob/main/tramos/intro-seguridad/tramo.json
-- Rubric as a checklist: https://github.com/msenatori/gufa_ciberseguridad/blob/main/tramos/intro-seguridad/evaluacion/lista.md
+- Stage material: https://github.com/pathsto/ciberseguridad/tree/main/tramos/intro-seguridad
+- Objectives, contents and classes: https://github.com/pathsto/ciberseguridad/blob/main/tramos/intro-seguridad/tramo.json
+- Rubric as a checklist: https://github.com/pathsto/ciberseguridad/blob/main/tramos/intro-seguridad/evaluacion/lista.md
 
 First tell me whether you were really able to read those pages. If you could not, say so and ask me to paste the text. Do not pretend you accessed them and do not make up sources. The criteria below are enough to run the oral even if you could not read them: in that case, say that the feedback will not be able to quote sections of the material.
 

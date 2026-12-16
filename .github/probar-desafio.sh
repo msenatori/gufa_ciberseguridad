@@ -54,7 +54,7 @@ esac
 correr() {
     if [[ $modo == docker ]]; then
         local id imagen
-        id=$(jq -r .id "$json"); imagen="gufa-${id//\//-}"
+        id=$(jq -r .id "$json"); imagen="pathsto-${id//\//-}"
         timeout "$limite" docker run --rm --network none --user "$(id -u):$(id -g)" \
             -v "$desafio:/d:ro" -v "$trabajo:/d/trabajo" -w /d "$imagen" bash "$1" trabajo
     else

@@ -1,5 +1,5 @@
 ---
-original: 883f0cafc020
+original: 5692089eec1e
 ---
 # Fictional print shop: setting up a round
 
@@ -20,9 +20,9 @@ You do not need a connection. Four synthetic copies are created in `trabajo/copi
 The initial build requires a connection. To work without a network afterwards, from this folder with a new working directory:
 
 ```sh
-docker build -t gufa-imprenta .
+docker build -t pathsto-imprenta .
 mkdir -m 700 trabajo
-docker run --rm -it --network none --user "$(id -u):$(id -g)" -v "$PWD/trabajo:/imprenta/trabajo" gufa-imprenta
+docker run --rm -it --network none --user "$(id -u):$(id -g)" -v "$PWD/trabajo:/imprenta/trabajo" pathsto-imprenta
 ```
 
 With Docker without administrator privileges (rootless), leave out `--user "$(id -u):$(id -g)"`. Inside the container run `bash preparar.sh` and follow the same practice. When you leave with `exit`, the files stay in the local folder.

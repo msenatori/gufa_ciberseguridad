@@ -1,5 +1,5 @@
 ---
-original: 113973893d97
+original: 482220cac00f
 ---
 # What does your inventory depend on?
 
@@ -35,7 +35,7 @@ Write a damage scenario, a weakness and a concrete measure. Explain which proper
 
 ## 5. Audit the fictional workshop (40 min)
 
-If you do not have the path yet, run `git clone https://github.com/msenatori/gufa_ciberseguridad.git` and then `cd gufa_ciberseguridad`. From the root, follow the [lab instructions](https://github.com/msenatori/gufa_ciberseguridad/blob/main/tramos/intro-seguridad/labs/01-que-se-protege/README.en.md) in `tramos/intro-seguridad/labs/01-que-se-protege/README.en.md`. The `SHA256SUMS` file contains the hashes from before the incident.
+If you do not have the path yet, run `git clone https://github.com/pathsto/ciberseguridad.git` and then `cd ciberseguridad`. From the root, follow the [lab instructions](https://github.com/pathsto/ciberseguridad/blob/main/tramos/intro-seguridad/labs/01-que-se-protege/README.en.md) in `tramos/intro-seguridad/labs/01-que-se-protege/README.en.md`. The `SHA256SUMS` file contains the hashes from before the incident.
 
 Identify an unauthorized change, an excessive permission and an unreadable copy. The same CSV may appear twice. Edit `trabajo/respuestas.txt` from your machine. Before looking at each output, write down what you expect to see. For each finding record the command, the relevant output, what it proves, what it does not prove and any difference from your prediction. If the corresponding copy opens, compare its content with the current one. If not, explain what you cannot rebuild.
 

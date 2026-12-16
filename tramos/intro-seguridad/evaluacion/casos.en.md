@@ -1,5 +1,5 @@
 ---
-original: 95458b2bf63e
+original: 27be44f8501f
 ---
 
 # Cases to check yourself in Introduction to Security
@@ -152,4 +152,4 @@ At the meeting:
 
 ---
 
-> Fictional cases written for GUFA, under the same licence as the rest of the material (CC BY-SA 4.0).
+> Fictional cases written for Paths To, under the same licence as the rest of the material (CC BY-SA 4.0).

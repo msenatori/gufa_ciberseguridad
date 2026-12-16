@@ -250,7 +250,7 @@ Un programa puede comprobar que el archivo quedó restaurado. No puede juzgar si
 
 ## 10. Kit de validación del autoestudio
 
-Quien estudia solo necesita saber si ya puede seguir sin que nadie lo corrija. Para eso cada tramo publica en `tramos/<id>/evaluacion/` un kit con los criterios de la evaluación final de su `tramo.json` (campo `evaluacion_sin_ia`). Ninguna pieza exige un servicio pago. El modelo es el de Pensamiento crítico en [gufa_base](https://github.com/msenatori/gufa_base/tree/main/tramos/pensamiento-critico/evaluacion).
+Quien estudia solo necesita saber si ya puede seguir sin que nadie lo corrija. Para eso cada tramo publica en `tramos/<id>/evaluacion/` un kit con los criterios de la evaluación final de su `tramo.json` (campo `evaluacion_sin_ia`). Ninguna pieza exige un servicio pago. El modelo es el de Pensamiento crítico en [pathsto/base](https://github.com/pathsto/base/tree/main/tramos/pensamiento-critico/evaluacion).
 
 ### Las piezas
 

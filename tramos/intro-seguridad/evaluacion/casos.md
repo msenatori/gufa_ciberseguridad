@@ -148,4 +148,4 @@ En la reunión:
 
 ---
 
-> Casos ficticios escritos para GUFA, con la misma licencia que el resto del material (CC BY-SA 4.0).
+> Casos ficticios escritos para Paths To, con la misma licencia que el resto del material (CC BY-SA 4.0).

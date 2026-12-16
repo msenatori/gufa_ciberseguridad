@@ -17,9 +17,9 @@ No necesitás conexión. Se crean cuatro copias sintéticas en `trabajo/copias/`
 La construcción inicial requiere conexión. Para trabajar sin red después, desde esta carpeta con un directorio de trabajo nuevo:
 
 ```sh
-docker build -t gufa-imprenta .
+docker build -t pathsto-imprenta .
 mkdir -m 700 trabajo
-docker run --rm -it --network none --user "$(id -u):$(id -g)" -v "$PWD/trabajo:/imprenta/trabajo" gufa-imprenta
+docker run --rm -it --network none --user "$(id -u):$(id -g)" -v "$PWD/trabajo:/imprenta/trabajo" pathsto-imprenta
 ```
 
 Con Docker sin privilegios de administrador (rootless), omití `--user "$(id -u):$(id -g)"`. Dentro del contenedor ejecutá `bash preparar.sh` y seguí la misma práctica. Al salir con `exit`, quedan los archivos en la carpeta local.
