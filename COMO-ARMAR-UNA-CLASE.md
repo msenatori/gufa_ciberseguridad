@@ -43,7 +43,7 @@ materias/<id>/
 
 ## 2. Los pasos de una clase
 
-`clase.json` es una lista ordenada de pasos. El sitio los muestra de a uno y no deja avanzar sin hacer lo propio. Los tipos son estos, y salen de las reglas contra la delegación del pensamiento:
+`clase.json` es una lista ordenada de pasos. El sitio los muestra de a uno, una pantalla por paso, y no deja completar un paso sin haber hecho el anterior. Los tipos son estos, y salen de las reglas contra la delegación del pensamiento:
 
 | Paso | Obligatorio | Para qué | Campos |
 |---|---|---|---|
@@ -70,7 +70,7 @@ En la práctica:
 - `solucion` es una resolución de referencia. El sitio la muestra recién después de guardar el resultado, así que pide `entrega: true`.
 - `lab` es la carpeta del laboratorio (`labs/01-que-se-protege`) y `verifica`, el script que dice si se resolvió (`labs/01-que-se-protege/check.sh`). Las dos rutas son relativas a la materia y van juntas.
 
-La clase también puede tener una `bibliografia`: la lista de obras de la clase, cada una con su ficha en `recursos.json`. Cada obra lleva `ref` (el `id` de la ficha), `grupo` (`base` o `profundizar`) y `para_que` (una línea propia de para qué sirve). El sitio la muestra debajo de los objetivos, en dos listas: "Para empezar" (`base`) y "Para profundizar". Por ejemplo:
+La clase también puede tener una `bibliografia`: la lista de obras de la clase, cada una con su ficha en `recursos.json`. Cada obra lleva `ref` (el `id` de la ficha), `grupo` (`base` o `profundizar`) y `para_que` (una línea propia de para qué sirve). El sitio la muestra junto a los objetivos, en «Sobre esta clase», al final de los pasos, en dos listas: "Para empezar" (`base`) y "Para profundizar". Por ejemplo:
 
 ```json
 "bibliografia": [
@@ -112,7 +112,7 @@ Una clase de GUFA no es una lectura larga con preguntas al final. Es una serie d
 |---|---|---|---|---|
 | 1 | Pregunta previa | `pregunta_previa` | 5 a 10 min | Predecir o decidir algo del caso de la clase, antes de leer nada |
 | 2 | Repaso | `autoevaluacion` (`id: repaso`) | 5 min | Dos o tres preguntas de **clases anteriores**: una de la clase anterior y, si existe, una de dos o tres clases atrás. No va en la primera clase de la carrera |
-| 3 | Apertura | `recurso` (video) | 2 a 6 min | Un video corto que presenta el problema de la clase, no la respuesta. Recomendada. La bibliografía de la clase no es un paso: va en `clase.json` y el sitio la muestra arriba, junto a los objetivos (ver "Videos y bibliografía") |
+| 3 | Apertura | `recurso` (video) | 2 a 6 min | Un video corto que presenta el problema de la clase, no la respuesta. Recomendada. La bibliografía de la clase no es un paso: va en `clase.json` y el sitio la muestra al final, junto a los objetivos (ver "Videos y bibliografía") |
 | 4 | Bloques de lectura | `lectura` + `autoevaluacion`, alternados, con algún `recurso` en el medio | 20 a 30 min en total, videos incluidos | Dos o tres bloques de 5 a 10 minutos. Cada uno termina con un chequeo de dos o tres preguntas. Un bloque puede tener un tramo de video que muestre lo que el texto no puede |
 | 5 | Recursos | `recurso` | lo que dure el tramo | Opcional. El `para_que` pide una decisión o una comparación, no "mirá" |
 | 6 | Práctica | `practica` | el grueso de la clase | A mano, con evidencia. Antes de correr el verificador, anotar qué se espera que diga |
@@ -133,7 +133,7 @@ Una clase empieza con una cara y una voz que plantean el problema, y con una lis
 - Un video de 2 a 6 minutos, o un tramo de ese largo con `desde` y `hasta`. Presenta el problema o un caso real, no las respuestas de los chequeos.
 - El `para_que` dice qué observar: «Anotá qué se rompe en cada caso», no «Mirá este video».
 **Bibliografía de la clase.**
-- Va en el campo `bibliografia` de `clase.json` (sección 2), no en la lectura. El sitio la muestra arriba de todo, debajo de los objetivos, para que se vea al empezar y se pueda volver a ella después.
+- Va en el campo `bibliografia` de `clase.json` (sección 2), no en la lectura. El sitio la muestra junto a los objetivos, en «Sobre esta clase», después de los pasos: así no se adelanta a la pregunta previa y queda a mano para volver a ella. Por eso la lectura nombra la obra cuando la usa.
 - Cada obra con su ficha en `recursos.json`, en dos grupos:
   - **Base**: lo que la clase usa o adapta. Son **todas** las fuentes que se atribuyen al final de cada sección, reunidas en un solo lugar, sin tope.
   - **Para profundizar**: una o dos lecturas o videos para después de la clase, con una línea de qué agregan.
