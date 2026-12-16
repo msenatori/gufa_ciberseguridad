@@ -1,6 +1,22 @@
 {
-  "original": "e32ba94007d3",
+  "original": "423211846bae",
   "recursos": {
+    "medios-extraibles-dhs": {
+      "titulo": "Hardware Asset Management (HWAM) Capability Description",
+      "por_que": "The first paragraph on page 2 explains why a USB memory stick can carry malicious programs from one computer to another."
+    },
+    "guia-stopransomware": {
+      "titulo": "Guía de #StopRansomware (#StopRansomware Guide)",
+      "por_que": "Tell the lockout apart from the extraction of information (page 3) and assess the risk to accessible backups (page 5). Terms on the cover and on page 31. The card opens the official Spanish translation; the original is the English edition, with the same page numbers: https://www.cisa.gov/sites/default/files/2025-03/StopRansomware-Guide%20508.pdf"
+    },
+    "biblioteca-britanica": {
+      "titulo": "Learning lessons from the cyber-attack: British Library cyber incident review",
+      "por_que": "Check times on pages 4 and 5 and services on pages 9 and 10 of the report of 8 March 2024. No open license was identified for the report. https://www.bl.uk/terms"
+    },
+    "ransomware-argentina": {
+      "titulo": "El ransomware, el software malicioso usado para atacar a las organizaciones (Ransomware, the malicious software used to attack organizations)",
+      "por_que": "In Spanish. Compare the ways in at the end of page 2 with the start of page 10. Terms: https://www.argentina.gob.ar/terminos-y-condiciones"
+    },
     "campos-correo": {
       "titulo": "Internet Message Format (RFC 5322)",
       "por_que": "Read sections 3.4 and 3.6.2 to tell the declared address apart from the destination of a reply. Rights at the end of the document."
