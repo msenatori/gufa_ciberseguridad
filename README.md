@@ -1,6 +1,8 @@
 # Ciberseguridad para un mundo de agentes
 
-Camino abierto y gratuito de [Paths To](https://pathsto.org). Este repo guarda todo su material: el plan, los tramos, las clases y los laboratorios.
+**Cybersecurity for a world of agents: an open, free learning path of [Paths To](https://pathsto.org), in Spanish and English.** · **Un camino de aprendizaje abierto y gratuito de [Paths To](https://pathsto.org), en español y en inglés.**
+
+Este repo guarda todo el material del camino: el plan, los tramos, las clases, los laboratorios y los desafíos. El sitio lo lee de acá y lo muestra en [pathsto.org/ciberseguridad](https://pathsto.org/ciberseguridad/). Para sumarte, mirá [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Está en construcción. Ya están el plan del camino, los planes de [Arquitectura](tramos/arquitectura-so/) e [Introducción a la seguridad](tramos/intro-seguridad/) y las [primeras cinco clases publicadas](tramos/intro-seguridad/clases/).
 
@@ -12,6 +14,28 @@ Está en construcción. Ya están el plan del camino, los planes de [Arquitectur
 - [COMO-ARMAR-UNA-CLASE.md](COMO-ARMAR-UNA-CLASE.md): las reglas para sumar o mejorar una clase. Cualquiera puede proponer una por pull request.
 - [DESAFIOS.md](DESAFIOS.md): qué es un desafío, cómo se arma y cómo se corrige. Los desafíos son la forma de demostrar lo que sabés para avanzar.
 - `desafiar.sh`: genera una instancia de un desafío en tu máquina y la verifica, por ejemplo `bash desafiar.sh tramos/intro-seguridad/desafios/01-auditar-taller`.
+
+## Validarlo en tu máquina
+
+Necesitás Git y Node 22.23.4 o más nuevo. La app y la base de tramos comunes se clonan al lado de este repo:
+
+```sh
+git clone https://github.com/pathsto/ciberseguridad
+git clone https://github.com/pathsto/base
+git clone https://github.com/pathsto/app
+cd app && npm ci
+npm run validar -- ../ciberseguridad     # tiene que terminar en «Contenido válido»
+npm run traducir -- ../ciberseguridad    # qué falta traducir o quedó viejo, con la huella a anotar
+npm run dev -w site                      # el sitio en http://localhost:4321
+```
+
+Un laboratorio se prueba de punta a punta igual que en el CI, con un usuario común (no root): `.github/probar-lab.sh tramos/intro-seguridad/labs/01-que-se-protege linux`, o `docker` en lugar de `linux` si tiene `Dockerfile`, para correrlo en Docker y sin red. Un desafío se genera y se verifica con `bash desafiar.sh tramos/intro-seguridad/desafios/01-auditar-taller`. En cada pull request, GitHub Actions corre los laboratorios y los desafíos, y el CI de la app valida el `main` de este repo.
+
+## Cómo contribuir · Contributing
+
+Cualquiera puede proponer una clase, una corrección, una traducción o una fuente verificada por pull request. Empezá por [CONTRIBUTING.md](CONTRIBUTING.md), que enlaza las guías de este repo y la [lista de primeras tareas](https://github.com/pathsto/.github/blob/main/docs/primeras-tareas.md).
+
+Anyone can propose a class, a fix, a translation or a checked source by pull request. Start with [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Reglas del camino
 
