@@ -12,10 +12,6 @@ Esta carrera forma a alguien que defiende, ataca con permiso e investiga sistema
 
 Son 27 materias y un proyecto final, sin cuatrimestres: se avanza cuando se demuestra lo que se sabe. Es abierta y gratuita, y está en construcción: el plan completo ya está, y las materias y las clases se suman de a poco.
 
-## Nuestros valores
-
-Los valores de la carrera se están escribiendo. Cuando estén, van a aparecer acá.
-
 ## Reglas de la carrera
 
 - Solo se ataca lo propio o lo que tiene autorización escrita.
