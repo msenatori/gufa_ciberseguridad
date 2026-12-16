@@ -55,6 +55,7 @@
       "para_que": "En inglés, «Learning paths». Ubicá el itinerario introductorio de General Skills. No hace falta registrarse ni resolver retos."
     }
   ],
+  "decision": { "paso": "chequeo-1", "pregunta": "c1-2" },
   "pasos": [
     {
       "id": "previa",

@@ -55,6 +55,7 @@
       "para_que": "Leé el aviso del 1 de julio de 2024 como documento histórico. Identificá qué podía cotejarse por separado."
     }
   ],
+  "decision": { "paso": "chequeo-1", "pregunta": "c1-2" },
   "pasos": [
     {
       "id": "previa",

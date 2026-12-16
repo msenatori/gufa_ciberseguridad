@@ -74,6 +74,7 @@
       "para_que": "En inglés, leé solo la presentación institucional para comparar el propósito de una tienda de entrenamiento con el de estas fichas. No hace falta abrir la aplicación."
     }
   ],
+  "decision": { "paso": "chequeo-2", "pregunta": "c2-1" },
   "pasos": [
     {
       "id": "previa",

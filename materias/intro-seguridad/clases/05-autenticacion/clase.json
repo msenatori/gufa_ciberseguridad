@@ -52,6 +52,7 @@
       "para_que": "En el primer apartado compará la comodidad de un gestor con el costo de perder el acceso a él."
     }
   ],
+  "decision": { "paso": "chequeo-2", "pregunta": "c2-1" },
   "pasos": [
     {
       "id": "previa",

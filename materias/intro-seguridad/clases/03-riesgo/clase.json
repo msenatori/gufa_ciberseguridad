@@ -51,6 +51,7 @@
       "para_que": "Contrastá el uso de «riesgo» como probabilidad en la cuarta pregunta con la definición de dos componentes de la clase."
     }
   ],
+  "decision": { "paso": "chequeo-1", "pregunta": "c1-3" },
   "pasos": [
     {
       "id": "previa",

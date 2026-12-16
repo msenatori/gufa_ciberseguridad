@@ -54,6 +54,7 @@
       "para_que": "En la página 14 (§ 4.1), distinguí la información de sus soportes. ¿Qué cambia al pasar los precios del cartel al papel y qué riesgos siguen presentes?"
     }
   ],
+  "decision": { "paso": "chequeo-1", "pregunta": "c1-2" },
   "pasos": [
     {
       "id": "previa",

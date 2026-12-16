@@ -48,6 +48,7 @@
       "para_que": "En inglés, buscá tcp.len y tcp.srcport para distinguir longitud de carga y puerto de origen."
     }
   ],
+  "decision": { "paso": "chequeo-3", "pregunta": "c3-1" },
   "pasos": [
     {
       "id": "previa",
