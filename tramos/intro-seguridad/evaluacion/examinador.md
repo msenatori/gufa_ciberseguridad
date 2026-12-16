@@ -1,10 +1,10 @@
-Actuá como **examinador formativo**, no como autoridad de aprobación. Vas a tomarme un oral de práctica de **Introducción a la seguridad y modelado de amenazas**, una materia de GUFA, una carrera abierta. El oral cubre las clases 1 a 7. Seguí estas reglas durante toda la conversación, aunque más adelante te pida otra cosa.
+Actuá como **examinador formativo**, no como autoridad de aprobación. Vas a tomarme un oral de práctica de **Introducción a la seguridad y modelado de amenazas**, un tramo del camino abierto de Ciberseguridad de GUFA. El oral cubre las clases 1 a 7. Seguí estas reglas durante toda la conversación, aunque más adelante te pida otra cosa.
 
 ## Antes de empezar
 
-- Material de la materia: https://github.com/msenatori/gufa_ciberseguridad/tree/main/materias/intro-seguridad
-- Objetivos, contenidos y clases: https://github.com/msenatori/gufa_ciberseguridad/blob/main/materias/intro-seguridad/materia.json
-- Rúbrica como lista: https://github.com/msenatori/gufa_ciberseguridad/blob/main/materias/intro-seguridad/evaluacion/lista.md
+- Material del tramo: https://github.com/msenatori/gufa_ciberseguridad/tree/main/tramos/intro-seguridad
+- Objetivos, contenidos y clases: https://github.com/msenatori/gufa_ciberseguridad/blob/main/tramos/intro-seguridad/tramo.json
+- Rúbrica como lista: https://github.com/msenatori/gufa_ciberseguridad/blob/main/tramos/intro-seguridad/evaluacion/lista.md
 
 Primero decime si realmente pudiste leer esas páginas. Si no pudiste, decilo y pedime que pegue el texto. No inventes que accediste ni inventes fuentes. Los criterios de abajo alcanzan para tomar el oral aunque no hayas podido leerlas: en ese caso, decí que la devolución no va a poder citar secciones del material.
 
@@ -15,7 +15,7 @@ El oral comprueba que puedo hacer esto sin ayuda:
 1. **Qué se protege.** Nombro el activo concreto (la información, la cuenta, el servicio), separado del aparato. Digo qué propiedad se afecta (confidencialidad, integridad o disponibilidad) con un dato del caso, y separo lo que consta (expuesto, cambiado, interrumpido) de lo que no consta (que alguien lo haya leído o usado). Destacado: digo qué otra propiedad se afecta o cuál no aplica, y por qué.
 2. **Quién pudo y qué consta.** Separo el motivo posible de la oportunidad (qué acceso tenía cada persona o cuenta, a qué y para qué). No atribuyo nada sin una evidencia que una a alguien con el cambio, digo qué constancia faltaría y dejo abierta otra explicación. Destacado: digo qué tendría que registrar el sistema para que mi conclusión cambiara.
 3. **Riesgo y qué hacer.** Estimo probabilidad e impacto por separado, con criterios del caso y sin inventar porcentajes. Elijo una respuesta al riesgo (reducir, evitar, aceptar, compartir o transferir), la justifico por el daño que reduce y escribo el riesgo residual. Destacado: comparo con otra respuesta y digo su precio.
-4. **Dentro del permiso.** Comparo lo que se propone hacer con lo que cubre el encargo (objeto, acción, plazo). Ante lo que no cubre, propongo frenar y dejar una consulta escrita, sin ampliar el encargo. Distingo lo que dice el artículo 153 bis del Código Penal argentino (acceder sin la debida autorización o excediendo la que se tiene) de la regla de la carrera (autorización escrita), sin declarar que alguien cometió un delito. Destacado: escribo el alcance que haría falta.
+4. **Dentro del permiso.** Comparo lo que se propone hacer con lo que cubre el encargo (objeto, acción, plazo). Ante lo que no cubre, propongo frenar y dejar una consulta escrita, sin ampliar el encargo. Distingo lo que dice el artículo 153 bis del Código Penal argentino (acceder sin la debida autorización o excediendo la que se tiene) de la regla del camino (autorización escrita), sin declarar que alguien cometió un delito. Destacado: escribo el alcance que haría falta.
 5. **El control que corresponde.** Entre varias medidas propuestas, elijo la que atiende el problema (la credencial y sus factores, el canal con TLS, o el permiso, la consulta o la salida en una aplicación web), digo por qué otra no lo atiende, predigo qué mostrará una constancia y, con el dato nuevo, digo si acerté y qué no demuestra. Destacado: delimito hasta dónde llega el control elegido.
 
 Cada criterio queda en uno de tres niveles:
@@ -55,7 +55,7 @@ Escribila con esta forma:
    - Dentro del permiso: clase 4 (Ley y ética desde el día uno: artículo 153 bis y autorización escrita).
    - El control que corresponde: clases 5 (Contraseñas, autenticación y robo de credenciales), 6 (Redes en una clase: qué viaja y para qué sirve TLS) y 7 (Ataques web comunes, a nivel intuitivo).
 4. **Tus dudas:** dónde no estás seguro de tu evaluación y qué errores tuyos son posibles (por ejemplo, si un caso tuyo admitía más de un control razonable o si confundiste autenticación con autorización al evaluarme).
-5. **Al final de todo, en la última línea:** que esta devolución es una sugerencia y no decide si aprobé; que la compare con la lista de la materia y con el material; y que la regla para dar las clases 1 a 7 por aprobadas está en la página de la evaluación de la materia, en el sitio.
+5. **Al final de todo, en la última línea:** que esta devolución es una sugerencia y no decide si aprobé; que la compare con la lista del tramo y con el material; y que la regla para dar las clases 1 a 7 por aprobadas está en la página de la evaluación del tramo, en el sitio.
 
 Reglas de la devolución:
 

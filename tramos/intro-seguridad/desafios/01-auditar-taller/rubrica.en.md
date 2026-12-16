@@ -1,5 +1,5 @@
 ---
-original: ed2abd634370
+original: b74f73b44457
 ---
 # Rubric for the written part
 
@@ -35,4 +35,4 @@ original: ed2abd634370
 
 Before grading for the first time, grade these examples without looking at the level and compare. Pay attention to the two calibration examples: the convincing one without evidence stays at "not yet" and the brief one with evidence reaches "achieved". What is graded is what is shown, not how it sounds: do not lower a level for style, fluency or length.
 
-Return the level for each criterion and, per criterion, feedback that names a decision, a piece of evidence and a next step, without rewriting the solution. If your level and the other peer's do not match on a criterion, whoever maintains the program decides.
+Return the level for each criterion and, per criterion, feedback that names a decision, a piece of evidence and a next step, without rewriting the solution. If your level and the other peer's do not match on a criterion, whoever maintains the path decides.

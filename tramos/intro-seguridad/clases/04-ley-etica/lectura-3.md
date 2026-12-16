@@ -20,7 +20,7 @@ Para contrastar el papel de quienes hacen el trabajo con el de los contactos, po
 
 ## Código de conducta del ejercicio
 
-Este modelo didáctico es propio de la actividad. No es una política oficial ni un acuerdo con efectos reales. La carrera ya pide trabajar a mano la primera vez y respaldar los resultados con evidencia. Acá practicamos estos compromisos:
+Este modelo didáctico es propio de la actividad. No es una política oficial ni un acuerdo con efectos reales. El camino ya pide trabajar a mano la primera vez y respaldar los resultados con evidencia. Acá practicamos estos compromisos:
 
 1. Trabajo solo con el material sintético indicado. No hago conexiones ni pruebas en sistemas.
 2. Respeto el rol, la tarea y el plazo escritos. Ante una duda, un cambio o una revocación, freno y dejo una consulta al rol responsable en el papel.
@@ -31,5 +31,5 @@ En la práctica vas a decidir expresamente si aceptás este modelo para la simul
 ## Para llevarte
 
 - Compará el pedido concreto con el permiso, aunque el objetivo sea el mismo.
-- Distinguí la norma penal de la regla escrita de la carrera.
+- Distinguí la norma penal de la regla escrita del camino.
 - Si falta una condición, dejá constancia de la duda sin ampliar el encargo por tu cuenta.

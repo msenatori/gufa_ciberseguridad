@@ -18,7 +18,7 @@ Elegí una fila para atender primero. Dejá escrito qué hallazgo te haría move
 
 ## 2. Reconstruí el turno (45 min)
 
-En Linux o macOS, seguí el README de `materias/intro-seguridad/labs/03-riesgo`. Desde la carpeta del laboratorio, `bash preparar.sh` genera tu ronda. Hacelo una sola vez y entrá con `cd ./trabajo`. Si falla, frená.
+En Linux o macOS, seguí el README de `tramos/intro-seguridad/labs/03-riesgo`. Desde la carpeta del laboratorio, `bash preparar.sh` genera tu ronda. Hacelo una sola vez y entrá con `cd ./trabajo`. Si falla, frená.
 
 Solo podés crear archivos nuevos en `ensayo/`, corregir una lista de `datos/` y completar `respuestas.txt`. Dejá intactas las referencias, los paquetes y el mapa. No uses archivos externos.
 

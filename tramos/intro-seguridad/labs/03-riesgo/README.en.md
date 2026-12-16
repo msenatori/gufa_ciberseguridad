@@ -1,14 +1,14 @@
 ---
-original: 9644e59f84e1
+original: ec20b574b836
 ---
 # Fictional grocery store
 
 Only your own synthetic files. Do not use real accounts, downloaded packages or administrator privileges. You need Linux or macOS with Bash, tar with gzip and sha256sum or shasum. No connection is needed for the local practice.
 
-From the root of your copy of the program:
+From the root of your copy of the path:
 
 ```sh
-cd ./materias/intro-seguridad/labs/03-riesgo
+cd ./tramos/intro-seguridad/labs/03-riesgo
 bash preparar.sh
 cd ./trabajo
 ls

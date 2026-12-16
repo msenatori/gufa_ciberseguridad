@@ -1,23 +1,23 @@
 # Cómo armar un desafío
 
-En esta carrera no hay cuatrimestres: **se avanza cuando se demuestra lo que se sabe**. Los desafíos son esa demostración. Son tareas reales, en un entorno que corre en tu computadora, que se corrigen solas en lo que un programa puede juzgar, y con una parte escrita para lo que no.
+En este camino no hay cuatrimestres: **se avanza cuando se demuestra lo que se sabe**. Los desafíos son esa demostración. Son tareas reales, en un entorno que corre en tu computadora, que se corrigen solas en lo que un programa puede juzgar, y con una parte escrita para lo que no.
 
 Este documento dice qué es un desafío, cómo se arma, cómo se corrige y por qué se decidió así. Las reglas de material (sección 4 de [COMO-ARMAR-UNA-CLASE.md](COMO-ARMAR-UNA-CLASE.md)) valen igual acá: material existente con una licencia que lo permita, sin datos inventados y con los casos ficticios marcados.
 
 ## 1. Qué es un desafío
 
-| | Práctica de una clase | Desafío | Proyecto de la materia |
+| | Práctica de una clase | Desafío | Proyecto del tramo |
 |---|---|---|---|
-| Para qué | Aprender haciendo | Demostrar que se domina una unidad | Integrar la materia en algo propio |
+| Para qué | Aprender haciendo | Demostrar que se domina una unidad | Integrar el tramo en algo propio |
 | Ayuda | Consignas paso a paso, pistas y solución de referencia | Sin pasos ni pistas: un problema y su entorno. La solución comentada queda para después de intentarlo | Una consigna abierta |
-| Corrección | La persona compara con la solución | **Pruebas automáticas** del estado final y una **parte escrita** con rúbrica | Dos pares y quien mantiene la carrera, más el oral |
+| Corrección | La persona compara con la solución | **Pruebas automáticas** del estado final y una **parte escrita** con rúbrica | Dos pares y quien mantiene el camino, más el oral |
 | Intentos | Los que quieras | Los que quieras, **cada uno con una instancia distinta** | Una entrega con correcciones |
 | Cuenta para aprobar | No | Sí | Sí |
 
-- **Nivel: unidad.** Un desafío cubre de tres a cinco clases seguidas y sus objetivos. Hay **un desafío por unidad**: una materia de 80 horas tiene de tres a cinco, y una de 40 horas, dos. Además están el proyecto y el oral sin IA que ya figuran en `materia.json`. Las clases que solo avanzan el proyecto no forman unidad.
-- **La última clase de la materia es un repaso integrador**, no el examen: preguntas intercaladas de todas las unidades con casos nuevos y una práctica de ensayo para el oral, con otra instancia. El proyecto y el oral van aparte.
+- **Nivel: unidad.** Un desafío cubre de tres a cinco clases seguidas y sus objetivos. Hay **un desafío por unidad**: un tramo de 80 horas tiene de tres a cinco, y una de 40 horas, dos. Además están el proyecto y el oral sin IA que ya figuran en `tramo.json`. Las clases que solo avanzan el proyecto no forman unidad.
+- **La última clase del tramo es un repaso integrador**, no el examen: preguntas intercaladas de todas las unidades con casos nuevos y una práctica de ensayo para el oral, con otra instancia. El proyecto y el oral van aparte.
 - **Viene después de la práctica, no en su lugar.** Lo que se pide en un desafío ya se practicó con ayuda en las clases que cubre. Un desafío no enseña nada nuevo: muestra si lo de las clases quedó.
-- **Cómo se aprueba una materia.** Con todos sus desafíos aprobados, el proyecto aprobado y el oral sin IA aprobado. Un desafío se aprueba cuando pasan **todas** las pruebas automáticas y la parte escrita llega al nivel "logrado" en cada criterio de la rúbrica. No hay nota parcial ni promedio: o se domina la unidad o todavía no. Para estudiar sin profesor, cada materia trae además un kit de validación con su propia regla de «aprobada para vos» (sección 10), que es la que usa Mi avance.
+- **Cómo se aprueba un tramo.** Con todos sus desafíos aprobados, el proyecto aprobado y el oral sin IA aprobado. Un desafío se aprueba cuando pasan **todas** las pruebas automáticas y la parte escrita llega al nivel "logrado" en cada criterio de la rúbrica. No hay nota parcial ni promedio: o se domina la unidad o todavía no. Para estudiar sin profesor, cada tramo trae además un kit de validación con su propia regla de «aprobada para vos» (sección 10), que es la que usa Mi avance.
 - **Reintentos.** Cada intento recibe una instancia nueva, así que repetir no sirve para memorizar respuestas. Después de tres intentos fallidos seguidos, el sitio sugiere volver a las clases del desafío antes del próximo intento. Es una sugerencia, no un bloqueo.
 
 ## 2. Dónde va cada cosa
@@ -25,7 +25,7 @@ Este documento dice qué es un desafío, cómo se arma, cómo se corrige y por q
 Un desafío es una carpeta. La forma sigue a la de las tareas de [Harbor](https://github.com/laude-institute/harbor) y [Terminal-Bench](https://github.com/laude-institute/terminal-bench) ([Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0)): una consigna, un entorno reproducible, pruebas que miran el estado final y no el camino, y una solución de referencia que demuestra que se puede resolver.
 
 ```
-materias/<id>/desafios/<NN-nombre-corto>/
+tramos/<id>/desafios/<NN-nombre-corto>/
   desafio.json        # qué cubre, cuánto lleva, cómo se aprueba
   consigna.md         # lo que lee quien lo resuelve
   rubrica.md          # la parte escrita: criterios, niveles y ejemplos
@@ -41,7 +41,7 @@ materias/<id>/desafios/<NN-nombre-corto>/
     <nombre>.sh       # un atajo conocido que tiene que fallar
 ```
 
-Las carpetas y archivos van en minúsculas, sin acentos ni espacios. `NN` es el número del desafío dentro de la materia, con dos dígitos. El `id` del desafío es `<id de la materia>/desafio-NN`, por ejemplo `intro-seguridad/desafio-01`.
+Las carpetas y archivos van en minúsculas, sin acentos ni espacios. `NN` es el número del desafío dentro del tramo, con dos dígitos. El `id` del desafío es `<id del tramo>/desafio-NN`, por ejemplo `intro-seguridad/desafio-01`.
 
 ### `desafio.json`
 
@@ -114,7 +114,7 @@ Una **trampa** es un atajo que alguien va a intentar: cerrar todos los permisos 
 
 ### Cómo se resuelve y se entrega
 
-1. **Practicar en tu máquina.** Desde la raíz del repo, `bash desafiar.sh materias/<id>/desafios/<NN-nombre>` genera una instancia con una semilla al azar, levanta el entorno sin red y te deja trabajando en `trabajo/`. Con `bash desafiar.sh --verificar` corrés las pruebas. Funciona en Linux y macOS, con Docker o sin él. Esto sirve para practicar y no cuenta para aprobar, porque en tu máquina todo se puede cambiar.
+1. **Practicar en tu máquina.** Desde la raíz del repo, `bash desafiar.sh tramos/<id>/desafios/<NN-nombre>` genera una instancia con una semilla al azar, levanta el entorno sin red y te deja trabajando en `trabajo/`. Con `bash desafiar.sh --verificar` corrés las pruebas. Funciona en Linux y macOS, con Docker o sin él. Esto sirve para practicar y no cuenta para aprobar, porque en tu máquina todo se puede cambiar.
 2. **Intento que cuenta.** En el sitio, con tu cuenta, pedís un intento. El sitio te asigna una semilla y te da el comando para generar esa instancia. Trabajás en tu máquina igual que al practicar. Al terminar, subís `trabajo/respuestas/` y tu parte escrita. El servidor regenera tu instancia, corre las pruebas y te muestra qué propiedades se cumplen.
 3. **Parte escrita.** Va al mismo tiempo y la corrigen dos pares con la rúbrica (sección 5).
 
@@ -123,7 +123,7 @@ Una **trampa** es un atajo que alguien va a intentar: cerrar todos los permisos 
 - Plantea **un problema y su contexto** (casos ficticios marcados como ficticios), no una lista de pasos.
 - Dice qué tiene que quedar al final y dónde: qué archivo de respuestas, con qué formato y qué cambios en el entorno.
 - Dice qué **no** se puede tocar ("no borres registros", "no cambies los permisos de quien hace repartos más allá de lo necesario").
-- Empieza con **"Ayuda permitida:"**, con los niveles de la guía de clases (sección 5). En la parte técnica vale **documentación**, no asistentes: el desafío demuestra lo que la persona sabe hacer. La excepción son los desafíos cuyo objetivo es usar o verificar un agente, en materias posteriores: ahí vale el asistente que cada uno tenga, el entorno trae una alternativa gratuita (un modelo abierto local o salidas guardadas) y la consigna dice qué se comprueba sin él. La parte escrita es siempre sin ayuda.
+- Empieza con **"Ayuda permitida:"**, con los niveles de la guía de clases (sección 5). En la parte técnica vale **documentación**, no asistentes: el desafío demuestra lo que la persona sabe hacer. La excepción son los desafíos cuyo objetivo es usar o verificar un agente, en tramos posteriores: ahí vale el asistente que cada uno tenga, el entorno trae una alternativa gratuita (un modelo abierto local o salidas guardadas) y la consigna dice qué se comprueba sin él. La parte escrita es siempre sin ayuda.
 - Se puede resolver completo sin pagar nada ni crear cuentas. **La corrección no usa IA**: ni `verificar.sh`, ni el CI, ni el servidor que corrige usan modelos, agentes ni servicios pagos. Ningún desafío exige un servicio pago (guía de clases, sección 5, "El sitio no usa IA; quien estudia, puede").
 - No nombra las pruebas ni las trampas.
 - Puede decir dónde está la solución y sugerir intentarlo antes de mirarla.
@@ -145,7 +145,7 @@ Lo que sí se mantiene:
 1. **Todo en este repo**, con licencia CC BY-SA 4.0, como el resto: `desafio.json`, `consigna.md`, `rubrica.md`, `entorno/`, `pruebas/`, `solucion/` y `trampas/`. El CI público corre todos los controles de la sección 2.
 2. **La solución comentada**, para que quien se traba aprenda de ella y no solo la copie.
 3. **Instancias por semilla y pruebas por propiedades**, siempre: sirven respuestas correctas distintas y las trampas prueban que las pruebas son buenas.
-4. **La parte escrita**, en cada desafío, y **el oral sin IA** de la materia, que toma un desafío al azar con una instancia nueva y pide resolver una parte y explicar por qué. Correr un script sin entender no alcanza para eso.
+4. **La parte escrita**, en cada desafío, y **el oral sin IA** del tramo, que toma un desafío al azar con una instancia nueva y pide resolver una parte y explicar por qué. Correr un script sin entender no alcanza para eso.
 
 ## 5. Lo que no se corrige solo
 
@@ -153,19 +153,19 @@ Un programa puede comprobar que el archivo quedó restaurado. No puede juzgar si
 
 - **Qué se pide.** Un informe corto, de hasta 400 palabras: qué encontraste, qué priorizarías y por qué, con qué evidencia y **qué no demuestra** esa evidencia. Sin ayuda: con sus propias palabras.
 - **La rúbrica** (`rubrica.md`) es **analítica**: de tres a cuatro criterios, cada uno con tres niveles ("todavía no", "logrado", "destacado") descriptos en una línea observable y con **un ejemplo de respuesta** para cada nivel. Los criterios salen de los objetivos que las pruebas no pueden medir.
-- **Quién corrige.** Dos pares que ya aprobaron ese desafío, por separado. Antes de corregir por primera vez, cada par corrige los ejemplos de la rúbrica y compara con el nivel que tienen asignado. Si los dos pares no coinciden en un criterio, decide quien mantiene la carrera. Quien mantiene la carrera también revisa una muestra de las correcciones.
+- **Quién corrige.** Dos pares que ya aprobaron ese desafío, por separado. Antes de corregir por primera vez, cada par corrige los ejemplos de la rúbrica y compara con el nivel que tienen asignado. Si los dos pares no coinciden en un criterio, decide quien mantiene el camino. Quien mantiene el camino también revisa una muestra de las correcciones.
 - **Ejemplos para calibrar.** Entre los ejemplos de la rúbrica hay al menos uno **convincente pero sin evidencia** (que tiene que quedar en "todavía no") y uno **breve pero con evidencia suficiente** (que llega a "logrado"). Así se corrige lo que se demuestra, no cómo suena.
 - **Qué recibe quien entrega.** El nivel en cada criterio y, por criterio, una devolución que nombra **una decisión, una evidencia y un siguiente paso**. La devolución no reescribe la solución.
-- **Lo que no se hace.** No se baja un nivel por estilo, fluidez o largo, ni se usa un detector de texto generado. Si una corrección parece injusta, se pide revisión a quien mantiene la carrera.
-- **El oral sin IA** de cada materia ya está en `materia.json`. Además de su consigna, toma un desafío al azar de la materia, con una instancia nueva, y sigue tres pasos: **explicar** una decisión, **predecir** qué cambia si se altera una condición (otro rol, otra copia, otra dependencia) y **comprobarlo** en el entorno. Hay repregunta: si una respuesta queda corta, se pide el porqué. Los criterios del oral se publican; las preguntas no. Si no se aprueba, se dice qué competencia practicar y se puede volver a rendir con otra instancia.
-- **Para practicar y comprobar solo lo aprendido.** Cada materia publica en `materias/<id>/evaluacion/` el kit de validación de la sección 10. Ninguna de sus piezas reemplaza al oral ni a los desafíos para aprobar la carrera.
+- **Lo que no se hace.** No se baja un nivel por estilo, fluidez o largo, ni se usa un detector de texto generado. Si una corrección parece injusta, se pide revisión a quien mantiene el camino.
+- **El oral sin IA** de cada tramo ya está en `tramo.json`. Además de su consigna, toma un desafío al azar del tramo, con una instancia nueva, y sigue tres pasos: **explicar** una decisión, **predecir** qué cambia si se altera una condición (otro rol, otra copia, otra dependencia) y **comprobarlo** en el entorno. Hay repregunta: si una respuesta queda corta, se pide el porqué. Los criterios del oral se publican; las preguntas no. Si no se aprueba, se dice qué competencia practicar y se puede volver a rendir con otra instancia.
+- **Para practicar y comprobar solo lo aprendido.** Cada tramo publica en `tramos/<id>/evaluacion/` el kit de validación de la sección 10. Ninguna de sus piezas reemplaza al oral ni a los desafíos para aprobar el camino.
 - **Accesibilidad.** El oral se puede dar por escrito en vivo o con otra modalidad equivalente y supervisada cuando alguien lo necesita. Lo que se evalúa es el razonamiento técnico, no la velocidad al hablar ni la producción de un video. Una grabación preparada no reemplaza el oral.
 
 ## 6. Por qué así
 
 | Decisión | Respaldo | Límite |
 |---|---|---|
-| Avanzar cuando se domina la unidad, con reintentos | Kulik, Kulik y Bangert-Drowns (1990), [Effectiveness of Mastery Learning Programs: A Meta-Analysis](https://doi.org/10.3102/00346543060002265): efectos positivos en los exámenes, mayores en quienes rinden menos. Bloom (1984), [The 2 Sigma Problem](https://doi.org/10.3102/0013189X013006004) | Más tiempo por estudiante. Los estudios son de cursos con docentes, no de una carrera a distancia. En los programas de dominio a ritmo propio suele bajar la tasa de finalización |
+| Avanzar cuando se domina la unidad, con reintentos | Kulik, Kulik y Bangert-Drowns (1990), [Effectiveness of Mastery Learning Programs: A Meta-Analysis](https://doi.org/10.3102/00346543060002265): efectos positivos en los exámenes, mayores en quienes rinden menos. Bloom (1984), [The 2 Sigma Problem](https://doi.org/10.3102/0013189X013006004) | Más tiempo por estudiante. Los estudios son de cursos con docentes, no de un camino a distancia. En los programas de dominio a ritmo propio suele bajar la tasa de finalización |
 | Instancia nueva en cada intento | Recuperar de memoria con práctica variada: Dunlosky y colegas (2013), [Improving Students' Learning With Effective Learning Techniques](https://doi.org/10.1177/1529100612453266) | No prueba transferencia lejana: por eso la parte escrita y el oral |
 | Mensajes que dicen qué propiedad falla | Hattie y Timperley (2007), [The Power of Feedback](https://doi.org/10.3102/003465430298487): sirve la devolución sobre la tarea y cómo encararla, no la que solo dice bien o mal | La devolución no dice cómo arreglarlo, para no resolverlo por la persona |
 | Corrección automática solo de lo verificable | Messer, Brown, Kölling y Shi (2024), [Automated Grading and Feedback Tools for Programming Education: A Systematic Review](https://doi.org/10.1145/3636515): la mayoría de las herramientas corrigen si funciona, pocas evalúan calidad | Por eso la parte escrita va siempre |
@@ -183,14 +183,14 @@ Un programa puede comprobar que el archivo quedó restaurado. No puede juzgar si
 |---|---|---|
 | [Harbor](https://github.com/laude-institute/harbor) y [Terminal-Bench](https://github.com/laude-institute/terminal-bench) | La forma de la tarea: consigna, entorno en Docker, pruebas del estado final, solución de referencia y controles de que la solución pasa y no hacer nada falla | Apache 2.0: se puede adaptar con atribución |
 | [Exercism](https://exercism.org), con sus [especificaciones de ejercicios](https://github.com/exercism/problem-specifications) | Pruebas públicas para practicar, más la revisión de una persona sobre la calidad | Las especificaciones son MIT: se pueden adaptar con atribución |
-| [picoCTF](https://picoctf.org) | Retos con una prueba verificable y niveles por categoría. La materia ya usa sus retos en la clase 2 | La [plataforma](https://github.com/picoCTF/picoCTF) es MIT. Los retos de picoGym no publican una licencia abierta: solo se enlazan |
+| [picoCTF](https://picoctf.org) | Retos con una prueba verificable y niveles por categoría. El tramo ya usa sus retos en la clase 2 | La [plataforma](https://github.com/picoCTF/picoCTF) es MIT. Los retos de picoGym no publican una licencia abierta: solo se enlazan |
 | [OverTheWire](https://overthewire.org/wargames/) | Niveles encadenados en los que cada uno da acceso al siguiente | Sin licencia abierta publicada: solo se enlaza |
 | [check50](https://github.com/cs50/check50) de CS50 | Pruebas que corren igual en la máquina de quien estudia y en el servidor, con un mensaje por prueba | La herramienta es GPL 3.0; el curso CS50 es CC BY-NC-SA: solo se enlaza |
 | [Autolab](https://github.com/autolab/Autolab) y [gradescope-utils](https://github.com/gradescope/gradescope-utils) | Correr las pruebas de una entrega en un contenedor del servidor | Apache 2.0 y MIT |
 
 ## 8. Un desafío de ejemplo
 
-[`materias/intro-seguridad/desafios/01-auditar-taller`](materias/intro-seguridad/desafios/01-auditar-taller) sigue este formato y corre.
+[`tramos/intro-seguridad/desafios/01-auditar-taller`](tramos/intro-seguridad/desafios/01-auditar-taller) sigue este formato y corre.
 
 **`intro-seguridad/desafio-01` · Auditar el servidor de un taller** · Cubre las clases 1 a 3 · 120 minutos · Sin red
 
@@ -250,7 +250,7 @@ Un programa puede comprobar que el archivo quedó restaurado. No puede juzgar si
 
 ## 10. Kit de validación del autoestudio
 
-Quien estudia solo necesita saber si ya puede seguir sin que nadie lo corrija. Para eso cada materia publica en `materias/<id>/evaluacion/` un kit con los criterios de la evaluación final de su `materia.json` (campo `evaluacion_sin_ia`). Ninguna pieza exige un servicio pago. El modelo es el de Pensamiento crítico en [gufa_base](https://github.com/msenatori/gufa_base/tree/main/materias/pensamiento-critico/evaluacion).
+Quien estudia solo necesita saber si ya puede seguir sin que nadie lo corrija. Para eso cada tramo publica en `tramos/<id>/evaluacion/` un kit con los criterios de la evaluación final de su `tramo.json` (campo `evaluacion_sin_ia`). Ninguna pieza exige un servicio pago. El modelo es el de Pensamiento crítico en [gufa_base](https://github.com/msenatori/gufa_base/tree/main/tramos/pensamiento-critico/evaluacion).
 
 ### Las piezas
 
@@ -272,28 +272,28 @@ Todas las piezas van en los dos idiomas, como dice «En dos idiomas» en [COMO-A
 4. **Variante, otro día:** al menos un día después, resolver la variante y cotejarla con una lista nueva.
 5. **Si un criterio queda en «todavía no»:** repasar las clases que nombra la lista y probar con otro caso, con el examinador o con un caso que escriba otra persona.
 
-### Cuándo una materia cuenta como aprobada para vos
+### Cuándo un tramo cuenta como aprobado para vos
 
 Se cumplen las tres cosas a la vez:
 
 - Todos los criterios esenciales en «logrado» o «destacado», con evidencia, **en el caso nuevo y en su variante**, resueltos en días distintos.
 - El verdadero o falso aprobado por separado (16 de 20 en el piloto).
-- Las pruebas automáticas de los desafíos de la materia, si los tiene.
+- Las pruebas automáticas de los desafíos del tramo, si los tiene.
 
 No se promedia: un criterio en «todavía no» no se compensa con otro ni con el puntaje del verdadero o falso. La devolución del examinador no cuenta, ni a favor ni en contra. El umbral de 16 sobre 20 es una decisión de diseño, no un número que haya fijado la investigación: se ajusta cuando haya datos de quienes cursen.
 
-Esta regla dice si alguien está listo para seguir y es la que muestra Mi avance. La aprobación de la carrera sigue siendo la de la sección 1: desafíos, proyecto y oral sin IA.
+Esta regla dice si alguien está listo para seguir y es la que muestra Mi avance. La aprobación del camino sigue siendo la de la sección 1: desafíos, proyecto y oral sin IA.
 
 ### El examinador
 
-Usa este prompt, con los tres enlaces de la materia y sus criterios. Después de los criterios van las reglas del oral (una pregunta por vez, casos nuevos, hasta dos repreguntas sin pistas, devolución solo al final), como en el modelo.
+Usa este prompt, con los tres enlaces del tramo y sus criterios. Después de los criterios van las reglas del oral (una pregunta por vez, casos nuevos, hasta dos repreguntas sin pistas, devolución solo al final), como en el modelo.
 
 ```text
 Actuá como examinador formativo, no como autoridad de aprobación.
 
 Antes de empezar, intentá leer estas páginas:
-- <enlace a la carpeta de la materia>
-- <enlace a materia.json>
+- <enlace a la carpeta del tramo>
+- <enlace a tramo.json>
 - <enlace a evaluacion/lista.md>
 Decime primero si pudiste leerlas de verdad. Si no pudiste, decilo y
 pedime que pegue el texto. No inventes acceso ni fuentes. Con los

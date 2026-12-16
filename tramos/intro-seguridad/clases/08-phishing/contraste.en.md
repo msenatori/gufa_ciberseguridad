@@ -1,5 +1,5 @@
 ---
-original: ee99e79c290f
+original: 1f039eeac4e9
 ---
 Help allowed: No help. Use only the class sheets. The local round is optional; there is an equivalent table on paper.
 
@@ -11,7 +11,7 @@ Today's bulletin also has four independent activities. The radio publishes a dis
 
 Prepare four rows on paper. **Choose a route:**
 
-- With a computer, from the course's `labs/08-phishing`, run `python3 ronda.py`. Copy the eight-digit number and the times. Do not run the reveal command yet.
+- With a computer, from the stage's `labs/08-phishing`, run `python3 ronda.py`. Copy the eight-digit number and the times. Do not run the reveal command yet.
 - On paper, use these four rows. There is no need to install anything.
 
 | Row | Initial time | Proposal |

@@ -4,7 +4,7 @@
     "rep-1": {
       "enunciado": "Fictional case. A choir gave written authorization to count music stands from 17:00 to 18:00. The rehearsal was moved up to 16:00. What would you do at 16:00 and why?",
       "respuesta_modelo": "I would wait for a written update from whoever can authorize the new time.",
-      "explicacion": "The rehearsal changed. The documented time stays the same. The course rule requires stopping before going beyond the agreed scope."
+      "explicacion": "The rehearsal changed. The documented time stays the same. The path rule requires stopping before going beyond the agreed scope."
     },
     "rep-2": {
       "enunciado": "Fictional case. A bookshop blames the loss of orders on a system update. What fact would rule out that explanation because of the order of events?",

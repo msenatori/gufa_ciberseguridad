@@ -1,5 +1,5 @@
 {
-  "original": "7b174eefb447",
+  "original": "45f529191718",
   "preguntas": {
     "final-1": {
       "enunciado": "Fictional case. A museum has a note to compare quantities per room. At the meeting they want to publish the list of works. What would you answer the committee, and what could change your answer?",
@@ -17,7 +17,7 @@
     },
     "final-3": {
       "enunciado": "Fictional case. A school principal claims that the requirement to put the permission in writing appears literally in Article 153 bis. How would you verify the claim?",
-      "respuesta_modelo": "I would read both paragraphs of the updated text and compare them with Article 5 of Law 26.388. The written form is a rule of the program, not a sentence in the article.",
+      "respuesta_modelo": "I would read both paragraphs of the updated text and compare them with Article 5 of Law 26.388. The written form is a rule of the path, not a sentence in the article.",
       "explicacion": "Documenting makes it possible to check the scope. Neither that usefulness nor the existence of a note proves legality."
     },
     "final-4": {

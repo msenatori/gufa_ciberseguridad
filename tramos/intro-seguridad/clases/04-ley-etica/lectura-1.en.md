@@ -1,5 +1,5 @@
 ---
-original: 2bf7518f5753
+original: 059ead226c2d
 ---
 # What does the permission cover? (10 min)
 
@@ -26,6 +26,6 @@ Now open [Law 26.388, original text](https://www.argentina.gob.ar/normativa/naci
 
 The story contains a request and a decision by Purchasing. To tell them apart from what the article describes, write two sentences at the bottom of your sheet: “The librarian asked for…” and “To claim that there was an access, the record would have to show…”. Use the first row to review the verb of the second sentence. Do not fill in the missing facts.
 
-Article 153 bis does not specify that the permission must be written. In this program we require written authorization for practice on other people's systems. It is a training rule and a professional practice for recording the scope. The written document alone does not guarantee that a test is legal. Here you will only work with fictional documents. This reading is not legal advice.
+Article 153 bis does not specify that the permission must be written. In this path we require written authorization for practice on other people's systems. It is a training rule and a professional practice for recording the scope. The written document alone does not guarantee that a test is legal. Here you will only work with fictional documents. This reading is not legal advice.
 
 > **Sources:** National Congress of Argentina, [Criminal Code, Art. 153 bis](https://www.argentina.gob.ar/normativa/nacional/ley-11179-16546/actualizacion) and [Law 26.388, Art. 5](https://www.argentina.gob.ar/normativa/nacional/ley-26388-141790/texto), via Argentina.gob.ar, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) under its [terms](https://www.argentina.gob.ar/terminos-y-condiciones). Two literal fragments without changes, kept in Spanish with our own translation alongside; our own summary and case.

@@ -1,5 +1,5 @@
 {
-  "original": "f85cccefa666",
+  "original": "82eb304a04fb",
   "titulo": "Introduction to security and threat modeling",
   "objetivo": "Think like an attacker and like a defender from the first week.",
   "contenidos": [
@@ -73,7 +73,7 @@
       "practica": "Compare your own model with one made by an agent, which includes two planted false threats"
     },
     "15": {
-      "titulo": "The map of the profession: NICE and ECSF roles and the path through the program",
+      "titulo": "The map of the profession: NICE and ECSF roles and the learning path",
       "practica": "Review of two peers' projects"
     },
     "16": {

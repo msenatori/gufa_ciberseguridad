@@ -11,7 +11,7 @@ Cada institución tiene dos servicios: agenda y correo. En las tres se confirmó
 Elegí una sola ruta para todo el trabajo.
 
 - **Papel:** usá los tres partes de abajo. En una hoja armá tres columnas, una por institución. Anotá qué podés consultar y qué pedido tendrías que rechazar. Contá en cada parte los cinco registros que exige la leyenda.
-- **Local:** en la carpeta de la carrera entrá a `materias/intro-seguridad/labs/05-autenticacion`, leé `README.md` y ejecutá `sh preparar.sh`. Usá únicamente los tres partes de `trabajo/actas.txt` en lugar de los impresos. Hacé el mismo control de alcance y de registros.
+- **Local:** en la carpeta del camino entrá a `tramos/intro-seguridad/labs/05-autenticacion`, leé `README.md` y ejecutá `sh preparar.sh`. Usá únicamente los tres partes de `trabajo/actas.txt` en lugar de los impresos. Hacé el mismo control de alcance y de registros.
 
 ### Leyenda común
 

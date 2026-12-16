@@ -1,10 +1,10 @@
 ---
-original: 686960ffc924
+original: 012bf37c5a82
 ---
 
 # Checklist for Introduction to Security
 
-This is the subject's rubric for classes 1 to 7, written as boxes you can observe. Use it after answering a [case](casos.md), a practice run with a new case, or the [examiner](examinador.md):
+This is the stage's rubric for classes 1 to 7, written as boxes you can observe. Use it after answering a [case](casos.md), a practice run with a new case, or the [examiner](examinador.md):
 
 - **On your own:** from what you wrote or recorded.
 - **With another person:** they give you a case you have not seen and tick the boxes while you answer, or afterwards from the recording or the text.
@@ -19,7 +19,7 @@ Style, length and fluency earn nothing.
 
 **Levels.** A criterion is **achieved** when all its “Achieved” boxes are ticked, and **outstanding** when the “Outstanding” box is ticked as well, done without being asked. If any “Achieved” box is missing, it stays at **not yet**.
 
-**All five criteria are essential.** For classes 1 to 7 to count as passed for you, all five have to be achieved or outstanding in a new case **and** in its variant, on another day. The full rule, with the subject quiz and the challenge's tests, is in the [assessment rule](README.md). There is no grade and no average: a criterion at “not yet” is not offset by another one at outstanding.
+**All five criteria are essential.** For classes 1 to 7 to count as passed for you, all five have to be achieved or outstanding in a new case **and** in its variant, on another day. The full rule, with the stage quiz and the challenge's tests, is in the [assessment rule](README.md). There is no grade and no average: a criterion at “not yet” is not offset by another one at outstanding.
 
 ## 1. What is protected · essential
 
@@ -63,7 +63,7 @@ Achieved:
 
 - [ ] I compared what is proposed with what the job covers (object, action, time frame), even when the goal is the same.
 - [ ] For what it does not cover, I proposed stopping and leaving a written query for whoever is responsible, without widening the job.
-- [ ] I told apart what Article 153 bis says (without authorization or exceeding the authorization held) from the programme's rule (written authorization), without declaring that someone committed a crime.
+- [ ] I told apart what Article 153 bis says (without authorization or exceeding the authorization held) from the path's rule (written authorization), without declaring that someone committed a crime.
 
 Outstanding:
 
@@ -84,7 +84,7 @@ Outstanding:
 
 ## What to review if a criterion stayed at “not yet”
 
-| Criterion | Classes of the subject |
+| Criterion | Classes of the stage |
 |---|---|
 | 1. What is protected | 1 · What is protected: confidentiality, integrity, availability and assets |
 | 2. Who could and what is on record | 2 · Adversarial thinking: who attacks and why |
@@ -94,7 +94,7 @@ Outstanding:
 
 ## Where it comes from
 
-- The five criteria come from the contents of [the subject's programme](../materia.json) covered by classes 1 to 7 (confidentiality, integrity and availability; assets, threats and vulnerabilities; adversarial thinking; risk; common attacks; the law and authorization) and from what its final assessment asks: defending which threat you would deal with first. The fifth brings classes 5, 6 and 7 together because the cases ask you to choose between their controls. For that to keep holding, each pair of cases asks for two different controls: A, the permission on the web; A2, the credential; B, the channel; B2, the output on the web. Pair A does not ask for the channel and pair B does not ask for the credential: what secures the three classes one by one is the subject quiz's minimum per criterion. A future edit of the cases has to keep both things.
+- The five criteria come from the contents of [the stage plan](../tramo.json) covered by classes 1 to 7 (confidentiality, integrity and availability; assets, threats and vulnerabilities; adversarial thinking; risk; common attacks; the law and authorization) and from what its final assessment asks: defending which threat you would deal with first. The fifth brings classes 5, 6 and 7 together because the cases ask you to choose between their controls. For that to keep holding, each pair of cases asks for two different controls: A, the permission on the web; A2, the credential; B, the channel; B2, the output on the web. Pair A does not ask for the channel and pair B does not ask for the credential: what secures the three classes one by one is the stage quiz's minimum per criterion. A future edit of the cases has to keep both things.
 - The three levels and the rule of grading only what is shown are those of the challenge rubrics ([GUFA's challenge guide](https://github.com/msenatori/gufa_ciberseguridad/blob/main/DESAFIOS.md), section 5).
 - Asking for the sentence that proves each box and writing down your confidence before comparing addresses a risk: a self-checklist without evidence can give false confidence. It is the rule of the validation kit in [GUFA's challenge guide](https://github.com/msenatori/gufa_ciberseguridad/blob/main/DESAFIOS.md), section 10.
 - Feedback by criterion, saying what was missing and what to review instead of giving just a grade, follows Hattie and Timperley (2007), [The Power of Feedback](https://doi.org/10.3102/003465430298487).

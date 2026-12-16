@@ -16,7 +16,7 @@ cd gufa_ciberseguridad
 Desde la raíz del material:
 
 ```sh
-cd materias/intro-seguridad/labs/01-que-se-protege
+cd tramos/intro-seguridad/labs/01-que-se-protege
 ```
 
 Usá una carpeta de trabajo nueva. Si ya hiciste un intento, mové primero `trabajo/` fuera del repositorio para conservar tus respuestas. El generador no reemplaza un caso existente. Sortea los incidentes de nuevo; puede haber coincidencias.

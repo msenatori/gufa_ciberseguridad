@@ -1,5 +1,5 @@
 ---
-original: 03f45cf0925f
+original: ba3e6128b9c7
 ---
 # Bicycle workshop: investigating a folder
 
@@ -19,7 +19,7 @@ cd gufa_ciberseguridad
 From the root of the material:
 
 ```sh
-cd materias/intro-seguridad/labs/01-que-se-protege
+cd tramos/intro-seguridad/labs/01-que-se-protege
 ```
 
 Use a new working folder. If you already made an attempt, first move `trabajo/` out of the repository to keep your answers. The generator does not replace an existing case. It draws the incidents again; there may be repeats.

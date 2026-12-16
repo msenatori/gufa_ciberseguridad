@@ -1,6 +1,6 @@
 # Evaluación de Introducción a la seguridad
 
-Cinco piezas para comprobar lo aprendido en las clases 1 a 7 de la materia, sin profesor. Ninguna exige un servicio pago. Siguen el kit de validación de la guía: [DESAFIOS.md](https://github.com/msenatori/gufa_ciberseguridad/blob/main/DESAFIOS.md), sección 10.
+Cinco piezas para comprobar lo aprendido en las clases 1 a 7 del tramo, sin profesor. Ninguna exige un servicio pago. Siguen el kit de validación de la guía: [DESAFIOS.md](https://github.com/msenatori/gufa_ciberseguridad/blob/main/DESAFIOS.md), sección 10.
 
 | Pieza | Qué es | Quién corrige |
 |---|---|---|
@@ -43,7 +43,7 @@ El examinador sirve para practicar más y para que alguien te repregunte, pero n
 
 ## Cuándo las clases 1 a 7 cuentan como aprobadas para vos
 
-La evaluación cubre las clases 1 a 7, no la materia entera. Las clases 1 a 7 cuentan como aprobadas para vos cuando se cumplen las tres cosas a la vez:
+La evaluación cubre las clases 1 a 7, no el tramo entero. Las clases 1 a 7 cuentan como aprobadas para vos cuando se cumplen las tres cosas a la vez:
 
 - **Los cinco criterios en «logrado» o «destacado»**, con evidencia copiada en la lista, **en un caso nuevo y en su variante**, resueltos en días distintos.
 - **El examen de verdadero o falso aprobado** (23 puntos o más de 28, y al menos 2 en cada criterio), por separado. El mínimo por criterio no sobra: el quinto criterio de la lista junta las clases 5, 6 y 7, y cada par de casos pide solo dos de sus controles (el par A no pide el canal y el par B no pide la credencial). Lo que asegura las clases 5, 6 y 7 por separado es el mínimo en `vf-aut`, `vf-red` y `vf-web`.
@@ -51,7 +51,7 @@ La evaluación cubre las clases 1 a 7, no la materia entera. Las clases 1 a 7 cu
 
 No se promedia: un criterio en «todavía no» no se compensa con otro en «destacado» ni con un buen puntaje en el examen. La devolución del examinador no cuenta para esta regla, ni a favor ni en contra.
 
-El umbral de 23 puntos sobre 28 (el 82 % de los puntos, cerca del piloto de 16 sobre 20) y el mínimo de 2 por criterio son decisiones de diseño de GUFA, no umbrales que la investigación haya fijado. Se van a ajustar cuando haya datos de quienes cursen. Esta regla dice si las clases 1 a 7 te quedaron firmes para seguir con las siguientes; no reemplaza la aprobación de la carrera que describe la guía, que pide el proyecto y el oral de la materia completa.
+El umbral de 23 puntos sobre 28 (el 82 % de los puntos, cerca del piloto de 16 sobre 20) y el mínimo de 2 por criterio son decisiones de diseño de GUFA, no umbrales que la investigación haya fijado. Se van a ajustar cuando haya datos de quienes cursen. Esta regla dice si las clases 1 a 7 te quedaron firmes para seguir con las siguientes; no reemplaza la aprobación del camino que describe la guía, que pide el proyecto y el oral del tramo completo.
 
 ## El examen de verdadero o falso
 

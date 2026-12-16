@@ -1,5 +1,5 @@
 ---
-original: 6872e3f84090
+original: a4315cdc9ac6
 ---
 # A handover halfway through the work (9 min)
 
@@ -23,7 +23,7 @@ To contrast the role of the people doing the work with that of the contacts, you
 
 ## The exercise's code of conduct
 
-This teaching model belongs to the activity. It is not an official policy or an agreement with real effects. The program already asks you to work by hand the first time and to back up results with evidence. Here we practice these commitments:
+This teaching model belongs to the activity. It is not an official policy or an agreement with real effects. The path already asks you to work by hand the first time and to back up results with evidence. Here we practice these commitments:
 
 1. I work only with the synthetic material indicated. I make no connections and run no tests on systems.
 2. I respect the written role, task and time frame. In case of doubt, a change or a revocation, I stop and leave a query on paper for the responsible role.
@@ -34,5 +34,5 @@ In the practice you will decide explicitly whether you accept this model for the
 ## Takeaways
 
 - Compare the specific request with the permission, even if the goal is the same.
-- Distinguish the criminal law from the program's written rule.
+- Distinguish the criminal law from the path's written rule.
 - If a condition is missing, record the doubt without broadening the assignment on your own.

@@ -10,7 +10,7 @@ Releé el código de conducta del ejercicio. Para aceptar, escribí con tus pala
 
 ## 2. Reconstruí el encargo (30 min)
 
-Seguí el README del laboratorio `materias/intro-seguridad/labs/04-ley-etica` hasta leer `pedidos.txt`. Anotá qué parte es la nota de Mesa y qué parte son solicitudes que todavía hay que evaluar. El horario es local de la jornada 1. Mesa recibe las consultas por escrito en una hoja aparte.
+Seguí el README del laboratorio `tramos/intro-seguridad/labs/04-ley-etica` hasta leer `pedidos.txt`. Anotá qué parte es la nota de Mesa y qué parte son solicitudes que todavía hay que evaluar. El horario es local de la jornada 1. Mesa recibe las consultas por escrito en una hoja aparte.
 
 Armá dos columnas: lo que Mesa permite y lo que deja afuera. Por cada límite anotá un cambio mínimo que obligaría a consultar. Separá lo que surge de la nota de estas condiciones del ejercicio: guardar solo el total en una hoja local, entregarla únicamente a Mesa dentro de la ficción y descartarla al cierre.
 

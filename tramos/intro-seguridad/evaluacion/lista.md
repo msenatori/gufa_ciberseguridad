@@ -1,6 +1,6 @@
 # Lista para cotejar Introducción a la seguridad
 
-Es la rúbrica de la materia para las clases 1 a 7, escrita como casillas que se pueden observar. Se usa después de responder un [caso](casos.md), una práctica con un caso nuevo o el [examinador](examinador.md):
+Es la rúbrica del tramo para las clases 1 a 7, escrita como casillas que se pueden observar. Se usa después de responder un [caso](casos.md), una práctica con un caso nuevo o el [examinador](examinador.md):
 
 - **Solo o sola:** a partir de lo que escribiste o grabaste.
 - **Con otra persona:** ella te da un caso que no viste y marca las casillas mientras respondés, o después con la grabación o el texto.
@@ -15,7 +15,7 @@ No se suma por estilo, largo ni fluidez.
 
 **Niveles.** Un criterio queda en **logrado** cuando están marcadas todas sus casillas de «Logrado», y en **destacado** cuando además está marcada la de «Destacado», hecho sin que te lo pidieran. Si falta alguna casilla de «Logrado», queda en **todavía no**.
 
-**Los cinco criterios son esenciales.** Para dar las clases 1 a 7 por aprobadas para vos, los cinco tienen que quedar en logrado o destacado en un caso nuevo **y** en su variante, otro día. La regla completa, con la prueba de la materia y las pruebas del desafío, está en la [regla de la evaluación](README.md). No hay nota ni promedio: un criterio en «todavía no» no se compensa con otro destacado.
+**Los cinco criterios son esenciales.** Para dar las clases 1 a 7 por aprobadas para vos, los cinco tienen que quedar en logrado o destacado en un caso nuevo **y** en su variante, otro día. La regla completa, con la prueba del tramo y las pruebas del desafío, está en la [regla de la evaluación](README.md). No hay nota ni promedio: un criterio en «todavía no» no se compensa con otro destacado.
 
 ## 1. Qué se protege · esencial
 
@@ -59,7 +59,7 @@ Logrado:
 
 - [ ] Comparé lo que se propone hacer con lo que cubre el encargo (objeto, acción, plazo), aunque el objetivo sea el mismo.
 - [ ] Ante lo que no cubre, propuse frenar y dejar una consulta escrita a quien es responsable, sin ampliar el encargo.
-- [ ] Distinguí lo que dice el artículo 153 bis (sin autorización o excediendo la que se tiene) de la regla de la carrera (autorización escrita), sin declarar que alguien cometió un delito.
+- [ ] Distinguí lo que dice el artículo 153 bis (sin autorización o excediendo la que se tiene) de la regla del camino (autorización escrita), sin declarar que alguien cometió un delito.
 
 Destacado:
 
@@ -80,7 +80,7 @@ Destacado:
 
 ## Qué repasar si un criterio quedó en «todavía no»
 
-| Criterio | Clases de la materia |
+| Criterio | Clases del tramo |
 |---|---|
 | 1. Qué se protege | 1 · Qué se protege: confidencialidad, integridad, disponibilidad y activos |
 | 2. Quién pudo y qué consta | 2 · Pensamiento adversarial: quién ataca y por qué |
@@ -90,7 +90,7 @@ Destacado:
 
 ## De dónde sale
 
-- Los cinco criterios salen de los contenidos de [el programa de la materia](../materia.json) que cubren las clases 1 a 7 (confidencialidad, integridad y disponibilidad; activos, amenazas y vulnerabilidades; pensamiento adversarial; riesgo; ataques comunes; la ley y la autorización) y de lo que pide su evaluación final: defender qué amenaza atendería primero. El quinto junta las clases 5, 6 y 7 porque los casos piden elegir entre sus controles. Para que eso siga valiendo, cada par de casos pide dos controles distintos: A, el permiso en la web; A2, la credencial; B, el canal; B2, la salida en la web. El par A no pide el canal y el par B no pide la credencial: lo que asegura las tres clases por separado es el mínimo por criterio de la prueba de la materia. Una edición futura de los casos tiene que mantener las dos cosas.
+- Los cinco criterios salen de los contenidos de [el programa del tramo](../tramo.json) que cubren las clases 1 a 7 (confidencialidad, integridad y disponibilidad; activos, amenazas y vulnerabilidades; pensamiento adversarial; riesgo; ataques comunes; la ley y la autorización) y de lo que pide su evaluación final: defender qué amenaza atendería primero. El quinto junta las clases 5, 6 y 7 porque los casos piden elegir entre sus controles. Para que eso siga valiendo, cada par de casos pide dos controles distintos: A, el permiso en la web; A2, la credencial; B, el canal; B2, la salida en la web. El par A no pide el canal y el par B no pide la credencial: lo que asegura las tres clases por separado es el mínimo por criterio de la prueba del tramo. Una edición futura de los casos tiene que mantener las dos cosas.
 - Los tres niveles y la regla de calificar solo lo demostrado son los de las rúbricas de los desafíos ([la guía de desafíos de GUFA](https://github.com/msenatori/gufa_ciberseguridad/blob/main/DESAFIOS.md), sección 5).
 - Pedir la frase que prueba cada casilla y anotar la confianza antes de comparar responde a un riesgo: una lista propia sin evidencia puede dar falsa seguridad. Es la regla del kit de validación de [la guía de desafíos de GUFA](https://github.com/msenatori/gufa_ciberseguridad/blob/main/DESAFIOS.md), sección 10.
 - La devolución por criterio, que dice qué faltó y qué repasar en lugar de dar solo una nota, sigue a Hattie y Timperley (2007), [The Power of Feedback](https://doi.org/10.3102/003465430298487).

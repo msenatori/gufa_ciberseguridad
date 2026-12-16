@@ -1,5 +1,5 @@
 {
-  "original": "b982bb95ae4b",
+  "original": "d0a0ce327a62",
   "preguntas": {
     "vf-cia-01": {
       "enunciado": "In a workshop, the electronic sign that shows prices went dark. There is a sheet with the approved prices. The main asset at stake is the sign.",
@@ -146,13 +146,13 @@
       "explicacion": "They are two different statements in the same release: one reports the outcome of the trial; the other, the motive according to the prosecutor. It is best to cite them separately. Class 2."
     },
     "vf-rie-01": {
-      "enunciado": "In this subject, following NIST, risk is the likelihood that a threat materializes; impact is dealt with separately.",
+      "enunciado": "In this stage, following NIST, risk is the likelihood that a threat materializes; impact is dealt with separately.",
       "opciones": [
         "True",
         "False",
         "I don't know"
       ],
-      "explicacion": "That is how the EFF puts it, calling only the likelihood risk. The subject follows NIST, which combines likelihood with impact. Classes 1 and 3."
+      "explicacion": "That is how the EFF puts it, calling only the likelihood risk. The stage follows NIST, which combines likelihood with impact. Classes 1 and 3."
     },
     "vf-rie-02": {
       "enunciado": "At a kiosk the connection drops two afternoons a week: high likelihood, medium impact. To place that row in the matrix you have to multiply “high” by “medium” and get a number.",
@@ -242,7 +242,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "The article does not specify that the permission must be written. Written authorization is a rule of this programme and a professional practice to record the scope. Class 4."
+      "explicacion": "The article does not specify that the permission must be written. Written authorization is a rule of this path and a professional practice to record the scope. Class 4."
     },
     "vf-ley-04": {
       "enunciado": "If the authorization is written and signed by the person commissioning the work, it does not need to say until when it is valid.",

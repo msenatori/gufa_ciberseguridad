@@ -1,10 +1,10 @@
 ---
-original: 258db0adb68a
+original: decb42301de0
 ---
 
 # Introduction to Security assessment
 
-Five pieces to check what you learned in classes 1 to 7 of the subject, without a teacher. None requires a paid service. They follow the guide's validation kit: [DESAFIOS.md](https://github.com/msenatori/gufa_ciberseguridad/blob/main/DESAFIOS.md), section 10.
+Five pieces to check what you learned in classes 1 to 7 of the stage, without a teacher. None requires a paid service. They follow the guide's validation kit: [DESAFIOS.md](https://github.com/msenatori/gufa_ciberseguridad/blob/main/DESAFIOS.md), section 10.
 
 | Piece | What it is | Who marks it |
 |---|---|---|
@@ -47,7 +47,7 @@ The examiner is there to practise more and to have someone ask you follow-up que
 
 ## When classes 1 to 7 count as passed for you
 
-The assessment covers classes 1 to 7, not the whole subject. Classes 1 to 7 count as passed for you when all three things hold at the same time:
+The assessment covers classes 1 to 7, not the whole stage. Classes 1 to 7 count as passed for you when all three things hold at the same time:
 
 - **All five criteria at “achieved” or “outstanding”**, with evidence copied into the checklist, **in a new case and in its variant**, solved on different days.
 - **The true or false test passed** (23 points or more out of 28, and at least 2 in each criterion), separately. The minimum per criterion is not redundant: the checklist's fifth criterion brings classes 5, 6 and 7 together, and each pair of cases asks for only two of their controls (pair A does not ask for the channel and pair B does not ask for the credential). What secures classes 5, 6 and 7 one by one is the minimum in `vf-aut`, `vf-red` and `vf-web`.
@@ -55,7 +55,7 @@ The assessment covers classes 1 to 7, not the whole subject. Classes 1 to 7 coun
 
 There is no averaging: a criterion at “not yet” is not offset by another at “outstanding” or by a good score on the test. The examiner's feedback does not count for this rule, either for or against.
 
-The threshold of 23 points out of 28 (82 % of the points, close to the pilot's 16 out of 20) and the minimum of 2 per criterion are GUFA design decisions, not thresholds set by research. They will be adjusted when there is data from the people taking the subject. This rule says whether classes 1 to 7 are solid enough for you to move on to the next ones; it does not replace passing the degree as the guide describes it, which requires the project and the oral exam for the whole subject.
+The threshold of 23 points out of 28 (82 % of the points, close to the pilot's 16 out of 20) and the minimum of 2 per criterion are GUFA design decisions, not thresholds set by research. They will be adjusted when there is data from the people taking the stage. This rule says whether classes 1 to 7 are solid enough for you to move on to the next ones; it does not replace passing the degree as the guide describes it, which requires the project and the oral exam for the whole stage.
 
 ## The true or false test
 

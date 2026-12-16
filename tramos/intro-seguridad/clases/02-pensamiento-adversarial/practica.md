@@ -24,7 +24,7 @@ En una hoja, probá dos explicaciones para la nota: una que involucre a alguien 
 
 ## 2. Reconstruí el cierre (35 min)
 
-En Linux o macOS, abrí una terminal en `materias/intro-seguridad/labs/02-pensamiento-adversarial` de la copia local de la carrera. Usá una carpeta nueva, sin trabajo anterior. Antes de ejecutar, estimá cuántas diferencias habrá frente al cierre y cuántas quedarán sin explicar.
+En Linux o macOS, abrí una terminal en `tramos/intro-seguridad/labs/02-pensamiento-adversarial` de la copia local del camino. Usá una carpeta nueva, sin trabajo anterior. Antes de ejecutar, estimá cuántas diferencias habrá frente al cierre y cuántas quedarán sin explicar.
 
 ```sh
 bash preparar.sh

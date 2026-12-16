@@ -195,14 +195,14 @@
     {
       "id": "vf-rie-01",
       "tipo": "opcion",
-      "enunciado": "En esta materia, siguiendo al NIST, el riesgo es la probabilidad de que una amenaza se concrete; el impacto se trata por separado.",
+      "enunciado": "En este tramo, siguiendo al NIST, el riesgo es la probabilidad de que una amenaza se concrete; el impacto se trata por separado.",
       "opciones": [
         "Verdadero",
         "Falso",
         "No sé"
       ],
       "correcta": 1,
-      "explicacion": "Así lo plantea la EFF, que llama riesgo solo a la probabilidad. La materia sigue al NIST, que combina la probabilidad con el impacto. Clases 1 y 3."
+      "explicacion": "Así lo plantea la EFF, que llama riesgo solo a la probabilidad. El tramo sigue al NIST, que combina la probabilidad con el impacto. Clases 1 y 3."
     },
     {
       "id": "vf-rie-02",
@@ -322,7 +322,7 @@
         "No sé"
       ],
       "correcta": 1,
-      "explicacion": "El artículo no especifica que el permiso deba ser escrito. La autorización escrita es una regla de la carrera y una práctica profesional para dejar constancia del alcance. Clase 4."
+      "explicacion": "El artículo no especifica que el permiso deba ser escrito. La autorización escrita es una regla del camino y una práctica profesional para dejar constancia del alcance. Clase 4."
     },
     {
       "id": "vf-ley-04",

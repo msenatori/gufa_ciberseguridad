@@ -27,7 +27,7 @@ jobs:
         run: |
           shopt -s nullglob
           pruebas='[]'
-          for desafio in materias/*/desafios/*/; do
+          for desafio in tramos/*/desafios/*/; do
             desafio=${desafio%/}
             [[ -f "$desafio/desafio.json" ]] || { echo "::error::$desafio no tiene desafio.json"; exit 1; }
             modos=(linux)

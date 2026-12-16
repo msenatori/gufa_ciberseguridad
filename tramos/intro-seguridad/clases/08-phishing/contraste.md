@@ -8,7 +8,7 @@ En el boletín de hoy hay además cuatro actividades independientes. La radio pu
 
 Prepará cuatro filas en papel. **Elegí una vía:**
 
-- Con computadora, desde `labs/08-phishing` de la materia ejecutá `python3 ronda.py`. Copiá el número de ocho cifras y las horas. No ejecutes todavía el comando de revelación.
+- Con computadora, desde `labs/08-phishing` del tramo ejecutá `python3 ronda.py`. Copiá el número de ocho cifras y las horas. No ejecutes todavía el comando de revelación.
 - En papel, usá estas cuatro filas. No hace falta instalar nada.
 
 | Fila | Hora inicial | Propuesta |

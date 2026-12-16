@@ -1,11 +1,11 @@
 # Feria ficticia
 
-Usá una copia local de la carrera, Linux o macOS, terminal y Python 3.8 o posterior. No necesitás red, cuentas ni permisos especiales. No ingreses datos reales, firmas ni una declaración de aceptación en el laboratorio.
+Usá una copia local del camino, Linux o macOS, terminal y Python 3.8 o posterior. No necesitás red, cuentas ni permisos especiales. No ingreses datos reales, firmas ni una declaración de aceptación en el laboratorio.
 
-Desde la raíz de la carrera:
+Desde la raíz del camino:
 
 ```sh
-cd materias/intro-seguridad/labs/04-ley-etica
+cd tramos/intro-seguridad/labs/04-ley-etica
 sh preparar.sh
 cd trabajo
 cat pedidos.txt

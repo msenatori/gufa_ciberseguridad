@@ -1,5 +1,5 @@
 ---
-original: 253420bb68e9
+original: a9a3c1bcb237
 ---
 # Wrap-up (25 min)
 
@@ -9,7 +9,7 @@ Fictional material only. No signatures, personal data, private paths or screensh
 
 - My first answer to the cooperative and the fact I would now ask Treasury for:
 - A decision I changed and the specific evidence that changed it. If I kept the first one, what I checked when comparing the two versions of the authorization:
-- What Article 153 bis says about exceeding, what the program requires and what I decided to document as good practice:
+- What Article 153 bis says about exceeding, what the path requires and what I decided to document as good practice:
 
 ## Documents
 

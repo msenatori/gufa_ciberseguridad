@@ -1,5 +1,5 @@
 {
-  "original": "6831c3bfd401",
+  "original": "eb2de80ae09b",
   "titulo": "Computer architecture and operating systems",
   "objetivo": "Understand how the machine being defended or attacked works.",
   "contenidos": [
@@ -11,8 +11,8 @@
     "Virtualization and containers",
     "Administration scripts in Bash and PowerShell"
   ],
-  "proyecto": "A baseline Linux server, set up and documented with reproducible scripts. Check on a virtual machine of your own that the scripts make it possible to repeat the installation. Publish the project in a repository with a verification report that details the evidence for each result. If you got help, state what you asked for, what you discarded and why, and how you checked what you accepted. It is reviewed by two peers who have already passed the subject.",
-  "evaluacion_sin_ia": "Live practical exam, without assistance and on an offline virtual machine: diagnose and repair a system that does not work. In the oral exam without assistance, solve part of a randomly chosen challenge with a new instance, explain a decision, predict the effect of a change and check it. The oral exam includes questions from two previous subjects.",
+  "proyecto": "A baseline Linux server, set up and documented with reproducible scripts. Check on a virtual machine of your own that the scripts make it possible to repeat the installation. Publish the project in a repository with a verification report that details the evidence for each result. If you got help, state what you asked for, what you discarded and why, and how you checked what you accepted. It is reviewed by two peers who have already passed the stage.",
+  "evaluacion_sin_ia": "Live practical exam, without assistance and on an offline virtual machine: diagnose and repair a system that does not work. In the oral exam without assistance, solve part of a randomly chosen challenge with a new instance, explain a decision, predict the effect of a change and check it. The oral exam includes questions from two previous stages.",
   "clases": {
     "1": {
       "titulo": "What the CPU executes",

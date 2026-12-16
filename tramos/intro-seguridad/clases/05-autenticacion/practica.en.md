@@ -1,5 +1,5 @@
 ---
-original: 795eaf3169db
+original: 03ea7e0b049d
 ---
 **Help allowed: no help.** Use the class, these documents and, if you choose the lab, its local instructions. Everything is fictional. Do not write or make up passwords, codes or people's data. Do not open services, change accesses or send queries.
 
@@ -16,7 +16,7 @@ The documents keep the Spanish names of the lab, and the answers use its Spanish
 Choose a single route for all the work.
 
 - **Paper:** use the three reports below. On a sheet, make three columns, one per institution. Write down what you can look up and what request you would have to turn down. In each report, count the five records the legend requires.
-- **Local:** in the program folder, go into `materias/intro-seguridad/labs/05-autenticacion`, read `README.md` (in Spanish) and run `sh preparar.sh`. Use only the three reports in `trabajo/actas.txt` instead of the printed ones. Do the same check of scope and records.
+- **Local:** in the path folder, go into `tramos/intro-seguridad/labs/05-autenticacion`, read `README.md` (in Spanish) and run `sh preparar.sh`. Use only the three reports in `trabajo/actas.txt` instead of the printed ones. Do the same check of scope and records.
 
 ### Common legend
 

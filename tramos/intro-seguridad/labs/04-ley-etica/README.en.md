@@ -1,14 +1,14 @@
 ---
-original: 3d84fb56f719
+original: 9f143a494a06
 ---
 # Fictional fair
 
-Use a local copy of the program, Linux or macOS, a terminal and Python 3.8 or later. You do not need a network, accounts or special permissions. Do not enter real data, signatures or a statement of acceptance in the lab.
+Use a local copy of the path, Linux or macOS, a terminal and Python 3.8 or later. You do not need a network, accounts or special permissions. Do not enter real data, signatures or a statement of acceptance in the lab.
 
-From the root of the program:
+From the root of the path:
 
 ```sh
-cd materias/intro-seguridad/labs/04-ley-etica
+cd tramos/intro-seguridad/labs/04-ley-etica
 sh preparar.sh
 cd trabajo
 cat pedidos.txt

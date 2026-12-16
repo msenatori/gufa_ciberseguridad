@@ -1,5 +1,5 @@
 ---
-original: 9ebd42ac57ef
+original: f6cdf1c83912
 ---
 Help allowed: No help. Solve it by hand first; after that, use only the records and the checker of the class, or their paper equivalent.
 
@@ -34,7 +34,7 @@ Before opening the table, draw how you would make the decision. Make up two boun
 
 In each row, first write down a decision: **S** (*sí*, yes) if it should be allowed, **N** (*no*) if it should be denied. Then write down which fields you compared, the deciding reason, a minimal variation that would change the result and a fact you cannot establish. Point out two equal decisions you reached for different reasons.
 
-**Optional local round.** Only if you already have Python 3.8 or later and an sh-compatible terminal, work offline from a copy of the course folder. Go into `labs/07-ataques-web`, read the first step of the README (in Spanish), go over your prediction and run `python3 ronda.py`. Copy the round number and its six rows, without mixing them with the next table. If you do not have those tools, carry on on paper.
+**Optional local round.** Only if you already have Python 3.8 or later and an sh-compatible terminal, work offline from a copy of the stage folder. Go into `labs/07-ataques-web`, read the first step of the README (in Spanish), go over your prediction and run `python3 ronda.py`. Copy the round number and its six rows, without mixing them with the next table. If you do not have those tools, carry on on paper.
 
 The lab keeps its Spanish labels. The header of the local table reads `Fila Solicita Compró Recibo Hora Acción Delegado Hasta` (row, requester, buyer, receipt, hour, delegated action, delegated receipt, until), and the actions are `leer` (read) and `retirar` (pick up).
 

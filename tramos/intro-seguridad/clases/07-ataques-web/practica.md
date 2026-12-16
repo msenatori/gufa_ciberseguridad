@@ -31,7 +31,7 @@ Antes de abrir la tabla, dibujá cómo tomarías la decisión. Inventá dos caso
 
 En cada fila anotá primero una decisión: **S** si corresponde permitir, **N** si corresponde denegar. Después anotá qué campos comparaste, el motivo decisivo, una variación mínima que cambiaría el resultado y un hecho que no podés acreditar. Señalá dos decisiones iguales a las que llegaste por motivos diferentes.
 
-**Ronda local opcional.** Solo si ya tenés Python 3.8 o posterior y una terminal compatible con sh, trabajá sin conexión desde una copia de la carpeta de la materia. Entrá en `labs/07-ataques-web`, leé el primer paso del README, repasá tu predicción y ejecutá `python3 ronda.py`. Copiá el número de ronda y sus seis filas, sin mezclarlas con la siguiente tabla. Si no tenés esas herramientas, seguí en papel.
+**Ronda local opcional.** Solo si ya tenés Python 3.8 o posterior y una terminal compatible con sh, trabajá sin conexión desde una copia de la carpeta del tramo. Entrá en `labs/07-ataques-web`, leé el primer paso del README, repasá tu predicción y ejecutá `python3 ronda.py`. Copiá el número de ronda y sus seis filas, sin mezclarlas con la siguiente tabla. Si no tenés esas herramientas, seguí en papel.
 
 **Ronda impresa.** Todas las horas son del mismo día. La columna «hasta» limita la delegación, no la condición de comprador.
 

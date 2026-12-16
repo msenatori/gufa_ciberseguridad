@@ -44,7 +44,7 @@ jobs:
         run: |
           shopt -s nullglob
           pruebas='[]'
-          for lab in materias/*/labs/*/; do
+          for lab in tramos/*/labs/*/; do
             lab=${lab%/}
             modos=(linux)
             if [[ -f "$lab/Dockerfile" ]]; then modos+=(docker); fi

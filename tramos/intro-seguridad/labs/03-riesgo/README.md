@@ -2,10 +2,10 @@
 
 Solo archivos sintéticos propios. No uses cuentas reales, paquetes descargados ni privilegios de administrador. Necesitás Linux o macOS con Bash, tar con gzip y sha256sum o shasum. No hace falta conexión para la práctica local.
 
-Desde la raíz de tu copia de la carrera:
+Desde la raíz de tu copia del camino:
 
 ```sh
-cd ./materias/intro-seguridad/labs/03-riesgo
+cd ./tramos/intro-seguridad/labs/03-riesgo
 bash preparar.sh
 cd ./trabajo
 ls

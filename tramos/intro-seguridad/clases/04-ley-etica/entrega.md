@@ -6,7 +6,7 @@ Solo material ficticio. Sin firmas, datos personales, rutas privadas ni capturas
 
 - Mi respuesta inicial a la cooperativa y el dato que ahora le pediría a Tesorería:
 - Una decisión que cambié y la prueba concreta que la cambió. Si mantuve la inicial, qué revisé al comparar las dos versiones de la autorización:
-- Qué dice el artículo 153 bis sobre el exceso, qué exige la carrera y qué decidí documentar por buena práctica:
+- Qué dice el artículo 153 bis sobre el exceso, qué exige el camino y qué decidí documentar por buena práctica:
 
 ## Documentos
 

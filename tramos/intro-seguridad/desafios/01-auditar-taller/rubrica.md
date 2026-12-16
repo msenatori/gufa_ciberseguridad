@@ -32,4 +32,4 @@
 
 Antes de corregir por primera vez, corregí estos ejemplos sin mirar el nivel y compará. Fijate en los dos que calibran: el convincente sin evidencia queda en "todavía no" y el breve con evidencia llega a "logrado". Se corrige lo que se demuestra, no cómo suena: no bajes un nivel por estilo, fluidez o largo.
 
-Devolvé el nivel de cada criterio y, por criterio, una devolución que nombre una decisión, una evidencia y un siguiente paso, sin reescribir la solución. Si tu nivel y el del otro par no coinciden en un criterio, decide quien mantiene la carrera.
+Devolvé el nivel de cada criterio y, por criterio, una devolución que nombre una decisión, una evidencia y un siguiente paso, sin reescribir la solución. Si tu nivel y el del otro par no coinciden en un criterio, decide quien mantiene el camino.

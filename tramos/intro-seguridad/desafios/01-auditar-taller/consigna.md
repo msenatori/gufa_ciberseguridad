@@ -34,13 +34,13 @@ Escribí los nombres tal como aparecen en el servidor.
 Desde la raíz del repositorio, en Linux o macOS:
 
 ```sh
-bash desafiar.sh materias/intro-seguridad/desafios/01-auditar-taller
+bash desafiar.sh tramos/intro-seguridad/desafios/01-auditar-taller
 ```
 
 Genera una instancia con una semilla al azar en `trabajo/` y abre una terminal ahí, dentro de Docker si lo tenés funcionando. `trabajo/LEEME.txt` describe qué hay en cada archivo. Cuando quieras comprobar cómo vas:
 
 ```sh
-bash desafiar.sh --verificar materias/intro-seguridad/desafios/01-auditar-taller
+bash desafiar.sh --verificar tramos/intro-seguridad/desafios/01-auditar-taller
 ```
 
 Las pruebas te dicen qué propiedad no se cumple, no cómo arreglarla. Para empezar de nuevo, mové `trabajo/` fuera del repositorio y generá otra instancia: cada una tiene respuestas distintas.

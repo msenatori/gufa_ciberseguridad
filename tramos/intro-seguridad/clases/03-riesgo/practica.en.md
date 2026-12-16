@@ -1,5 +1,5 @@
 ---
-original: 3990862d43e3
+original: 50db709fab87
 ---
 **Help allowed:** no help. Use only the class and its lab. Work by hand, without automating the count or opening the solution.
 
@@ -21,7 +21,7 @@ Choose one row to deal with first. Write down what finding would make you move i
 
 ## 2. Rebuild the shift (45 min)
 
-On Linux or macOS, follow the README in `materias/intro-seguridad/labs/03-riesgo`. From the lab folder, `bash preparar.sh` generates your round. Do it only once and go in with `cd ./trabajo`. If it fails, stop.
+On Linux or macOS, follow the README in `tramos/intro-seguridad/labs/03-riesgo`. From the lab folder, `bash preparar.sh` generates your round. Do it only once and go in with `cd ./trabajo`. If it fails, stop.
 
 You can only create new files in `ensayo/`, correct one list in `datos/` and fill in `respuestas.txt`. Leave the references, the packages and the map untouched. Do not use external files.
 

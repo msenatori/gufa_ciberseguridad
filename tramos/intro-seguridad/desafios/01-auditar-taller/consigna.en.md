@@ -1,5 +1,5 @@
 ---
-original: 9825e55372d7
+original: ad2f1bb04c46
 ---
 # Audit a workshop's server
 
@@ -37,13 +37,13 @@ Write the names exactly as they appear on the server.
 From the root of the repository, on Linux or macOS:
 
 ```sh
-bash desafiar.sh materias/intro-seguridad/desafios/01-auditar-taller
+bash desafiar.sh tramos/intro-seguridad/desafios/01-auditar-taller
 ```
 
 It generates an instance with a random seed in `trabajo/` and opens a terminal there, inside Docker if you have it running. `trabajo/LEEME.txt` describes what is in each file. When you want to check how you are doing:
 
 ```sh
-bash desafiar.sh --verificar materias/intro-seguridad/desafios/01-auditar-taller
+bash desafiar.sh --verificar tramos/intro-seguridad/desafios/01-auditar-taller
 ```
 
 The tests tell you which property is not met, not how to fix it. To start again, move `trabajo/` out of the repository and generate another instance: each one has different answers.

@@ -2,10 +2,10 @@
 
 **Ayuda permitida: Sin ayuda.** Con la práctica impresa alcanza: usá los tres partes de papel, reconstruí las cuatro conclusiones por caso en otra hoja y compará antes de abrir la referencia. Esta variante local cambia los partes, no agrega una tarea. No necesitás Docker, red ni cuenta. No escribas contraseñas, códigos ni datos personales.
 
-Con una copia local, Linux o macOS y Python 3.8 o posterior, desde la raíz de la carrera:
+Con una copia local, Linux o macOS y Python 3.8 o posterior, desde la raíz del camino:
 
 ```sh
-cd materias/intro-seguridad/labs/05-autenticacion
+cd tramos/intro-seguridad/labs/05-autenticacion
 sh preparar.sh
 cat trabajo/actas.txt
 ```

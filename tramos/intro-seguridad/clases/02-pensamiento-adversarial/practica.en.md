@@ -1,5 +1,5 @@
 ---
-original: d5ef1d7be53f
+original: 0365321824e8
 ---
 **Help allowed:** no help on the first attempt of each task or anywhere in the report. Use only the class and the lab. When repeating a command, you may consult the local documentation (`man`) to review the syntax. Work without the web or assistants.
 
@@ -27,7 +27,7 @@ On a sheet, try two explanations for the note: one involving someone at the prin
 
 ## 2. Rebuild the closing (35 min)
 
-On Linux or macOS, open a terminal in `materias/intro-seguridad/labs/02-pensamiento-adversarial` in your local copy of the program. Use a new folder, with no previous work. Before running, estimate how many differences there will be compared with the closing and how many will remain unexplained.
+On Linux or macOS, open a terminal in `tramos/intro-seguridad/labs/02-pensamiento-adversarial` in your local copy of the path. Use a new folder, with no previous work. Before running, estimate how many differences there will be compared with the closing and how many will remain unexplained.
 
 ```sh
 bash preparar.sh

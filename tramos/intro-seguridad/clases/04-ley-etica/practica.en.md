@@ -1,5 +1,5 @@
 ---
-original: e354fc332145
+original: 59d7eea2f2bb
 ---
 **Help allowed:** no help. Use only the class and its lab. Write your decision by hand before checking it. Do not open the solution or the maintenance programs.
 
@@ -13,7 +13,7 @@ Reread the exercise's code of conduct. To accept, write in your own words an exp
 
 ## 2. Reconstruct the assignment (30 min)
 
-Follow the README of the lab `materias/intro-seguridad/labs/04-ley-etica` until you read `pedidos.txt`. Write down which part is Mesa's note and which part consists of requests that still have to be assessed. The time is local time on day 1. Mesa receives queries in writing on a separate sheet.
+Follow the README of the lab `tramos/intro-seguridad/labs/04-ley-etica` until you read `pedidos.txt`. Write down which part is Mesa's note and which part consists of requests that still have to be assessed. The time is local time on day 1. Mesa receives queries in writing on a separate sheet.
 
 Make two columns: what Mesa allows and what it leaves out. For each limit, write down a minimal change that would force you to ask. Separate what comes from the note from these conditions of the exercise: keep only the total on a local sheet, give it only to Mesa within the fiction and discard it at closing.
 
