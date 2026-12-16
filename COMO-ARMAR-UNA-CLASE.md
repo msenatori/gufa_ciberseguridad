@@ -79,6 +79,14 @@ La clase también puede tener una `bibliografia`: la lista de obras de la clase,
 ]
 ```
 
+La clase puede tener una `decision`: la pregunta que quien estudia contesta antes de leer, sin buscar y sin nota. Es una pregunta de opción que la clase ya trae en un chequeo posterior a una lectura, y vuelve ahí, donde se compara lo elegido con lo que se respondió después de leer. Sin el campo, la clase no tiene decisión; con `false`, tampoco, y queda dicho que se pensó. Va en `clase.json`, no en la traducción. Por ejemplo:
+
+```json
+"decision": { "paso": "chequeo-1", "pregunta": "c1-2" }
+```
+
+Cómo elegir la pregunta está en la sección 3, en "Los chequeos". La regla completa está en `docs/decision.md`, en el repo de la app.
+
 La clase también tiene un `estado`: `borrador` mientras se escribe, `revisada` cuando otra persona la leyó completa y `publicada` cuando está lista. El sitio muestra las tres, con una etiqueta en las que no están publicadas.
 
 El esquema completo está en `schemas/clase.schema.json`, en el repo de la app.
@@ -91,7 +99,7 @@ Una clase de GUFA no es una lectura larga con preguntas al final. Es una serie d
 |---|---|---|
 | Recuperar de memoria | Contesta sin apuntes y después compara | Repaso inicial, chequeos entre bloques, autoevaluación final |
 | Espaciar | Vuelve a un tema en días distintos, no todo seguido | Repaso inicial y preguntas de clases anteriores en la autoevaluación final |
-| Preguntar antes de explicar | Predice o decide antes de leer la respuesta | Pregunta previa y la primera pregunta de cada chequeo |
+| Preguntar antes de explicar | Predice o decide antes de leer la respuesta | Pregunta previa, la decisión antes de leer y la primera pregunta de cada chequeo |
 | Ejemplos que se retiran | Ve un caso resuelto, después completa uno, después resuelve solo | Los bloques de lectura, en ese orden |
 | Intercalar | Distingue casos parecidos sin que le digan cuál regla aplica | Autoevaluación final y error plantado |
 | Explicar el porqué | Justifica una decisión con evidencia | Práctica y entrega |
@@ -111,6 +119,8 @@ Una clase de GUFA no es una lectura larga con preguntas al final. Es una serie d
 | 7 | Error plantado | `error_plantado` | 15 a 20 min | Errores parecidos a aciertos, para contrastar |
 | 8 | Autoevaluación final | `autoevaluacion` | 15 a 25 min | Casos nuevos, intercalados, y al menos una pregunta de una clase anterior |
 | 9 | Entrega | `entrega` | 20 a 30 min | Una decisión revisada y la prueba que la cambió |
+
+Si la clase tiene `decision` (sección 2), el sitio la muestra después de la pregunta previa y del repaso, antes de la apertura: no contamina lo que se escribe en la previa y no suma tiempo aparte, porque es una pregunta que ya está en un chequeo.
 
 Los pasos 1, 4 y 9 siguen el orden que exige el validador (sección 8). El repaso, los chequeos y la autoevaluación final son pasos `autoevaluacion` comunes: el sitio ya muestra la explicación recién después de contestar y no deja avanzar sin responder, así que este formato no necesita cambios en la app.
 
@@ -160,6 +170,11 @@ Una clase empieza con una cara y una voz que plantean el problema, y con una lis
 - La primera pregunta del chequeo puede adelantarse a lo que el bloque siguiente explica: equivocarse ahí está bien, la explicación lo dice.
 - La explicación dice cuál es el error más probable y qué había que mirar para no cometerlo.
 - No reutilices en la autoevaluación final una pregunta de un chequeo: si se acierta por haberla visto hace diez minutos, no mide nada.
+- La pregunta de la `decision` sale de un chequeo. Elegí una que:
+  - se entienda y se pueda pensar sin haber leído: no cita la lectura, la apertura ni un caso del bloque («en el primer párrafo», «en la llamada de…»);
+  - toque la idea central del bloque, no un dato de vocabulario;
+  - tenga opciones que sean errores razonables, no trampas, y que no se adivinen por la forma.
+  Intentar responder antes de leer ayuda a recordar justamente lo que se preguntó, aunque se falle: Richland, Kornell y Kao (2009), «The pretesting effect», y la revisión de Pan y Carpenter (2023) en Educational Psychology Review. Si ninguna pregunta de la clase cumple esto, poné `"decision": false`; la pregunta previa ya cumple la función de pensar antes de leer.
 
 ### El repaso y el espaciado entre clases
 
@@ -358,6 +373,7 @@ Si algo de esto no se cumple, el validador falla y el sitio no se arma:
 - La autoevaluación tiene al menos tres preguntas, sin repetir `id`, todas con explicación. Las de opción marcan como correcta una que existe y las abiertas traen `respuesta_modelo`.
 - Cada recurso citado tiene su ficha, con todos los datos de la sección 6, y solo se embeben videos de YouTube.
 - Cada obra de la `bibliografia` cita una ficha que existe, con `grupo` `base` o `profundizar` y su `para_que`, y ninguna ficha se cita dos veces.
+- La `decision`, si la hay, apunta a una pregunta de opción de un chequeo que viene después de una lectura.
 
 ### Qué mira una persona
 
@@ -370,6 +386,7 @@ Quien mantiene la carrera revisa con esta lista:
 - [ ] La lectura va en bloques cortos, cada uno con su chequeo, y la ayuda disminuye de un bloque al siguiente.
 - [ ] Hay repaso de clases anteriores al principio y al menos una pregunta de una clase anterior en la autoevaluación final (salvo en la primera clase).
 - [ ] La autoevaluación final tiene casos nuevos y no repite preguntas de los chequeos.
+- [ ] La clase declara su `decision`, una pregunta que se piensa sin haber leído y toca la idea central, o `false` si ninguna sirve.
 - [ ] La práctica pide anotar qué se espera antes de comprobar.
 - [ ] Cada práctica dice qué ayuda está permitida, y se puede hacer completa sin pagar ni crear cuentas.
 - [ ] Si una práctica permite asistente, la autoevaluación final trae una variante sin ayuda que cambia la relación entre las piezas.

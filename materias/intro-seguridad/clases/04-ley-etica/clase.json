@@ -36,6 +36,7 @@
       "para_que": "En inglés, apéndice B, página B-1, apartados 1.1 a 1.3 y 2.1 a 2.2. Contrastá alcance, límites, responsables y horario."
     }
   ],
+  "decision": { "paso": "chequeo-2", "pregunta": "c2-3" },
   "pasos": [
     {
       "id": "previa",
