@@ -133,7 +133,7 @@ Una clase empieza con una cara y una voz que plantean el problema, y con una lis
 - Un video de 2 a 6 minutos, o un tramo de ese largo con `desde` y `hasta`. Presenta el problema o un caso real, no las respuestas de los chequeos.
 - El `para_que` dice qué observar: «Anotá qué se rompe en cada caso», no «Mirá este video».
 **Bibliografía de la clase.**
-- Va en el campo `bibliografia` de `clase.json` (sección 2), no en la lectura. El sitio la muestra junto a los objetivos, en «Sobre esta clase», después de los pasos: así no se adelanta a la pregunta previa y queda a mano para volver a ella. Por eso la lectura nombra la obra cuando la usa.
+- Va en el campo `bibliografia` de `clase.json` (sección 2), no en la lectura. El sitio la muestra junto a los objetivos, en «Sobre esta clase», después de los pasos: así no se adelanta a la pregunta previa y queda a mano para volver a ella.
 - Cada obra con su ficha en `recursos.json`, en dos grupos:
   - **Base**: lo que la clase usa o adapta. Son **todas** las fuentes que se atribuyen al final de cada sección, reunidas en un solo lugar, sin tope.
   - **Para profundizar**: una o dos lecturas o videos para después de la clase, con una línea de qué agregan.
