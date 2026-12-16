@@ -1,0 +1,140 @@
+{
+  "id": "intro-seguridad/04",
+  "titulo": "Ley y ética desde el día uno: artículo 153 bis y autorización escrita",
+  "version": "0.4.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Explicar qué permiso necesita una tarea (clase 1), separar indicios de suposiciones (clase 2) y justificar qué riesgo queda tras un control (clase 3)."
+  ],
+  "entender": [
+    "Cómo distinguir el texto del artículo 153 bis de la regla escrita del camino.",
+    "Por qué un cambio de destinatario o de plazo puede obligarte a frenar un pedido."
+  ],
+  "construir": {
+    "que": "Una autorización ficticia para la feria y una ficha que explique qué pedidos quedan dentro del permiso de Mesa.",
+    "comprobar": "Contrastá cada fila con la nota de Mesa y ejecutá sh ../check.sh desde trabajo/. Marcá como incluido un pedido que quedó afuera y comprobá que el control lo rechace. Restaurá la fila y repetí la prueba."
+  },
+  "objetivos": [
+    "Distinguir el texto del artículo 153 bis de la regla escrita del camino",
+    "Redactar una autorización ficticia con límites comprobables",
+    "Justificar cuándo frenar y documentar una decisión explícita sobre el código del ejercicio"
+  ],
+  "requiere": [
+    "intro-seguridad/01",
+    "intro-seguridad/02",
+    "intro-seguridad/03"
+  ],
+  "minutos": 300,
+  "bibliografia": [
+    {
+      "ref": "barassi-datos-infancia",
+      "grupo": "base",
+      "para_que": "En inglés. Compará para qué registra datos una familia con quién más podría recibirlos."
+    },
+    {
+      "ref": "penal-153-bis",
+      "grupo": "base",
+      "para_que": "En español. Buscá ARTICULO 153 BIS, entre el 153 y el 154. Leé ambos párrafos."
+    },
+    {
+      "ref": "ley-26388",
+      "grupo": "base",
+      "para_que": "En español. Cotejá los dos párrafos incorporados por el artículo 5º, hasta antes del 6º."
+    },
+    {
+      "ref": "limites-nist",
+      "grupo": "profundizar",
+      "para_que": "En inglés, apéndice B, página B-1, apartados 1.1 a 1.3 y 2.1 a 2.2. Contrastá alcance, límites, responsables y horario."
+    }
+  ],
+  "decision": { "paso": "chequeo-2", "pregunta": "c2-3" },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Faltan dos minutos",
+      "texto": "Sin ayuda (6 min). Caso ficticio. En una cooperativa te encargan por escrito revisar el resumen de gastos antes del cierre. Faltan dos minutos y el total no da. Tesorería ofrece el detalle de cada socio. ¿Qué le contestás y qué dato cambiaría tu decisión? No uses información real.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Sin apuntes · 5 min",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "apertura",
+      "tipo": "recurso",
+      "titulo": "¿A quién más llegan los datos? · 3 min",
+      "ref": "barassi-datos-infancia",
+      "desde": "01:38",
+      "hasta": "03:40",
+      "para_que": "En inglés, con subtítulos en español. Abrí la charla completa en TED. Concentrate en 01:38–03:40. Anotá un dato que una familia registra sobre un bebé y un posible destinatario fuera de la familia. ¿La charla sigue ese registro concreto hasta ese destinatario?\nAlternativa en texto (caso ficticio): una familia anota las siestas del bebé en una aplicación para organizar el día. El aviso de la aplicación dice que puede compartir datos de uso con una empresa de publicidad. Respondé la misma pregunta a partir del aviso."
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "Dos usos · sin apuntes, 3 min",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "El turno · sin apuntes, 3 min",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "El relevo · sin apuntes, 4 min",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "acta",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/04-ley-etica",
+      "verifica": "labs/04-ley-etica/check.sh"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md"
+    },
+    {
+      "id": "autoevaluacion",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos · sin ayuda, 20 min",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

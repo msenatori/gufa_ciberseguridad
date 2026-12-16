@@ -1,21 +1,21 @@
 ---
-original: 0fb1a73959b8
+original: 94f93b63119a
 ---
 # Cybersecurity for a world of agents
 
 <!--
-This is the program's home page on the GUFA site: it is shown when entering the program, before "Where to start",
-the prerequisite map and the study plan, which the site builds by itself from carrera.json.
+This is the path's home page on the GUFA site: it is shown when entering the path, before "Where to start",
+the prerequisite map and the study plan, which the site builds by itself from camino.json.
 The title above is not shown (the page already has it). Each "##" is a section.
 -->
 
 ## Introduction
 
-This program trains someone who defends, attacks with permission and investigates systems where AI agents already work, and who verifies what those agents do instead of believing them.
+This path trains someone who defends, attacks with permission and investigates systems where AI agents already work, and who verifies what those agents do instead of believing them.
 
-It has 27 subjects and a final project, with no semesters: you move forward when you show what you know. It is open and free, and it is under construction: the complete plan is already there, and subjects and classes are being added little by little.
+It has 27 stages and a final project, with no semesters: you move forward when you show what you know. It is open and free, and it is under construction: the complete plan is already there, and stages and classes are being added little by little.
 
-## Program rules
+## Path rules
 
 - Only attack what is yours or what you have written authorization for.
 - First things are done by hand: from memory, without help and in your own words. Agents come in later, to scale what you already know how to do.

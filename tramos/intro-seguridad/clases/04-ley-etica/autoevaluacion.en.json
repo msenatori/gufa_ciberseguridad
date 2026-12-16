@@ -1,0 +1,57 @@
+{
+  "original": "45f529191718",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A museum has a note to compare quantities per room. At the meeting they want to publish the list of works. What would you answer the committee, and what could change your answer?",
+      "respuesta_modelo": "I would leave the publication pending. Comparing quantities does not cover disclosing the details. I would reconsider with a written extension from the person responsible that includes that action and audience.",
+      "explicacion": "That the data come from the same museum does not make both uses equivalent."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A plant nursery keeps two identical copies of its shipments. Both show a wrong address. Which test contributes something different?",
+      "opciones": [
+        "Comparing the address with the original approved order",
+        "Comparing the address in the first copy with the second",
+        "Verifying that both copies include the same shipments"
+      ],
+      "explicacion": "Redundancy can preserve an error. An independent reference is needed to check the data against."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A school principal claims that the requirement to put the permission in writing appears literally in Article 153 bis. How would you verify the claim?",
+      "respuesta_modelo": "I would read both paragraphs of the updated text and compare them with Article 5 of Law 26.388. The written form is a rule of the path, not a sentence in the article.",
+      "explicacion": "Documenting makes it possible to check the scope. Neither that usefulness nor the existence of a note proves legality."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A transport cooperative authorized Control to review log A or log B, its choice, only once. Control already chose B. There is time left. What does it decide about A?",
+      "opciones": [
+        "It includes it because the note mentions both of the logs",
+        "It reviews it if it brings both logs into a single report",
+        "It leaves it pending since it already used its only choice"
+      ],
+      "explicacion": "Alternatives do not add up. A single report does not turn two reviews into one."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A publisher receives a form with no errors and a text that leaves out who the report goes to. What conclusion can you defend?",
+      "respuesta_modelo": "The checked fields match. Who the report is delivered to still needs clarifying before the document is considered closed.",
+      "explicacion": "A check limited to fields cannot decide about a clause that is absent from those fields."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A movie theater sells numbered tickets. If sales are interrupted, an insurance policy reimburses half of the lost revenue. Which risk response did the theater choose, and what does it still need to solve before the next showing?",
+      "respuesta_modelo": "It shares the cost of the lost sales. It still absorbs the other half and needs a way to assign seats while the outage lasts.",
+      "explicacion": "The partial reimbursement splits the loss. It does not transfer all of that cost, nor does it prevent the same seat from being sold twice if another record is improvised."
+    },
+    "final-7": {
+      "enunciado": "Fictional case. An orchestra receives two valid notes from the same person responsible for the same rehearsal, with incompatible limits and no order of priority. How does it proceed?",
+      "opciones": [
+        "It applies the broader note because both are still valid",
+        "It puts the decision on hold and asks for written clarification",
+        "It combines the permissions because the same person gave them"
+      ],
+      "explicacion": "There is no criterion for choosing which one prevails. Adding permissions together invents a third agreement."
+    },
+    "final-8": {
+      "enunciado": "Fictional case. An association allows keeping only the number of attendees. The rapporteur proposes also keeping initials to justify the number. Write a response.",
+      "respuesta_modelo": "I leave out the initials and report only the number. If other backing is needed, I first ask for the scope to be reviewed.",
+      "explicacion": "Shortening the names does not turn the list into a number. The need for evidence does not broaden the permission."
+    }
+  }
+}

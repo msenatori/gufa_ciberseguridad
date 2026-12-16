@@ -1,6 +1,6 @@
 # Cómo armar una clase
 
-Cualquiera puede sumar una clase a esta carrera, o mejorar una que ya existe, sin pedirle permiso a nadie: se arma siguiendo estas reglas y se propone por pull request.
+Cualquiera puede sumar una clase a este camino, o mejorar una que ya existe, sin pedirle permiso a nadie: se arma siguiendo estas reglas y se propone por pull request.
 
 Para armar un desafío, la tarea con la que se demuestra que se domina una unidad, mirá [DESAFIOS.md](DESAFIOS.md).
 
@@ -8,12 +8,12 @@ Las reglas existen por una razón: **una clase de GUFA tiene que formar pensamie
 
 ## 1. Dónde va cada cosa
 
-Todo el material de la carrera está en este repo. La app que lo muestra, los esquemas y el validador están en [msenatori/gufa](https://github.com/msenatori/gufa).
+Todo el material del camino está en este repo. La app que lo muestra, los esquemas y el validador están en [msenatori/gufa](https://github.com/msenatori/gufa).
 
 ```
-carrera.json                   # las materias, su orden y sus correlativas
-materias/<id>/
-  materia.json                 # título, objetivo y lista de clases
+camino.json                   # los tramos, su orden y sus correlativas
+tramos/<id>/
+  tramo.json                 # título, objetivo y lista de clases
   recursos.json                # videos y artículos externos, con su licencia
   clases/<NN-nombre-corto>/
     clase.json                 # los pasos de la clase, en orden
@@ -25,7 +25,7 @@ materias/<id>/
     error-solucion.md
     autoevaluacion.json
     entrega.md                 # plantilla de lo que se entrega
-  evaluacion/                  # kit para comprobar la materia sin profesor (DESAFIOS.md, sección 10)
+  evaluacion/                  # kit para comprobar el tramo sin profesor (DESAFIOS.md, sección 10)
   labs/<NN-nombre-corto>/      # opcional: laboratorio que corre en la máquina de quien estudia
     README.md
     check.sh
@@ -33,13 +33,13 @@ materias/<id>/
     ...
 ```
 
-- `<id>` es el `id` de la materia en `carrera.json`, por ejemplo `intro-seguridad`. Una materia sin carpeta en `materias/` figura en el plan como planificada.
-- Las materias con `"desde": "msenatori/gufa_base"` en `carrera.json` son comunes a varias carreras: su carpeta está en [gufa_base](https://github.com/msenatori/gufa_base), con la misma estructura, y sus clases se proponen allá.
-- Lo que usa una materia queda adentro de su carpeta: sus rutas no salen de ahí.
+- `<id>` es el `id` del tramo en `camino.json`, por ejemplo `intro-seguridad`. Un tramo sin carpeta en `tramos/` figura en el plan como planificado.
+- Los tramos con `"desde": "msenatori/gufa_base"` en `camino.json` son comunes a varios caminos: su carpeta está en [gufa_base](https://github.com/msenatori/gufa_base), con la misma estructura, y sus clases se proponen allá.
+- Lo que usa un tramo queda adentro de su carpeta: sus rutas no salen de ahí.
 - Los JSON no necesitan `$schema`: el validador sabe qué esquema le toca a cada archivo por su nombre.
-- `NN` es el número de la clase con dos dígitos (`01`, `02`...). El `id` de la clase es `<id de la materia>/<NN>`, por ejemplo `intro-seguridad/01`.
+- `NN` es el número de la clase con dos dígitos (`01`, `02`...). El `id` de la clase es `<id del tramo>/<NN>`, por ejemplo `intro-seguridad/01`.
 - Las carpetas de clases y laboratorios y los archivos de una clase van en minúsculas, sin acentos ni espacios.
-- Todas las clases del plan figuran en `materia.json` con su `numero` y su `titulo`. La que todavía no está escrita no lleva `carpeta`. Cuando la armes, agregale `"carpeta": "NN-nombre-corto"`: sin eso no se publica.
+- Todas las clases del plan figuran en `tramo.json` con su `numero` y su `titulo`. La que todavía no está escrita no lleva `carpeta`. Cuando la armes, agregale `"carpeta": "NN-nombre-corto"`: sin eso no se publica.
 
 ## 2. Los pasos de una clase
 
@@ -68,7 +68,8 @@ En la práctica:
 
 - `entrega: true` agrega un campo para que la persona escriba su resultado. Sin eso, solo hay un botón para marcarla como hecha.
 - `solucion` es una resolución de referencia. El sitio la muestra recién después de guardar el resultado, así que pide `entrega: true`.
-- `lab` es la carpeta del laboratorio (`labs/01-que-se-protege`) y `verifica`, el script que dice si se resolvió (`labs/01-que-se-protege/check.sh`). Las dos rutas son relativas a la materia y van juntas.
+- En `tramo.json` y en cada `clase.json` publicada, indicá qué conviene `saber_antes` (capacidades y de dónde salen), qué se va a `entender` (según la evaluación) y, si hay práctica, qué se puede `construir`. En `construir`, escribí `que` y cómo `comprobar` el resultado con una referencia y un caso que permita detectar un error. Traducí los tres campos en el archivo `.en.json`. Ver [formato](https://github.com/msenatori/gufa/blob/main/docs/formato.md).
+- `lab` es la carpeta del laboratorio (`labs/01-que-se-protege`) y `verifica`, el script que dice si se resolvió (`labs/01-que-se-protege/check.sh`). Las dos rutas son relativas al tramo y van juntas.
 
 La clase también puede tener una `bibliografia`: la lista de obras de la clase, cada una con su ficha en `recursos.json`. Cada obra lleva `ref` (el `id` de la ficha), `grupo` (`base` o `profundizar`) y `para_que` (una línea propia de para qué sirve). El sitio la muestra junto a los objetivos, en «Sobre esta clase», al final de los pasos, en dos listas: "Para empezar" (`base`) y "Para profundizar". Por ejemplo:
 
@@ -111,7 +112,7 @@ Una clase de GUFA no es una lectura larga con preguntas al final. Es una serie d
 | # | Paso | Tipo | Tiempo orientativo | Qué tiene que pasar |
 |---|---|---|---|---|
 | 1 | Pregunta previa | `pregunta_previa` | 5 a 10 min | Predecir o decidir algo del caso de la clase, antes de leer nada |
-| 2 | Repaso | `autoevaluacion` (`id: repaso`) | 5 min | Dos o tres preguntas de **clases anteriores**: una de la clase anterior y, si existe, una de dos o tres clases atrás. No va en la primera clase de la carrera |
+| 2 | Repaso | `autoevaluacion` (`id: repaso`) | 5 min | Dos o tres preguntas de **clases anteriores**: una de la clase anterior y, si existe, una de dos o tres clases atrás. No va en la primera clase del camino |
 | 3 | Apertura | `recurso` (video) | 2 a 6 min | Un video corto que presenta el problema de la clase, no la respuesta. Recomendada. La bibliografía de la clase no es un paso: va en `clase.json` y el sitio la muestra al final, junto a los objetivos (ver "Videos y bibliografía") |
 | 4 | Bloques de lectura | `lectura` + `autoevaluacion`, alternados, con algún `recurso` en el medio | 20 a 30 min en total, videos incluidos | Dos o tres bloques de 5 a 10 minutos. Cada uno termina con un chequeo de dos o tres preguntas. Un bloque puede tener un tramo de video que muestre lo que el texto no puede |
 | 5 | Recursos | `recurso` | lo que dure el tramo | Opcional. El `para_que` pide una decisión o una comparación, no "mirá" |
@@ -182,7 +183,7 @@ Una clase empieza con una cara y una voz que plantean el problema, y con una lis
 - Al escribir una clase, escribí también **dos preguntas de repaso para las clases que vienen**, con su explicación, en la descripción del pull request bajo el título "Para el repaso". Quien escriba la clase siguiente las toma de ahí.
 - Las preguntas de repaso no son copias de la autoevaluación: el mismo criterio, otro caso.
 - **Cada error lleva a otra práctica, días después.** La descripción del pull request dice en qué clase vuelve cada criterio (no la explicación que lee quien estudia), y el repaso de esa clase lo trae con un caso distinto. Así, quien se equivocó o contestó «No sé» lo vuelve a intentar en vez de solo releer la explicación, que no es lo mismo que poder recuperarlo y usarlo. Fuentes: Roediger y Karpicke (2006), [Test-enhanced learning](https://pubmed.ncbi.nlm.nih.gov/16507066/); Yang y colegas (2021), [Testing (quizzing) boosts classroom learning](https://doi.org/10.1037/bul0000309).
-- **Casos que mezclan temas y obligan a elegir criterio.** Desde la tercera clase de una materia, el repaso o la autoevaluación final traen al menos un caso que junta temas de clases anteriores. Lo difícil ahí es decidir qué criterio aplica: por ejemplo, autorización, evidencia de un acceso y prioridad del riesgo en un mismo caso, con la decisión justificada antes de ver la explicación. Se intercala para distinguir problemas parecidos, no para alternar temas por alternar. Fuente: Brunmair y Richter (2019), [Similarity matters](https://pubmed.ncbi.nlm.nih.gov/31556629/).
+- **Casos que mezclan temas y obligan a elegir criterio.** Desde la tercera clase de un tramo, el repaso o la autoevaluación final traen al menos un caso que junta temas de clases anteriores. Lo difícil ahí es decidir qué criterio aplica: por ejemplo, autorización, evidencia de un acceso y prioridad del riesgo en un mismo caso, con la decisión justificada antes de ver la explicación. Se intercala para distinguir problemas parecidos, no para alternar temas por alternar. Fuente: Brunmair y Richter (2019), [Similarity matters](https://pubmed.ncbi.nlm.nih.gov/31556629/).
 
 ## 4. De dónde sale el material
 
@@ -218,7 +219,7 @@ Una clase empieza con una cara y una voz que plantean el problema, y con una lis
   # Counting lines (7 min)
   ```
 
-- **JSON:** un archivo hermano con `original` y solo los textos. `clase.json` → `clase.en.json`, `chequeo-1.json` → `chequeo-1.en.json`; también `materia.json`, `recursos.json`, `carrera.json` y `desafio.json`. Las listas con id (pasos, preguntas, bibliografía, recursos) se escriben como un objeto por id, así reordenar un paso no corre los textos:
+- **JSON:** un archivo hermano con `original` y solo los textos. `clase.json` → `clase.en.json`, `chequeo-1.json` → `chequeo-1.en.json`; también `tramo.json`, `recursos.json`, `camino.json` y `desafio.json`. Las listas con id (pasos, preguntas, bibliografía, recursos) se escriben como un objeto por id, así reordenar un paso no corre los textos:
 
   ```json
   {
@@ -250,14 +251,14 @@ Una clase empieza con una cara y una voz que plantean el problema, y con una lis
 
 ### Aportá un idioma
 
-El español y el inglés son obligatorios. **Cualquier otro idioma es bienvenido**: si querés que la carrera se pueda estudiar en portugués, chino, francés o el idioma que hables, podés traducirla vos, de a una clase por vez.
+El español y el inglés son obligatorios. **Cualquier otro idioma es bienvenido**: si querés que el camino se pueda estudiar en portugués, chino, francés o el idioma que hables, podés traducirlo vos, de a una clase por vez.
 
-1. **Elegí qué traducir.** Empezá por una clase o un desafío que ya esté `revisado` o `publicado` en español. Una clase entera en un pull request, aunque sea una sola, sirve más que media carrera a medio hacer. Si querés avisar que estás con un idioma, abrí un issue con el título «Traducción al <idioma>», así nadie repite el trabajo.
+1. **Elegí qué traducir.** Empezá por una clase o un desafío que ya esté `revisado` o `publicado` en español. Una clase entera en un pull request, aunque sea una sola, sirve más que medio camino a medio hacer. Si querés avisar que estás con un idioma, abrí un issue con el título «Traducción al <idioma>», así nadie repite el trabajo.
 2. **Creá los archivos.** Cada archivo traducido va al lado del original, con el mismo nombre y el código del idioma antes de la extensión: `lectura.pt.md`, `chequeo-1.pt.json`. El código es el de dos letras de la norma ISO 639-1 (`pt`, `zh`, `fr`).
-   Los JSON llevan solo los textos, como se explica en «Cómo se guarda». Si el idioma es nuevo, sumalo al final de `"idiomas"` en `carrera.json` (por ejemplo `["es", "en", "pt"]`): el sitio arma `/pt/` solo. La interfaz del sitio (botones, menús) se traduce aparte, en `site/src/textos/<idioma>.json` del repo `gufa`; mientras falte, se ve en español.
+   Los JSON llevan solo los textos, como se explica en «Cómo se guarda». Si el idioma es nuevo, sumalo al final de `"idiomas"` en `camino.json` (por ejemplo `["es", "en", "pt"]`): el sitio arma `/pt/` solo. La interfaz del sitio (botones, menús) se traduce aparte, en `site/src/textos/<idioma>.json` del repo `gufa`; mientras falte, se ve en español.
 3. **Marcá de qué versión sale.** Cada archivo traducido lleva `original` con la huella del archivo en español del que partiste: en el frontmatter si es Markdown, como primer campo si es JSON. `npm run traducir -- --idioma <código>` te la da y te arma la plantilla. Con eso el sitio avisa cuando el original cambió y la traducción quedó vieja.
 4. **Traducí desde el español**, con las reglas de arriba: fiel, sin agregar datos, con las mismas fuentes y los términos del oficio de tu idioma. Si encontrás un error en el original, abrí un issue o un pull request aparte para el español: así lo corregimos para todos.
-5. **Buscá quien la revise.** Hace falta otra persona que lea bien el español y tu idioma, y que compare párrafo por párrafo. Puede ser alguien que conozcas: nombrala en el pull request. Si no conocés a nadie, decilo y la buscamos entre quienes estudian la carrera.
+5. **Buscá quien la revise.** Hace falta otra persona que lea bien el español y tu idioma, y que compare párrafo por párrafo. Puede ser alguien que conozcas: nombrala en el pull request. Si no conocés a nadie, decilo y la buscamos entre quienes estudian el camino.
 6. **Abrí el pull request** con el título «Traducción al <idioma>: <clase>». Contá de qué versión partiste, quién revisó y qué términos te costó traducir y cómo los resolviste. El validador tiene que pasar igual que con una clase nueva (sección 8).
 
 Una traducción a un idioma nuevo no bloquea nada: se publica cuando está revisada, y si el original cambia después, queda marcada como desactualizada hasta que alguien la ponga al día. Gracias por sumarte.
@@ -286,7 +287,7 @@ Una traducción a un idioma nuevo no bloquea nada: se publica cuando está revis
 - **El sitio y el servidor que corrige no usan IA** ni servicios pagos: ni modelos, ni agentes, ni APIs con clave. Nada en el sitio genera, traduce, corrige ni responde con un modelo.
 - **Quien estudia puede usar su propio asistente**, el que tenga, según el nivel de "Ayuda permitida" de cada actividad. Hoy mucha gente estudia con IA y está bien, siempre que lo que se pide sin ayuda se haga sin ayuda.
 - **Ninguna práctica puede exigir un servicio pago** ni una cuenta. Si una actividad usa un asistente, la clase da una alternativa gratuita para quien no tenga.
-- **Materias que estudian modelos y agentes** (`modelos-ia`, `agentes`, `seguridad-modelos`, `seguridad-agentes`, `agentes-en-operaciones`): se puede trabajar con el asistente que cada uno tenga. Siempre hay una alternativa gratuita que permite hacer la misma práctica: un **modelo abierto que corre localmente** (la clase dice cuál, de dónde se descarga, con qué licencia y cuánta memoria pide) o **salidas ya guardadas** de un agente, con su fecha y su contexto, para quien no pueda correr un modelo. Lo que se evalúa no puede depender de qué asistente tenga cada uno.
+- **Tramos que estudian modelos y agentes** (`modelos-ia`, `agentes`, `seguridad-modelos`, `seguridad-agentes`, `agentes-en-operaciones`): se puede trabajar con el asistente que cada uno tenga. Siempre hay una alternativa gratuita que permite hacer la misma práctica: un **modelo abierto que corre localmente** (la clase dice cuál, de dónde se descarga, con qué licencia y cuánta memoria pide) o **salidas ya guardadas** de un agente, con su fecha y su contexto, para quien no pueda correr un modelo. Lo que se evalúa no puede depender de qué asistente tenga cada uno.
 
 - Una regla de "sin ayuda" en casa ordena la práctica; no prueba que se cumplió. Lo que demuestra que alguien sabe hacerlo solo es la variante sin ayuda del cierre (abajo) y, para aprobar, los desafíos y el oral ([DESAFIOS.md](DESAFIOS.md)). Nunca se usa un detector de texto generado para acusar a nadie.
 
@@ -316,7 +317,7 @@ Una traducción a un idioma nuevo no bloquea nada: se publica cuando está revis
 - Cada pregunta tiene su explicación, que se muestra después de contestar. La explicación enseña: no dice solo "es la B".
 - Las opciones incorrectas son errores que alguien comete de verdad, no relleno.
 - La autoevaluación final usa **casos que no aparecieron** en la clase y mezcla los temas sin anunciar cuál toca.
-- Incluye al menos una pregunta de una clase anterior, salvo en la primera clase de la carrera.
+- Incluye al menos una pregunta de una clase anterior, salvo en la primera clase del camino.
 
 **Entrega.**
 - La plantilla siempre incluye la comparación con la pregunta previa y un **informe de verificación**: qué hizo la persona sola, qué consultó, si usó IA para qué y cómo comprobó cada resultado.
@@ -339,7 +340,7 @@ Cada ficha dice quién lo hizo (`autor`), la `licencia`, el `idioma`, la fecha e
 ## 8. Cómo proponer la clase
 
 1. Hacé un fork de este repo y una rama.
-2. Armá la clase con la estructura de la sección 1 y el formato de la sección 3 y ponele `carpeta` en `materia.json`.
+2. Armá la clase con la estructura de la sección 1 y el formato de la sección 3 y ponele `carpeta` en `tramo.json`.
 3. Cloná el repo de la app al lado de este y corré el validador:
    ```sh
    git clone https://github.com/msenatori/gufa
@@ -347,13 +348,13 @@ Cada ficha dice quién lo hizo (`autor`), la `licencia`, el `idioma`, la fecha e
    npm run validar -- ../gufa_ciberseguridad
    ```
 
-   La carrera usa materias comunes de `gufa_base`: cloná también ese repo al lado (`git clone https://github.com/msenatori/gufa_base`), porque el validador las busca ahí.
+   El camino usa tramos comunes de `gufa_base`: cloná también ese repo al lado (`git clone https://github.com/msenatori/gufa_base`), porque el validador los busca ahí.
    Tiene que terminar en `Contenido válido`. Los avisos no lo frenan: marcan lo que falta revisar. Si la clase tiene laboratorio, corré también su `probar.sh`.
 
-   Por ahora el repo de la app es privado. Si no tenés acceso, abrí el pull request igual y avisalo: el validador lo corre quien mantiene la carrera.
+   Por ahora el repo de la app es privado. Si no tenés acceso, abrí el pull request igual y avisalo: el validador lo corre quien mantiene el camino.
 4. Mirala en el sitio, desde `gufa`, con `npm run dev -w site` (queda en `http://localhost:4321`). Sin la API el progreso se guarda solo en el navegador, y alcanza para recorrerla.
 5. Abrí el pull request con:
-   - qué clase es y de qué materia,
+   - qué clase es y de qué tramo,
    - de dónde sale el material y cómo verificaste cada dato contra su fuente,
    - la salida del validador.
 
@@ -361,11 +362,11 @@ Cada ficha dice quién lo hizo (`autor`), la `licencia`, el `idioma`, la fecha e
 
 Si algo de esto no se cumple, el validador falla y el sitio no se arma:
 
-- Cada carpeta de `materias/` se llama como el `id` de una materia de `carrera.json` y tiene su `materia.json`.
+- Cada carpeta de `tramos/` se llama como el `id` de un tramo de `camino.json` y tiene su `tramo.json`.
 - Están todos los pasos obligatorios, la pregunta previa va primera, la lectura antes de la práctica y la entrega última y una sola.
 - La pregunta previa y la autoevaluación tienen `sin_ia: true`.
 - Cada paso tiene `id` y no se repite; cada tipo de paso tiene sus campos obligatorios y ninguno de más.
-- El `id` de la clase es el de su materia y su número, la `carpeta` empieza con ese número y no hay carpetas en `clases/` sin nombrar en `materia.json`.
+- El `id` de la clase es el de su tramo y su número, la `carpeta` empieza con ese número y no hay carpetas en `clases/` sin nombrar en `tramo.json`.
 - Los nombres van en minúsculas, sin acentos ni espacios, y todos los archivos que nombra la clase existen.
 - Hay de uno a cinco objetivos, la `version` es del tipo `1.0.0` y el `estado` es uno de los tres.
 - Una práctica con `solucion` tiene `entrega: true`.
@@ -377,7 +378,7 @@ Si algo de esto no se cumple, el validador falla y el sitio no se arma:
 
 ### Qué mira una persona
 
-Quien mantiene la carrera revisa con esta lista:
+Quien mantiene el camino revisa con esta lista:
 
 - [ ] El validador pasa.
 - [ ] La pregunta previa hace pensar y no se contesta con la lectura.

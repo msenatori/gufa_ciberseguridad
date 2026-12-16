@@ -1,0 +1,28 @@
+{
+  "original": "c14e3f27ec72",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A choir gave written authorization to count music stands from 17:00 to 18:00. The rehearsal was moved up to 16:00. What would you do at 16:00 and why?",
+      "respuesta_modelo": "I would wait for a written update from whoever can authorize the new time.",
+      "explicacion": "The rehearsal changed. The documented time stays the same. The path rule requires stopping before going beyond the agreed scope."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A bookshop blames the loss of orders on a system update. What fact would rule out that explanation because of the order of events?",
+      "opciones": [
+        "The loss happened before the update",
+        "The loss was detected while updating",
+        "The loss was reported after updating"
+      ],
+      "explicacion": "A later change cannot cause an earlier loss. The time of detection or of the report does not fix the moment of the loss."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A library has written permission to compare the totals of two groups. If they do not match, which reading of the note holds up?",
+      "opciones": [
+        "It allows looking up the records of both groups.",
+        "It allows reviewing the figures of both groups.",
+        "It allows reviewing the records of one group."
+      ],
+      "explicacion": "The note authorizes comparing totals. A difference does not extend the permission to individual records, not even those of a single group."
+    }
+  }
+}

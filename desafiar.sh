@@ -35,8 +35,8 @@ if [[ -z $desafio ]]; then
     [[ $accion == verificar ]] || uso
     # Sin carpeta: la del único desafío que tenga una instancia generada.
     candidatos=()
-    for t in "$raiz"/materias/*/desafios/*/trabajo; do [[ -d $t ]] && candidatos+=("${t%/trabajo}"); done
-    (( ${#candidatos[@]} == 1 )) || falla 'Indicá la carpeta del desafío: bash desafiar.sh --verificar materias/<id>/desafios/<NN-nombre>'
+    for t in "$raiz"/tramos/*/desafios/*/trabajo; do [[ -d $t ]] && candidatos+=("${t%/trabajo}"); done
+    (( ${#candidatos[@]} == 1 )) || falla 'Indicá la carpeta del desafío: bash desafiar.sh --verificar tramos/<id>/desafios/<NN-nombre>'
     desafio=${candidatos[0]}
 fi
 [[ -d $desafio ]] || falla "No existe la carpeta $desafio"

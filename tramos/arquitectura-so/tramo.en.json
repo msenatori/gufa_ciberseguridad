@@ -1,0 +1,97 @@
+{
+  "original": "3d4ee274d5a9",
+  "titulo": "Computer architecture and operating systems",
+  "saber_antes": [
+    "Trace a program by hand, predict its output and use a test to locate an error, as in the Problem solving and programming stage."
+  ],
+  "entender": [
+    "How to isolate the cause of a system failure and which test shows whether the repair worked."
+  ],
+  "construir": {
+    "que": "A basic Linux server with installation scripts and a record of the steps.",
+    "comprobar": "Repeat the installation on your own virtual machine and compare the results with the verification report. If a step relies on a manual setting from the first machine, the scripts alone won’t reproduce it."
+  },
+  "objetivo": "Understand how the machine being defended or attacked works.",
+  "contenidos": [
+    "CPU and memory",
+    "Processes and threads",
+    "File system and permissions",
+    "System calls",
+    "Linux and Windows",
+    "Virtualization and containers",
+    "Administration scripts in Bash and PowerShell"
+  ],
+  "proyecto": "A baseline Linux server, set up and documented with reproducible scripts. Check on a virtual machine of your own that the scripts make it possible to repeat the installation. Publish the project in a repository with a verification report that details the evidence for each result. If you got help, state what you asked for, what you discarded and why, and how you checked what you accepted. It is reviewed by two peers who have already passed the stage.",
+  "evaluacion_sin_ia": "Live practical exam, without assistance and on an offline virtual machine: diagnose and repair a system that does not work. In the oral exam without assistance, solve part of a randomly chosen challenge with a new instance, explain a decision, predict the effect of a change and check it. The oral exam includes questions from two previous stages.",
+  "clases": {
+    "1": {
+      "titulo": "What the CPU executes",
+      "practica": "Find the operands of an instruction in Computation Structures, in English, unit 9. Follow a sequence on paper and write down what changes in the registers."
+    },
+    "2": {
+      "titulo": "From the cache to virtual memory",
+      "practica": "Compare units 14 and 16 of Computation Structures, in English. Draw the path of a piece of data and distinguish a virtual address from a physical one."
+    },
+    "3": {
+      "titulo": "A virtual machine of your own",
+      "practica": "Read Docker's «Containers versus virtual machines», in English, to identify which resources are virtualized. Install Linux on a local virtual machine and document the CPU and memory assigned."
+    },
+    "4": {
+      "titulo": "From program to process",
+      "practica": "Locate the definition of process in Operating Systems: Three Easy Pieces, in English, chapter 4. Run two copies of a program of your own and compare identifiers and resources."
+    },
+    "5": {
+      "titulo": "What threads share",
+      "practica": "Find what memory threads share in Operating Systems: Three Easy Pieces, in English, chapter 26. Draw two threads of the same process and mark the shared data."
+    },
+    "6": {
+      "titulo": "Processes in Windows and Linux",
+      "practica": "Identify processes, threads and memory in the English table of contents of Windows Internals, chapters 3 to 5. Compare how they appear in two sample listings from Windows and Linux."
+    },
+    "7": {
+      "titulo": "System calls",
+      "practica": "Recognize the system calls in chapter 39 of Operating Systems: Three Easy Pieces, in English. Relate opening, reading and closing a file of your own to the Linux trace."
+    },
+    "8": {
+      "titulo": "Files and directories in Linux",
+      "practica": "Consult how a path is represented in Operating Systems: Three Easy Pieces, in English, §39.1. Practice with files on your own virtual machine or in the first free dojos of pwn.college from Arizona State University."
+    },
+    "9": {
+      "titulo": "File permissions",
+      "practica": "Interpret the permissions in §39.16 of Operating Systems: Three Easy Pieces, in English. Predict what each test account can read and modify and check it on the virtual machine."
+    },
+    "10": {
+      "titulo": "A virtual machine and a container",
+      "practica": "Compare in Docker's «What is a container?», in English, how the kernel is shared. Draw which operating system and which kernel each environment uses when running the same task."
+    },
+    "11": {
+      "titulo": "Administration with Bash",
+      "practica": "Find the parameters of a script in «Shell Scripting» from The Missing Semester, in English. Write a Bash script that reports the state of the test server's directories and permissions."
+    },
+    "12": {
+      "titulo": "Administration with PowerShell",
+      "practica": "Read «Parameters» from PowerShell 101, in English, chapter 9. Write a function to query processes and contrast its output with a sample Windows listing."
+    },
+    "13": {
+      "titulo": "The baseline Linux server",
+      "practica": "Consult how directories are organized in Operating Systems: Three Easy Pieces, in English, chapter 39. Set up the Linux server on your own virtual machine and write down every change from the initial installation."
+    },
+    "14": {
+      "titulo": "From notes to scripts",
+      "practica": "Identify how a parameter is passed in «Shell Scripting» from The Missing Semester, in English. Automate the configuration and document the order of execution and the expected result."
+    },
+    "15": {
+      "titulo": "An installation from scratch",
+      "practica": "Find how to interpret the exit status in «Shell Scripting» from The Missing Semester, in English. Repeat the setup on another local virtual machine and correct the steps that depended on the first one."
+    },
+    "16": {
+      "titulo": "Integrative review",
+      "practica": "Review §39.16 of Operating Systems: Three Easy Pieces, in English, and explain why an operation on a test file fails. Interleave questions from all units with new cases and rehearse the oral exam without help with another instance."
+    }
+  },
+  "desafios": {
+    "1": { "titulo": "Explain how the virtual machine uses the CPU and memory" },
+    "2": { "titulo": "Relate processes, threads and system calls in Linux and Windows" },
+    "3": { "titulo": "Control file permissions and isolation with Bash and PowerShell scripts" }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "original": "0f475c73dea5",
+  "titulo": "Passwords, authentication and credential theft",
+  "saber_antes": [
+    "Spot recovery routes that depend on the same resource (classes 1 and 3), distinguish a clue from proof (class 2) and identify which actions are authorized (class 4)."
+  ],
+  "entender": [
+    "Why two sign-in steps can rely on a single factor.",
+    "Which sessions a closure record covers and what remains to be checked after access is restored."
+  ],
+  "construir": {
+    "que": "Four findings per institution with their references and limitations, and three handover notes. In one note, update the recommendation in light of the new information and explain whether the priority changes.",
+    "comprobar": "Cover your answers and reconstruct the four decisions for one report from its five references. If you chose the local lab, run sh check.sh from the lab folder to check the labels and references for all three institutions. Mercado’s replacement record lacks a cutoff time, so it cannot establish that all sessions started before access was restored have been closed."
+  },
+  "objetivos": [
+    "Identify which accounts share a dependency",
+    "Distinguish two steps from two independent factors",
+    "Justify a response to signs of someone else's access and pin down what still needs checking"
+  ],
+  "bibliografia": {
+    "claves-rtve": {
+      "para_que": "In Spanish. Contrast who decides before and after a device is handed over."
+    },
+    "claves": {
+      "para_que": "In Spanish (the card opens the official Spanish translation; the original is the English edition, Create and maintain strong passwords). Read “Protege tus contraseñas” (“Protect your passwords”) and “Cuándo cambiar tu contraseña” (“When to change your password”)."
+    },
+    "identidad-nist": {
+      "para_que": "In English, sections 3.1.1.2 and 3.2.5. Check whom the minimums apply to and what sets a phishing-resistant method apart."
+    },
+    "factores-owasp": {
+      "para_que": "In English, introduction. Compare two remembered pieces of data with two different factors."
+    },
+    "factor": {
+      "para_que": "In Spanish (the card opens the official Spanish translation; the original is the English edition, Use two-factor authentication). Review the section on how to keep the backup separate from the everyday device."
+    },
+    "recuperacion-owasp": {
+      "para_que": "In English, Account Recovery After Suspected Compromise. Look for what to review after regaining access."
+    },
+    "gestor-eff": {
+      "para_que": "In Spanish (the card opens the official Spanish translation; the original is the English edition, Creating Strong Passwords). In the first section, compare the convenience of a manager with the cost of losing access to it."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The email is back",
+      "texto": "No help (6 min). Fictional case. At a workshop, an access alert arrives that nobody recognizes. The manager gets back into the email and wants to close the incident. Write what you would answer her, what fact you base it on and what evidence would change your mind. Use only the case, without personal data."
+    },
+    "repaso": {
+      "titulo": "No notes · 5 min"
+    },
+    "apertura": {
+      "titulo": "Who chose the password? · 3 min",
+      "para_que": "In Spanish. Compare the responsibility of whoever hands over a device with that of whoever receives it. Write down who could prevent a password from being repeated at each stage.\nText alternative, fictional case: a factory hands over several devices with the same initial password. Another shop receives devices with different passwords, but then uses a single one for several services. At what moment does the problem come in, in each case? Make the same comparison."
+    },
+    "lectura": {
+      "titulo": "A shared decision"
+    },
+    "chequeo-1": {
+      "titulo": "Reuse · no notes, 6 min"
+    },
+    "lectura-2": {
+      "titulo": "Two requests on screen"
+    },
+    "chequeo-2": {
+      "titulo": "Factors · no notes, 6 min"
+    },
+    "lectura-3": {
+      "titulo": "The closing report"
+    },
+    "chequeo-3": {
+      "titulo": "Recovery · no notes, 6 min"
+    },
+    "expedientes": {
+      "titulo": "Document audit"
+    },
+    "error": {
+      "titulo": "Shift report"
+    },
+    "autoevaluacion": {
+      "titulo": "New cases · no help, 15 min"
+    },
+    "entrega": {
+      "titulo": "Revised decision"
+    }
+  }
+}
