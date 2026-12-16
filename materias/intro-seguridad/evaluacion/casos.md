@@ -4,11 +4,12 @@ Dos casos, cada uno con su variante. Todos son **ficticios** y ninguno sale de l
 
 ## Cómo se usan
 
-1. Elegí un caso (A o B) y respondelo **sin apuntes, sin buscar y sin ayuda**: por escrito, en voz alta grabándote o explicándoselo a otra persona. Guardá lo que respondiste.
-2. Antes de comparar, anotá tu confianza de 1 (muy poca) a 5 (mucha) en cada una de las cinco preguntas.
-3. Recién entonces leé «Para comparar» de ese caso (ahí está también el dato nuevo de la pregunta 5) y marcá la [lista](lista.md), copiando en cada casilla la frase tuya que la prueba.
-4. **Otro día**, sin mirar tus respuestas anteriores, hacé la variante del mismo caso (A2 o B2) y repetí los pasos 2 y 3.
-5. Si un criterio queda en «todavía no», repasá las clases que dice la lista y probá con el otro caso y su variante. Si ya usaste los dos, pedile a otra persona que te arme uno con la misma forma o usá el [examinador](examinador.md).
+1. **Respondé.** Elegí un caso (A o B) y respondelo **sin apuntes, sin buscar y sin ayuda**: por escrito, en voz alta grabándote o explicándoselo a otra persona. Guardá lo que respondiste.
+2. **Anotá tu confianza.** Antes de comparar, poné de 1 (muy poca) a 5 (mucha) en cada pregunta.
+3. **Compará y marcá.** Leé «Para comparar», que trae también el dato nuevo de la pregunta 5, y marcá la [lista](lista.md) con tu frase al lado de cada casilla.
+4. **Otro día, la variante.** Sin mirar lo anterior, resolvé la variante del mismo caso (A2 o B2) y repetí los pasos 2 y 3. Mide lo mismo con otra situación: no esperes la misma respuesta.
+
+Si un criterio queda en «todavía no», la lista dice qué repasar y cómo seguir. El [examinador](examinador.md) es opcional: un texto para pegar en tu propio asistente, que te toma un oral de práctica con casos nuevos y no decide si aprobaste.
 
 Cada caso trae las mismas cinco preguntas, una por criterio de la lista. En la quinta, varias personas proponen medidas distintas y tenés que elegir la que atiende el problema. Primero decidís y predecís qué va a mostrar una constancia; después, en «Para comparar», mirás el dato nuevo y comprobás.
 

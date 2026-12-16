@@ -1,5 +1,5 @@
 ---
-original: 8ea083ef8907
+original: 27dceed462d5
 ---
 
 # Cases to check yourself in Introduction to Security
@@ -8,11 +8,12 @@ Two cases, each with its variant. All of them are **fictional** and none comes f
 
 ## How to use them
 
-1. Pick a case (A or B) and answer it **without notes, without searching and without help**: in writing, out loud while recording yourself, or explaining it to another person. Keep what you answered.
-2. Before comparing, write down your confidence from 1 (very little) to 5 (a lot) for each of the five questions.
-3. Only then read “To compare” for that case (it also has the new fact for question 5) and tick the [checklist](lista.md), copying next to each box the sentence of yours that proves it.
-4. **On another day**, without looking at your earlier answers, do the variant of the same case (A2 or B2) and repeat steps 2 and 3.
-5. If a criterion stays at “not yet”, review the classes the checklist names and try the other case and its variant. If you have used both, ask someone to write you one with the same shape, or use the [examiner](examinador.md).
+1. **Answer.** Pick a case (A or B) and answer it **without notes, without searching and without help**: in writing, out loud while recording yourself, or explaining it to another person. Keep what you answered.
+2. **Write down your confidence.** Before comparing, give each question a number from 1 (very little) to 5 (a lot).
+3. **Compare and tick.** Read “To compare”, which also has the new fact for question 5, and tick the [checklist](lista.md) with your sentence next to each box.
+4. **Another day, the variant.** Without looking at your earlier answers, solve the variant of the same case (A2 or B2) and repeat steps 2 and 3. It measures the same things with a different situation: don't expect the same answer.
+
+If a criterion stays at “not yet”, the checklist says what to review and how to go on. The [examiner](examinador.md) is optional: a text to paste into your own assistant, which gives you a practice oral with new cases and does not decide whether you passed.
 
 Each case has the same five questions, one per criterion of the checklist. In the fifth, several people propose different measures and you have to choose the one that deals with the problem. First you decide and predict what a record will show; then, in “To compare”, you look at the new fact and check.
 
