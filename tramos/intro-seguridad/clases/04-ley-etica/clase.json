@@ -3,6 +3,17 @@
   "titulo": "Ley y ética desde el día uno: artículo 153 bis y autorización escrita",
   "version": "0.4.0",
   "estado": "publicada",
+  "saber_antes": [
+    "Explicar qué permiso necesita una tarea (clase 1), separar indicios de suposiciones (clase 2) y justificar qué riesgo queda tras un control (clase 3)."
+  ],
+  "entender": [
+    "Cómo distinguir el texto del artículo 153 bis de la regla escrita del camino.",
+    "Por qué un cambio de destinatario o de plazo puede obligarte a frenar un pedido."
+  ],
+  "construir": {
+    "que": "Una autorización ficticia para la feria y una ficha que explique qué pedidos de Mesa quedan dentro del permiso.",
+    "comprobar": "Contrastá cada fila con la nota de Mesa y ejecutá sh ../check.sh desde trabajo/. Marcá como incluido un pedido que quedó afuera y comprobá que el control lo rechace. Restaurá la fila y repetí la prueba."
+  },
   "objetivos": [
     "Distinguir el texto del artículo 153 bis de la regla escrita del camino",
     "Redactar una autorización ficticia con límites comprobables",

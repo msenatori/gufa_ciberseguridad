@@ -1,6 +1,17 @@
 {
-  "original": "b364056d3545",
+  "original": "0649d8d2fdbd",
   "titulo": "Adversarial thinking: who attacks and why",
+  "saber_antes": [
+    "Distinguish an unauthorized change from an approved correction and explain who needs to read a file (class 1)."
+  ],
+  "entender": [
+    "Why a possible motive and evidence of access are insufficient to attribute a change to a person.",
+    "How to check separately whether file contents changed and who can edit them."
+  ],
+  "construir": {
+    "que": "A handover report for the print shop with two hypotheses, a comparison of the lists and corrected permissions.",
+    "comprobar": "Compare the hashes with the closing record and run bash check.sh. If dispatch lost read access when write access was removed, the fix fails even if the hashes match."
+  },
   "objetivos": [
     "Distinguish the relationship with an asset from the goal and the motive of an action",
     "Test authorship hypotheses against indicators and alternative explanations",

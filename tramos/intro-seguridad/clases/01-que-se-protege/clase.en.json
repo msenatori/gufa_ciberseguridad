@@ -1,6 +1,17 @@
 {
-  "original": "8d21caea3b33",
+  "original": "1bec99a97081",
   "titulo": "What is protected: confidentiality, integrity, availability and assets",
+  "saber_antes": [
+    "This is the first class of the Introduction to security stage. For the lab, locate a folder and open a terminal on Linux or macOS."
+  ],
+  "entender": [
+    "How losing access to data differs from disclosure or an unauthorized change.",
+    "Why two recovery routes can fail together and how to decide which permissions a task needs."
+  ],
+  "construir": {
+    "que": "An inventory of at least twelve assets with their recovery routes and a report on three findings from the fictional workshop.",
+    "comprobar": "Compare the CSV files against SHA256SUMS and run bash check.sh to review your workshop answers. If a file opens but its hash differs from the closing record, marking it as unchanged is a mistake."
+  },
   "objetivos": [
     "Classify consequences by security property",
     "Inventory assets and represent recovery paths",

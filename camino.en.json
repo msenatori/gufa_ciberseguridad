@@ -1,6 +1,7 @@
 {
-  "original": "6d5b0302794d",
+  "original": "de603d56d2a6",
   "titulo": "Cybersecurity for a world of agents",
+  "objetivo": "By the end, you’ll be able to defend and investigate systems where AI agents work, run security tests with written permission and verify what the agents do using evidence.",
   "descripcion": "Trains someone who defends, attacks with permission and investigates systems where AI agents already work, and who verifies what those agents do instead of believing them. 27 stages and a final project, with no semesters: you move forward when you show what you know.",
   "vertical": { "nombre": "Technology" },
   "tramos": {

@@ -8,6 +8,7 @@
     "nombre": "Tecnología"
   },
   "idiomas": ["es", "en"],
+  "objetivo": "Al terminar vas a poder defender e investigar sistemas donde trabajan agentes de IA, hacer pruebas de seguridad con autorización escrita y verificar con evidencia lo que hacen los agentes.",
   "descripcion": "Forma a alguien que defiende, ataca con permiso e investiga sistemas donde ya trabajan agentes de IA, y que verifica lo que hacen esos agentes en vez de creerles. 27 tramos y un proyecto final, sin cuatrimestres: se avanza cuando se demuestra lo que se sabe.",
   "tramos": [
     {

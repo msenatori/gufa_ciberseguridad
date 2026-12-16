@@ -1,6 +1,17 @@
 {
-  "original": "592bb21a2f55",
+  "original": "06cbda519f94",
   "titulo": "Risk: likelihood, impact and what to do with each risk",
+  "saber_antes": [
+    "Trace account recovery routes (class 1) and compare a hash with the closing record and approved changes (class 2)."
+  ],
+  "entender": [
+    "How likelihood and impact affect risk priorities.",
+    "How to count lost access without duplication and choose a backup that restores one list without losing other changes."
+  ],
+  "construir": {
+    "que": "A table of three risks for the store, a count of lost accounts and the restored list.",
+    "comprobar": "Check all three hashes against the closing record and later approvals. Restoring the whole package can erase an approved update. Run bash ../check.sh from trabajo/ to check the restoration and the count."
+  },
   "objetivos": [
     "Justify the priority of three risks with indicators of likelihood and impact",
     "Choose a response and check what risk remains",

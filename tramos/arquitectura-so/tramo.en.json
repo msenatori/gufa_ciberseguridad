@@ -1,6 +1,16 @@
 {
-  "original": "eb2de80ae09b",
+  "original": "3d4ee274d5a9",
   "titulo": "Computer architecture and operating systems",
+  "saber_antes": [
+    "Trace a program by hand, predict its output and use a test to locate an error, as in the Problem solving and programming stage."
+  ],
+  "entender": [
+    "How to isolate the cause of a system failure and tell whether a repair worked."
+  ],
+  "construir": {
+    "que": "A basic Linux server with installation scripts and a record of the steps.",
+    "comprobar": "Repeat the installation on your own virtual machine and compare the results with the verification report. If a step relies on a manual setting from the first machine, the scripts alone won’t reproduce it."
+  },
   "objetivo": "Understand how the machine being defended or attacked works.",
   "contenidos": [
     "CPU and memory",

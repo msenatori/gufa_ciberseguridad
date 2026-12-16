@@ -2,6 +2,16 @@
   "id": "intro-seguridad",
   "titulo": "Introducción a la seguridad y modelado de amenazas",
   "version": "0.1.0",
+  "saber_antes": [
+    "No hay tramos previos obligatorios. Para empezar la clase 1, pensá en una tarea cotidiana y describí qué necesitás para hacerla."
+  ],
+  "entender": [
+    "Cómo usar el diagrama de un sistema para reconocer tres amenazas y justificar cuál atender primero."
+  ],
+  "construir": {
+    "que": "Un modelo de amenazas de un sistema cotidiano con diagrama, amenazas por STRIDE, árbol de ataque y controles.",
+    "comprobar": "Pediles a dos pares que contrasten el modelo con el funcionamiento del sistema y tu informe de verificación. Si una amenaza no afecta a ningún activo del diagrama, revisá qué falta o qué supusiste."
+  },
   "objetivo": "Pensar como atacante y como defensor desde la primera semana.",
   "contenidos": [
     "Confidencialidad, integridad y disponibilidad",

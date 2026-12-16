@@ -1,6 +1,17 @@
 {
-  "original": "efe5b0734d5c",
+  "original": "ea1f3f069ef7",
   "titulo": "Law and ethics from day one: Article 153 bis and written authorization",
+  "saber_antes": [
+    "Explain which permissions a task needs (class 1), separate evidence from assumptions (class 2) and justify what risk remains after a control (class 3)."
+  ],
+  "entender": [
+    "How the text of Article 153 bis differs from the path’s written rule.",
+    "Why a change of recipient or time limit may require you to stop work on a request."
+  ],
+  "construir": {
+    "que": "A fictional authorization for the fair and a record explaining which requests fall within Mesa’s permission.",
+    "comprobar": "Check each row against Mesa’s note and run sh ../check.sh from trabajo/. Mark an excluded request as included and confirm that the check rejects it. Restore the row and repeat the test."
+  },
   "objetivos": [
     "Distinguish the text of Article 153 bis from the path's written rule",
     "Draft a fictional authorization with limits that can be checked",

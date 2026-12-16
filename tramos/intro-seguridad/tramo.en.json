@@ -1,6 +1,16 @@
 {
-  "original": "82eb304a04fb",
+  "original": "20df87b4d75d",
   "titulo": "Introduction to security and threat modeling",
+  "saber_antes": [
+    "No previous stage is required. To prepare for class 1, pick an everyday task and describe what you need to do it."
+  ],
+  "entender": [
+    "How to use a system diagram to identify three threats and explain which one to address first."
+  ],
+  "construir": {
+    "que": "A threat model for an everyday system with a diagram, threats grouped by STRIDE category, an attack tree and proposed controls.",
+    "comprobar": "Ask two peers to compare the model with how the system works and with your verification report. If a threat affects no asset in the diagram, check for omissions or unsupported assumptions."
+  },
   "objetivo": "Think like an attacker and like a defender from the first week.",
   "contenidos": [
     "Confidentiality, integrity and availability",

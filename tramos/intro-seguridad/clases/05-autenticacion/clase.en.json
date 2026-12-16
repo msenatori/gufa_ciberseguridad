@@ -1,6 +1,17 @@
 {
-  "original": "d65064fd00f4",
+  "original": "d1e03ad85da8",
   "titulo": "Passwords, authentication and credential theft",
+  "saber_antes": [
+    "Spot recovery routes that depend on the same resource (classes 1 and 3), distinguish a clue from proof (class 2) and identify which actions are authorized (class 4)."
+  ],
+  "entender": [
+    "Why two sign-in steps can rely on a single factor.",
+    "Which sessions a closure record covers and what remains to be checked after access is restored."
+  ],
+  "construir": {
+    "que": "Three handover reports with four decisions per institution, their references and the limits of each conclusion.",
+    "comprobar": "Cover your answers and reconstruct the four decisions for one report from its five references. Mercado’s replacement record lacks a cutoff time, so it cannot establish that all sessions started before access was restored have been closed."
+  },
   "objetivos": [
     "Identify which accounts share a dependency",
     "Distinguish two steps from two independent factors",
