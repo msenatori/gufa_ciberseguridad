@@ -5,7 +5,7 @@
     "Trace a program by hand, predict its output and use a test to locate an error, as in the Problem solving and programming stage."
   ],
   "entender": [
-    "How to isolate the cause of a system failure and tell whether a repair worked."
+    "How to isolate the cause of a system failure and which test shows whether the repair worked."
   ],
   "construir": {
     "que": "A basic Linux server with installation scripts and a record of the steps.",

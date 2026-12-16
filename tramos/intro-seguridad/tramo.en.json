@@ -1,8 +1,8 @@
 {
-  "original": "849e484154c1",
+  "original": "42cea92d766d",
   "titulo": "Introduction to security and threat modeling",
   "saber_antes": [
-    "No previous stage is required. To prepare for class 1, pick an everyday task and describe what you need to do it."
+    "No previous stage is required. For class 1, it helps to be able to read a short case and explain in your own words what concerns you and why, without sharing personal information."
   ],
   "entender": [
     "How to distinguish facts from hypotheses about an incident, assess the risk to the affected asset and choose a measure within the scope of your authorization.",

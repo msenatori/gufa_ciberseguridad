@@ -11,7 +11,7 @@
     "Qué sesiones cubre una constancia de cierre y qué queda por verificar después de recuperar el acceso."
   ],
   "construir": {
-    "que": "Tres partes de relevo con cuatro decisiones por institución, sus referencias y los límites de cada conclusión.",
+    "que": "Cuatro dictámenes por institución con sus referencias y límites, y tres notas de relevo. En una de las notas, actualizá la recomendación ante la novedad y justificá si cambia la prioridad.",
     "comprobar": "Tapá tus respuestas y reconstruí las cuatro decisiones de un parte con sus cinco referencias. Si elegiste la práctica local, corré sh check.sh desde la carpeta del laboratorio para cotejar las etiquetas y referencias de las tres instituciones. Con la nueva constancia de Mercado sin hora de corte, no podés dar por cerradas todas las sesiones anteriores al retorno."
   },
   "objetivos": [

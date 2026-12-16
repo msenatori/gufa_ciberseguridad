@@ -12,7 +12,7 @@
   ],
   "construir": {
     "que": "Un inventario de al menos doce activos con sus vías de recuperación y un informe de tres hallazgos del taller ficticio.",
-    "comprobar": "Contrastá los CSV con SHA256SUMS y corré bash check.sh para revisar tus respuestas del taller. Si un archivo abre pero su huella difiere de la del cierre, marcarlo como intacto es un error."
+    "comprobar": "Contrastá los CSV con SHA256SUMS y corré bash check.sh para revisar tus respuestas del taller. Si la huella de un CSV difiere de la del cierre y no lo nombrás en integridad=, el control rechaza el conjunto de respuestas."
   },
   "objetivos": [
     "Clasificar consecuencias por propiedad de seguridad",

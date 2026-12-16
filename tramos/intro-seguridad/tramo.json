@@ -3,7 +3,7 @@
   "titulo": "Introducción a la seguridad y modelado de amenazas",
   "version": "0.1.0",
   "saber_antes": [
-    "No hay tramos previos obligatorios. Para empezar la clase 1, pensá en una tarea cotidiana y describí qué necesitás para hacerla."
+    "No hay tramos previos obligatorios. Para la clase 1, te conviene poder leer un caso breve y explicar con tus palabras qué te preocupa y por qué, sin incluir datos personales."
   ],
   "entender": [
     "Cómo distinguir los hechos de las hipótesis sobre un incidente, evaluar el riesgo para el activo afectado y elegir una medida dentro de los límites del permiso.",

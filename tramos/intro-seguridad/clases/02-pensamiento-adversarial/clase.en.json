@@ -9,7 +9,7 @@
     "How to check separately whether file contents changed and who can edit them."
   ],
   "construir": {
-    "que": "A handover report for the print shop with two hypotheses, a comparison of the lists and corrected permissions.",
+    "que": "A report for the next shift at the print shop with two hypotheses, a comparison of the lists and corrected permissions.",
     "comprobar": "Compare the hashes with the closing record and run bash check.sh. If dispatch lost read access when write access was removed, the fix fails even if the hashes match."
   },
   "objetivos": [

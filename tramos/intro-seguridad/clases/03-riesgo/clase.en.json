@@ -9,7 +9,7 @@
     "How to count lost access without duplication and choose a backup that restores one list without losing other changes."
   ],
   "construir": {
-    "que": "A table of three risks for the store, a count of lost accounts and the restored list.",
+    "que": "A table of three risks for the store, a tally of lost access and the restored list.",
     "comprobar": "Check all three hashes against the closing record and later approvals. Restoring the whole package can erase an approved update. Run bash ../check.sh from trabajo/ to check the restoration and the count."
   },
   "objetivos": [

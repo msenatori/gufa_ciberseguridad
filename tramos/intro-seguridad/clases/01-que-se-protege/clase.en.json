@@ -1,5 +1,5 @@
 {
-  "original": "1bec99a97081",
+  "original": "3c93d9363af1",
   "titulo": "What is protected: confidentiality, integrity, availability and assets",
   "saber_antes": [
     "This is the first class of the Introduction to security stage. For the lab, locate a folder and open a terminal on Linux or macOS."
@@ -10,7 +10,7 @@
   ],
   "construir": {
     "que": "An inventory of at least twelve assets with their recovery routes and a report on three findings from the fictional workshop.",
-    "comprobar": "Compare the CSV files against SHA256SUMS and run bash check.sh to review your workshop answers. If a file opens but its hash differs from the closing record, marking it as unchanged is a mistake."
+    "comprobar": "Compare the CSV files against SHA256SUMS and run bash check.sh to review your workshop answers. If a CSV file’s hash differs from the closing record and you omit its name after integridad=, the check rejects the entire set of answers."
   },
   "objetivos": [
     "Classify consequences by security property",

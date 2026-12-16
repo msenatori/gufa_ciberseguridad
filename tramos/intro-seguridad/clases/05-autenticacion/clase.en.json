@@ -1,5 +1,5 @@
 {
-  "original": "37d4688b045c",
+  "original": "0f475c73dea5",
   "titulo": "Passwords, authentication and credential theft",
   "saber_antes": [
     "Spot recovery routes that depend on the same resource (classes 1 and 3), distinguish a clue from proof (class 2) and identify which actions are authorized (class 4)."
@@ -9,7 +9,7 @@
     "Which sessions a closure record covers and what remains to be checked after access is restored."
   ],
   "construir": {
-    "que": "Three handover reports with four decisions per institution, their references and the limits of each conclusion.",
+    "que": "Four findings per institution with their references and limitations, and three handover notes. In one note, update the recommendation in light of the new information and explain whether the priority changes.",
     "comprobar": "Cover your answers and reconstruct the four decisions for one report from its five references. If you chose the local lab, run sh check.sh from the lab folder to check the labels and references for all three institutions. Mercado’s replacement record lacks a cutoff time, so it cannot establish that all sessions started before access was restored have been closed."
   },
   "objetivos": [

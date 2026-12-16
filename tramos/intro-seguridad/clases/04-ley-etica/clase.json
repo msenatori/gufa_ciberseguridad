@@ -11,7 +11,7 @@
     "Por qué un cambio de destinatario o de plazo puede obligarte a frenar un pedido."
   ],
   "construir": {
-    "que": "Una autorización ficticia para la feria y una ficha que explique qué pedidos de Mesa quedan dentro del permiso.",
+    "que": "Una autorización ficticia para la feria y una ficha que explique qué pedidos quedan dentro del permiso de Mesa.",
     "comprobar": "Contrastá cada fila con la nota de Mesa y ejecutá sh ../check.sh desde trabajo/. Marcá como incluido un pedido que quedó afuera y comprobá que el control lo rechace. Restaurá la fila y repetí la prueba."
   },
   "objetivos": [
