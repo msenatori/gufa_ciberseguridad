@@ -1,10 +1,11 @@
 {
-  "original": "20df87b4d75d",
+  "original": "849e484154c1",
   "titulo": "Introduction to security and threat modeling",
   "saber_antes": [
     "No previous stage is required. To prepare for class 1, pick an everyday task and describe what you need to do it."
   ],
   "entender": [
+    "How to distinguish facts from hypotheses about an incident, assess the risk to the affected asset and choose a measure within the scope of your authorization.",
     "How to use a system diagram to identify three threats and explain which one to address first."
   ],
   "construir": {
