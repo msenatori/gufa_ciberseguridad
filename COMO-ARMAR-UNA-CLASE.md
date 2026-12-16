@@ -4,11 +4,11 @@ Cualquiera puede sumar una clase a este camino, o mejorar una que ya existe, sin
 
 Para armar un desafío, la tarea con la que se demuestra que se domina una unidad, mirá [DESAFIOS.md](DESAFIOS.md).
 
-Las reglas existen por una razón: **una clase de GUFA tiene que formar pensamiento propio, no delegarlo en un modelo**. Por eso la forma está fija y el validador la controla; lo que un programa no puede juzgar lo mira una persona. En la sección 8 está qué controla cada uno.
+Las reglas existen por una razón: **una clase de Paths To tiene que formar pensamiento propio, no delegarlo en un modelo**. Por eso la forma está fija y el validador la controla; lo que un programa no puede juzgar lo mira una persona. En la sección 8 está qué controla cada uno.
 
 ## 1. Dónde va cada cosa
 
-Todo el material del camino está en este repo. La app que lo muestra, los esquemas y el validador están en [msenatori/gufa](https://github.com/msenatori/gufa).
+Todo el material del camino está en este repo. La app que lo muestra, los esquemas y el validador están en [pathsto/app](https://github.com/pathsto/app).
 
 ```
 camino.json                   # los tramos, su orden y sus correlativas
@@ -34,7 +34,7 @@ tramos/<id>/
 ```
 
 - `<id>` es el `id` del tramo en `camino.json`, por ejemplo `intro-seguridad`. Un tramo sin carpeta en `tramos/` figura en el plan como planificado.
-- Los tramos con `"desde": "msenatori/gufa_base"` en `camino.json` son comunes a varios caminos: su carpeta está en [gufa_base](https://github.com/msenatori/gufa_base), con la misma estructura, y sus clases se proponen allá.
+- Los tramos con `"desde": "pathsto/base"` en `camino.json` son comunes a varios caminos: su carpeta está en [pathsto/base](https://github.com/pathsto/base), con la misma estructura, y sus clases se proponen allá.
 - Lo que usa un tramo queda adentro de su carpeta: sus rutas no salen de ahí.
 - Los JSON no necesitan `$schema`: el validador sabe qué esquema le toca a cada archivo por su nombre.
 - `NN` es el número de la clase con dos dígitos (`01`, `02`...). El `id` de la clase es `<id del tramo>/<NN>`, por ejemplo `intro-seguridad/01`.
@@ -68,7 +68,7 @@ En la práctica:
 
 - `entrega: true` agrega un campo para que la persona escriba su resultado. Sin eso, solo hay un botón para marcarla como hecha.
 - `solucion` es una resolución de referencia. El sitio la muestra recién después de guardar el resultado, así que pide `entrega: true`.
-- En `tramo.json` y en cada `clase.json` publicada, indicá qué conviene `saber_antes` (capacidades y de dónde salen), qué se va a `entender` (según la evaluación) y, si hay práctica, qué se puede `construir`. En `construir`, escribí `que` y cómo `comprobar` el resultado con una referencia y un caso que permita detectar un error. Traducí los tres campos en el archivo `.en.json`. Ver [formato](https://github.com/msenatori/gufa/blob/main/docs/formato.md).
+- En `tramo.json` y en cada `clase.json` publicada, indicá qué conviene `saber_antes` (capacidades y de dónde salen), qué se va a `entender` (según la evaluación) y, si hay práctica, qué se puede `construir`. En `construir`, escribí `que` y cómo `comprobar` el resultado con una referencia y un caso que permita detectar un error. Traducí los tres campos en el archivo `.en.json`. Ver [formato](https://github.com/pathsto/app/blob/main/docs/formato.md).
 - `lab` es la carpeta del laboratorio (`labs/01-que-se-protege`) y `verifica`, el script que dice si se resolvió (`labs/01-que-se-protege/check.sh`). Las dos rutas son relativas al tramo y van juntas.
 
 La clase también puede tener una `bibliografia`: la lista de obras de la clase, cada una con su ficha en `recursos.json`. Cada obra lleva `ref` (el `id` de la ficha), `grupo` (`base` o `profundizar`) y `para_que` (una línea propia de para qué sirve). El sitio la muestra junto a los objetivos, en «Sobre esta clase», al final de los pasos, en dos listas: "Para empezar" (`base`) y "Para profundizar". Por ejemplo:
@@ -94,7 +94,7 @@ El esquema completo está en `schemas/clase.schema.json`, en el repo de la app.
 
 ## 3. El formato: una clase en ciclos
 
-Una clase de GUFA no es una lectura larga con preguntas al final. Es una serie de ciclos cortos de **leer poco, recuperar sin mirar y recibir una explicación**, que arranca recordando clases anteriores y termina con casos nuevos. Cada decisión de este formato sale de técnicas de estudio con buena evidencia:
+Una clase de Paths To no es una lectura larga con preguntas al final. Es una serie de ciclos cortos de **leer poco, recuperar sin mirar y recibir una explicación**, que arranca recordando clases anteriores y termina con casos nuevos. Cada decisión de este formato sale de técnicas de estudio con buena evidencia:
 
 | Técnica | Qué hace quien estudia | Dónde va en la clase |
 |---|---|---|
@@ -229,9 +229,9 @@ Una clase empieza con una cara y una voz que plantean el problema, y con una lis
   }
   ```
 
-  Se traducen `titulo`, `objetivos`, `bibliografia.<ref>.para_que` y, de cada paso, `titulo`, `texto`, `pista` y `para_que`; de cada pregunta, `enunciado`, `opciones`, `explicacion` y `respuesta_modelo`; de cada ficha de recursos, `titulo` y `por_que`. Las `opciones` y los `objetivos` van por posición y con el mismo largo que en el español. La referencia completa, archivo por archivo, está en `docs/idiomas.md` del repo `gufa`.
+  Se traducen `titulo`, `objetivos`, `bibliografia.<ref>.para_que` y, de cada paso, `titulo`, `texto`, `pista` y `para_que`; de cada pregunta, `enunciado`, `opciones`, `explicacion` y `respuesta_modelo`; de cada ficha de recursos, `titulo` y `por_que`. Las `opciones` y los `objetivos` van por posición y con el mismo largo que en el español. La referencia completa, archivo por archivo, está en `docs/idiomas.md` del repo `pathsto/app`.
 
-- **La huella.** `original` son los primeros 12 caracteres del SHA-256 del original en el momento de traducir (en un JSON, calculada solo sobre sus textos: cambiar `version`, `estado` o los minutos no la deja vieja). No se calcula a mano: desde `gufa`, `npm run traducir` lista qué falta o quedó viejo y con qué huella, y `npm run traducir -- --plantilla <archivo>` imprime un archivo para empezar.
+- **La huella.** `original` son los primeros 12 caracteres del SHA-256 del original en el momento de traducir (en un JSON, calculada solo sobre sus textos: cambiar `version`, `estado` o los minutos no la deja vieja). No se calcula a mano: desde `app`, `npm run traducir` lista qué falta o quedó viejo y con qué huella, y `npm run traducir -- --plantilla <archivo>` imprime un archivo para empezar.
 
 **Cómo avisa el sitio.** Si el original cambia, la huella deja de coincidir: el validador avisa sin fallar, y el sitio muestra la traducción con un aviso de que puede estar desactualizada. Lo que falta traducir se ve en español, con un aviso. El validador da error solo si una traducción no se puede leer o no tiene `original`. Cada clase dice en qué idiomas está.
 
@@ -255,7 +255,7 @@ El español y el inglés son obligatorios. **Cualquier otro idioma es bienvenido
 
 1. **Elegí qué traducir.** Empezá por una clase o un desafío que ya esté `revisado` o `publicado` en español. Una clase entera en un pull request, aunque sea una sola, sirve más que medio camino a medio hacer. Si querés avisar que estás con un idioma, abrí un issue con el título «Traducción al <idioma>», así nadie repite el trabajo.
 2. **Creá los archivos.** Cada archivo traducido va al lado del original, con el mismo nombre y el código del idioma antes de la extensión: `lectura.pt.md`, `chequeo-1.pt.json`. El código es el de dos letras de la norma ISO 639-1 (`pt`, `zh`, `fr`).
-   Los JSON llevan solo los textos, como se explica en «Cómo se guarda». Si el idioma es nuevo, sumalo al final de `"idiomas"` en `camino.json` (por ejemplo `["es", "en", "pt"]`): el sitio arma `/pt/` solo. La interfaz del sitio (botones, menús) se traduce aparte, en `site/src/textos/<idioma>.json` del repo `gufa`; mientras falte, se ve en español.
+   Los JSON llevan solo los textos, como se explica en «Cómo se guarda». Si el idioma es nuevo, sumalo al final de `"idiomas"` en `camino.json` (por ejemplo `["es", "en", "pt"]`): el sitio arma `/pt/` solo. La interfaz del sitio (botones, menús) se traduce aparte, en `site/src/textos/<idioma>.json` del repo `pathsto/app`; mientras falte, se ve en español.
 3. **Marcá de qué versión sale.** Cada archivo traducido lleva `original` con la huella del archivo en español del que partiste: en el frontmatter si es Markdown, como primer campo si es JSON. `npm run traducir -- --idioma <código>` te la da y te arma la plantilla. Con eso el sitio avisa cuando el original cambió y la traducción quedó vieja.
 4. **Traducí desde el español**, con las reglas de arriba: fiel, sin agregar datos, con las mismas fuentes y los términos del oficio de tu idioma. Si encontrás un error en el original, abrí un issue o un pull request aparte para el español: así lo corregimos para todos.
 5. **Buscá quien la revise.** Hace falta otra persona que lea bien el español y tu idioma, y que compare párrafo por párrafo. Puede ser alguien que conozcas: nombrala en el pull request. Si no conocés a nadie, decilo y la buscamos entre quienes estudian el camino.
@@ -341,18 +341,18 @@ Cada ficha dice quién lo hizo (`autor`), la `licencia`, el `idioma`, la fecha e
 
 1. Hacé un fork de este repo y una rama.
 2. Armá la clase con la estructura de la sección 1 y el formato de la sección 3 y ponele `carpeta` en `tramo.json`.
-3. Cloná el repo de la app al lado de este y corré el validador:
+3. Desde la carpeta que contiene `ciberseguridad`, cloná la app y la base de tramos comunes y corré el validador:
    ```sh
-   git clone https://github.com/msenatori/gufa
-   cd gufa && npm install
-   npm run validar -- ../gufa_ciberseguridad
+   git clone https://github.com/pathsto/base
+   git clone https://github.com/pathsto/app
+   cd app && npm install
+   npm run validar -- ../ciberseguridad
    ```
 
-   El camino usa tramos comunes de `gufa_base`: cloná también ese repo al lado (`git clone https://github.com/msenatori/gufa_base`), porque el validador los busca ahí.
    Tiene que terminar en `Contenido válido`. Los avisos no lo frenan: marcan lo que falta revisar. Si la clase tiene laboratorio, corré también su `probar.sh`.
 
    Por ahora el repo de la app es privado. Si no tenés acceso, abrí el pull request igual y avisalo: el validador lo corre quien mantiene el camino.
-4. Mirala en el sitio, desde `gufa`, con `npm run dev -w site` (queda en `http://localhost:4321`). Sin la API el progreso se guarda solo en el navegador, y alcanza para recorrerla.
+4. Mirala en el sitio, desde `app`, con `npm run dev -w site` (queda en `http://localhost:4321`). Sin la API el progreso se guarda solo en el navegador, y alcanza para recorrerla.
 5. Abrí el pull request con:
    - qué clase es y de qué tramo,
    - de dónde sale el material y cómo verificaste cada dato contra su fuente,

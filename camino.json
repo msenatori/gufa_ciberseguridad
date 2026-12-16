@@ -2,7 +2,7 @@
   "id": "ciberseguridad",
   "titulo": "Ciberseguridad para un mundo de agentes",
   "version": "0.1.0",
-  "repo": "msenatori/gufa_ciberseguridad",
+  "repo": "pathsto/ciberseguridad",
   "vertical": {
     "id": "tecnologia",
     "nombre": "Tecnología"
@@ -13,7 +13,7 @@
   "tramos": [
     {
       "id": "pensamiento-critico",
-      "desde": "msenatori/gufa_base",
+      "desde": "pathsto/base",
       "numero": 1,
       "titulo": "Pensamiento crítico y argumentación",
       "bloque": "Base común",
@@ -23,7 +23,7 @@
     },
     {
       "id": "programacion",
-      "desde": "msenatori/gufa_base",
+      "desde": "pathsto/base",
       "numero": 2,
       "titulo": "Resolución de problemas y programación",
       "bloque": "Base común",
@@ -32,7 +32,7 @@
     },
     {
       "id": "logica",
-      "desde": "msenatori/gufa_base",
+      "desde": "pathsto/base",
       "numero": 3,
       "titulo": "Lógica y matemática discreta",
       "bloque": "Base común",
@@ -41,7 +41,7 @@
     },
     {
       "id": "escritura",
-      "desde": "msenatori/gufa_base",
+      "desde": "pathsto/base",
       "numero": 4,
       "titulo": "Escritura y comunicación técnica",
       "bloque": "Base común",

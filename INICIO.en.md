@@ -1,10 +1,10 @@
 ---
-original: 94f93b63119a
+original: c1f840c67c0d
 ---
 # Cybersecurity for a world of agents
 
 <!--
-This is the path's home page on the GUFA site: it is shown when entering the path, before "Where to start",
+This is the path's home page on the Paths To site: it is shown when entering the path, before "Where to start",
 the prerequisite map and the study plan, which the site builds by itself from camino.json.
 The title above is not shown (the page already has it). Each "##" is a section.
 -->

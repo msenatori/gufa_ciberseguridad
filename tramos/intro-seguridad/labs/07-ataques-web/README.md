@@ -17,8 +17,8 @@ Para mantenimiento, `sh probar.sh` genera una ronda, reconstruye las decisiones 
 Si ya usás Docker, prepará la imagen desde esta carpeta antes de empezar. La construcción puede requerir conexión para obtener la imagen base. No hace falta montar carpetas ni publicar puertos.
 
 ```sh
-docker build -t gufa-turnos .
-docker run --rm -it --network none --read-only gufa-turnos
+docker build -t pathsto-turnos .
+docker run --rm -it --network none --read-only pathsto-turnos
 ```
 
-Dentro del contenedor, seguí los mismos cuatro pasos y salí con `exit`. La imagen usa un usuario sin privilegios. Para comprobarla desde afuera, ejecutá `docker run --rm --network none --read-only gufa-turnos bash probar.sh`.
+Dentro del contenedor, seguí los mismos cuatro pasos y salí con `exit`. La imagen usa un usuario sin privilegios. Para comprobarla desde afuera, ejecutá `docker run --rm --network none --read-only pathsto-turnos bash probar.sh`.

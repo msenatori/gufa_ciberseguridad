@@ -1,5 +1,5 @@
 ---
-original: ba3e6128b9c7
+original: ce3c15913350
 ---
 # Bicycle workshop: investigating a folder
 
@@ -12,8 +12,8 @@ original: ba3e6128b9c7
 From a terminal with Git, if you do not have the material yet:
 
 ```sh
-git clone https://github.com/msenatori/gufa_ciberseguridad.git
-cd gufa_ciberseguridad
+git clone https://github.com/pathsto/ciberseguridad.git
+cd ciberseguridad
 ```
 
 From the root of the material:

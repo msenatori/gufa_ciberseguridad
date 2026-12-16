@@ -68,7 +68,7 @@ fi
 
 if [[ $modo == docker ]]; then
     id=$(sed -n 's/^ *"id": *"\([^"]*\)".*/\1/p' "$desafio/desafio.json" | head -n 1)
-    imagen="gufa-${id//\//-}"
+    imagen="pathsto-${id//\//-}"
     # Con Docker sin root o Podman sin root, el usuario 0 del contenedor ya es tu
     # usuario: pasar --user haría que no pudieras escribir en trabajo/.
     usuario=(--user "$(id -u):$(id -g)")

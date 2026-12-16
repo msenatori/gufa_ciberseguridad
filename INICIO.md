@@ -1,7 +1,7 @@
 # Ciberseguridad para un mundo de agentes
 
 <!--
-Esta es la página de inicio del camino en el sitio de GUFA: se muestra al entrar al camino, antes de "Por dónde empezar",
+Esta es la página de inicio del camino en el sitio de Paths To: se muestra al entrar al camino, antes de "Por dónde empezar",
 del mapa de correlatividades y del plan de estudios, que el sitio arma solo desde camino.json.
 El título de arriba no se muestra (la página ya lo tiene). Cada "##" es una sección.
 -->

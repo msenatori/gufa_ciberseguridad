@@ -1,10 +1,10 @@
 ---
-original: decb42301de0
+original: ac0b570a2f0b
 ---
 
 # Introduction to Security assessment
 
-Five pieces to check what you learned in classes 1 to 7 of the stage, without a teacher. None requires a paid service. They follow the guide's validation kit: [DESAFIOS.md](https://github.com/msenatori/gufa_ciberseguridad/blob/main/DESAFIOS.md), section 10.
+Five pieces to check what you learned in classes 1 to 7 of the stage, without a teacher. None requires a paid service. They follow the guide's validation kit: [DESAFIOS.md](https://github.com/pathsto/ciberseguridad/blob/main/DESAFIOS.md), section 10.
 
 | Piece | What it is | Who marks it |
 |---|---|---|
@@ -55,7 +55,7 @@ The assessment covers classes 1 to 7, not the whole stage. Classes 1 to 7 count 
 
 There is no averaging: a criterion at “not yet” is not offset by another at “outstanding” or by a good score on the test. The examiner's feedback does not count for this rule, either for or against.
 
-The threshold of 23 points out of 28 (82 % of the points, close to the pilot's 16 out of 20) and the minimum of 2 per criterion are GUFA design decisions, not thresholds set by research. They will be adjusted when there is data from the people taking the stage. This rule says whether classes 1 to 7 are solid enough for you to move on to the next ones; it does not replace passing the degree as the guide describes it, which requires the project and the oral exam for the whole stage.
+The threshold of 23 points out of 28 (82 % of the points, close to the pilot's 16 out of 20) and the minimum of 2 per criterion are Paths To design decisions, not thresholds set by research. They will be adjusted when there is data from the people taking the stage. This rule says whether classes 1 to 7 are solid enough for you to move on to the next ones; it does not replace passing the degree as the guide describes it, which requires the project and the oral exam for the whole stage.
 
 ## The true or false test
 
@@ -101,4 +101,4 @@ The numbers come from the binomial distribution with probability 1/2 per guessed
 - Checking with another person and with a checklist: Double, McGrane and Hopfenbeck (2020), [The impact of peer assessment on academic performance](https://doi.org/10.1007/s10648-019-09510-3), with positive effects on average and a lot of variation between studies. A self-checklist can give false confidence; that is why evidence is required and compared with the confidence you wrote down.
 - Advancing by mastery and retrying: Kulik, Kulik and Bangert-Drowns (1990), [Effectiveness of mastery learning programs](https://doi.org/10.3102/00346543060002265). It summarizes programmes with support; it does not prove the specific threshold or self-study alone.
 - A general-purpose assistant can improve practice and worsen what is done afterwards without help; one with limits softened that in the study: Bastani and colleagues (2025), [Generative AI without guardrails can harm learning](https://doi.org/10.1073/pnas.2422633122). That is why the examiner is optional and does not decide.
-- Checking without help what was practised with help: [DESAFIOS.md](https://github.com/msenatori/gufa_ciberseguridad/blob/main/DESAFIOS.md), section 6.
+- Checking without help what was practised with help: [DESAFIOS.md](https://github.com/pathsto/ciberseguridad/blob/main/DESAFIOS.md), section 6.

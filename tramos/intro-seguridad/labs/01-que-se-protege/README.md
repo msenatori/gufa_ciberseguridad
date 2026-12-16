@@ -9,8 +9,8 @@
 Desde una terminal con Git, si todavía no tenés el material:
 
 ```sh
-git clone https://github.com/msenatori/gufa_ciberseguridad.git
-cd gufa_ciberseguridad
+git clone https://github.com/pathsto/ciberseguridad.git
+cd ciberseguridad
 ```
 
 Desde la raíz del material:
