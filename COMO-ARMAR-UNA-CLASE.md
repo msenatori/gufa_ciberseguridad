@@ -350,8 +350,6 @@ Cada ficha dice quién lo hizo (`autor`), la `licencia`, el `idioma`, la fecha e
    ```
 
    Tiene que terminar en `Contenido válido`. Los avisos no lo frenan: marcan lo que falta revisar. Si la clase tiene laboratorio, corré también su `probar.sh`.
-
-   Por ahora el repo de la app es privado. Si no tenés acceso, abrí el pull request igual y avisalo: el validador lo corre quien mantiene el camino.
 4. Mirala en el sitio, desde `app`, con `npm run dev -w site` (queda en `http://localhost:4321`). Sin la API el progreso se guarda solo en el navegador, y alcanza para recorrerla.
 5. Abrí el pull request con:
    - qué clase es y de qué tramo,
