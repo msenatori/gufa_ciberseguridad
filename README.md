@@ -29,7 +29,7 @@ npm run traducir -- ../ciberseguridad    # qué falta traducir o quedó viejo, c
 npm run dev -w site                      # el sitio en http://localhost:4321
 ```
 
-Un laboratorio se prueba de punta a punta igual que en el CI, con un usuario común (no root): `.github/probar-lab.sh tramos/intro-seguridad/labs/01-que-se-protege linux`, o `docker` en lugar de `linux` si tiene `Dockerfile`, para correrlo en Docker y sin red. Un desafío se genera y se verifica con `bash desafiar.sh tramos/intro-seguridad/desafios/01-auditar-taller`. En cada pull request, GitHub Actions corre los laboratorios y los desafíos, y el CI de la app valida el `main` de este repo.
+Un laboratorio se prueba de punta a punta igual que en el CI, con un usuario común (no root): `.github/probar-lab.sh tramos/intro-seguridad/labs/01-que-se-protege linux`, o `docker` en lugar de `linux` si tiene `Dockerfile`, para correrlo en Docker y sin red. Un desafío se genera y se verifica con `bash desafiar.sh tramos/intro-seguridad/desafios/01-auditar-taller`. En cada pull request, GitHub Actions corre los laboratorios y los desafíos, y el CI de la app valida el `main` de este repo. Cuando un push a `main` los pasa, el workflow «Avisar al sitio» le pide a Cloudflare que rearme pathsto.org.
 
 ## Cómo contribuir · Contributing
 
