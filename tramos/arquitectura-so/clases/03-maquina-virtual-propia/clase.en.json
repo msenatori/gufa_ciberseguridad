@@ -1,0 +1,99 @@
+{
+  "original": "9e0b8e3bb38f",
+  "titulo": "A virtual machine of your own: what CPU and memory a guest system gets",
+  "objetivos": [
+    "Classify a guest system’s operations by whether the real CPU runs them or they jump to the hypervisor.",
+    "Translate a guest program’s address to a real one with the two tables and decide who handles each fault.",
+    "Calculate how many virtual CPUs and how much memory to assign based on the host, and predict what happens if you assign too much.",
+    "Install Debian in a virtual machine of your own and check the assigned CPU and memory from inside.",
+    "Tell what a virtual machine and a container share with the host."
+  ],
+  "saber_antes": [
+    "Translate a virtual address to a physical one with a page table and tell a page fault from an access without permission, as in class 2 of this stage.",
+    "Follow the CPU’s fetch–execute cycle, as in class 1 of this stage."
+  ],
+  "entender": [
+    "Who runs the instructions of a system inside a virtual machine, and when the hypervisor steps in.",
+    "How an address in a guest program reaches the host’s real memory, and what decides how much CPU and memory a virtual machine should get."
+  ],
+  "construir": {
+    "que": "A virtual machine with Debian and no desktop, with its CPU and memory chosen by calculation and checked from inside, a table comparing a virtual machine with a container, and the paper translation of two virtual machines’ accesses.",
+    "comprobar": "Before installing, write down what `nproc`, `free -m` and `systemd-detect-virt` will show, and compare. Change the number of CPUs with the machine powered off and check that `nproc` changes. If your translation in part 4 doesn’t go through the hypervisor’s table, your real addresses won’t match the solution."
+  },
+  "bibliografia": {
+    "hipervisor-wiki": {
+      "para_que": "In Spanish. Types of hypervisor, VT-x and AMD-V, emulation and virtual machine escape. The English article “Hypervisor” doesn’t cover all of this."
+    },
+    "virtualizacion-x86-wiki": {
+      "para_que": "In Spanish. Why x86 didn’t meet Popek and Goldberg’s condition and what Intel and AMD added."
+    },
+    "popek-goldberg-wiki": {
+      "para_que": "In English. A hypervisor’s three properties and the condition for trap and emulate."
+    },
+    "slat-wiki": {
+      "para_que": "In English. The shadow page table, second level translation and why the levels double."
+    },
+    "ostep": {
+      "para_que": "In English, appendix B, “Virtual Machine Monitors”: limited direct execution, the two tables and the information gap."
+    },
+    "virtualbox-manual": {
+      "para_que": "In English. Base memory, CPUs, the guest’s disk and Arm hosts; in the practice exercise, for creating your virtual machine."
+    },
+    "debian-instalacion": {
+      "para_que": "In Spanish and English; the readings link to the English edition. Requirements without a desktop and every step of the installation."
+    },
+    "paginas-man": {
+      "para_que": "In English. What `nproc`, `free` and `systemd-detect-virt` show."
+    },
+    "contenedores": {
+      "para_que": "In English. Part 3 of the practice exercise compares it with your virtual machine."
+    },
+    "cpu": {
+      "para_que": "In English, unit 16. Review how a page table is walked and think about what changes with the hypervisor’s table."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The virtual machine’s 4 GB (10 min)",
+      "texto": "Here’s a fictional case. Your laptop has 8 GB of memory. You create a virtual machine with Linux and give it 4 GB. Inside, Linux says it has almost 4 GB. Where are those 4 GB, really? Can a program running inside the virtual machine read what your browser, on the laptop, stored in memory? Answer without looking anything up and explain why. Also write down what evidence would change your mind. Save your answer to revisit at the end."
+    },
+    "repaso": {
+      "titulo": "What you bring from the previous classes (5 min)"
+    },
+    "apertura": {
+      "titulo": "One computer that looks like many (4 min)",
+      "para_que": "Watch from where the presenter says the first point is the level at which virtualization happens until the end of the part on how the machines are isolated, before the video goes back to containers. Write down which components the presenter says the hypervisor virtualizes and what each machine knows about the others. In the middle (01:42 to 02:23) the presenter draws containers for comparison: you’ll see them in the practice exercise. The video doesn’t explain who runs each machine’s instructions or where its memory comes from. That’s what this class covers.\nIf you can’t watch the video, use this description. A program, the hypervisor, builds several virtual machines out of a single computer, each with its own operating system, and they don’t know about each other. Write down who you think runs each machine’s instructions, if each one believes it has its own CPU. You’ll confirm or correct your idea in the first reading."
+    },
+    "lectura": {
+      "titulo": "A computer inside a program (10 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Direct or to the hypervisor (7 min)"
+    },
+    "lectura-2": {
+      "titulo": "Two tables for every address (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "From the guest program to real memory (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "How much CPU and memory to give it (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Abril’s virtual machine (6 min)"
+    },
+    "practica": {
+      "titulo": "Your virtual machine, from start to finish (160 min)"
+    },
+    "error": {
+      "titulo": "The report on the Delta machine (20 min)",
+      "pista": "For each claim, do the translation or the calculation before you decide. The two tables and the manual’s rules are all you need."
+    },
+    "final": {
+      "titulo": "New cases (25 min)"
+    },
+    "entrega": {
+      "titulo": "Revisit your decision (30 min)"
+    }
+  }
+}

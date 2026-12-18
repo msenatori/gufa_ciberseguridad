@@ -1,0 +1,42 @@
+{
+  "original": "5c14452ad50d",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Here’s a fictional case. A classmate has a Mac with an Apple processor, which is Arm64, and downloaded the Debian image for amd64. It doesn’t work in VirtualBox, but with QEMU, another program, it runs, though quite a bit slower. Why can QEMU do it when VirtualBox can’t?",
+      "opciones": [
+        "QEMU gives the guest x86 CPUs that are separate circuits next to the Arm CPU; VirtualBox only creates Arm virtual CPUs",
+        "QEMU uses the Arm CPU’s virtualization extensions to run x86; VirtualBox doesn’t know how to use them",
+        "In this case QEMU emulates: it translates each x86 instruction to Arm; VirtualBox runs them directly on the CPU"
+      ],
+      "explicacion": "QEMU emulates and VirtualBox doesn’t. VirtualBox uses limited direct execution: the guest’s instructions run directly on the real CPU, and an Arm CPU doesn’t understand x86 instructions. That’s why its manual asks for an Arm system on an Arm host. An emulator, on the other hand, reads each x86 instruction and uses Arm instructions to do what that instruction would do: it works, but each guest instruction costs several on the real CPU, which is why it’s much slower. It’s true that QEMU shows the guest an x86 CPU, but it’s emulated: Arm CPU instructions make it up, not a separate circuit running alongside. In VirtualBox, too, a virtual CPU isn’t a separate circuit: it’s time on the real CPU, with the same architecture. And virtualization extensions raise the hypervisor’s privilege; they don’t change which instructions the CPU understands."
+    },
+    "final-2": {
+      "enunciado": "Here’s a fictional case. Two virtual machines run on the same core of the host. A program in the first one reads a piece of data at real address 184 over and over, and one in the second reads another piece of data at real address 254. They take turns many times. The cache is the 10-line one from the previous class, which uses the real address and picks the line by the last digit. What happens to those reads?",
+      "opciones": [
+        "They evict each other from line 4, so they miss even though the other lines are free",
+        "They almost always hit, because each virtual machine has its own cache, separate from the other’s",
+        "They almost always hit, because they’re in different real frames and the cache keeps them apart"
+      ],
+      "explicacion": "They evict each other. The cache uses real addresses, and 184 and 254 both end in 4: both go to line 4, and each turn evicts the other, like the data and the instruction that shared a line in the previous class. The cache knows nothing about virtual machines: whatever runs on the same core uses the same cache. Being in different frames doesn’t matter: the line is decided by the last digit of the real address, which is the offset."
+    },
+    "final-3": {
+      "enunciado": "Here’s a fictional case. The host runs out of memory, and the hypervisor sends to the host’s disk the contents of the real frame that held guest frame 4 of virtual machine A. Which table changes and which doesn’t? What does A’s Linux notice, and when? What would you measure from inside A to realize this happens often?",
+      "respuesta_modelo": "The hypervisor’s table for A changes: guest frame 4 is now “on the host’s disk,” and the real frame is free for another use. The tables of A’s programs don’t change: they still say guest frame 4. A’s Linux doesn’t see the change. Only when a program touches a page in that frame is there a fault for the hypervisor, which brings the frame into a real one and repeats the instruction; A’s Linux only notices that the access took longer. From inside, free would still show the same total and the same free memory, so it’s no use. I’d measure times: if a program that keeps going over the same data in memory takes much longer, and irregularly, without A’s Linux having sent pages to its own disk, the wait comes from below, from the hypervisor.",
+      "explicacion": "The criterion is which table each one writes. The hypervisor moves real frames, so it changes its table; the programs’ tables are written by A’s Linux, and nobody touched them. That’s why A’s Linux doesn’t find out until the fault, and even then it doesn’t handle it: it only sees that the access took longer. Measurements from inside that count memory, such as free, show what the guest thinks it has, which hasn’t changed. What you can notice is time, and to put it down to the hypervisor you have to rule out that A’s own Linux is paging. An answer that says the program’s table changes confuses who moves what; one that says free would show less memory assumes the guest sees real memory."
+    },
+    "final-4": {
+      "enunciado": "Here’s a fictional case. A host with 4 cores runs three virtual machines at once, each with 2 virtual CPUs, and all three are computing nonstop. What do you expect?",
+      "opciones": [
+        "The third one doesn’t start: 3 machines times 2 virtual CPUs is 6, and the host has only 4 cores",
+        "All three run, but they share the time of the 4 cores: each one moves more slowly than it would alone",
+        "All three run as fast as they would alone, because each virtual CPU has a core reserved for it"
+      ],
+      "explicacion": "All three run, sharing the time of the 4 cores. A virtual CPU is time on a real CPU that the hypervisor hands out, just as an operating system shares the CPU among programs. With 6 busy virtual CPUs and 4 cores, at any moment at most 4 are running and the rest wait their turn, so each machine moves more slowly than it would alone. The rules in the VirtualBox manual limit how many virtual CPUs to give one machine; the total across several can exceed the cores, at the cost of sharing. And no virtual CPU has a core reserved: that would waste the core while that CPU has nothing to do."
+    },
+    "final-5": {
+      "enunciado": "Here’s a fictional case. Someone gave you a suspicious program for Windows and you want to see what it does without putting your computer at risk; your computer runs Linux. One person suggests running it in a container; another, in a virtual machine. Which do you choose? Justify it with what each option shares with your host, and say what evidence would make you doubt your choice.",
+      "respuesta_modelo": "A virtual machine with Windows. A container shares the host’s kernel, which is Linux, so it can’t run a Windows program as it would run on Windows; and according to Docker, a virtual machine’s isolation is stronger. I’d have doubts if I knew of a hypervisor flaw that allows an escape, or if the machine shares folders or the network with the host without needing to.",
+      "explicacion": "A virtual machine, for two reasons. Compatibility: a container uses the host’s kernel, Linux, and a Windows program needs a Windows kernel; the virtual machine boots its own. Isolation: according to Docker’s text, containers are separated by the kernel they share, and virtual machines by the hardware boundary the hypervisor creates, which is stronger. Neither is absolute: a virtual machine can be escaped through a flaw in the hypervisor, and whatever it shares with the host, such as folders or the network, opens a path."
+    }
+  }
+}

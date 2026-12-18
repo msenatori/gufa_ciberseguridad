@@ -1,0 +1,32 @@
+{
+  "original": "1c06f888ba66",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Here’s a fictional case, Abril’s laptop: 8 GB of memory, and the browser and the editor take up about 3 GB on the host. If the VirtualBox virtual machine starts with 7 GB of base memory, what do you expect?",
+      "opciones": [
+        "Nothing serious: the virtual machine takes memory from the host only as Debian needs it",
+        "The virtual machine doesn’t start, because VirtualBox won’t let you assign more than half the memory",
+        "The host is left with 1 GB for everything else: it starts moving memory to disk and nearly grinds to a halt"
+      ],
+      "explicacion": "The host is left with 1 GB. According to the VirtualBox manual, base memory is claimed when the virtual machine starts and isn’t available to the host while it runs: of 8 GB, 1 is left for the system, the browser and the editor, which need about 3. So the host keeps moving memory to disk and can come to a near standstill: the thrashing from the review, now on the host. The half rule is for CPUs, not memory. A reasonable assignment is 2 GB: twice what Debian recommends without a desktop, and it leaves 6 for the host."
+    },
+    "c3-2": {
+      "enunciado": "On the same laptop, with 4 physical cores and 8 threads, what’s the most virtual CPUs you’d give the virtual machine if you follow both rules in the VirtualBox manual?",
+      "opciones": [
+        "8, because the laptop has 8 threads and each thread can run one virtual CPU",
+        "4: half the threads is 4, and the physical cores, not counting threads, are 4 too",
+        "2, because you have to leave half the physical cores free for the host"
+      ],
+      "explicacion": "At most 4: half of 8 threads is 4, and there are 4 physical cores. They match because each core runs two threads. The classmate’s 8 doesn’t meet either rule: the virtual machine would compete for the CPU with everything running on the host. Leaving half the cores free isn’t what the manual says: 2 is a cautious choice, not the maximum. For this stage’s server, 1 or 2 are enough, and you change them with the machine powered off."
+    },
+    "c3-3": {
+      "enunciado": "Here’s a fictional case. Abril created the virtual machine with 2048 MB of base memory. Inside, `free -m` says the total is 1967. Is the virtual machine missing memory?",
+      "opciones": [
+        "No: the total free shows leaves out some reserved areas and the code of the Linux kernel",
+        "Yes: VirtualBox kept 81 MB for itself, and the guest won’t be able to use that part",
+        "Yes: the host needed memory and took 81 MB from the virtual machine while it was running"
+      ],
+      "explicacion": "It isn’t missing any. According to its man page, the total in `free` is the usable memory the kernel reports: physical memory minus some reserved areas and the kernel’s code. That’s why it comes out a little below the amount assigned, on a real computer too. The other options make up a culprit without evidence. To check, you’d change the base memory and see whether the difference stays about the same."
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "original": "544b3dece64d",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "In the video, what does the hypervisor do with virtual machines? If you used the text description, answer with what you confirmed in the first reading.",
+      "opciones": [
+        "It boots a single operating system and shares its kernel among several applications, each in its own space",
+        "It creates virtual processors, memory, storage and network cards, and builds several machines out of them",
+        "It copies the server’s disk several times, so each user works with their own copy of everything"
+      ],
+      "explicacion": "The hypervisor creates virtual instances of processors, RAM, storage and network cards, and with them makes one server look like many machines; someone using one doesn’t necessarily know they’re in a virtual machine. Sharing the operating system’s kernel is what the video says about containers: virtualization at the operating system level, not the hardware level. And copying files doesn’t build a machine: the CPU and memory are missing."
+    },
+    "c1-2": {
+      "enunciado": "A program running inside a virtual machine does millions of additions. Who carries out those additions?",
+      "opciones": [
+        "The hypervisor: it translates each addition into host instructions and runs them itself",
+        "The host operating system: it receives each addition as a request from the guest and does it",
+        "The real CPU, directly, just as if the program were running on the host"
+      ],
+      "explicacion": "The real CPU carries them out, directly. With limited direct execution, the guest runs on the real CPU with less privilege than it thinks it has, and an addition isn’t a privileged operation: this is Popek and Goldberg’s efficiency condition. Translating every instruction is what an **emulator** does, and it’s much slower; a hypervisor only steps in for privileged operations. The host operating system doesn’t see the additions either: the guest’s ordinary instructions don’t go through it."
+    },
+    "c1-3": {
+      "enunciado": "Here’s a fictional case. The Linux system in a virtual machine sends data through its network card. What happens?",
+      "opciones": [
+        "The CPU doesn’t do the access: it jumps to the hypervisor, which sends the data through the host’s network card",
+        "The CPU sends the data straight through the real card, because the guest Linux has its own driver",
+        "Nothing goes out: a virtual machine has its own CPU and memory, but no network card"
+      ],
+      "explicacion": "It jumps to the hypervisor. The guest’s network card is virtual, like its disk: touching hardware is a privileged operation, and the hypervisor controls access to the real hardware. It traps the access, uses the host’s real card and lets the guest continue. The guest Linux’s driver talks to the virtual card the hypervisor shows it. And the virtual machine does have a network card: the video names it among the things the hypervisor virtualizes."
+    }
+  }
+}
