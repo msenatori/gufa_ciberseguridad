@@ -1,0 +1,32 @@
+{
+  "original": "4e52a91ca52d",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Here’s a fictional case. In the Little Man Computer, mailbox 20 contains 512 and the accumulator holds 8. The CPU executes instruction 120. What does the accumulator hold afterward?",
+      "opciones": [
+        "28",
+        "512",
+        "520"
+      ],
+      "explicacion": "520. In 120, the 1 means ADD and 20 is the address. The CPU adds the contents of mailbox 20, which is 512, so $8 + 512 = 520$. Choosing 28 means adding the number 20, as though the instruction carried the value. Choosing 512 means doing what LDA does, copying the contents and overwriting the accumulator instead of adding. In this class, those two digits will go through a translation before they reach memory. They’re still the name of a place, not a value."
+    },
+    "rep-2": {
+      "enunciado": "Here’s a fictional case. A computer uses 9-bit addresses. How many memory locations can it name, and what’s the last address, counting from 0?",
+      "opciones": [
+        "512 locations; the last is 511",
+        "512 locations; the last is 512",
+        "18 locations; the last is 17"
+      ],
+      "explicacion": "512 locations, and the last is 511. With 9 bits there are $2^9 = 512$ combinations, from 000000000 to 111111111. Since the first is 0, the last is 511. Saying the last is 512 comes from counting from 1. You get 18 by multiplying $2 \\times 9$ instead of raising 2 to the 9th power. Each bit you add doubles the count; it doesn’t add 2. In this class you’ll split an address into two groups of bits and count how many locations each one names."
+    },
+    "rep-3": {
+      "enunciado": "Here’s a fictional case. The countdown takes up mailboxes 00 to 07: INP, OUT, BRZ 06, SUB 07, OUT, BRA 02, HLT and the data value 1. The input is 4. How many times does the CPU fetch the instruction in mailbox 03?",
+      "opciones": [
+        "Once",
+        "4 times",
+        "5 times"
+      ],
+      "explicacion": "4 times. SUB 07 is inside the loop, and the loop runs once for each unit that has to be subtracted. Starting from 4, the accumulator goes through 3, 2, 1 and 0. “Once” comes from reading the table from top to bottom without following the jump in BRA 02. 5 is the number of times the CPU fetches the BRZ in mailbox 02, which runs one more time than SUB because the last time it jumps to HLT. In this class, the cache takes advantage of the CPU returning to the same mailboxes again and again."
+    }
+  }
+}

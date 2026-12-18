@@ -1,0 +1,86 @@
+{
+  "original": "32edb473af71",
+  "titulo": "From cache to virtual memory: where a piece of data really is",
+  "objetivos": [
+    "Decide whether each access in a trace is a hit or a miss in a direct-mapped cache and calculate the average access time.",
+    "Explain why a program that repeats itself gets many more cache hits, and why two addresses that share a line miss even when there’s free space.",
+    "Translate a virtual address to a physical one with a page table and spot a page fault or an access without permission.",
+    "Use page tables to justify why the same virtual address in two programs doesn’t name the same place in physical memory."
+  ],
+  "saber_antes": [
+    "Follow the fetch–execute cycle and tell a mailbox’s address from its contents, as in class 1 of this stage.",
+    "Calculate how many locations an n-bit address can name, as in class 1 of this stage."
+  ],
+  "entender": [
+    "Why a small, fast memory next to the CPU almost always hits, and when it misses even though it has free space.",
+    "How a virtual address is translated to a physical one, what happens when the page isn’t in memory and why one program can’t name another program’s memory."
+  ],
+  "construir": {
+    "que": "Cache traces of the countdown with its data in two different places, a table comparing cache and virtual memory in MIT 6.004, the translation of two programs’ accesses and the complete path of three accesses, from the virtual address to the cache.",
+    "comprobar": "Before each trace, write down how many hits you expect and which physical address comes out. Count the accesses with the formula from the previous class and compare. If your trace looks up the cache with the virtual address, or changes the offset of an address when translating it, your totals and addresses won’t match the solution."
+  },
+  "bibliografia": {
+    "cache-wiki": {
+      "para_que": "In Spanish. The first section takes its definitions of hit and miss, direct mapping (“position i modulo n”) and the three kinds of miss from here."
+    },
+    "memoria-virtual-wiki": {
+      "para_que": "In Spanish. Source for translation by the MMU, the exception raised when the page isn’t present, protection by type of access and thrashing."
+    },
+    "paginacion-wiki": {
+      "para_que": "In Spanish. Pages, frames, page number and offset, and the example of 4096-byte pages with a 12-bit offset."
+    },
+    "bit-nx": {
+      "para_que": "In Spanish. Source for the last section: the bit that marks a page as non-executable is in the page table entry. The last reading also links the English article “NX bit,” which says the same."
+    },
+    "cpu": {
+      "para_que": "In English, units 14 and 16, annotated slides. The average access time, the examples of 4 and 100 cycles and the disk that’s 100,000 times slower than DRAM come from here. You’ll compare them yourself in part 2 of the practice exercise."
+    },
+    "ostep": {
+      "para_que": "In English, chapters 18 (“Introduction to Paging”) and 19 (“Translation Lookaside Buffers”). Work through one of the translation examples in chapter 18 by hand and compare how many digits the offset takes with the model in this class."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The same address in two programs (10 min)",
+      "texto": "Here’s a fictional case. Two programs are open on your computer: a browser showing your bank’s website and a game you downloaded from an unknown site. Both programs store something at memory address 4000. Can the game read what the browser stored at its address 4000? Without looking anything up, answer yes, no or it depends, and explain why. Also write down what evidence would change your mind. Save your answer to revisit at the end."
+    },
+    "repaso": {
+      "titulo": "What you remember from the previous class (5 min)"
+    },
+    "apertura": {
+      "titulo": "Size, cost and speed (4 min)",
+      "para_que": "Watch until the video compares the magnetic disk with DRAM. In the captions, the sentence ends just before 03:14. Write down two things: which three things the video says designers always have to balance, and why there’s an SRAM cache when the computer already has DRAM. The video doesn’t explain how the cache knows what to keep or where to look for a piece of data. That’s what you’ll trace by hand in this class. If you use the Spanish captions, around 02:33 they say “sistema operativo” (operating system) where the audio says “computer system.”\nIf you can’t watch the video, use this description. A computer’s main memory, its DRAM, takes about 100 nanoseconds to respond, which is too long for a modern CPU. Knowing that the fastest memory is also the most expensive, write down what you’d do so the CPU doesn’t have to wait so long. You’ll confirm or correct your idea in the first reading."
+    },
+    "lectura": {
+      "titulo": "A small desk next to the CPU (10 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Hit or miss (8 min)"
+    },
+    "lectura-2": {
+      "titulo": "Addresses that go through a table (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Translating an address (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "One table per program (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What the table allows (6 min)"
+    },
+    "practica": {
+      "titulo": "The path of a piece of data (160 min)"
+    },
+    "error": {
+      "titulo": "The explanation in the report (20 min)",
+      "pista": "For each claim, do the calculation or the translation before you decide. The page table and the line rule are all you need."
+    },
+    "final": {
+      "titulo": "New cases (25 min)"
+    },
+    "entrega": {
+      "titulo": "Revisit your decision (30 min)"
+    }
+  }
+}
