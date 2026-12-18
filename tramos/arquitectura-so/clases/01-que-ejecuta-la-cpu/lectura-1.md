@@ -15,7 +15,7 @@ El acumulador y el contador de programa son **registros** (*registers*): lugares
 
 ## Qué dice una instrucción
 
-Una instrucción es un número de tres cifras guardado en un buzón. La primera cifra es el [código de operación](https://es.wikipedia.org/wiki/C%C3%B3digo_de_operaci%C3%B3n) (*opcode*): dice qué hacer. Las dos últimas, que abajo se escriben $xx$, son una dirección. $M[xx]$ se lee «el contenido del buzón $xx$», y la flecha $\leftarrow$ se lee «pasa a valer».
+Una instrucción es un número de tres cifras guardado en un buzón. La primera cifra es el [código de operación](https://es.wikipedia.org/wiki/C%C3%B3digo_de_operaci%C3%B3n) (*opcode*): dice qué hacer. En las instrucciones que usan un buzón, las dos últimas cifras, que abajo se escriben $xx$, indican su dirección. $M[xx]$ se lee «el contenido del buzón $xx$», y la flecha $\leftarrow$ se lee «pasa a valer».
 
 | Código | Nombre | Qué hace | En símbolos |
 | --- | --- | --- | --- |
@@ -38,7 +38,7 @@ La CPU no lee el programa entero. Repite siempre el mismo ciclo, que se llama de
 1. Mira el contador de programa.
 2. **Busca** la instrucción que está en ese buzón.
 3. Suma 1 al contador de programa, para que señale el buzón siguiente.
-4. **Decodifica** la instrucción: separa el código de operación de la dirección.
+4. **Decodifica** la instrucción: identifica el código de operación y la dirección, si la hay.
 5. **Ejecuta** la instrucción. Si es un salto, cambia el contador de programa.
 6. Vuelve al paso 1, salvo que la instrucción sea HLT.
 

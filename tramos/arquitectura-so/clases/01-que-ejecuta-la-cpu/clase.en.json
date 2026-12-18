@@ -36,7 +36,7 @@
       "para_que": "In Spanish. The last reading draws on this explanation of how modern CPUs separate memory for code from memory for data."
     },
     "ostep": {
-      "para_que": "In English. Read the opening paragraphs of chapter 2, “Introduction to Operating Systems.” Compare the cycle described there with ours. What does the operating system add? Jot down your ideas for the next few classes."
+      "para_que": "In English. Read the opening paragraphs of chapter 2, “Introduction to Operating Systems.” Compare the cycle described there with ours. Write down what the operating system adds. We’ll explore that in the next few classes."
     }
   },
   "pasos": {
