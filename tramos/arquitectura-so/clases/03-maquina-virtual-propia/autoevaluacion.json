@@ -1,0 +1,42 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Una compañera tiene una Mac con procesador Apple, que es Arm64, e instaló VirtualBox. Bajó la imagen de Debian para amd64, porque es la que encontró primero. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Funciona, pero más lento, porque VirtualBox traduce cada instrucción de x86 a instrucciones de Arm",
+        "No le sirve: en un anfitrión Arm, VirtualBox pide un sistema invitado para Arm, como la imagen arm64",
+        "Funciona igual de rápido, porque la máquina virtual trae sus propias CPU virtuales de tipo x86"
+      ],
+      "correcta": 1,
+      "explicacion": "No le sirve. VirtualBox deja correr las instrucciones del invitado directamente en la CPU real, y una CPU Arm no entiende instrucciones de x86: por eso su manual dice que en un anfitrión Arm hay que usar un sistema para Arm, la imagen arm64. Traducir cada instrucción de una arquitectura a otra es lo que hace un emulador, mucho más lento, no VirtualBox. Y una CPU virtual es tiempo de la CPU real: tiene su misma arquitectura."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Dos máquinas virtuales corren en el mismo núcleo del anfitrión. Un programa de la primera lee una y otra vez un dato que está en la dirección real 184, y uno de la segunda, otro dato en la dirección real 254. Se turnan muchas veces. La caché es la de 10 líneas de la clase anterior, que usa la dirección real y elige la línea por la última cifra. ¿Qué pasa con esas lecturas?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se echan entre sí de la línea 4, así que fallan aunque las otras líneas estén libres",
+        "Aciertan casi siempre, porque cada máquina virtual tiene su propia caché, separada de la otra",
+        "Aciertan casi siempre, porque están en marcos reales distintos y la caché las guarda aparte"
+      ],
+      "correcta": 0,
+      "explicacion": "Se echan entre sí. La caché usa direcciones reales, y la 184 y la 254 terminan en 4: las dos van a la línea 4, y cada turno saca a la otra, como el dato y la instrucción que compartían línea en la clase anterior. La caché no sabe de máquinas virtuales: lo que corre en el mismo núcleo usa la misma. Que los marcos sean distintos no importa: la línea la decide la última cifra de la dirección real, que es el desplazamiento."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. En una máquina virtual, un programa lee dos direcciones. En la primera, la tabla del programa dice que la página está en el disco del sistema invitado. En la segunda, la tabla del programa da un marco del invitado, pero la tabla del hipervisor dice que ese marco está en el disco del anfitrión. Para cada una: ¿quién atiende el fallo, quién se entera y dónde está físicamente el «disco» del que se trae la página?",
+      "tipo": "abierta",
+      "respuesta_modelo": "Primera: falta en la tabla del invitado, así que el fallo es suyo; lo atiende el sistema invitado, que trae la página de su disco, que es un archivo del anfitrión (esa lectura salta al hipervisor). Segunda: la tabla del invitado está bien y falta el marco real; lo atiende el hipervisor, que lo trae del disco real del anfitrión. El invitado no se entera: solo nota que tardó.",
+      "explicacion": "El criterio es en qué tabla falta algo. Si falta en la del sistema invitado, el fallo es suyo y lo resuelve él, como en la clase anterior; el hipervisor solo aparece porque el «disco» del invitado es un archivo del anfitrión. Si la tabla del invitado da un marco del invitado que no está en la memoria real, el fallo es del hipervisor, y el invitado no lo ve. Decir que el hipervisor atiende los dos olvida que el invitado maneja sus tablas; decir que los atiende el invitado supone que conoce la memoria real."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Te pasaron un programa sospechoso para Windows y querés ver qué hace sin arriesgar tu computadora, que tiene Linux. Alguien te propone correrlo en un contenedor; otra persona, en una máquina virtual. ¿Qué elegís? Justificá con qué comparte cada opción con tu anfitrión, y decí qué evidencia te haría dudar de tu elección.",
+      "tipo": "abierta",
+      "respuesta_modelo": "Una máquina virtual con Windows. Un contenedor comparte el núcleo del anfitrión, que es Linux, así que no puede correr un programa de Windows como en Windows; y según Docker, la separación de una máquina virtual es más fuerte. Dudaría si supiera de una falla del hipervisor que permite escaparse, o si la máquina comparte carpetas o red con el anfitrión sin necesidad.",
+      "explicacion": "Una máquina virtual, por dos razones. Compatibilidad: un contenedor usa el núcleo del anfitrión, Linux, y un programa de Windows necesita un núcleo Windows; la máquina virtual arranca el suyo. Aislamiento: según el texto de Docker, a los contenedores los separa el núcleo que comparten y a las máquinas virtuales el límite de hardware que crea el hipervisor, que es más fuerte. Ninguna es absoluta: existe el escape de una máquina virtual por una falla del hipervisor, y lo que comparta con el anfitrión, como carpetas o la red, abre un camino."
+    }
+  ]
+}

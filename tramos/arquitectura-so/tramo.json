@@ -41,7 +41,8 @@
     {
       "numero": 3,
       "titulo": "Una máquina virtual propia",
-      "practica": "Leer «Containers versus virtual machines» de Docker en inglés para identificar qué recursos se virtualizan. Instalar Linux en una máquina virtual local y documentar la CPU y la memoria asignadas."
+      "practica": "Leer «Containers versus virtual machines» de Docker en inglés para identificar qué recursos se virtualizan. Instalar Linux en una máquina virtual local y documentar la CPU y la memoria asignadas.",
+      "carpeta": "03-maquina-virtual-propia"
     },
     {
       "numero": 4,
