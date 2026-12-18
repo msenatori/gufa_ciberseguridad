@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En la computadora del hombrecito, el buzón 20 contiene 512 y el acumulador vale 8. La CPU ejecuta la instrucción 120. ¿Cuánto vale el acumulador después?",
+      "tipo": "opcion",
+      "opciones": [
+        "28",
+        "512",
+        "520"
+      ],
+      "correcta": 2,
+      "explicacion": "520. El 1 de 120 es ADD y el 20 es la dirección: se suma el contenido del buzón 20, que es 512, así que $8 + 512 = 520$. Quien elige 28 sumó el número 20, como si la instrucción trajera el valor. Quien elige 512 hizo lo de LDA, que copia el contenido y pisa el acumulador, en lugar de sumarlo. En esta clase, esas dos cifras van a pasar por una traducción antes de llegar a la memoria: siguen siendo el nombre de un lugar, no un valor."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Una computadora usa direcciones de 9 bits. ¿Cuántos lugares de memoria puede nombrar y cuál es la última dirección, contada desde 0?",
+      "tipo": "opcion",
+      "opciones": [
+        "512 lugares; la última es la 511",
+        "512 lugares; la última es la 512",
+        "18 lugares; la última es la 17"
+      ],
+      "correcta": 0,
+      "explicacion": "512 lugares, y la última es la 511. Con 9 bits hay $2^9 = 512$ combinaciones, de 000000000 a 111111111, y como la primera es la 0, la última es la 511. Decir que la última es la 512 es el error de contar desde 1. 18 sale de multiplicar $2 \\times 9$ en lugar de elevar: cada bit que se agrega duplica la cantidad, no le suma 2. En esta clase vas a partir una dirección en dos pedazos de bits y a contar cuántos lugares nombra cada uno."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. La cuenta regresiva ocupa los buzones 00 a 07: INP, OUT, BRZ 06, SUB 07, OUT, BRA 02, HLT y el dato 1. Entra el número 4. ¿Cuántas veces busca la CPU la instrucción del buzón 03?",
+      "tipo": "opcion",
+      "opciones": [
+        "Una vez",
+        "4 veces",
+        "5 veces"
+      ],
+      "correcta": 1,
+      "explicacion": "4 veces. SUB 07 está adentro de la vuelta, y la vuelta se ejecuta una vez por cada unidad que hay que restar: con 4, el acumulador pasa por 3, 2, 1 y 0. «Una vez» es leer la tabla de arriba abajo, sin seguir el salto de BRA 02. 5 veces es la cantidad de veces que se busca el BRZ del buzón 02, que se ejecuta una vez más que el SUB: la última vez salta a HLT. Que la CPU vuelva una y otra vez a los mismos buzones es lo que en esta clase aprovecha la caché."
+    }
+  ]
+}

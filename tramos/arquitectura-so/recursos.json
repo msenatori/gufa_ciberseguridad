@@ -125,6 +125,55 @@
       "por_que": "Explica cómo las CPU actuales marcan zonas de memoria para separar el código de los datos.",
       "tipo": "articulo",
       "revisado": null
+    },
+    {
+      "id": "apertura-senanan",
+      "titulo": "How computer memory works (TED-Ed, 2016)",
+      "autor": "Kanawat Senanan, lección de TED-Ed",
+      "url": "https://www.ted.com/talks/kanawat_senanan_how_computer_memory_works",
+      "licencia": "CC-BY-NC-ND-4.0",
+      "idioma": "en",
+      "subtitulos": [
+        "en",
+        "es"
+      ],
+      "por_que": "Animación de menos de cinco minutos sobre la memoria de una computadora: el equilibrio entre tamaño, costo y velocidad, la latencia de la DRAM, la caché de SRAM y el disco. La licencia CC BY-NC-ND 4.0 es la que declara ted.com para las lecciones de TED-Ed. Solo enlace a la obra íntegra en el reproductor de TED, sin recortes ni copias. Política de uso: https://www.ted.com/about/our-organization/our-policies-terms/ted-talks-usage-policy",
+      "tipo": "video",
+      "embebible": false,
+      "revisado": null
+    },
+    {
+      "id": "cache-wiki",
+      "titulo": "Caché (informática)",
+      "autor": "Colaboradores de Wikipedia, la enciclopedia libre",
+      "url": "https://es.wikipedia.org/wiki/Cach%C3%A9_%28inform%C3%A1tica%29",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "es",
+      "por_que": "Define acierto y fallo de caché, explica la ubicación directa, asociativa y por conjuntos, y clasifica los fallos en forzosos, de capacidad y de conflicto.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "memoria-virtual-wiki",
+      "titulo": "Memoria virtual",
+      "autor": "Colaboradores de Wikipedia, la enciclopedia libre",
+      "url": "https://es.wikipedia.org/wiki/Memoria_virtual",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "es",
+      "por_que": "Explica la traducción de direcciones virtuales a físicas por la MMU, la excepción cuando la página no está en memoria, el TLB, la protección por tipo de acceso y la hiperpaginación.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "paginacion-wiki",
+      "titulo": "Paginación de memoria",
+      "autor": "Colaboradores de Wikipedia, la enciclopedia libre",
+      "url": "https://es.wikipedia.org/wiki/Paginaci%C3%B3n_de_memoria",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "es",
+      "por_que": "Describe páginas y marcos, la tabla de páginas de cada proceso, la división de la dirección en número de página y desplazamiento, y los pasos para atender un fallo de página.",
+      "tipo": "articulo",
+      "revisado": null
     }
   ]
 }
