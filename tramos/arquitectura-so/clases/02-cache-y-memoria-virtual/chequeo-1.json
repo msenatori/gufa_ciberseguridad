@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "En el video, ¿por qué hay una caché de SRAM si la computadora ya tiene DRAM? Si usaste la alternativa en texto, contestá con lo que confirmaste en la primera lectura.",
+      "tipo": "opcion",
+      "opciones": [
+        "Porque la DRAM pierde todo al apagarse y la SRAM guarda una copia segura",
+        "Porque la SRAM es más barata que la DRAM y entra más en el mismo lugar",
+        "Porque la DRAM tarda demasiado para la CPU, y la SRAM es rápida pero cara"
+      ],
+      "correcta": 2,
+      "explicacion": "Porque la DRAM es demasiado lenta para la CPU, y la SRAM es más rápida pero más cara. El video dice que la latencia de la DRAM, unos 100 nanosegundos, es demasiado larga para las CPU modernas, y que por eso hay una caché pequeña de SRAM, la memoria más rápida, pero también la más cara y la que ocupa tres veces más lugar que la DRAM. Por eso la caché es chica. Que se pierdan los datos al apagar es cierto para las dos: el video lo dice enseguida, sobre la RAM y la caché, y por eso existe el almacenamiento a largo plazo. Y la SRAM no es más barata: es al revés, y ese costo es lo que obliga a elegir qué guardar."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Con la caché de 10 líneas de la clase, vacía al empezar, un programa lee estos buzones en este orden: 04, 05, 04, 14, 04. ¿Cuántos aciertos hay?",
+      "tipo": "opcion",
+      "opciones": [
+        "1",
+        "2",
+        "3"
+      ],
+      "correcta": 0,
+      "explicacion": "Hay 1. El 04 falla y queda en la línea 4; el 05 falla y queda en la línea 5; el segundo 04 acierta. El 14 va a la misma línea que el 04, la 4: falla y lo echa. El último 04 encuentra el 14 en su línea y vuelve a fallar. Quien contesta 2 cuenta el último 04 como acierto porque «ya se había leído»: lo que importa es qué hay en la línea en ese momento, no si el buzón se usó antes. Quien contesta 3 piensa que con nueve líneas libres no puede haber conflicto, pero cada buzón tiene una sola línea posible."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. La caché tarda 4 ciclos y la memoria 100, como en el ejemplo de la lectura. Un programa acierta en el 95 % de los accesos. ¿Cuál es el tiempo medio de acceso?",
+      "tipo": "opcion",
+      "opciones": [
+        "5 ciclos",
+        "9 ciclos",
+        "99 ciclos"
+      ],
+      "correcta": 1,
+      "explicacion": "9 ciclos. Falla el 5 % de los accesos, así que $f = 0{,}05$ y $t_{\\text{medio}} = 4 + 0{,}05 \\cdot 100 = 9$. Quien contesta 5 se olvidó de los 4 ciclos de la caché, que se pagan en todos los accesos, aciertos y fallos, porque siempre se la mira primero. Quien contesta 99 usó la fracción de aciertos, 0,95, donde va la de fallos. Para no confundirte, preguntate qué accesos pagan la memoria: solo los que fallan."
+    }
+  ]
+}

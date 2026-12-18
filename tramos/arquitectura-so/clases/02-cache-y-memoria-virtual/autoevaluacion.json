@@ -1,0 +1,66 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Con la caché de 10 líneas de la clase, un programa repite muchas veces una vuelta que busca las instrucciones de los buzones 20 a 24 y, en cada vuelta, lee un dato. ¿En cuál de estos buzones conviene guardar el dato?",
+      "tipo": "opcion",
+      "opciones": [
+        "En el 31",
+        "En el 44",
+        "En el 37"
+      ],
+      "correcta": 2,
+      "explicacion": "En el 37. La vuelta usa las líneas 0 a 4, por la última cifra de los buzones 20 a 24. El 37 va a la línea 7, que la vuelta no usa: después del primer fallo, el dato acierta siempre. El 31 va a la línea 1, la misma que la instrucción del 21, y el 44 va a la línea 4, la misma que la del 24: en cada vuelta, dato e instrucción se echarían entre sí. Lo que decide no es si el buzón está cerca o lejos de la vuelta, sino qué línea le toca."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Una caché tarda 2 ciclos y la memoria, 50. ¿Qué porcentaje de aciertos hace falta para que el tiempo medio de acceso sea de 7 ciclos?",
+      "tipo": "opcion",
+      "opciones": [
+        "90 %",
+        "86 %",
+        "10 %"
+      ],
+      "correcta": 0,
+      "explicacion": "90 %. Con $t_{\\text{medio}} = 2 + f \\cdot 50 = 7$, queda $f \\cdot 50 = 5$ y $f = 0{,}1$: falla el 10 % de los accesos y acierta el 90 %. Quien elige 86 % hizo $7/50 = 0{,}14$ sin restar los 2 ciclos de la caché, que se pagan en todos los accesos. Quien elige 10 % calculó bien $f$, pero contestó la fracción de fallos cuando la pregunta era la de aciertos."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Una computadora usa direcciones virtuales de 16 bits y páginas de $2^{10} = 1024$ bytes. ¿Cuántas entradas tiene la tabla de páginas de un programa?",
+      "tipo": "opcion",
+      "opciones": [
+        "16",
+        "64",
+        "1024"
+      ],
+      "correcta": 1,
+      "explicacion": "64. Los 10 bits de abajo son el desplazamiento, así que quedan $16 - 10 = 6$ bits para el número de página: hay $2^6 = 64$ páginas virtuales y la tabla tiene una entrada por cada una. 1024 es la cantidad de lugares dentro de una página, no la cantidad de páginas. 16 es el largo de la dirección en bits: confunde cuántos bits hay con cuántas combinaciones dan."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. En la computadora del hombrecito de la clase anterior, un programa guarda la entrada en el buzón 09 y, por un error, el contador de programa llega al 09. Entra 902. ¿Qué hace la máquina? Ahora el mismo programa corre con memoria virtual, en páginas de 10. ¿Qué tendría que cambiar en dónde están el código y los datos y en la tabla de páginas para que ese número no se ejecute, y qué pasaría entonces?",
+      "tipo": "abierta",
+      "respuesta_modelo": "En la LMC, el 902 se busca como instrucción: es OUT, así que vuelve a mostrar el acumulador y la máquina sigue con el buzón 10. Con memoria virtual, el 09 está en la página 0, junto con el código, y esa página tiene que poder ejecutarse. Hay que mover los datos a otra página, por ejemplo la 1, y darle permiso de leer y escribir pero no de ejecutar. Entonces, si el contador de programa llega a un dato, la MMU no deja buscar la instrucción: lanza una excepción y decide el sistema operativo.",
+      "explicacion": "En la LMC, el 902 se busca como instrucción: es OUT, que vuelve a mostrar el acumulador, y la máquina sigue con el buzón 10. Lo que decide es adónde llega el contador de programa, como en la clase anterior. Con memoria virtual, el permiso es por página, no por buzón. El 09 está en la página 0, la misma del código, y esa página necesita permiso de ejecución: con los datos ahí, no hay forma de prohibir que se ejecuten. Por eso primero hay que mover los datos a otra página y después quitarle a esa página el permiso de ejecución, que es lo que hace el bit NX. Entonces, si el contador de programa llega a un dato, la MMU no deja buscar la instrucción y lanza una excepción. Una respuesta que solo dice «marcar los datos como no ejecutables», sin moverlos de la página del código, no alcanza."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. Los programas A y B tienen su página 3 en el marco 40, con permiso de leer y ejecutar en las dos tablas: es el código de una biblioteca que usan los dos. A quiere cambiar una instrucción de esa página para que B haga otra cosa. ¿Puede?",
+      "tipo": "opcion",
+      "opciones": [
+        "No: ninguna de las dos tablas da permiso de escribir en esa página",
+        "Sí: como comparten el marco, lo que A escriba lo va a ejecutar B",
+        "No: cada programa tiene en la caché su propia copia del marco 40"
+      ],
+      "correcta": 0,
+      "explicacion": "No: ninguna de las dos tablas da permiso de escribir en esa página. Si A intenta escribir en su página 3, la MMU ve que falta el permiso de escritura y lanza una excepción. Es cierto que comparten el marco: si A pudiera escribir, B ejecutaría el cambio. Por eso el sistema operativo comparte el código sin permiso de escritura. La caché no separa programas: guarda copias por dirección física, y los dos usan la misma física en ese marco."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Una compañera dice: «Mi programa anda muy lento. Voy a comprar un disco más grande, así entra todo en la memoria virtual y va a andar rápido». Su programa usa a cada rato más páginas de las que entran en la memoria principal, y el disco trabaja sin parar. ¿Tiene razón? ¿Qué medida ayudaría y qué evidencia la sostiene?",
+      "tipo": "abierta",
+      "respuesta_modelo": "No tiene razón. El problema no es el tamaño del disco, sino que las páginas que el programa usa a la vez no entran en la memoria principal: el sistema operativo saca páginas que se vuelven a necesitar enseguida, hay fallos de página todo el tiempo y cada uno va al disco, que es unas 100 000 veces más lento que la DRAM. Eso es hiperpaginación. Ayudaría más memoria principal o que el programa use menos páginas a la vez. La evidencia es el disco trabajando sin parar: muchos fallos de página.",
+      "explicacion": "No tiene razón. El disco ya alcanza para guardar todas las páginas; el problema es que las que el programa usa a la vez no entran en la memoria principal. Entonces el sistema operativo saca una página que se vuelve a necesitar enseguida, hay un fallo de página, la trae del disco, y así todo el tiempo: es la hiperpaginación. Cada fallo cuesta un viaje al disco, unas 100 000 veces más lento que la DRAM, así que el tiempo medio se dispara. Ayuda más memoria principal o un programa que use menos páginas a la vez, que es lo mismo que pasaba con la caché y el dato mal ubicado: lo que importa es que lo que se usa junto entre junto. La evidencia es el disco trabajando sin parar; con un disco más grande, seguiría igual."
+    }
+  ]
+}

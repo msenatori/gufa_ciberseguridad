@@ -1,0 +1,155 @@
+{
+  "id": "arquitectura-so/02",
+  "titulo": "De la caché a la memoria virtual: dónde está de verdad un dato",
+  "version": "0.1.0",
+  "estado": "borrador",
+  "saber_antes": [
+    "Seguir el ciclo de búsqueda y ejecución y distinguir la dirección de un buzón de su contenido, como en la clase 1 de este tramo.",
+    "Calcular cuántos lugares se nombran con una dirección de n bits, como en la clase 1 de este tramo."
+  ],
+  "entender": [
+    "Por qué una memoria chica y rápida cerca de la CPU acierta casi siempre, y cuándo falla aunque tenga lugar libre.",
+    "Cómo se traduce una dirección virtual a una física, qué pasa cuando la página no está en memoria y por qué un programa no puede nombrar la memoria de otro."
+  ],
+  "construir": {
+    "que": "Trazas de caché de la cuenta regresiva con el dato en dos lugares distintos, un cuadro que compara caché y memoria virtual en MIT 6.004, la traducción de los accesos de dos programas y el recorrido completo de tres accesos, de la dirección virtual a la caché.",
+    "comprobar": "Antes de cada traza, anotá cuántos aciertos esperás y qué dirección física sale. Contá los accesos con la fórmula de la clase anterior y compará. Si tu traza busca en la caché con la dirección virtual, o le cambia el desplazamiento a una dirección al traducirla, los totales y las direcciones no van a coincidir con la solución."
+  },
+  "objetivos": [
+    "Decidir si cada acceso de una traza es un acierto o un fallo en una caché de correspondencia directa y calcular el tiempo medio de acceso.",
+    "Explicar por qué un programa con repeticiones acierta mucho más en la caché, y por qué dos direcciones que comparten línea fallan aunque haya lugar libre.",
+    "Traducir una dirección virtual a una física con una tabla de páginas y detectar un fallo de página o un acceso sin permiso.",
+    "Justificar con las tablas de páginas por qué la misma dirección virtual en dos programas no nombra el mismo lugar de la memoria física."
+  ],
+  "requiere": [
+    "arquitectura-so/01"
+  ],
+  "minutos": 300,
+  "bibliografia": [
+    {
+      "ref": "cache-wiki",
+      "grupo": "base",
+      "para_que": "En castellano. De acá salen la definición de acierto y fallo, la ubicación directa («posición i módulo n») y los tres tipos de fallo que usa el primer bloque."
+    },
+    {
+      "ref": "memoria-virtual-wiki",
+      "grupo": "base",
+      "para_que": "En castellano. Fuente de la traducción por la MMU, la excepción cuando la página no está, la protección por tipo de acceso y la hiperpaginación."
+    },
+    {
+      "ref": "paginacion-wiki",
+      "grupo": "base",
+      "para_que": "En castellano. Páginas, marcos, número de página y desplazamiento, y el ejemplo de páginas de 4096 bytes con 12 bits de desplazamiento."
+    },
+    {
+      "ref": "bit-nx",
+      "grupo": "base",
+      "para_que": "En castellano. Fuente del último bloque: el bit que marca una página como no ejecutable está en la entrada de la tabla de páginas."
+    },
+    {
+      "ref": "cpu",
+      "grupo": "base",
+      "para_que": "En inglés, unidades 14 y 16, diapositivas anotadas. De acá salen el tiempo medio de acceso, los ejemplos de 4 y 100 ciclos y de un disco 100 000 veces más lento que la DRAM; en el segundo tramo de la práctica los comparás vos."
+    },
+    {
+      "ref": "ostep",
+      "grupo": "profundizar",
+      "para_que": "En inglés, capítulos 18 («Introduction to Paging») y 19 («Translation Lookaside Buffers»). Hacé a mano un ejemplo de traducción del capítulo 18 y compará cuántas cifras ocupa el desplazamiento con el modelo de la clase."
+    }
+  ],
+  "decision": { "paso": "chequeo-3", "pregunta": "c3-1" },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "La misma dirección en dos programas (10 min)",
+      "texto": "Caso ficticio. En tu computadora están abiertos el navegador, con la página del banco, y un juego que bajaste de un sitio desconocido. Los dos programas guardan algo en la dirección de memoria 4000. ¿Puede el juego leer lo que el navegador guardó en su dirección 4000? Contestá sí, no o depende y explicá por qué, sin buscar. Anotá también qué prueba te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que traés de la clase anterior (5 min)"
+    },
+    {
+      "id": "apertura",
+      "tipo": "recurso",
+      "ref": "apertura-senanan",
+      "titulo": "Tamaño, costo y velocidad (4 min)",
+      "desde": "00:00",
+      "hasta": "03:14",
+      "para_que": "Mirá hasta que compara el disco magnético con la DRAM (en los subtítulos, la frase termina justo antes de 03:14). Anotá dos cosas: qué tres cosas dice que los diseñadores tienen que equilibrar todo el tiempo, y por qué hay una caché de SRAM si la computadora ya tiene DRAM. El video no explica cómo sabe la caché qué guardar ni dónde buscar un dato: eso es lo que vas a seguir a mano en esta clase. En los subtítulos en castellano, cerca de 02:33, dice «sistema operativo» donde el audio dice «computer system» (sistema de computadora).\nAlternativa en texto, si no podés ver el video: la memoria principal de una computadora, la DRAM, tarda alrededor de 100 nanosegundos en responder, y para una CPU actual eso es demasiado. Con eso, anotá qué harías para que la CPU no espere tanto, sabiendo que la memoria más rápida es también la más cara. Lo vas a confirmar o corregir en la primera lectura."
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Una mesa chica al lado de la CPU (10 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Acierto o fallo (8 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Direcciones que pasan por una tabla (8 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Traducir una dirección (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Cada programa, su tabla (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Lo que la tabla permite (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "El recorrido de un dato (160 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, hacé la cuenta o la traducción antes de decidir: la tabla de páginas y la regla de la línea alcanzan.",
+      "titulo": "La explicación del informe (20 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (25 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (30 min)"
+    }
+  ]
+}

@@ -35,7 +35,8 @@
     {
       "numero": 2,
       "titulo": "De la caché a la memoria virtual",
-      "practica": "Comparar las unidades 14 y 16 de Computation Structures en inglés. Dibujar el recorrido de un dato y distinguir una dirección virtual de una física."
+      "practica": "Comparar las unidades 14 y 16 de Computation Structures en inglés. Dibujar el recorrido de un dato y distinguir una dirección virtual de una física.",
+      "carpeta": "02-cache-y-memoria-virtual"
     },
     {
       "numero": 3,

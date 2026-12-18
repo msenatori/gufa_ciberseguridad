@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Dos programas corren a la vez en la misma computadora. Los dos informan que guardaron un número en su dirección 40. ¿Comparten ese número?",
+      "tipo": "opcion",
+      "opciones": [
+        "No necesariamente: cada uno traduce su 40 con su propia tabla",
+        "Sí: la dirección 40 nombra un único lugar de la memoria",
+        "No: la caché le da a cada programa una copia aparte del 40"
+      ],
+      "correcta": 0,
+      "explicacion": "No necesariamente: cada uno traduce su 40 con su propia tabla. El 40 es una dirección virtual, y la MMU la traduce con la tabla de páginas del programa que está corriendo. Si la página 4 de uno está en el marco 12 y la del otro en el marco 25, uno escribe en la física 120 y el otro en la 250. Solo comparten el lugar si el sistema operativo puso el mismo marco en las dos tablas. «Sí» es lo que pasaría sin memoria virtual, como en la máquina de la clase anterior, donde el buzón 40 era uno solo. La caché no separa programas: guarda copias de direcciones físicas, y si dos accesos van a la misma física, la caché les da la misma copia."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Un programa ejecuta LDA 63. La página 6 de su tabla figura como «está en el disco». ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "El programa termina con un error, porque pidió una dirección que no está en la memoria.",
+        "La CPU lee el dato directamente del disco y sigue con la instrucción siguiente.",
+        "El sistema operativo trae la página a un marco, actualiza la tabla y se repite la LDA."
+      ],
+      "correcta": 2,
+      "explicacion": "El sistema operativo trae la página a un marco, actualiza la tabla y se repite la LDA. La MMU no encuentra marco para la página 6 y lanza un fallo de página. El sistema operativo elige un marco (si hace falta, desocupa uno y guarda en el disco lo que había, si estaba modificado), copia la página 6, anota el marco en la tabla y vuelve al programa en la misma instrucción. Esta vez la traducción funciona. Que termine con error es lo que pasa con una página sin asignar, si el sistema operativo así lo decide, no con una que está en el disco. Y la CPU no lee del disco en medio de una instrucción: el disco es unas 100 000 veces más lento que la DRAM, por eso la página se copia entera a la memoria."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Un programa corre con memoria virtual, en páginas de 10. Su código está en la página 0, con permiso para leer y ejecutar. Guarda la entrada en su dirección 15, en la página 1, con permiso para leer y escribir. Entra 600 y, por un error del programa, el contador de programa llega a 15. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "La CPU ejecuta el 600 como BRA 00, igual que en la clase anterior.",
+        "La MMU no deja buscar la instrucción en el 15 y lanza una excepción.",
+        "La MMU no deja guardar el 600, porque parece una instrucción."
+      ],
+      "correcta": 1,
+      "explicacion": "La MMU no deja buscar la instrucción en el 15 y lanza una excepción. Buscar una instrucción es ejecutar, y la página 1 no tiene permiso de ejecución: es lo que hace el bit NX en los procesadores x86. El sistema operativo recibe la excepción y decide qué hacer con el programa; el 600 nunca se ejecuta. Quien elige BRA 00 aplica la regla de la clase anterior sin mirar los permisos: en la LMC no había tabla de páginas. La tercera es el error más tentador: la MMU no mira si un número «parece» una instrucción, solo qué permiso tiene la página para ese tipo de acceso. Guardar en la página 1 está permitido, así que la STA funciona."
+    }
+  ]
+}
