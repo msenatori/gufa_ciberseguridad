@@ -20,7 +20,7 @@ Para prevenirlo, muchas CPU pueden marcar zonas de la memoria como solo para dat
 ## Para llevarte
 
 - La CPU repite un ciclo: busca la instrucción que señala el contador de programa, le suma 1 al contador y la ejecuta. Un salto cambia el contador.
-- En una instrucción, las dos últimas cifras nombran un buzón. Lo que se usa es su contenido, no ese número.
+- En las instrucciones que usan un buzón, las dos últimas cifras indican su dirección. ADD, por ejemplo, suma el contenido de ese buzón.
 - STA pisa lo que había en el buzón de destino; LDA no cambia el buzón de origen.
 - Un número es dato o instrucción según cómo llega la CPU a él. Si el contador de programa llega a un dato, lo ejecuta.
 

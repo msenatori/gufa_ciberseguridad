@@ -16,7 +16,7 @@ Caso ficticio. En la cantina del club, un programa suma lo vendido a la mañana 
 
 ## Las dos cifras son una dirección
 
-En la computadora del hombrecito, las dos últimas cifras de una instrucción siempre nombran un buzón. LDA 05 no carga el número 5: carga **lo que hay en el buzón 05**. ADD 06 no suma 6: suma **lo que hay en el buzón 06**.
+En las instrucciones que usan un buzón, como LDA y ADD, las dos últimas cifras indican su dirección. LDA 05 no carga el número 5: carga **lo que hay en el buzón 05**. ADD 06 no suma 6: suma **lo que hay en el buzón 06**.
 
 Esta es la primera fila de la traza, resuelta:
 
@@ -40,7 +40,7 @@ Copiar nunca borra el origen, pero siempre pisa el destino. Si STA escribe en un
 
 ## Si querés sumar 1
 
-Como las dos cifras siempre son una dirección, la LMC no tiene una instrucción que diga «sumá 1». Para sumar 1 hay que guardar un 1 en algún buzón y sumar ese buzón. Otras CPU sí tienen instrucciones que traen el número dentro de la instrucción misma, un **operando constante**. En la práctica vas a comparar las dos ideas.
+Como las dos últimas cifras de ADD indican una dirección, la LMC no tiene una instrucción que diga «sumá 1». Para sumar 1 hay que guardar un 1 en algún buzón y sumar ese buzón. Otras CPU sí tienen instrucciones que traen el número dentro de la instrucción misma, un **operando constante**. En la práctica vas a comparar las dos ideas.
 
 ## Cuántos buzones se pueden nombrar
 

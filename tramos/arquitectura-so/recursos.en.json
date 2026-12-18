@@ -39,10 +39,10 @@
     },
     "simulador-lmc": {
       "titulo": "Little Man Computer: CPU simulator",
-      "por_que": "Check your paper trace one step at a time. Watch the program counter, accumulator and memory as your program runs. The link takes you to a free browser simulator that requires no account."
+      "por_que": "Check your paper trace one step at a time. Watch the program counter, accumulator and memory as your program runs. The link takes you to a free browser simulator that requires no account. Link only."
     },
     "bit-nx": {
-      "titulo": "NX bit",
+      "titulo": "Bit NX",
       "por_que": "See how modern CPUs use memory permissions to keep data separate from executable code."
     }
   }
