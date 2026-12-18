@@ -4,14 +4,9 @@ Al crear la máquina virtual de la práctica vas a elegir dos números: cuántas
 
 ## Lo que dicen los manuales
 
-**Memoria.** En VirtualBox, la memoria de la máquina virtual se llama **memoria base** (*base memory*). Según su manual:
+**Memoria.** En VirtualBox, la memoria de la máquina virtual se llama **memoria base** (*base memory*). Lo que dice su manual, contado en pocas palabras: VirtualBox reserva esa memoria cada vez que arranca la máquina virtual, y el invitado la ve como la memoria de su computadora. Mientras la máquina corre, esa memoria **es del invitado y no del anfitrión**. Por eso hay dos límites. Si le das poco, la máquina virtual no llega a arrancar. Si le das tanto que al anfitrión no le alcanza, el anfitrión pasa el tiempo moviendo memoria al disco y queda prácticamente frenado: la hiperpaginación de la clase anterior.
 
-- se le pide al anfitrión cada vez que arranca la máquina virtual, y mientras corre **no está disponible para el anfitrión**;
-- el sistema invitado la informa como su memoria instalada;
-- si al anfitrión no le queda memoria suficiente, puede empezar a mover memoria al disco sin parar y quedar casi detenido;
-- una máquina virtual sin memoria suficiente para arrancar no arranca.
-
-El ejemplo del manual: con un anfitrión de 4 GB y una máquina virtual de 2048 MB, al resto de los programas del anfitrión le quedan 2 GB mientras la máquina corre.
+El manual lo muestra con números: un anfitrión de 4 GB que le da 2048 MB a una máquina virtual se queda con 2 GB para todos sus otros programas mientras esa máquina corre.
 
 La guía de instalación de Debian, el Linux de la práctica, recomienda para una instalación **sin escritorio** al menos 512 MB de memoria, mejor 1 GB, y 4 GB de disco.
 
@@ -25,7 +20,7 @@ Muchos procesadores ejecutan dos hilos por núcleo físico: el sistema muestra e
 **Para mirar desde adentro.** Ya instalado, el invitado tiene comandos para ver qué recibió:
 
 - `nproc` muestra cuántas CPU puede usar;
-- `free -m` muestra la memoria, en MB, a partir de lo que informa el núcleo en `/proc/meminfo`;
+- `free -m` muestra la memoria en MiB (1 MiB son 1024 × 1024 bytes), a partir de lo que informa el núcleo en `/proc/meminfo`. Su total es lo que ahí se llama MemTotal, y según la página de manual de `/proc/meminfo` eso no es toda la memoria física: es la que se puede usar, la física menos unas partes reservadas y el código del propio núcleo;
 - `systemd-detect-virt` dice si está en una máquina virtual y cuál: en VirtualBox responde `oracle`.
 
 ## Un caso para decidir
@@ -48,4 +43,4 @@ Decidilo solo, sin ayuda: el chequeo pregunta por cada punto.
 - Cada acceso de un programa invitado pasa por dos tablas: la del sistema invitado lleva la página a un marco del invitado, y la del hipervisor, ese marco a un marco real. Qué memoria real puede tocar el invitado lo decide la tabla del hipervisor.
 - La memoria que le das a una máquina virtual se la sacás al anfitrión mientras corre. Asigná con las cuentas, no con «cuanto más, mejor».
 
-> **Fuente:** la memoria base, sus efectos sobre el anfitrión, el ejemplo de 4 GB y 2048 MB y las dos reglas para las CPU salen del [manual de VirtualBox 7.2](https://www.virtualbox.org/manual/), de Oracle (secciones «Creating a New Virtual Machine» y «Processor Tab»), que solo se enlaza. Los requisitos de una instalación sin escritorio salen de la [Guía de instalación de Debian GNU/Linux](https://www.debian.org/releases/stable/amd64/ch03s04.es.html), §3.4, del equipo del instalador de Debian, con licencia GPL 2, que solo se enlaza. Qué muestra cada comando sale de sus páginas de manual: [nproc(1)](https://man7.org/linux/man-pages/man1/nproc.1.html), [free(1)](https://man7.org/linux/man-pages/man1/free.1.html) y [systemd-detect-virt(1)](https://man7.org/linux/man-pages/man1/systemd-detect-virt.1.html), con licencias GPL y LGPL, que solo se enlazan. Cambios: recorte y traducción; el caso de Abril es propio.
+> **Fuente:** la memoria base, sus efectos sobre el anfitrión, el ejemplo de 4 GB y 2048 MB y las dos reglas para las CPU salen del [manual de VirtualBox 7.2](https://www.virtualbox.org/manual/topics/create-vm.html), de Oracle (secciones «Creating a New Virtual Machine», con su advertencia sobre la memoria base, y «Processor Tab»), que solo se enlaza: lo de acá es un resumen propio, no una traducción. Los requisitos de una instalación sin escritorio salen de la [Guía de instalación de Debian GNU/Linux](https://www.debian.org/releases/stable/amd64/ch03s04.es.html), §3.4, del equipo del instalador de Debian, con licencia GPL 2, que solo se enlaza. Qué muestra cada comando sale de sus páginas de manual: [nproc(1)](https://man7.org/linux/man-pages/man1/nproc.1.html), [free(1)](https://man7.org/linux/man-pages/man1/free.1.html), [systemd-detect-virt(1)](https://man7.org/linux/man-pages/man1/systemd-detect-virt.1.html) y, para MemTotal, [proc_meminfo(5)](https://man7.org/linux/man-pages/man5/proc_meminfo.5.html), que solo se enlazan. Cambios: recorte y traducción de las páginas de manual; el caso de Abril es propio.

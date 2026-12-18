@@ -9,7 +9,7 @@
 1. Anotá de tu computadora: sistema operativo, arquitectura de la CPU (x86_64, también llamada amd64, o Arm64), núcleos físicos, hilos (procesadores lógicos), memoria total, memoria libre con lo que usás normalmente abierto y espacio libre en disco. Dónde mirarlo: en Linux, `lscpu` (líneas «Architecture», «CPU(s)», «Core(s) per socket» y «Thread(s) per core»), `free -h` y `df -h ~`. En macOS, el menú Apple, «Acerca de esta Mac», y en la Terminal `uname -m` y `sysctl -n hw.physicalcpu hw.logicalcpu hw.memsize`. En Windows, el Administrador de tareas, pestaña «Rendimiento», en CPU y en Memoria. Guardá la salida o una captura.
 2. Con las dos reglas del manual de VirtualBox, calculá el máximo de CPU virtuales. Si dan distinto, explicá por qué y cuál seguís.
 3. Con tu memoria libre y lo que pide Debian sin escritorio, decidí la memoria base y escribí cuánto le queda al anfitrión mientras corre la máquina virtual.
-4. Elegí la imagen de Debian: amd64 si tu CPU es x86_64, arm64 si es Arm64. Explicá con lo de la primera lectura por qué la otra no sirve en VirtualBox.
+4. Elegí la imagen de Debian: amd64 si tu CPU es x86_64, arm64 si es Arm64. Explicá con lo de la primera lectura por qué la otra no sirve en VirtualBox. Ojo: según «Host and Guest Combinations» del manual, en Arm VirtualBox 7.2 solo corre en macOS con procesador Apple y, como función experimental, en Windows 11; en Linux sobre Arm no corre, así que el tramo 2 lo hacés en otra computadora. Además, la tabla de sistemas invitados del manual llega hasta Debian 12: Debian 13 no figura, así que anotá cualquier diferencia que encuentres al instalarlo.
 5. **Antes de instalar**, escribí qué esperás que muestren adentro de la máquina virtual `nproc`, el total de `free -m` y `systemd-detect-virt`.
 
 **Para retomar:** dejá juntos los datos del anfitrión, las cuentas, la asignación elegida y las tres predicciones.
@@ -52,7 +52,7 @@ Tablas del hipervisor, marco del invitado → marco real:
 - **Norte** (la de la lectura): 0 → 04; 1 → 09; 2 → 13; 3 → 21; 4 → 02; 5 → en el disco del anfitrión; 6 → 16; 7 → 18; 8 → 27; 9 → 12.
 - **Sur**: 0 → 25; 1 → 00; 2 → 26; 3 → 18; 4 → 07.
 
-El marco del invitado 5 de Norte quedó libre: el programa que lo usaba terminó. Si el Linux de Norte necesita un marco del invitado, usa ese. Si el hipervisor necesita un marco real, usa el 29, que está libre.
+El marco del invitado 5 de Norte quedó libre: el programa que lo usaba terminó. Si el Linux de Norte necesita un marco del invitado, usa ese. Los marcos reales 29 y 05 están libres: si el hipervisor necesita uno, usa primero el 29.
 
 1. Antes de traducir, marcá qué accesos creés que terminan en un fallo o una excepción, y quién lo resuelve: el sistema invitado o el hipervisor.
 2. Para cada acceso, anotá la página, el marco del invitado, la física del invitado, el marco real y la dirección real, o quién resuelve el fallo. Si el fallo se resuelve, anotá cómo quedan las tablas y la dirección real al repetir la instrucción. En el 8 alcanza con decir quién lo resuelve.

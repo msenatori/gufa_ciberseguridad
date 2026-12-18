@@ -34,6 +34,14 @@ La tabla que arma el hipervisor para Norte, marco del invitado → marco real: 0
 
 J lee su dirección 14.
 
+```mermaid
+flowchart LR
+  accTitle: Cómo llega la dirección 14 de J a la memoria real
+  accDescr: La dirección virtual 14 de J está en la página 1, desplazamiento 4. La tabla de J, que arma el Linux de Norte, pone la página 1 en el marco del invitado 7: la dirección física del invitado es 74. La tabla del hipervisor para Norte pone el marco del invitado 7 en el marco real 18: la dirección real es 184.
+  A[Virtual 14 de J] -->|tabla de J: página 1 en el marco 7| B[Física del invitado 74]
+  B -->|tabla de Norte: marco 7 en el marco real 18| C[Real 184]
+```
+
 1. La 14 está en la página 1, con desplazamiento 4.
 2. La tabla de J pone la página 1 en el marco del invitado 7: la física del invitado es $7 \times 10 + 4 = 74$. Hasta acá, todo lo que el Linux de Norte sabe.
 3. La tabla de Norte pone el marco del invitado 7 en el marco real 18: la dirección real es $18 \times 10 + 4 = 184$.
@@ -44,10 +52,10 @@ Ahora completalo vos en papel, sin seguir leyendo: J lee su dirección 06. Anot�
 
 ## Quién recorre las dos tablas
 
-Traducir dos veces encarece cada acceso. Una solución por software es la **tabla sombra** (*shadow page table*), que va directo de la dirección virtual del invitado a la real, pero el hipervisor tiene que actualizarla cada vez que el invitado cambia sus tablas. Hoy las CPU recorren las dos tablas por hardware: es la **traducción de segundo nivel** (*Second Level Address Translation*, SLAT), que Intel llama EPT; AMD, RVI; y ARM, tablas de etapa 2. Cuando el TLB no tiene la traducción, con tablas de varios niveles se duplican los niveles a recorrer: el TLB importa todavía más en una máquina virtual.
+Traducir dos veces encarece cada acceso. Una solución por software es la **tabla sombra** (*shadow page table*), que va directo de la dirección virtual del invitado a la real, pero el hipervisor tiene que actualizarla cada vez que el invitado cambia sus tablas. Hoy las CPU recorren las dos tablas por hardware: es la **traducción de segundo nivel** (*Second Level Address Translation*, SLAT), que Intel llama EPT; AMD, RVI; y ARM, tablas de etapa 2. El costo aparece cuando hay que recorrer las tablas: con tablas de varios niveles, si la física del invitado tiene el mismo tamaño que la virtual y las páginas de las dos tablas también, se duplica la cantidad de niveles a recorrer. Por eso importa más guardar en caché los valores de los niveles intermedios de las dos tablas.
 
 ## Lo que el invitado no puede nombrar
 
 El Linux de Norte manda en la tabla de J: puede poner cualquier página en cualquiera de sus marcos del invitado, del 0 al 9. Pero no escribe la tabla del hipervisor. Es la misma idea de la clase anterior, un nivel más abajo.
 
-> **Fuente:** las tres clases de direcciones y las dos tablas, una del sistema invitado por programa y otra del hipervisor por máquina virtual, salen del apéndice B, «Virtual Machine Monitors», de [Operating Systems: Three Easy Pieces](https://pages.cs.wisc.edu/~remzi/OSTEP/vmm-intro.pdf), de Remzi y Andrea Arpaci-Dusseau, que solo se enlaza (sin licencia abierta). La memoria del invitado como memoria del anfitrión, la tabla sombra, la traducción de segundo nivel, sus nombres en Intel, AMD y ARM y la duplicación de niveles se adaptaron de [Second Level Address Translation](https://en.wikipedia.org/w/index.php?title=Second_Level_Address_Translation&oldid=1389216975), en inglés, de colaboradores de Wikipedia, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). Cambios: recorte y traducción; el modelo decimal de Norte, sus tablas y el caso a completar son propios.
+> **Fuente:** las tres clases de direcciones y las dos tablas, una del sistema invitado por programa y otra del hipervisor por máquina virtual, salen del apéndice B, «Virtual Machine Monitors», de [Operating Systems: Three Easy Pieces](https://pages.cs.wisc.edu/~remzi/OSTEP/vmm-intro.pdf), de Remzi y Andrea Arpaci-Dusseau, que solo se enlaza (sin licencia abierta). La memoria del invitado como memoria del anfitrión, la tabla sombra, la traducción de segundo nivel, sus nombres en Intel, AMD y ARM y la duplicación de niveles con la caché de los niveles intermedios se adaptaron de [Second Level Address Translation](https://en.wikipedia.org/w/index.php?title=Second_Level_Address_Translation&oldid=1389216975), en inglés, de colaboradores de Wikipedia, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). Cambios: recorte y traducción; el modelo decimal de Norte, sus tablas, el diagrama y el caso a completar son propios.

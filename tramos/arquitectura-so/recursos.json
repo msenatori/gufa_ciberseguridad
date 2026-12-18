@@ -186,7 +186,7 @@
         "en",
         "es"
       ],
-      "por_que": "Explicación de ocho minutos de dónde ocurre la virtualización en una máquina virtual y en un contenedor, qué aísla cada una y los hipervisores de tipo 1 y 2. Video de YouTube con la licencia estándar: solo se muestra con el reproductor oficial. Los subtítulos en castellano (es-419 y es-ES) e inglés no son automáticos; los de inglés omiten el final de algunas frases.",
+      "por_que": "Explicación de ocho minutos de dónde ocurre la virtualización en una máquina virtual y en un contenedor, qué aísla cada una y los hipervisores de tipo 1 y 2. Video de YouTube con la licencia estándar: solo se muestra con el reproductor oficial. Los subtítulos en castellano (es-419 y es-ES) e inglés no son automáticos.",
       "tipo": "video",
       "embebible": true,
       "revisado": null
@@ -259,12 +259,12 @@
     },
     {
       "id": "paginas-man",
-      "titulo": "Páginas de manual de Linux: nproc(1), free(1) y systemd-detect-virt(1)",
-      "autor": "GNU coreutils, procps-ng y systemd; publicadas por Michael Kerrisk en man7.org",
+      "titulo": "Páginas de manual de Linux: nproc(1), free(1), systemd-detect-virt(1) y proc_meminfo(5)",
+      "autor": "GNU coreutils, procps-ng, systemd y el proyecto Linux man-pages; publicadas por Michael Kerrisk en man7.org",
       "url": "https://man7.org/linux/man-pages/",
-      "licencia": "GPL-3.0-or-later, GPL-2.0-or-later y LGPL-2.1-or-later, una por página (solo enlace)",
+      "licencia": "varias, una por proyecto (solo enlace)",
       "idioma": "en",
-      "por_que": "Las páginas de manual de los tres comandos con los que se comprueba desde adentro qué CPU y qué memoria recibió una máquina virtual, y qué cuenta cada uno.",
+      "por_que": "Las páginas de manual de los tres comandos con los que se comprueba desde adentro qué CPU y qué memoria recibió una máquina virtual, y qué cuenta cada uno, más la de /proc/meminfo, que dice qué es el total de memoria. En man7.org solo nproc(1) muestra su licencia, GPL 3 o posterior; las de free(1) y systemd-detect-virt(1) no la muestran y hay que buscarla en procps-ng y en systemd, y la fuente de proc_meminfo(5) en el proyecto Linux man-pages dice GPL 3 o posterior. Por eso solo se enlazan.",
       "tipo": "documento",
       "revisado": null
     }

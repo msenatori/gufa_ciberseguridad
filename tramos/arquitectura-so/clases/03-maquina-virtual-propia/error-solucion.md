@@ -11,5 +11,7 @@ Las correctas y su respaldo:
 - **1:** el manual de VirtualBox dice que la memoria base se le pide al anfitrión al arrancar y no está disponible para él mientras la máquina corre: $16 - 4 = 12$ GB para todo lo demás.
 - **2:** la 35 está en la página 3, desplazamiento 5; marco del invitado 8, física del invitado 85; marco real 14, real $14 \times 10 + 5 = 145$.
 - **4:** según el texto de Docker, cada máquina virtual arranca su sistema operativo completo, con su núcleo, y los contenedores de una máquina comparten el núcleo de esa máquina.
-- **6:** según su página de manual, el total de `free` no cuenta unas partes reservadas ni el código del núcleo: siempre da un poco menos que la memoria asignada.
+- **6:** según su página de manual, el total de `free` no cuenta unas partes reservadas ni el código del núcleo: da un poco menos que la memoria asignada.
 - **8:** el Debian de Delta solo puede poner las páginas de H en marcos del invitado, y cada uno pasa por la tabla del hipervisor, que el invitado no escribe. Si un marco real no está en esa tabla, ninguna dirección de H lo nombra.
+
+> **Fuente:** la memoria base y las dos reglas para las CPU salen del [manual de VirtualBox 7.2](https://www.virtualbox.org/manual/topics/create-vm.html), de Oracle (secciones «Creating a New Virtual Machine» y «Processor Tab»); el núcleo de las máquinas virtuales y de los contenedores, de [What is a container?](https://docs.docker.com/learn/content/what-is-a-container/), de Docker; el total de `free`, de [free(1)](https://man7.org/linux/man-pages/man1/free.1.html). Los tres solo se enlazan. El caso de Delta, sus tablas y las traducciones son propios.
