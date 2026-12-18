@@ -5,12 +5,12 @@
       "enunciado": "Caso ficticio. Una compañera tiene una Mac con procesador Apple, que es Arm64, y bajó la imagen de Debian para amd64. En VirtualBox no le sirve, pero con QEMU, otro programa, sí la puede correr, aunque bastante más lento. ¿Por qué QEMU puede y VirtualBox no?",
       "tipo": "opcion",
       "opciones": [
-        "QEMU trae CPU virtuales de tipo x86 que corren al lado de la CPU Arm; VirtualBox solo crea CPU virtuales de tipo Arm",
+        "QEMU le da al invitado CPU x86 que son circuitos aparte, al lado de la CPU Arm; VirtualBox solo crea CPU virtuales Arm",
         "QEMU aprovecha las extensiones de virtualización de la CPU Arm para correr x86; VirtualBox no sabe usarlas",
         "QEMU, en ese caso, emula: traduce cada instrucción de x86 a Arm; VirtualBox las corre directo en la CPU"
       ],
       "correcta": 2,
-      "explicacion": "QEMU emula y VirtualBox no. VirtualBox usa la ejecución directa limitada: las instrucciones del invitado corren directamente en la CPU real, y una CPU Arm no entiende las de x86. Por eso su manual pide un sistema para Arm en un anfitrión Arm. Un emulador, en cambio, lee cada instrucción de x86 y hace con instrucciones de Arm lo que esa instrucción haría: funciona, pero cada instrucción del invitado cuesta varias de la CPU real, y por eso es mucho más lento. Una CPU virtual no es un circuito que corre al lado: es tiempo de la CPU real, de su misma arquitectura. Y las extensiones de virtualización suben el privilegio del hipervisor, no cambian qué instrucciones entiende la CPU."
+      "explicacion": "QEMU emula y VirtualBox no. VirtualBox usa la ejecución directa limitada: las instrucciones del invitado corren directamente en la CPU real, y una CPU Arm no entiende las de x86. Por eso su manual pide un sistema para Arm en un anfitrión Arm. Un emulador, en cambio, lee cada instrucción de x86 y hace con instrucciones de Arm lo que esa instrucción haría: funciona, pero cada instrucción del invitado cuesta varias de la CPU real, y por eso es mucho más lento. Es cierto que QEMU le muestra al invitado una CPU x86, pero es emulada: la hacen instrucciones de la CPU Arm, no un circuito aparte que corre al lado. Tampoco en VirtualBox una CPU virtual es un circuito aparte: es tiempo de la CPU real, de su misma arquitectura. Y las extensiones de virtualización suben el privilegio del hipervisor, no cambian qué instrucciones entiende la CPU."
     },
     {
       "id": "final-2",
