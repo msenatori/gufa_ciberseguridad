@@ -267,6 +267,110 @@
       "por_que": "Las páginas de manual de los tres comandos con los que se comprueba desde adentro qué CPU y qué memoria recibió una máquina virtual, y qué cuenta cada uno, más la de /proc/meminfo, que dice qué es el total de memoria. En man7.org solo nproc(1) muestra su licencia, GPL 3 o posterior; las de free(1) y systemd-detect-virt(1) no la muestran y hay que buscarla en procps-ng y en systemd, y la fuente de proc_meminfo(5) en el proyecto Linux man-pages dice GPL 3 o posterior. Por eso solo se enlazan.",
       "tipo": "documento",
       "revisado": null
+    },
+    {
+      "id": "apertura-hamilton",
+      "titulo": "NASA’s first software engineer: Margaret Hamilton (TED-Ed, 2020)",
+      "autor": "Matt Porter y Margaret Hamilton, lección de TED-Ed",
+      "url": "https://www.ted.com/talks/matt_porter_and_margaret_hamilton_nasa_s_first_software_engineer_margaret_hamilton",
+      "licencia": "CC-BY-NC-ND-4.0",
+      "idioma": "en",
+      "subtitulos": [
+        "en",
+        "es"
+      ],
+      "por_que": "Animación de menos de cinco minutos sobre el software de la computadora de navegación del Apolo: trabajos con prioridad que interrumpen a los menos importantes y la sobrecarga antes del alunizaje del Apolo 11. La licencia CC BY-NC-ND 4.0 es la que declara ted.com para las lecciones de TED-Ed. Solo enlace a la obra íntegra en el reproductor de TED, sin recortes ni copias. Subtítulos en castellano de Patricio Perretta, revisados por Florencia Bracamonte, según la API de TED. Política de uso: https://www.ted.com/about/our-organization/our-policies-terms/ted-talks-usage-policy",
+      "tipo": "video",
+      "embebible": false,
+      "revisado": null
+    },
+    {
+      "id": "process-run",
+      "titulo": "process-run.py, simulador del capítulo 4 de Operating Systems: Three Easy Pieces",
+      "autor": "Remzi H. Arpaci-Dusseau y Andrea C. Arpaci-Dusseau",
+      "url": "https://github.com/remzi-arpacidusseau/ostep-homework/tree/master/cpu-intro",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Simulador en Python de los estados de un proceso: muestra tick por tick qué proceso corre, cuál está listo y cuál bloqueado, y calcula el uso de la CPU con las reglas que se elijan. El repositorio no declara licencia: solo se enlaza y se baja para usarlo.",
+      "tipo": "practica",
+      "revisado": null
+    },
+    {
+      "id": "proceso-wiki",
+      "titulo": "Proceso (informática)",
+      "autor": "Colaboradores de Wikipedia",
+      "url": "https://es.wikipedia.org/wiki/Proceso_(inform%C3%A1tica)",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "es",
+      "por_que": "Definición de proceso, la analogía de la receta de Tanenbaum, de qué está formado un proceso, el código compartido entre dos ejecuciones del mismo programa y los estados en ejecución, bloqueado y listo.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "cambio-contexto-wiki",
+      "titulo": "Cambio de contexto",
+      "autor": "Colaboradores de Wikipedia",
+      "url": "https://es.wikipedia.org/wiki/Cambio_de_contexto",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "es",
+      "por_que": "Por qué una CPU se alterna entre procesos, los cuatro pasos de un cambio de contexto, cuándo ocurre y por qué cuesta.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "bcp-wiki",
+      "titulo": "Bloque de control del proceso",
+      "autor": "Colaboradores de Wikipedia",
+      "url": "https://es.wikipedia.org/wiki/Bloque_de_control_del_proceso",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "es",
+      "por_que": "Qué información guarda el sistema operativo de cada proceso: identificador, estado, contador de programa, registros, memoria, prioridad y recursos abiertos.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "pid-wiki",
+      "titulo": "Identificador de proceso",
+      "autor": "Colaboradores de Wikipedia",
+      "url": "https://es.wikipedia.org/wiki/Identificador_de_proceso",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "es",
+      "por_que": "Qué es el PID y cómo lo asigna el núcleo con un contador que vuelve a empezar al llegar a un límite.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "estado-proceso-en-wiki",
+      "titulo": "Process state",
+      "autor": "Colaboradores de Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Process_state",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "en",
+      "por_que": "Los estados de un proceso con más detalle que en la clase: creado, listo, en ejecución, bloqueado y terminado, y los de un proceso que el sistema mandó al disco.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "paginas-man-procesos",
+      "titulo": "Páginas de manual de Linux: ps(1), proc_pid_status(5), proc_pid_fd(5) y proc_pid_maps(5)",
+      "autor": "procps-ng y el proyecto Linux man-pages; publicadas por Michael Kerrisk en man7.org",
+      "url": "https://man7.org/linux/man-pages/man1/ps.1.html",
+      "licencia": "varias, una por proyecto (solo enlace)",
+      "idioma": "en",
+      "por_que": "Las páginas de manual de ps, con sus columnas y sus códigos de estado, y de los archivos de /proc donde Linux muestra el estado, los archivos abiertos y las regiones de memoria de cada proceso. Las licencias son las de cada proyecto y no son todas abiertas en el sentido de la tabla de este repo: solo se enlazan.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "bash-manual",
+      "titulo": "bash(1), página de manual de Bash (Debian 13)",
+      "autor": "Brian Fox y Chet Ramey, Free Software Foundation; publicada por el proyecto Debian",
+      "url": "https://manpages.debian.org/trixie/bash/bash.1.en.html",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "La página de manual de Bash, la misma que muestra `man bash` en la máquina virtual: en «Special Parameters», qué vale $$, y en «Shell Variables», qué vale PPID. La página no declara una licencia para el texto: solo se enlaza.",
+      "tipo": "documento",
+      "revisado": null
     }
   ]
 }

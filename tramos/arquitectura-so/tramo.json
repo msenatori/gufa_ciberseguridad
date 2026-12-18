@@ -47,7 +47,8 @@
     {
       "numero": 4,
       "titulo": "Del programa al proceso",
-      "practica": "Ubicar la definición de proceso en Operating Systems: Three Easy Pieces en inglés, capítulo 4. Ejecutar dos copias de un programa propio y comparar identificadores y recursos."
+      "practica": "Ubicar la definición de proceso en Operating Systems: Three Easy Pieces en inglés, capítulo 4. Ejecutar dos copias de un programa propio y comparar identificadores y recursos.",
+      "carpeta": "04-del-programa-al-proceso"
     },
     {
       "numero": 5,

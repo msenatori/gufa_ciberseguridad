@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "En la salida de `ps` de Iván, ¿quién es el padre del proceso 849, y quién es el padre de ese?",
+      "tipo": "opcion",
+      "opciones": [
+        "El 845, porque es la primera copia de `bash espera.sh`, y su padre es el 812",
+        "El 848, la copia de `bash espera.sh` que lo creó, y su padre es el 812, la shell de Iván",
+        "El 812, la shell donde Iván escribió todo, y su padre es el 790"
+      ],
+      "correcta": 1,
+      "explicacion": "El 848, y el padre del 848 es el 812. La columna PPID del 849 dice 848: el `sleep 600` lo creó la segunda copia del script al llegar a esa línea. Cada copia de `bash espera.sh` la creó la shell de Iván, el 812, cuando él escribió el comando. El error más común es pensar que todo lo que se ve en la terminal es hijo directo de la shell: el `sleep` es nieto. Otro es emparejar por orden: el 845 es el padre del 846, no del 849. Y cada copia mostró en su `echo` su propio PID y el mismo padre: «Copia con PID 845; mi padre es 812» y «Copia con PID 848; mi padre es 812»."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Las dos copias de `bash espera.sh` tienen 3640 y 3652 KiB de memoria residente. ¿Se puede decir que juntas ocupan 7292 KiB de memoria física?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: cada proceso tiene su propia memoria, así que lo residente de uno nunca incluye nada del otro",
+        "No: RSS cuenta la memoria virtual, que es mayor que la física, así que la suma da de más",
+        "No: las dos ejecutan el mismo programa, `bash`, y la memoria de sus instrucciones puede ser la misma"
+      ],
+      "correcta": 2,
+      "explicacion": "No se puede. Las dos copias ejecutan el mismo programa, `/usr/bin/bash`, y como con `contador`, el sistema puede guardar sus instrucciones una sola vez y llevar a las dos tablas al mismo marco. Ese marco cuenta en el RSS de cada una: la suma lo cuenta dos veces. Lo que la salida no dice es cuánto comparten, así que 7292 KiB es un tope, no la memoria ocupada. Lo propio de cada proceso son los datos y la pila, no todo lo residente. Y según el manual, RSS es memoria física, la que no está en el disco: no es la virtual."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. En otra máquina virtual, con una sola CPU, `ps` muestra tres procesos con STAT `R`: dos copias de un programa que calcula sin parar y el propio `ps`. ¿Cuántos de esos procesos están ejecutando instrucciones en la CPU en el momento de la foto?",
+      "tipo": "opcion",
+      "opciones": [
+        "Uno: hay una sola CPU, y R incluye a los procesos listos que esperan su turno",
+        "Tres: R quiere decir que el proceso está en ejecución, y los tres tienen R",
+        "Ninguno: si los programas estuvieran ejecutando, `ps` no podría correr"
+      ],
+      "correcta": 0,
+      "explicacion": "Uno: el propio `ps`, que es el que está corriendo cuando saca la foto. Según el manual, R es «en ejecución o en condiciones de ejecutarse»: junta los dos estados de la segunda lectura, en ejecución y listo. Con una CPU, en cada momento corre un proceso; las dos copias que calculan están listas, esperando que el planificador las elija. El error más común es leer R como «corriendo». Y que los programas estén listos no impide que corra `ps`: el sistema los turna."
+    }
+  ]
+}
