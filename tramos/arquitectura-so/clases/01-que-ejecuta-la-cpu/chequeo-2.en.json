@@ -1,0 +1,28 @@
+{
+  "original": "c21e4a6b55bf",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fill in the row with the question marks in the snack bar trace. What does 106 ADD 06 do, what does the accumulator hold afterward and what number does the program output?",
+      "explicacion": "It adds the contents of mailbox 06, which is 30, to the accumulator. The accumulator goes from 12 to 42 and OUT displays 42. Two common answers are 18 (adding 6 directly) and 35 (loading 5 and adding 30). Both treat an address as a value. In $\\mathrm{ACC} \\leftarrow \\mathrm{ACC} + M[06]$, the quantity added is $M[06]$, the contents of the mailbox.",
+      "respuesta_modelo": "It adds the 30 in mailbox 06 to the accumulator. The accumulator goes from 12 to 42 and the output is 42."
+    },
+    "c2-2": {
+      "enunciado": "Suppose the accumulator holds 7. The CPU executes 104 and mailbox 04 contains 050. What does the accumulator hold afterward?",
+      "explicacion": "57. In 104, the 1 means ADD and 04 is the address. Mailbox 04 holds 50, so $7 + 50 = 57$. You get 11 by adding 4 as though the instruction contained the value itself. Choosing 104 confuses the instruction with the data. The CPU found 104 in the mailbox it fetched the instruction from.",
+      "opciones": [
+        "11",
+        "57",
+        "104"
+      ]
+    },
+    "c2-3": {
+      "enunciado": "Suppose a computer uses 10-bit addresses. How many distinct memory locations can it address?",
+      "explicacion": "1024. With $n$ bits you get $2^n$ addresses, and $2^{10} = 1024$. Each extra bit doubles the count. You get 20 by multiplying 10 by 2 instead of raising 2 to the tenth power. The calculation $10^2 = 100$ applies to two decimal digits ranging from 0 to 9. Here we have ten bits, each either 0 or 1.",
+      "opciones": [
+        "20",
+        "100",
+        "1024"
+      ]
+    }
+  }
+}

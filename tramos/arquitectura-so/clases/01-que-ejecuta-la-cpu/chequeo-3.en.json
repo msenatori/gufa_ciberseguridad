@@ -1,0 +1,28 @@
+{
+  "original": "e1388ad91183",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "A computer stores programs and data in the same memory. One cell holds the number 600. What is that 600?",
+      "explicacion": "It depends on how the CPU reaches the cell. LDA reads 600 as data. When the program counter points to the cell, the CPU fetches and executes 600, which means BRA 00 on the Little Man Computer. Memory in this model has no tags to identify each number. The answer about regions assumes an automatic separation between code and data, but the program counter can reach any mailbox. The answer about the number confuses a valid encoding with actual execution. Even though 600 can run, it’s still data when LDA loads it.",
+      "opciones": [
+        "It depends on how the CPU reaches the cell. An instruction that reads the cell as an operand gets data. When the program counter points there, the CPU gets an instruction.",
+        "It depends on the region. If the cell sits among the program’s data, the CPU reads it as data and never executes it.",
+        "It depends on the number. Since 600 is a valid instruction (BRA 00), it’s a command. A number like 450, which encodes no instruction, would be data."
+      ]
+    },
+    "c3-2": {
+      "enunciado": "In the club program with the extra line, the first input is 600 and the second is 2. What happens?",
+      "explicacion": "It displays 598 twice and asks for the first number again. STA 08 overwrites HLT with 600 and STA 09 stores 2. LDA 08 and SUB 09 leave $600 - 2 = 598$ in the accumulator. Both OUT instructions display it. With the program counter at 08, the CPU fetches 600 as BRA 00. The program starts over and asks for another number. If the first input is always 600, it never finishes. Expecting a halt overlooks what STA 08 did to the original 000 in mailbox 08. Expecting 600 skips the subtraction.",
+      "opciones": [
+        "It displays 598 twice and halts at mailbox 08.",
+        "It displays 598 twice and asks for the first number again.",
+        "It displays 600 twice and asks for the first number again."
+      ]
+    },
+    "c3-3": {
+      "enunciado": "Imagine someone tests the club program with the extra line using 0 and 0. It displays 0 twice and halts. Is that enough to conclude the program works? What would you test and what would you fix?",
+      "explicacion": "No. The first 0 lands in mailbox 08 as 000, which happens to mean HLT. The machine halts by chance. Try a first input other than 000, such as 600, to expose the problem. Move the data out of the program counter’s path by using 09 and 10 (STA 09, STA 10, LDA 09 and SUB 10, encoded as 309, 310, 509 and 210). Leave HLT in 08. A successful test tells you what happened for that input alone.",
+      "respuesta_modelo": "No. The first 0 goes into mailbox 08 as 000, which happens to mean HLT. I’d try 600 as the first input and see that the machine fails to halt. I’d change the addresses to keep data out of the program counter’s path, using 09 and 10 for storage (309, 310, 509, 210) and leaving HLT in 08."
+    }
+  }
+}

@@ -24,6 +24,26 @@
     "powershell": {
       "titulo": "PowerShell 101 (2026 update)",
       "por_que": "In chapter 9 of PowerShell 101, use «Parameters» and «Advanced functions» to organize a Windows administration script. The introduction credits the original book by Mike F. Robbins."
+    },
+    "apertura-bair": {
+      "titulo": "Inside your computer (TED-Ed, 2013)",
+      "por_que": "Follow a mouse click to the CPU and memory in this four-minute animation with English audio. The link opens the full video in TED’s player. No clips or copies are hosted here. See https://www.ted.com/about/our-organization/our-policies-terms/ted-talks-usage-policy"
+    },
+    "lmc": {
+      "titulo": "Little man computer",
+      "por_que": "Meet the model computer used in this class, with its hundred mailboxes, accumulator and program counter. Follow its execution cycle to see what happens when 600 overwrites the halt instruction."
+    },
+    "lmc-en": {
+      "titulo": "Little Man Computer",
+      "por_que": "The English article includes notes on the instruction table and a countdown that checks for zero before subtracting."
+    },
+    "simulador-lmc": {
+      "titulo": "Little Man Computer: CPU simulator",
+      "por_que": "Check your paper trace one step at a time. Watch the program counter, accumulator and memory as your program runs. The link takes you to a free browser simulator that requires no account."
+    },
+    "bit-nx": {
+      "titulo": "NX bit",
+      "por_que": "See how modern CPUs use memory permissions to keep data separate from executable code."
     }
   }
 }
