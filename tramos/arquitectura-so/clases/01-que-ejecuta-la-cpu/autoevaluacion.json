@@ -33,15 +33,15 @@
     },
     {
       "id": "final-4",
-      "enunciado": "Caso ficticio. En el tablero de cinco por cinco (columnas A a E de izquierda a derecha, filas 1 a 5 de arriba abajo), una ficha sale de E5 mirando arriba. La tira dice: «Girá a tu izquierda. Avanzá. Avanzá. Girá a tu derecha. Avanzá». ¿Dónde termina?",
+      "enunciado": "Caso ficticio. En el tablero de cinco por cinco (columnas A a E de izquierda a derecha, filas 1 a 5 de arriba abajo), una ficha sale de B4 mirando arriba. La tira dice: «Repetí tres veces: avanzá y después girá a tu derecha». ¿Dónde termina y hacia dónde mira?",
       "tipo": "opcion",
       "opciones": [
-        "En C5, mirando arriba",
-        "En D4, mirando arriba",
-        "En C4, mirando arriba"
+        "En C4, mirando a la izquierda",
+        "En C4, mirando abajo",
+        "En B4, mirando arriba"
       ],
-      "correcta": 2,
-      "explicacion": "En C4, mirando arriba. Al girar a su izquierda queda mirando a la izquierda de la hoja; avanza a D5 y a C5; gira a su derecha y vuelve a mirar arriba; avanza a C4. C5 sale de saltear el último avance. D4 sale de contar un solo avance a la izquierda. Es lo mismo que una traza: anotar el estado después de cada orden, sin saltear filas."
+      "correcta": 0,
+      "explicacion": "En C4, mirando a la izquierda. Una fila por vuelta: en la primera avanza a B3 y queda mirando a la derecha; en la segunda avanza a C3 y queda mirando abajo; en la tercera avanza a C4 y queda mirando a la izquierda. «C4, mirando abajo» sale de cortar la última vuelta después de avanzar, sin el giro: la repetición abarca las dos órdenes. «B4, mirando arriba» sale de dar una vuelta de más: con cuatro vueltas la ficha cierra el cuadrado y vuelve a la salida. Una repetición se traza igual que un salto en la CPU: una fila por cada vez que se ejecuta el cuerpo, contando cuántas veces se vuelve al principio."
     },
     {
       "id": "final-5",

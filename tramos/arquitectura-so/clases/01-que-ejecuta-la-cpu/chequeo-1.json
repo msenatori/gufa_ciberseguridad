@@ -5,11 +5,11 @@
       "enunciado": "Caso ficticio. En el programa del club entran 45 inscriptos y después 20 que ya pagaron. ¿Qué hay en el buzón 08 después de ejecutar la instrucción del buzón 03?",
       "tipo": "opcion",
       "opciones": [
-        "45",
         "20",
-        "308"
+        "308",
+        "45"
       ],
-      "correcta": 0,
+      "correcta": 2,
       "explicacion": "Hay 45. La instrucción del buzón 01 (308, STA 08) guardó ahí el primer número, y la del buzón 03 (309) escribe en el buzón 09, no en el 08. El 20 queda en el buzón 09. El error más probable es elegir 308: ese número es el **contenido del buzón 01**, la instrucción que escribe en el 08, no lo que hay en el 08. Para no confundirlos, mirá en cada fila qué buzón cambia y con qué valor."
     },
     {
@@ -17,11 +17,11 @@
       "enunciado": "Caso ficticio. En otro programa, el buzón 05 contiene 602, que es BRA 02. La CPU acaba de buscar esa instrucción. ¿Qué valores toma el contador de programa?",
       "tipo": "opcion",
       "opciones": [
-        "06 mientras la ejecuta y 02 al terminar",
         "05 mientras la ejecuta y 02 al terminar",
+        "06 mientras la ejecuta y 02 al terminar",
         "02 mientras la ejecuta y 03 al terminar"
       ],
-      "correcta": 0,
+      "correcta": 1,
       "explicacion": "06 mientras la ejecuta y 02 al terminar. Apenas busca la instrucción, la CPU suma 1 al contador de programa: pasa de 05 a 06. Después ejecuta BRA 02, que pone el contador en 02, así que la próxima vuelta del ciclo busca la instrucción del buzón 02. Quien elige 05 olvida que el contador avanza antes de ejecutar. Quien elige «03 al terminar» le suma 1 después del salto: el salto es justamente lo que reemplaza ese avance."
     },
     {

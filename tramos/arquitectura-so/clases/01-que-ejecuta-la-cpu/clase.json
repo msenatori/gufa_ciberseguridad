@@ -79,8 +79,8 @@
       "ref": "apertura-bair",
       "titulo": "Un clic, adentro de la computadora (4 min)",
       "desde": "00:00",
-      "hasta": "03:09",
-      "para_que": "Mirá hasta que dice que cada instrucción del programa del ratón se busca y se ejecuta (03:09, en los subtítulos). Anotá dos cosas: cuál dice que es todo el trabajo de la CPU y qué le pide la CPU a la memoria para atender el clic. El video no explica cómo sabe la CPU cuál es la instrucción siguiente: eso es lo que vas a seguir a mano en esta clase.\nAlternativa en texto: al hacer clic, el ratón avisa a la computadora. La CPU busca en la memoria las instrucciones del programa que atiende el clic y las ejecuta, una por una, miles de millones por segundo. Esos programas están guardados en la memoria como unos y ceros, igual que los datos."
+      "hasta": "03:10",
+      "para_que": "Mirá hasta que dice que cada instrucción del programa del ratón se busca y se ejecuta (en los subtítulos, la frase termina justo antes de 03:10). Anotá dos cosas: cuál dice que es todo el trabajo de la CPU y qué le pide la CPU a la memoria para atender el clic. El video no explica cómo sabe la CPU cuál es la instrucción siguiente: eso es lo que vas a seguir a mano en esta clase.\nAlternativa en texto, si no podés ver el video: al hacer clic, el ratón manda una señal a la computadora, y esa señal hace que empiece a correr un programa que atiende al ratón. Ese programa está guardado en la memoria como unos y ceros, igual que los datos que usa. Con eso, anotá qué parte de la computadora creés que hace correr ese programa y qué tendría que sacar de la memoria para hacerlo. Lo vas a confirmar o corregir en la primera lectura."
     },
     {
       "id": "lectura",
