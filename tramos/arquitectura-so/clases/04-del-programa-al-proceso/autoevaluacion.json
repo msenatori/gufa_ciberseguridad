@@ -1,0 +1,59 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio, con el modelo de páginas de 10. En Norte, la máquina virtual de la clase 3, corren dos copias de un programa: los procesos 3105 y 3106. Las tablas de los dos, que arma el Linux de Norte, ponen su página 0, la de las instrucciones, en el marco del invitado 3. La tabla del hipervisor para Norte pone el marco del invitado 3 en el marco real 21. ¿A qué dirección real va la dirección virtual 04 del proceso 3106?",
+      "tipo": "opcion",
+      "opciones": [
+        "A la 34: es la física del invitado, y para un proceso de Norte esa es la dirección real",
+        "A una distinta de la del 3105: cada proceso tiene sus marcos reales, aunque compartan instrucciones",
+        "A la 214, igual que la 04 del 3105: los dos van al marco del invitado 3, y ese al real 21"
+      ],
+      "correcta": 2,
+      "explicacion": "Va a la 214. Página 0, desplazamiento 4; la tabla del 3106 pone la página 0 en el marco del invitado 3: física del invitado 34; la tabla del hipervisor pone ese marco en el real 21: real $21 \\times 10 + 4 = 214$. Como la tabla del 3105 también lleva la página 0 al marco del invitado 3, los dos procesos leen sus instrucciones en el mismo lugar real. Quien elige 34 se quedó en la tabla del invitado, como en la clase 3. Quien dice que siempre son distintas confunde las instrucciones con los datos: los datos de cada proceso van a marcos distintos, pero las instrucciones se pueden compartir porque nadie las escribe."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "En el simulador, con `-P i,c1:c5 -L 2` y las reglas por omisión, todo tarda 8 ticks: el proceso 1 corre en los ticks 2 a 6 y el 0 hace `io_done` en el 7 y su `cpu` en el 8. ¿Qué cambia si agregás `-I IO_RUN_IMMEDIATE`?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: las dos corridas tardan 8 ticks y la CPU trabaja siempre, así que la regla no cambia nada",
+        "El total sigue en 8, pero el 0 termina en el tick 5 en vez del 8, y el 1 en el 8 en vez del 6",
+        "El total baja a 6, porque el 0 ya no tiene que esperar su turno después de la entrada y salida"
+      ],
+      "correcta": 1,
+      "explicacion": "El total no cambia, pero cambia quién termina cuándo. La entrada y salida del 0 dura los ticks 2 y 3; en el 4 está listo. Con IO_RUN_IMMEDIATE corre enseguida: `io_done` en el 4 y `cpu` en el 5, y termina. El 1, que había corrido en los ticks 2 y 3, sigue del 6 al 8. Las instrucciones son 8 y la CPU no queda nunca sin uso, así que no puede tardar menos de 8: por eso no baja a 6. Pero «no cambia nada» mira solo el total: la regla decide cuánto espera cada proceso. Lo comprobás con `process-run.py -P i,c1:c5 -L 2 -I IO_RUN_IMMEDIATE -c -p`."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. En una máquina virtual con 2 CPU virtuales corrés cuatro copias de un programa que solo calcula. `ps` muestra las cuatro con STAT `R`. Un compañero dice: «Están las cuatro ejecutando a la vez». ¿Tiene razón? Explicá qué está pasando y qué medirías para comprobarlo.",
+      "tipo": "abierta",
+      "respuesta_modelo": "No. Con 2 CPU, en cada momento como mucho dos procesos están en ejecución; los otros dos están listos. R incluye los dos estados: en ejecución y en condiciones de ejecutarse. El sistema operativo las turna con cambios de contexto. Mediría con `time` cuánto tarda una copia sola y cuánto tarda cada una con las cuatro corriendo: si se reparten 2 CPU entre 4, cada una debería tardar cerca del doble. Y como las CPU virtuales son tiempo de las CPU del anfitrión, si el anfitrión está ocupado puede tardar todavía más.",
+      "explicacion": "El criterio es cuántas CPU hay y qué quiere decir R. Con 2 CPU corren a la vez como mucho dos procesos, uno por CPU; las otras dos copias esperan en la cola, listas. El manual de `ps` define R como «en ejecución o en condiciones de ejecutarse», así que cuatro R no son cuatro en ejecución. La medición tiene que comparar contra algo: el tiempo de una copia sola contra el de cada copia con las cuatro juntas. Si fueran las cuatro a la vez, tardarían lo mismo que una sola. Y hay un nivel más, el de la clase 3: el hipervisor reparte las CPU reales entre máquinas virtuales, así que una CPU virtual puede correr más lento que una real. Una respuesta que dice «sí, porque tienen R» lee el estado por su nombre y no por su definición."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio, en la computadora del hombrecito de la clase 1. El sistema operativo interrumpe un programa justo después de que ejecutó la instrucción del buzón 04, para darle su turno a otro. Para retomarlo después sin errores, ¿qué tiene que guardar del programa interrumpido, además de sus buzones?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada más: los registros se pueden volver a calcular al retomarlo, leyendo los buzones",
+        "El número 04, para volver a ejecutar la última instrucción al retomarlo",
+        "El contador de programa, que dice qué buzón sigue, y el acumulador, con el valor que tenga"
+      ],
+      "correcta": 2,
+      "explicacion": "El contador de programa y el acumulador: los registros. Al buscar la instrucción del 04, el hombrecito ya sumó 1 al contador, así que el contador dice qué instrucción sigue; y el acumulador tiene el resultado de lo último que se hizo. El otro programa va a usar los dos registros, así que hay que guardarlos y volver a cargarlos: es el cambio de contexto, en la máquina más simple. Volver a ejecutar la 04 repetiría una instrucción: si era un ADD, sumaría dos veces. Y el valor del acumulador no se puede recalcular desde los buzones: puede venir de una entrada que ya no está."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. Un proceso que copia un archivo grande aparece en `ps` con STAT `D` durante varios segundos, y la CPU de la máquina está casi sin uso. Alguien propone darle más CPU a la máquina virtual para que la copia termine antes. ¿Sirve?",
+      "tipo": "opcion",
+      "opciones": [
+        "No: está esperando una entrada y salida, y una CPU libre no lo hace avanzar",
+        "Sí: está en la cola esperando la CPU, y con más CPU le va a tocar antes",
+        "Sí: D quiere decir que el proceso está detenido, y con más CPU se reanuda"
+      ],
+      "correcta": 0,
+      "explicacion": "No sirve. Según el manual de `ps`, D es dormir sin poder ser interrumpido, casi siempre por entrada y salida: el proceso está bloqueado esperando al disco, no listo esperando la CPU. Que la CPU esté casi sin uso lo confirma: no hay a quién dárselo. Lo que lo haría avanzar es un disco más rápido o menos trabajo de disco. Estar en la cola de la CPU es R, y detenido por una señal es T: las dos otras opciones leen la letra equivocada."
+    }
+  ]
+}

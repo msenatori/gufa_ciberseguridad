@@ -1,0 +1,17 @@
+# Solución: el informe sobre el contador
+
+Las equivocadas son la **2**, la **6** y la **8**.
+
+- **La 2 está mal.** La 15 está en la página 1, con desplazamiento 5. En el proceso 2302, la página 1 está en el marco 08: la física es $8 \times 10 + 5 = 85$, la 085. La 055 es la del 2301, cuya página 1 está en el marco 05. Ejecutar el mismo programa no hace que los datos estén en el mismo lugar: cada proceso tiene su tabla, y la de cada uno pone los datos en su propio marco. La que firmaría: «La 15 va a la 055 en el 2301 y a la 085 en el 2302: cada proceso tiene sus datos». La 3 no tiene el mismo defecto porque ahí las dos tablas sí ponen la página 0 en el mismo marco, el 12.
+- **La 6 está mal.** Sacar a un proceso de la CPU para darle su turno a otro lo deja **listo**, no bloqueado: podría seguir, pero el planificador eligió otro. Bloqueado es el que espera algo que no es la CPU, como una entrada y salida, y de ahí no lo saca el planificador sino el fin de esa espera. La que firmaría: «El 2301 pasa a listo; su contador de programa y sus registros quedan en su bloque de control hasta que el planificador lo vuelva a elegir». La 7 no confunde los estados: la `S` de `ps` es justamente la de un proceso que espera un evento.
+- **La 8 está mal.** Quién creó a quién lo dice la columna PPID: el 846 tiene PPID 845. Que los números sean seguidos es casualidad del momento: el núcleo le da a cada proceso nuevo el próximo número libre de un contador que comparten todos, no el de su padre más uno. Si entre la copia y su `sleep` se hubiera creado otro proceso, cualquiera en la máquina, los números no serían seguidos. Y en la misma salida, el 851, `ps`, tiene como padre al 812, no al 850. La que firmaría: «Quién creó a cada `sleep 600` se ve en su PPID: el 846 es hijo del 845 y el 849, del 848».
+
+Las correctas y su respaldo:
+
+- **1:** es la diferencia entre programa y proceso, con los pasos que da el sistema antes de que el programa corra (§4.3 del capítulo 4 del libro).
+- **3:** la 03 está en la página 0, desplazamiento 3; las dos tablas ponen la página 0 en el marco 12, con permiso de leer y ejecutar pero no de escribir: $12 \times 10 + 3 = 123$.
+- **4:** la traza del tramo 3 de la práctica: el 0 usa la CPU en los ticks 1 a 3 y termina; el 1 inicia su entrada y salida en el 4 y queda bloqueado del 5 al 7, sin otro proceso listo; `io_done` en el 8 y `cpu` en el 9. Total 9, CPU sin uso 3 ticks.
+- **5:** el 0 inicia la entrada y salida en el tick 1, el 1 usa la CPU del 2 al 4, y el 0 hace `io_done` en el 5 y `cpu` en el 6.
+- **7:** según la página de manual de `ps`, `S` es estar durmiendo a la espera de que termine un evento. Cada copia espera a su `sleep`; las que esperan la CPU figuran con `R`.
+
+> **Fuente:** los pasos para crear un proceso salen del capítulo 4 de [Operating Systems: Three Easy Pieces](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf), §4.3, y las trazas, de [process-run.py](https://github.com/remzi-arpacidusseau/ostep-homework/tree/master/cpu-intro), los dos de Remzi y Andrea Arpaci-Dusseau, que solo se enlazan; los códigos de estado, de [ps(1)](https://man7.org/linux/man-pages/man1/ps.1.html), que solo se enlaza. Cómo se asigna el PID se adaptó de [Identificador de proceso](https://es.wikipedia.org/w/index.php?title=Identificador_de_proceso&oldid=176519129), de colaboradores de Wikipedia, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). El informe y sus afirmaciones son propios.

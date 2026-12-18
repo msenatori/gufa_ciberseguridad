@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Completá lo que quedó pendiente en la lectura: con `-L 4`, el proceso 0 hace `cpu`, `io`, `io_done`, `cpu` y el proceso 1, dos `cpu`. Escribí la traza tick por tick. ¿Cuántos ticks tarda todo? ¿En qué ticks queda la CPU sin uso, y por qué? ¿Qué parte del tiempo trabajó la CPU?",
+      "tipo": "abierta",
+      "respuesta_modelo": "Tick 1: 0 RUN:cpu, 1 READY. Tick 2: 0 RUN:io, 1 READY. Ticks 3 y 4: 0 BLOCKED, 1 RUN:cpu. Ticks 5 y 6: 0 BLOCKED, 1 DONE, CPU sin uso. Tick 7: 0 RUN:io_done. Tick 8: 0 RUN:cpu. Total: 8 ticks. La CPU queda sin uso en los ticks 5 y 6: el 1 ya terminó y el 0 sigue bloqueado. Uso de la CPU: 6 de 8, 75 %.",
+      "explicacion": "Tarda 8 ticks y la CPU trabaja 6: el 75 %. La entrada y salida del 0 ocupa los ticks 3 a 6. En los dos primeros, el 1 aprovecha la CPU; después termina, y en los ticks 5 y 6 no queda ningún proceso listo: la CPU no tiene qué ejecutar. En el tick 7 el 0 pasa a listo y, como no hay otro, corre enseguida su `io_done`. El error más común es poner al 0 en ejecución en el tick 6: la entrada y salida dura 4 ticks, del 3 al 6. Otro es contar el `io` como un tick sin CPU: iniciar la entrada y salida usa la CPU. Lo comprobás con `process-run.py -P c1,i,c1:c2 -L 4 -c -p`."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Los mismos dos procesos, pero con `-S SWITCH_ON_END`: el sistema no cambia de proceso hasta que el que corre termina. Corre primero el 0. ¿Cuánto tarda todo?",
+      "tipo": "opcion",
+      "opciones": [
+        "10 ticks: mientras el 0 está bloqueado la CPU queda sin uso, y el 1 corre recién al final",
+        "8 ticks, igual que antes: los dos procesos tienen las mismas instrucciones, en el mismo orden",
+        "6 ticks: mientras dura la entrada y salida, los dos procesos se ejecutan a la vez"
+      ],
+      "correcta": 0,
+      "explicacion": "10 ticks. El 0 hace su `cpu` y su `io`; durante los 4 ticks de la entrada y salida el 1 está listo, pero la regla no deja cambiar, así que la CPU queda sin uso. Después el 0 hace `io_done` y `cpu`, y recién en los ticks 9 y 10 corre el 1. Uso de la CPU: 6 de 10, 60 %. Las instrucciones son las mismas, pero la regla de cambio decide si la espera de uno se aprovecha para el otro. Y con una sola CPU, dos procesos nunca se ejecutan en el mismo tick: lo que se superpone es la entrada y salida de uno con la CPU del otro."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. El sistema operativo saca de la CPU al proceso 2301 para darle su turno al 2302. ¿Qué pasa con el valor que tenía el contador de programa mientras corría el 2301?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se descarta: cuando al 2301 le vuelva a tocar, el programa arranca otra vez desde la primera instrucción",
+        "Queda en el registro: el 2302 usa otro contador de programa, porque cada proceso tiene su propia CPU",
+        "Se guarda en el bloque de control del 2301, y se carga de nuevo en el registro cuando le vuelva a tocar"
+      ],
+      "correcta": 2,
+      "explicacion": "Se guarda en el bloque de control del 2301. Es el primer paso del cambio de contexto: copiar los registros del que sale, incluido el contador de programa. Cuando el planificador vuelva a elegir al 2301, el sistema carga esos valores y el proceso sigue en la instrucción que tenía pendiente, sin enterarse de la pausa. Si se descartara, ningún proceso podría compartir la CPU sin empezar de nuevo. Y con una CPU hay un solo contador de programa real: por eso hay que guardarlo; la «CPU propia» de cada proceso es la ilusión que arma el tiempo compartido."
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "id": "arquitectura-so/04",
+  "titulo": "Del programa al proceso: qué tiene propio cada programa en ejecución",
+  "version": "0.1.0",
+  "estado": "borrador",
+  "saber_antes": [
+    "Traducir una dirección virtual con una tabla de páginas y leer los permisos de cada página, como en la clase 2 de este tramo.",
+    "Usar la máquina virtual con Debian de la clase 3 y explicar que una CPU virtual es tiempo de una CPU real que se reparte."
+  ],
+  "entender": [
+    "Qué distingue a un programa guardado en el disco de un proceso, y qué tiene propio cada proceso aunque dos ejecuten el mismo programa.",
+    "Cómo pasa un proceso de en ejecución a listo o a bloqueado, y qué guarda el sistema operativo para poder retomarlo donde estaba."
+  ],
+  "construir": {
+    "que": "Un registro de dos copias de un script propio corriendo en la máquina virtual, con sus identificadores, estados, archivos abiertos y regiones de memoria, más trazas de estados hechas a mano y comprobadas con el simulador del libro.",
+    "comprobar": "Antes de correr cada comando, anotá qué esperás que muestre para cada copia y compará. Antes de pedirle al simulador la respuesta, escribí la traza entera. Si tu traza dice que la CPU trabaja en un tick en el que los dos procesos están bloqueados o terminados, hay un error: buscalo antes de mirar."
+  },
+  "objetivos": [
+    "Identificar qué parte del estado de un proceso es propia (identificador, registros, memoria de datos, archivos abiertos) y qué puede compartir con otra copia del mismo programa.",
+    "Traducir la misma dirección virtual en dos procesos y explicar por qué una llega al mismo marco y otra no.",
+    "Trazar a mano los estados en ejecución, listo y bloqueado de dos procesos y calcular cuánto tiempo trabaja la CPU.",
+    "Comprobar en Linux, con ps y /proc, los identificadores, el padre, el estado y los recursos de dos copias de un programa propio.",
+    "Decidir qué orden y qué regla de cambio aprovechan mejor la CPU cuando un proceso espera entrada y salida."
+  ],
+  "requiere": [
+    "arquitectura-so/03"
+  ],
+  "minutos": 300,
+  "bibliografia": [
+    {
+      "ref": "ostep",
+      "grupo": "base",
+      "para_que": "En inglés, capítulo 4, «The Abstraction: The Process»: la definición (§4.1), la creación (§4.3), los estados (§4.4) y la lista de procesos (§4.5)."
+    },
+    {
+      "ref": "process-run",
+      "grupo": "base",
+      "para_que": "En inglés. El simulador de estados del capítulo 4, con su README; en la práctica, para comprobar tus trazas."
+    },
+    {
+      "ref": "proceso-wiki",
+      "grupo": "base",
+      "para_que": "En castellano. Programa contra proceso, de qué está formado, el código compartido entre dos ejecuciones y los tres estados."
+    },
+    {
+      "ref": "cambio-contexto-wiki",
+      "grupo": "base",
+      "para_que": "En castellano. Los cuatro pasos de un cambio de contexto y cuándo ocurre."
+    },
+    {
+      "ref": "bcp-wiki",
+      "grupo": "base",
+      "para_que": "En castellano. Qué guarda el sistema operativo de cada proceso en su bloque de control."
+    },
+    {
+      "ref": "pid-wiki",
+      "grupo": "base",
+      "para_que": "En castellano. Qué es el identificador de proceso y cómo lo asigna el núcleo."
+    },
+    {
+      "ref": "paginas-man-procesos",
+      "grupo": "base",
+      "para_que": "En inglés. Qué muestran ps y los archivos /proc/[pid]/status, /proc/[pid]/fd y /proc/[pid]/maps."
+    },
+    {
+      "ref": "bash-manual",
+      "grupo": "base",
+      "para_que": "En inglés. Las variables $$ y PPID que usa tu script."
+    },
+    {
+      "ref": "estado-proceso-en-wiki",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Los estados de creado y terminado, y los de un proceso que el sistema mandó al disco."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-2"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "Dos ventanas del mismo programa (10 min)",
+      "texto": "Caso ficticio. Abrís dos veces la misma calculadora en tu computadora. En una escribís 2 + 2; en la otra, 7 × 3. ¿Cuántas copias del programa hay en el disco? ¿Y en la memoria? ¿Qué tiene cada ventana que la otra no tiene, y qué podrían compartir? Si tu computadora tiene una sola CPU, ¿cómo avanzan las dos a la vez? Contestá sin buscar y explicá por qué. Anotá también qué prueba te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que traés de las clases anteriores (5 min)"
+    },
+    {
+      "id": "apertura",
+      "tipo": "recurso",
+      "ref": "apertura-hamilton",
+      "titulo": "Una computadora, muchos trabajos (4 min)",
+      "desde": "02:07",
+      "hasta": "03:53",
+      "para_que": "Mirá desde que dice que había vidas humanas en juego hasta que el centro de control da la orden de alunizar. Anotá qué podía hacer el software antiguo con sus trabajos, qué cambió Margaret Hamilton y qué hizo la computadora del Apolo durante la sobrecarga. El video no dice qué guarda la computadora de un trabajo que interrumpe para poder retomarlo: eso es lo que sigue esta clase.\nAlternativa en texto, si no podés ver el video: en el alunizaje del Apolo 11, la computadora de navegación tenía más trabajos de los que podía atender. Su software asignaba a cada trabajo una prioridad, y los más importantes podían interrumpir a los menos importantes. Anotá qué creés que hizo la computadora con los trabajos durante la sobrecarga. Lo vas a confirmar o corregir en la primera lectura."
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Un programa, dos procesos (10 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Qué es propio de cada proceso (7 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "En ejecución, listo o bloqueado (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "La traza de dos procesos (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Los procesos de tu Linux (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "La salida de Iván (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "Dos copias de tu programa (160 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, hacé la traducción, la traza o la lectura de la tabla de estados antes de decidir: las tablas de la clase y las reglas del simulador alcanzan.",
+      "titulo": "El informe sobre el contador (20 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (25 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (30 min)"
+    }
+  ]
+}

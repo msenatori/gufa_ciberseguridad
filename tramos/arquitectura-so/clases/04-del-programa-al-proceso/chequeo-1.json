@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "En el video, ¿qué hizo el software de la computadora del Apolo durante la sobrecarga, antes del alunizaje? Si usaste la alternativa en texto, contestá con lo que confirmaste en la primera lectura.",
+      "tipo": "opcion",
+      "opciones": [
+        "Detuvo todos los trabajos y esperó a que el centro de control reiniciara la computadora",
+        "Siguió con los trabajos en el orden fijo en que estaban programados, hasta terminar la cola",
+        "Dejó procesar solo los trabajos de mayor prioridad, entre ellos los necesarios para alunizar"
+      ],
+      "correcta": 2,
+      "explicacion": "Dejó procesar solo los trabajos de mayor prioridad, incluidos los programas para alunizar. El radar de encuentro, encendido por error, consumía recursos de cálculo; como cada trabajo tenía una prioridad y los importantes podían interrumpir a los menos importantes, la computadora siguió con lo esencial. Seguir un orden fijo es lo que hacía el software antiguo, según el video, y es justo lo que Hamilton cambió. Y nadie reinició la computadora a mano: el centro de control decidió si alunizar. Elegir qué trabajo corre es una decisión del sistema; en esta clase vas a ver qué tiene que guardar de cada uno para poder interrumpirlo y retomarlo."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Abrís dos veces el mismo programa. Cada copia guarda un contador en la misma dirección virtual. Una de las copias le suma 1 a su contador. ¿Qué pasa con el contador de la otra?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cambia también: es el mismo programa, así que la misma dirección es el mismo dato",
+        "No cambia: cada proceso tiene su memoria de datos, aunque las direcciones coincidan",
+        "Cambia solo si las dos copias se están ejecutando en el mismo momento, en dos CPU"
+      ],
+      "correcta": 1,
+      "explicacion": "No cambia. Cada copia es un proceso, con su propia tabla de páginas: la misma dirección virtual lleva, en cada uno, a un marco de datos distinto, como la 15 de `contador`, que va a la 055 en un proceso y a la 085 en el otro. El error más común es pensar que «mismo programa» quiere decir «misma memoria»: lo que se comparte, cuando conviene, son las instrucciones, que no cambian y no se pueden escribir. Que corran al mismo tiempo no importa: los marcos no dependen de cuándo se ejecuta cada uno."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio, con las tablas de `contador` de la lectura. Por un error en el programa, el proceso 2302 intenta escribir en su dirección virtual 07. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "La MMU no hace la escritura: la página 0 no tiene permiso de escribir, y salta al sistema operativo",
+        "Escribe en la física 127 y cambia también las instrucciones del proceso 2301, que usa ese marco",
+        "Escribe en una copia de las instrucciones que es solo suya, porque cada proceso tiene su marco"
+      ],
+      "correcta": 0,
+      "explicacion": "La MMU no la hace. La 07 está en la página 0, la de las instrucciones, que está en el marco 12 con permiso de leer y ejecutar, pero no de escribir: la MMU salta al sistema operativo, como en la clase 2. Si la escritura pasara, sí cambiaría las instrucciones del 2301, porque el marco 12 es de los dos: por eso ese marco no tiene permiso de escritura. Y no hay una copia privada de las instrucciones: las dos tablas llevan la página 0 al mismo marco."
+    }
+  ]
+}
