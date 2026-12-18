@@ -174,6 +174,99 @@
       "por_que": "Describe páginas y marcos, la tabla de páginas de cada proceso, la división de la dirección en número de página y desplazamiento, y los pasos para atender un fallo de página.",
       "tipo": "articulo",
       "revisado": null
+    },
+    {
+      "id": "apertura-ibm",
+      "titulo": "Containers vs VMs: What's the difference? (2020)",
+      "autor": "IBM Technology",
+      "url": "https://www.youtube.com/watch?v=cjXI-yxqGTI",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "subtitulos": [
+        "en",
+        "es"
+      ],
+      "por_que": "Explicación de ocho minutos de dónde ocurre la virtualización en una máquina virtual y en un contenedor, qué aísla cada una y los hipervisores de tipo 1 y 2. Video de YouTube con la licencia estándar: solo se muestra con el reproductor oficial. Los subtítulos en castellano (es-419 y es-ES) e inglés no son automáticos.",
+      "tipo": "video",
+      "embebible": true,
+      "revisado": null
+    },
+    {
+      "id": "hipervisor-wiki",
+      "titulo": "Hipervisor",
+      "autor": "Colaboradores de Wikipedia, la enciclopedia libre",
+      "url": "https://es.wikipedia.org/wiki/Hipervisor",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "es",
+      "por_que": "Define el hipervisor, distingue los de tipo 1 y tipo 2 con ejemplos, explica la virtualización completa, la paravirtualización y la emulación, y nombra el escape de una máquina virtual.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "virtualizacion-x86-wiki",
+      "titulo": "Virtualización x86",
+      "autor": "Colaboradores de Wikipedia, la enciclopedia libre",
+      "url": "https://es.wikipedia.org/wiki/Virtualizaci%C3%B3n_x86",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "es",
+      "por_que": "Cuenta por qué la arquitectura x86 era difícil de virtualizar y qué extensiones agregaron Intel y AMD para resolverlo.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "popek-goldberg-wiki",
+      "titulo": "Popek and Goldberg virtualization requirements",
+      "autor": "Wikipedia contributors",
+      "url": "https://en.wikipedia.org/wiki/Popek_and_Goldberg_virtualization_requirements",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "en",
+      "por_que": "Resume el trabajo de 1974 de Popek y Goldberg: las tres propiedades de un hipervisor, la clasificación de instrucciones privilegiadas y sensibles, y la técnica de atrapar y emular.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "slat-wiki",
+      "titulo": "Second Level Address Translation",
+      "autor": "Wikipedia contributors",
+      "url": "https://en.wikipedia.org/wiki/Second_Level_Address_Translation",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "en",
+      "por_que": "Explica la doble traducción de direcciones en una máquina virtual, las tablas sombra y la traducción de segundo nivel por hardware (EPT, RVI y las tablas de etapa 2 de ARM).",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "virtualbox-manual",
+      "titulo": "Oracle VirtualBox User Guide, versión 7.2",
+      "autor": "Oracle",
+      "url": "https://www.virtualbox.org/manual/",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "El manual del hipervisor de la práctica: cómo crear una máquina virtual, qué significan la memoria base y la cantidad de CPU, y qué combinaciones de anfitrión e invitado admite. El programa base de VirtualBox tiene licencia GPL 3; el manual, no: solo se enlaza.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "debian-instalacion",
+      "titulo": "Guía de instalación de Debian GNU/Linux (Debian 13)",
+      "autor": "Equipo del instalador de Debian",
+      "url": "https://www.debian.org/releases/stable/amd64/index.es.html",
+      "licencia": "GPL-2.0 (aviso de la guía; solo enlace)",
+      "idioma": "es",
+      "por_que": "La guía oficial para instalar Debian, en castellano y en inglés: requisitos de hardware, imágenes de instalación y cada paso del instalador. El enlace es a la edición para amd64; la de arm64 está en el mismo sitio.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "paginas-man",
+      "titulo": "Páginas de manual de Linux: nproc(1), free(1), systemd-detect-virt(1) y proc_meminfo(5)",
+      "autor": "GNU coreutils, procps-ng, systemd y el proyecto Linux man-pages; publicadas por Michael Kerrisk en man7.org",
+      "url": "https://man7.org/linux/man-pages/",
+      "licencia": "varias, una por proyecto (solo enlace)",
+      "idioma": "en",
+      "por_que": "Las páginas de manual de los tres comandos con los que se comprueba desde adentro qué CPU y qué memoria recibió una máquina virtual, y qué cuenta cada uno, más la de /proc/meminfo, que dice qué es el total de memoria. En man7.org solo nproc(1) muestra su licencia, GPL 3 o posterior; las de free(1) y systemd-detect-virt(1) no la muestran y hay que buscarla en procps-ng y en systemd, y la fuente de proc_meminfo(5) en el proyecto Linux man-pages dice GPL 3 o posterior. Por eso solo se enlazan.",
+      "tipo": "documento",
+      "revisado": null
     }
   ]
 }

@@ -1,0 +1,179 @@
+{
+  "id": "arquitectura-so/03",
+  "titulo": "Una máquina virtual propia: qué CPU y qué memoria recibe un sistema invitado",
+  "version": "0.1.0",
+  "estado": "borrador",
+  "saber_antes": [
+    "Traducir una dirección virtual a una física con una tabla de páginas y distinguir un fallo de página de un acceso sin permiso, como en la clase 2 de este tramo.",
+    "Seguir el ciclo de búsqueda y ejecución de la CPU, como en la clase 1 de este tramo."
+  ],
+  "entender": [
+    "Quién ejecuta las instrucciones de un sistema que corre en una máquina virtual y en qué casos interviene el hipervisor.",
+    "Cómo llega una dirección de un programa invitado a la memoria real del anfitrión, y qué decide cuánta CPU y memoria conviene darle a una máquina virtual."
+  ],
+  "construir": {
+    "que": "Una máquina virtual con Debian sin escritorio, con la CPU y la memoria elegidas por cuentas y comprobadas desde adentro, un cuadro de máquina virtual contra contenedor y la traducción en papel de los accesos de dos máquinas virtuales.",
+    "comprobar": "Antes de instalar, anotá qué van a mostrar `nproc`, `free -m` y `systemd-detect-virt`, y compará. Cambiá la cantidad de CPU con la máquina apagada y comprobá que `nproc` cambia. Si tu traducción del tramo 4 no pasa por la tabla del hipervisor, las direcciones reales no van a coincidir con la solución."
+  },
+  "objetivos": [
+    "Clasificar operaciones de un sistema invitado según las ejecute la CPU real o salten al hipervisor.",
+    "Traducir una dirección de un programa invitado a una real con las dos tablas y decidir quién atiende cada fallo.",
+    "Calcular cuántas CPU virtuales y cuánta memoria asignar según el anfitrión, y predecir qué pasa si se asigna de más.",
+    "Instalar Debian en una máquina virtual propia y comprobar desde adentro la CPU y la memoria asignadas.",
+    "Distinguir qué comparten con el anfitrión una máquina virtual y un contenedor."
+  ],
+  "requiere": [
+    "arquitectura-so/02"
+  ],
+  "minutos": 300,
+  "bibliografia": [
+    {
+      "ref": "hipervisor-wiki",
+      "grupo": "base",
+      "para_que": "En castellano. Tipos de hipervisor, VT-x y AMD-V, emulación y escape de una máquina virtual."
+    },
+    {
+      "ref": "virtualizacion-x86-wiki",
+      "grupo": "base",
+      "para_que": "En castellano. Por qué x86 no cumplía las condiciones de Popek y Goldberg y qué agregaron Intel y AMD."
+    },
+    {
+      "ref": "popek-goldberg-wiki",
+      "grupo": "base",
+      "para_que": "En inglés. Las tres propiedades de un hipervisor y la condición para atrapar y emular."
+    },
+    {
+      "ref": "slat-wiki",
+      "grupo": "base",
+      "para_que": "En inglés. La tabla sombra, la traducción de segundo nivel y por qué se duplican los niveles."
+    },
+    {
+      "ref": "ostep",
+      "grupo": "base",
+      "para_que": "En inglés, apéndice B, «Virtual Machine Monitors»: ejecución directa limitada, las dos tablas y la brecha de información."
+    },
+    {
+      "ref": "virtualbox-manual",
+      "grupo": "base",
+      "para_que": "En inglés. Memoria base, CPU, disco del invitado y anfitriones Arm; en la práctica, para crear tu máquina virtual."
+    },
+    {
+      "ref": "debian-instalacion",
+      "grupo": "base",
+      "para_que": "En castellano y en inglés. Requisitos sin escritorio y cada paso de la instalación."
+    },
+    {
+      "ref": "paginas-man",
+      "grupo": "base",
+      "para_que": "En inglés. Qué muestran `nproc`, `free` y `systemd-detect-virt`."
+    },
+    {
+      "ref": "contenedores",
+      "grupo": "base",
+      "para_que": "En inglés. El tercer tramo de la práctica lo compara con tu máquina virtual."
+    },
+    {
+      "ref": "cpu",
+      "grupo": "profundizar",
+      "para_que": "En inglés, unidad 16. Repasá cómo se recorre una tabla de páginas y pensá qué cambia con la tabla del hipervisor."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-2"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "Los 4 GB de la máquina virtual (10 min)",
+      "texto": "Caso ficticio. Tu notebook tiene 8 GB de memoria. Creás una máquina virtual con Linux y le das 4 GB. Adentro, Linux dice que tiene casi 4 GB. ¿Dónde están, de verdad, esos 4 GB? ¿Puede un programa que corre dentro de la máquina virtual leer lo que tu navegador, en la notebook, guardó en memoria? Contestá sin buscar y explicá por qué. Anotá también qué prueba te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que traés de las clases anteriores (5 min)"
+    },
+    {
+      "id": "apertura",
+      "tipo": "recurso",
+      "ref": "apertura-ibm",
+      "titulo": "Una computadora que parece muchas (4 min)",
+      "desde": "00:56",
+      "hasta": "03:28",
+      "para_que": "Mirá desde que dice que lo primero es el nivel en el que ocurre la virtualización hasta que termina con el aislamiento de las máquinas, antes de volver a los contenedores. Anotá qué componentes dice que virtualiza el hipervisor y qué sabe cada máquina de las otras. En el medio (01:42 a 02:23) dibuja los contenedores para comparar: los vas a ver en la práctica. El video no explica quién ejecuta las instrucciones de cada máquina ni de dónde sale su memoria: eso es lo que sigue esta clase.\nAlternativa en texto, si no podés ver el video: un programa, el hipervisor, arma con una sola computadora varias máquinas virtuales, cada una con su sistema operativo, que no saben unas de otras. Anotá quién creés que ejecuta las instrucciones de cada máquina, si cada una cree tener su propia CPU. Lo vas a confirmar o corregir en la primera lectura."
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Una computadora dentro de un programa (10 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Directo o al hipervisor (7 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Dos tablas para cada dirección (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Del programa invitado a la memoria real (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Cuánta CPU y cuánta memoria darle (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "La máquina virtual de Abril (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "Tu máquina virtual, de punta a punta (160 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, hacé la traducción o la cuenta antes de decidir: las dos tablas y las reglas del manual alcanzan.",
+      "titulo": "El informe de la máquina Delta (20 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (25 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (30 min)"
+    }
+  ]
+}
