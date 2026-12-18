@@ -1,0 +1,32 @@
+{
+  "original": "178a7bc02add",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Here’s a fictional case. Two programs are running at the same time on the same computer. The operating system has recorded that the first program’s page 4, with its addresses 40 to 49, is in frame 18, and that the second program’s page 7, with its addresses 70 to 79, is also in frame 18. The first program stores 123 at its address 40. What does the second program read at its address 70?",
+      "opciones": [
+        "123",
+        "Whatever was there before: each program has its own memory and can’t see what the other stores",
+        "123 only if it’s still in the cache; otherwise, whatever was at its 70 before"
+      ],
+      "explicacion": "123: both addresses name the same place. 40 and 70 are virtual addresses, and each one is translated with its own program’s page table. Since the operating system put the same frame in both tables, the first program’s 40 goes to physical address $18 \\times 10 + 0 = 180$, and the second program’s 70 also goes to 180. It’s one place with two names. The different page numbers don’t matter. The frame is what decides where an access goes. “Each program has its own memory” holds for frames that aren’t shared. The tables keep programs apart only as far as the operating system decides. The cache doesn’t change anything. It keeps copies by physical address, and both accesses go to 180, so they see the same copy whether or not it’s in the cache."
+    },
+    "c3-2": {
+      "enunciado": "Here’s a fictional case. A program executes LDA 63. Page 6 in its table is listed as “on the disk.” What happens?",
+      "opciones": [
+        "The program ends with an error because it asked for an address that isn’t in memory.",
+        "The CPU reads the data straight from the disk and moves on to the next instruction.",
+        "The operating system brings the page into a frame, updates the table and the LDA runs again."
+      ],
+      "explicacion": "The operating system brings the page into a frame, updates the table and the LDA runs again. The MMU finds no frame for page 6 and raises a page fault. The operating system picks a frame. If necessary, it frees one, first saving what was there to the disk if it was modified. Then it copies page 6 in, records the frame in the table and returns to the program at the same instruction. This time the translation works. Ending with an error is what happens with an unallocated page, if the operating system decides so, not with one that’s on the disk. And the CPU doesn’t read from the disk in the middle of an instruction. The disk is about 100,000 times slower than DRAM, which is why the whole page is copied into memory."
+    },
+    "c3-3": {
+      "enunciado": "Here’s a fictional case, the one at the end of the reading. Program A’s code is on its page 0, with permission to read and execute. With STA 15, it stores the input at its address 15, on page 1 (frame 07), with permission to read and write. The input is 600, and because of a bug in the program, the program counter reaches 15. What happens?",
+      "opciones": [
+        "The CPU executes 600 as BRA 00, just as in the previous class.",
+        "The MMU won’t let the CPU fetch the instruction at 15 and raises an exception.",
+        "The MMU won’t let the program store 600 because it looks like an instruction."
+      ],
+      "explicacion": "The MMU won’t let the CPU fetch the instruction at 15 and raises an exception. STA 15 works, because writing to page 1 is allowed, and 600 ends up at physical address $7 \\times 10 + 5 = 75$, that is, 075. But fetching an instruction counts as executing, and page 1 doesn’t have execute permission. That’s what the NX bit does on x86 processors. The operating system receives the exception and decides what to do with the program. The 600 never runs. For it to run as BRA 00, the table would have to give page 1 the X permission, or STA would have to store the data on a page with both write and execute permission. Page 0, the code page, won’t do. It has R and X but not W, so STA couldn’t store 600 there. If you chose BRA 00, you applied the rule from the previous class without checking the permissions. The LMC had no page table. The third option is the most tempting mistake. The MMU doesn’t check whether a number “looks like” an instruction, only what permission the page has for that type of access."
+    }
+  }
+}

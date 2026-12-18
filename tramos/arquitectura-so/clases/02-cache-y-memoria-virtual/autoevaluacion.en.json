@@ -1,0 +1,51 @@
+{
+  "original": "81a8810adbb8",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Here’s a fictional case. Using the class’s 10-line cache, a program repeats a loop many times. Each time through, the loop fetches the instructions in mailboxes 20 to 24 and reads one data value. In which of these mailboxes should the data value go?",
+      "opciones": [
+        "In 31",
+        "In 44",
+        "In 37"
+      ],
+      "explicacion": "In 37. The loop uses lines 0 to 4, from the last digit of mailboxes 20 to 24. 37 goes to line 7, which the loop doesn’t use, so after the first miss the data always hits. 31 goes to line 1, the same as the instruction in 21, and 44 goes to line 4, the same as the one in 24. Each time through the loop, the data and the instruction would evict each other. What decides isn’t whether the mailbox is near the loop or far from it, but which line it gets."
+    },
+    "final-2": {
+      "enunciado": "Here’s a fictional case. A cache takes 2 cycles and memory takes 50. What hit rate is needed for an average access time of 7 cycles?",
+      "opciones": [
+        "90%",
+        "86%",
+        "10%"
+      ],
+      "explicacion": "90%. From $t_{\\text{avg}} = 2 + f \\cdot 50 = 7$, you get $f \\cdot 50 = 5$ and $f = 0.1$. So 10% of the accesses miss and 90% hit. Choosing 86% means computing $7/50 = 0.14$ without subtracting the cache’s 2 cycles, which every access pays. Choosing 10% means calculating $f$ correctly but answering with the miss rate when the question asked for the hit rate."
+    },
+    "final-3": {
+      "enunciado": "Here’s a fictional case. A computer uses 16-bit virtual addresses and pages of $2^{10} = 1024$ bytes. How many entries does a program’s page table have?",
+      "opciones": [
+        "16",
+        "64",
+        "1024"
+      ],
+      "explicacion": "64. The lowest 10 bits are the offset, which leaves $16 - 10 = 6$ bits for the page number. There are $2^6 = 64$ virtual pages, and the table has one entry for each. 1024 is the number of locations inside a page, not the number of pages. 16 is the length of the address in bits. It confuses how many bits there are with how many combinations they give."
+    },
+    "final-4": {
+      "enunciado": "Here’s a fictional case. In the Little Man Computer from the previous class, a program stores its input in mailbox 09, and because of a bug, the program counter reaches 09. The input is 902. What does the machine do? Now the same program runs with virtual memory, with pages of 10. What would have to change about where the code and data are and in the page table so that this number doesn’t run, and what would happen then?",
+      "respuesta_modelo": "In the LMC, 902 is fetched as an instruction. It’s OUT, so it displays the accumulator again, and the machine moves on to mailbox 10. With virtual memory, 09 is on page 0 along with the code, and that page has to be executable. The data has to move to another page, for example page 1, with permission to read and write but not to execute. Then, if the program counter reaches a data value, the MMU won’t let the CPU fetch the instruction. It raises an exception, and the operating system decides.",
+      "explicacion": "In the LMC, 902 is fetched as an instruction. It’s OUT, which displays the accumulator again, and the machine moves on to mailbox 10. What decides is where the program counter goes, as in the previous class. With virtual memory, permissions are per page, not per mailbox. 09 is on page 0, the same page as the code, and that page needs execute permission. With the data there, there’s no way to prevent it from running. So first the data has to move to another page, and then that page has to lose its execute permission, which is what the NX bit does. Then, if the program counter reaches a data value, the MMU won’t let the CPU fetch the instruction and raises an exception. An answer that only says “mark the data as non-executable,” without moving it off the code page, isn’t enough."
+    },
+    "final-5": {
+      "enunciado": "Here’s a fictional case. Programs M and N both have their page 3 in frame 26, with permission to read and execute in both tables. It holds the code of a library both programs use. M wants to change an instruction on that page so that N does something else. Can it?",
+      "opciones": [
+        "No: neither table gives permission to write to that page",
+        "Yes: since they share the frame, N will execute whatever M writes",
+        "No: each program has its own copy of frame 26 in the cache"
+      ],
+      "explicacion": "No: neither table gives permission to write to that page. If M tries to write to its page 3, the MMU sees that write permission is missing and raises an exception. It’s true that they share the frame. If M could write to it, N would execute the change. That’s why the operating system shares code without write permission. The cache doesn’t separate programs. It keeps copies by physical address, and both programs use the same physical addresses in that frame."
+    },
+    "final-6": {
+      "enunciado": "Here’s a fictional case. A classmate says, “My program is really slow. I’m going to buy a bigger disk so everything fits in virtual memory, and then it’ll be fast.” Her program constantly uses more pages than fit in main memory, and the disk works nonstop. Is she right? What would help, and what evidence supports it?",
+      "respuesta_modelo": "She isn’t right. The problem isn’t the size of the disk. The pages the program uses at the same time don’t fit in main memory, so the operating system evicts pages that are needed again right away. There are page faults all the time, and each one goes to the disk, which is about 100,000 times slower than DRAM. That’s thrashing. More main memory would help, or a program that uses fewer pages at a time. The evidence is the disk working nonstop, which means lots of page faults.",
+      "explicacion": "She isn’t right. The disk already has room for all the pages. The problem is that the pages the program uses at the same time don’t fit in main memory. So the operating system evicts a page that’s needed again right away, there’s a page fault, it brings the page back from the disk, and so on, over and over. That’s thrashing. Each fault costs a trip to the disk, about 100,000 times slower than DRAM, so the average time shoots up. What helps is more main memory or a program that uses fewer pages at a time. It’s the same thing that happened with the cache and the badly placed data value: what matters is that whatever is used together fits together. The evidence is the disk working nonstop. With a bigger disk, nothing would change."
+    }
+  }
+}

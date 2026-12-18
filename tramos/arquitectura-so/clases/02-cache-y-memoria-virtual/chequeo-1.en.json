@@ -1,0 +1,32 @@
+{
+  "original": "f2b7b1463f95",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "According to the video, why is there an SRAM cache when the computer already has DRAM? If you used the text description instead, answer with what you confirmed in the first reading.",
+      "opciones": [
+        "Because DRAM loses everything when the power goes off and SRAM keeps a safe copy",
+        "Because SRAM is cheaper than DRAM and more of it fits in the same space",
+        "Because DRAM is too slow for the CPU, and SRAM is fast but expensive"
+      ],
+      "explicacion": "Because DRAM is too slow for the CPU, and SRAM is faster but more expensive. The video says that DRAM’s latency, about 100 nanoseconds, is too long for modern CPUs. That’s why there’s a small SRAM cache, built from the fastest memory, which is also the most expensive and takes up three times as much space as DRAM. That’s why the cache is small. Losing data when the power goes off is true of both. The video says so right afterward about RAM and the cache, and that’s why long-term storage exists. And SRAM isn’t cheaper. It’s the other way around, and that cost is what forces a choice about what to keep."
+    },
+    "c1-2": {
+      "enunciado": "Here’s a fictional case. Using the class’s 10-line cache, empty at the start, a program reads these mailboxes in this order: 04, 05, 04, 14, 04. How many hits are there?",
+      "opciones": [
+        "1",
+        "2",
+        "3"
+      ],
+      "explicacion": "There’s 1. The first 04 misses and goes into line 4. The 05 misses and goes into line 5. The second 04 hits. The 14 goes to the same line as 04, line 4, so it misses and evicts 04. The last 04 finds 14 in its line and misses again. If you answered 2, you counted the last 04 as a hit because it “had already been read.” What matters is what’s in the line at that moment, not whether the mailbox was used before. If you answered 3, you assumed there couldn’t be a conflict with nine free lines, but each mailbox has only one possible line."
+    },
+    "c1-3": {
+      "enunciado": "Here’s a fictional case. The cache takes 4 cycles and memory takes 100, as in the example in the reading. A program hits on 95% of its accesses. What’s the average access time?",
+      "opciones": [
+        "5 cycles",
+        "9 cycles",
+        "99 cycles"
+      ],
+      "explicacion": "9 cycles. 5% of the accesses miss, so $f = 0.05$ and $t_{\\text{avg}} = 4 + 0.05 \\cdot 100 = 9$. If you answered 5, you left out the cache’s 4 cycles, which every access pays, hit or miss, because the cache is always checked first. If you answered 99, you used the hit fraction, 0.95, where the miss fraction goes. To keep them straight, ask yourself which accesses pay for memory. Only the misses do."
+    }
+  }
+}

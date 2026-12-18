@@ -1,5 +1,5 @@
 {
-  "original": "187e03c1d162",
+  "original": "529adf4df62c",
   "recursos": {
     "cpu": {
       "titulo": "Computation Structures (MIT 6.004, 2017)",
@@ -44,6 +44,22 @@
     "bit-nx": {
       "titulo": "Bit NX",
       "por_que": "See how modern CPUs use memory permissions to keep data separate from executable code."
+    },
+    "apertura-senanan": {
+      "titulo": "How computer memory works (TED-Ed, 2016)",
+      "por_que": "An animation of under five minutes about a computer’s memory: the balance between size, cost and speed, DRAM latency, the SRAM cache and the disk. CC BY-NC-ND 4.0 is the license ted.com states for TED-Ed lessons. The link opens the full video in TED’s player. No clips or copies are hosted here. See https://www.ted.com/about/our-organization/our-policies-terms/ted-talks-usage-policy"
+    },
+    "cache-wiki": {
+      "titulo": "Caché (informática)",
+      "por_que": "Defines cache hits and misses, explains direct, associative and set-associative placement and sorts misses into compulsory, capacity and conflict misses."
+    },
+    "memoria-virtual-wiki": {
+      "titulo": "Memoria virtual",
+      "por_que": "Explains how the MMU translates virtual addresses to physical ones, the exception raised when a page isn’t in memory, the TLB, protection by type of access and thrashing."
+    },
+    "paginacion-wiki": {
+      "titulo": "Paginación de memoria",
+      "por_que": "Describes pages and frames, each process’s page table, splitting an address into page number and offset, and the steps for handling a page fault."
     }
   }
 }
