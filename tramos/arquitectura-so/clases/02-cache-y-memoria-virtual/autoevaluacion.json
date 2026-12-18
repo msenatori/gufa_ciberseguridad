@@ -45,15 +45,15 @@
     },
     {
       "id": "final-5",
-      "enunciado": "Caso ficticio. Los programas A y B tienen su página 3 en el marco 40, con permiso de leer y ejecutar en las dos tablas: es el código de una biblioteca que usan los dos. A quiere cambiar una instrucción de esa página para que B haga otra cosa. ¿Puede?",
+      "enunciado": "Caso ficticio. Los programas M y N tienen su página 3 en el marco 26, con permiso de leer y ejecutar en las dos tablas: es el código de una biblioteca que usan los dos. M quiere cambiar una instrucción de esa página para que N haga otra cosa. ¿Puede?",
       "tipo": "opcion",
       "opciones": [
         "No: ninguna de las dos tablas da permiso de escribir en esa página",
-        "Sí: como comparten el marco, lo que A escriba lo va a ejecutar B",
-        "No: cada programa tiene en la caché su propia copia del marco 40"
+        "Sí: como comparten el marco, lo que M escriba lo va a ejecutar N",
+        "No: cada programa tiene en la caché su propia copia del marco 26"
       ],
       "correcta": 0,
-      "explicacion": "No: ninguna de las dos tablas da permiso de escribir en esa página. Si A intenta escribir en su página 3, la MMU ve que falta el permiso de escritura y lanza una excepción. Es cierto que comparten el marco: si A pudiera escribir, B ejecutaría el cambio. Por eso el sistema operativo comparte el código sin permiso de escritura. La caché no separa programas: guarda copias por dirección física, y los dos usan la misma física en ese marco."
+      "explicacion": "No: ninguna de las dos tablas da permiso de escribir en esa página. Si M intenta escribir en su página 3, la MMU ve que falta el permiso de escritura y lanza una excepción. Es cierto que comparten el marco: si M pudiera escribir, N ejecutaría el cambio. Por eso el sistema operativo comparte el código sin permiso de escritura. La caché no separa programas: guarda copias por dirección física, y los dos usan la misma física en ese marco."
     },
     {
       "id": "final-6",

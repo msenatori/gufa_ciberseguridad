@@ -2,15 +2,15 @@
   "preguntas": [
     {
       "id": "c3-1",
-      "enunciado": "Caso ficticio. Dos programas corren a la vez en la misma computadora. Los dos informan que guardaron un número en su dirección 40. ¿Comparten ese número?",
+      "enunciado": "Caso ficticio. Dos programas corren a la vez en la misma computadora. El sistema operativo hizo que la dirección 40 de uno y la dirección 70 del otro vayan al mismo lugar real de la memoria. El primero guarda 123 en su dirección 40. ¿Qué lee el segundo en su dirección 70?",
       "tipo": "opcion",
       "opciones": [
-        "No necesariamente: cada uno traduce su 40 con su propia tabla",
-        "Sí: la dirección 40 nombra un único lugar de la memoria",
-        "No: la caché le da a cada programa una copia aparte del 40"
+        "123: las dos direcciones nombran el mismo lugar",
+        "Lo que había antes: cada programa tiene su propia memoria y no ve lo que guarda el otro",
+        "123 solo si todavía está en la caché; si no, lo que había antes en su 70"
       ],
       "correcta": 0,
-      "explicacion": "No necesariamente: cada uno traduce su 40 con su propia tabla. El 40 es una dirección virtual, y la MMU la traduce con la tabla de páginas del programa que está corriendo. Si la página 4 de uno está en el marco 12 y la del otro en el marco 25, uno escribe en la física 120 y el otro en la 250. Solo comparten el lugar si el sistema operativo puso el mismo marco en las dos tablas. «Sí» es lo que pasaría sin memoria virtual, como en la máquina de la clase anterior, donde el buzón 40 era uno solo. La caché no separa programas: guarda copias de direcciones físicas, y si dos accesos van a la misma física, la caché les da la misma copia."
+      "explicacion": "123: las dos direcciones nombran el mismo lugar. El 40 y el 70 son direcciones virtuales, y cada una se traduce con la tabla de páginas de su programa. Si el sistema operativo puso el mismo marco en las dos tablas, por ejemplo la página 4 del primero y la página 7 del segundo en el marco 18, el 40 del primero va a la física 180 y el 70 del segundo, también a la 180: es un solo lugar con dos nombres. «Cada programa tiene su propia memoria» vale para los marcos que no se comparten: las tablas separan a los programas solo hasta donde el sistema operativo lo decide. La caché no cambia nada: guarda copias por dirección física, y los dos accesos van a la 180, así que ven la misma copia, esté o no en la caché."
     },
     {
       "id": "c3-2",
@@ -26,7 +26,7 @@
     },
     {
       "id": "c3-3",
-      "enunciado": "Caso ficticio. Un programa corre con memoria virtual, en páginas de 10. Su código está en la página 0, con permiso para leer y ejecutar. Guarda la entrada en su dirección 15, en la página 1, con permiso para leer y escribir. Entra 600 y, por un error del programa, el contador de programa llega a 15. ¿Qué pasa?",
+      "enunciado": "Caso ficticio, el del final de la lectura. El código del programa A está en su página 0, con permiso para leer y ejecutar. Con STA 15 guarda la entrada en su dirección 15, en la página 1 (marco 07), con permiso para leer y escribir. Entra 600 y, por un error del programa, el contador de programa llega al 15. ¿Qué pasa?",
       "tipo": "opcion",
       "opciones": [
         "La CPU ejecuta el 600 como BRA 00, igual que en la clase anterior.",
@@ -34,7 +34,7 @@
         "La MMU no deja guardar el 600, porque parece una instrucción."
       ],
       "correcta": 1,
-      "explicacion": "La MMU no deja buscar la instrucción en el 15 y lanza una excepción. Buscar una instrucción es ejecutar, y la página 1 no tiene permiso de ejecución: es lo que hace el bit NX en los procesadores x86. El sistema operativo recibe la excepción y decide qué hacer con el programa; el 600 nunca se ejecuta. Quien elige BRA 00 aplica la regla de la clase anterior sin mirar los permisos: en la LMC no había tabla de páginas. La tercera es el error más tentador: la MMU no mira si un número «parece» una instrucción, solo qué permiso tiene la página para ese tipo de acceso. Guardar en la página 1 está permitido, así que la STA funciona."
+      "explicacion": "La MMU no deja buscar la instrucción en el 15 y lanza una excepción. La STA 15 funciona: escribir en la página 1 está permitido, y el 600 queda en la física $7 \\times 10 + 5 = 75$, la 075. Pero buscar una instrucción es ejecutar, y la página 1 no tiene permiso de ejecución: es lo que hace el bit NX en los procesadores x86. El sistema operativo recibe la excepción y decide qué hacer con el programa; el 600 nunca se ejecuta. Para que se ejecutara como BRA 00, la tabla tendría que darle a la página 1 el permiso X, o el dato tendría que estar en la página 0, la del código. Quien elige BRA 00 aplica la regla de la clase anterior sin mirar los permisos: en la LMC no había tabla de páginas. La tercera es el error más tentador: la MMU no mira si un número «parece» una instrucción, solo qué permiso tiene la página para ese tipo de acceso."
     }
   ]
 }
