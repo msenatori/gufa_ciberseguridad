@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En el tablero de cinco por cinco (columnas A a E de izquierda a derecha, filas 1 a 5 de arriba abajo), una ficha sale de C3 mirando arriba. La tira dice: «Avanzá. Girá a tu derecha. Avanzá. Girá a tu derecha. Avanzá». ¿Dónde termina y hacia dónde mira?",
+      "tipo": "opcion",
+      "opciones": [
+        "En B3, mirando abajo",
+        "En D3, mirando abajo",
+        "En D2, mirando abajo"
+      ],
+      "correcta": 1,
+      "explicacion": "En D3, mirando abajo. Fila por fila: avanza a C2; gira y mira a la derecha; avanza a D2; gira y mira abajo; avanza a D3. B3 sale de girar hacia la izquierda de la hoja en vez de la derecha de la ficha. D2 sale de saltear el último avance, que es lo que pasa cuando no se anota el estado después de cada orden. En esta clase vas a hacer lo mismo con una CPU: una fila por instrucción, con el estado después de cada una."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un programa que tiene que calcular el doble de un número dio bien con 1, con 2 y con 3. ¿Qué podés afirmar con esas pruebas?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que da bien con todos, porque tres aciertos seguidos no son azar.",
+        "Nada, porque una prueba que sale bien nunca aporta información.",
+        "Que da bien con esos tres números y que falta justificar el resto."
+      ],
+      "correcta": 2,
+      "explicacion": "Que da bien con esos tres números y que falta justificar el resto. Varios aciertos sugieren una regla, pero no la prueban para todos los casos: un programa puede fallar justo con un número que no probaste. Tampoco es cierto que no aporten nada: muestran que con esas entradas anda. Para afirmar más hace falta una razón que valga para cualquier entrada, o una prueba elegida para mostrar la falla que sospechás."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. El registro de un viaje anota la casilla y la orientación de la ficha después de cada orden. Ahora solo te preguntan por qué casillas pasó la ficha. ¿Qué podés borrar del registro sin perder la respuesta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Las orientaciones, si conservás todas las casillas en orden.",
+        "Las casillas intermedias, si conservás la casilla de llegada.",
+        "Nada, porque borrar cualquier dato impide contestar."
+      ],
+      "correcta": 0,
+      "explicacion": "Las orientaciones, si conservás todas las casillas en orden: para saber por dónde pasó la ficha alcanza con la lista de casillas. Si borrás las intermedias, la llegada no dice por dónde pasó: dos recorridos distintos pueden terminar en el mismo lugar. Y no es cierto que no se pueda borrar nada: qué dato sobra depende de la pregunta. Con otra pregunta, como hacia dónde mira la ficha al final, la orientación sí haría falta. En una traza de la CPU pasa lo mismo: para saber qué instrucciones se ejecutaron hace falta el contador de programa de cada fila, no solo la salida."
+    }
+  ]
+}

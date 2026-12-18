@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "En una computadora que guarda los programas y los datos en la misma memoria, una celda contiene el número 600. ¿Qué es ese 600?",
+      "tipo": "opcion",
+      "opciones": [
+        "Depende de cómo llegue la CPU a esa celda: si una instrucción la nombra es un dato, y si la señala el contador de programa es una orden.",
+        "Depende de la zona en que esté: si está entre los datos del programa, la CPU lo lee como dato y nunca lo ejecuta.",
+        "Depende del número: 600 es un código de operación válido (BRA 00), así que es una orden; un 450, que no es ninguna instrucción, sería un dato."
+      ],
+      "correcta": 0,
+      "explicacion": "Depende de cómo llegue la CPU a esa celda. Si una instrucción como LDA la nombra, el 600 es un dato. Si el contador de programa la señala, la CPU la busca y la ejecuta: en la computadora del hombrecito, 600 es BRA 00. La memoria no guarda qué es cada número. La opción de la zona supone que la máquina separa por sí sola los datos del programa: en una memoria compartida no hay ninguna marca que lo impida, y el contador de programa puede llegar a cualquier buzón. La opción del número confunde que algo pueda ejecutarse con que se ejecute: el mismo 600 es un dato cuando LDA lo carga, aunque sea un código válido, y solo es una orden si el contador de programa llega a él."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "En el programa del club con la línea de más, la primera entrada es 600 y la segunda es 2. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Muestra 598 dos veces y se detiene en el buzón 08.",
+        "Muestra 598 dos veces y vuelve a pedir el primer número.",
+        "Muestra 600 dos veces y vuelve a pedir el primer número."
+      ],
+      "correcta": 1,
+      "explicacion": "Muestra 598 dos veces y vuelve a pedir el primer número. STA 08 guarda el 600 encima del HLT, y STA 09 guarda el 2. Después LDA 08 y SUB 09 dejan $600 - 2 = 598$ en el acumulador, y los dos OUT lo muestran. Con el contador de programa en 08, la CPU busca el 600 como instrucción: BRA 00. El programa vuelve al principio y pide otro número. Si cada vez entra 600, nunca termina. Quien elige «se detiene» leyó la tabla original, donde el 08 tenía 000, sin seguir qué hizo STA 08. Quien elige 600 se olvidó de la resta."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Alguien prueba el programa del club con la línea de más usando 0 y 0. Sale 0 dos veces y la máquina se detiene. ¿Alcanza esa prueba para decir que el programa está bien? ¿Qué prueba harías y qué corregirías?",
+      "tipo": "abierta",
+      "respuesta_modelo": "No alcanza. El primer 0 quedó guardado en el buzón 08 como 000, que justo es HLT: la máquina se detiene por casualidad. Probaría con una primera entrada distinta de 000, por ejemplo 600, y vería que no se detiene. Corregiría las direcciones para que los datos queden fuera del camino del contador de programa: guardar en 09 y 10 (309, 310, 509, 210) y dejar HLT en el 08.",
+      "explicacion": "No alcanza. El primer 0 quedó guardado en el buzón 08 como 000, que justo es HLT: la máquina se detiene por casualidad, no porque el programa esté bien. Una prueba que puede mostrar la falla usa una primera entrada distinta de 000, por ejemplo 600. La corrección mueve los datos fuera del camino del contador de programa: guardar en 09 y 10 (STA 09, STA 10, LDA 09, SUB 10, que se escriben 309, 310, 509 y 210) y dejar HLT en el 08. Que una prueba salga bien muestra qué pasa con esa entrada, no con todas."
+    }
+  ]
+}

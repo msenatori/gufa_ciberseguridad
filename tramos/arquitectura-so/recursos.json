@@ -65,6 +65,66 @@
       "por_que": "En el capítulo 9 de PowerShell 101, usá «Parameters» y «Advanced functions» para organizar un script de administración de Windows. La introducción acredita el libro original de Mike F. Robbins.",
       "tipo": "documento",
       "revisado": null
+    },
+    {
+      "id": "apertura-bair",
+      "titulo": "Inside your computer (TED-Ed, 2013)",
+      "autor": "Bettina Bair, lección de TED-Ed",
+      "url": "https://www.ted.com/talks/bettina_bair_inside_your_computer",
+      "licencia": "CC-BY-NC-ND-4.0",
+      "idioma": "en",
+      "subtitulos": [
+        "en",
+        "es"
+      ],
+      "por_que": "Animación de cuatro minutos que sigue un clic del ratón hasta la CPU y la memoria. Solo enlace a la obra íntegra en el reproductor de TED, sin recortes ni copias. Política de uso: https://www.ted.com/about/our-organization/our-policies-terms/ted-talks-usage-policy",
+      "tipo": "video",
+      "embebible": false,
+      "revisado": null
+    },
+    {
+      "id": "lmc",
+      "titulo": "Little man computer",
+      "autor": "Colaboradores de Wikipedia, la enciclopedia libre",
+      "url": "https://es.wikipedia.org/wiki/Little_man_computer",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "es",
+      "por_que": "Describe la computadora de juguete de la clase: cien cajas de memoria, el acumulador, el contador de programa, el ciclo de ejecución y el ejemplo del 600 que pisa la instrucción de parada.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "lmc-en",
+      "titulo": "Little Man Computer",
+      "autor": "Wikipedia contributors",
+      "url": "https://en.wikipedia.org/wiki/Little_Man_Computer",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "en",
+      "por_que": "La edición en inglés del mismo artículo. Trae la tabla de instrucciones con sus notas y la cuenta regresiva que pregunta por el cero antes de restar.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "simulador-lmc",
+      "titulo": "Little Man Computer: CPU simulator",
+      "autor": "Peter L. Higginson",
+      "url": "https://peterhigginson.co.uk/lmc/",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Simulador gratuito en el navegador, sin cuenta. Muestra la memoria, el contador de programa y el acumulador mientras corre un programa, así que sirve para comprobar una traza hecha en papel. Solo enlace.",
+      "tipo": "practica",
+      "revisado": null
+    },
+    {
+      "id": "bit-nx",
+      "titulo": "Bit NX",
+      "autor": "Colaboradores de Wikipedia, la enciclopedia libre",
+      "url": "https://es.wikipedia.org/wiki/Bit_NX",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "es",
+      "por_que": "Explica cómo las CPU actuales marcan zonas de memoria para separar el código de los datos.",
+      "tipo": "articulo",
+      "revisado": null
     }
   ]
 }

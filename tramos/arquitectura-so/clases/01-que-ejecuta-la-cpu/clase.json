@@ -1,0 +1,155 @@
+{
+  "id": "arquitectura-so/01",
+  "titulo": "Qué ejecuta la CPU: instrucciones y datos en la memoria",
+  "version": "0.1.0",
+  "estado": "borrador",
+  "saber_antes": [
+    "Seguir una tira de órdenes al pie de la letra y anotar el estado después de cada una, como en la clase 5 de Programación.",
+    "Distinguir lo que muestran unas pocas pruebas de lo que vale para todos los casos, como en la clase 4 de Programación."
+  ],
+  "entender": [
+    "Cómo decide la CPU qué instrucción sigue y qué cambia en el acumulador y en la memoria con cada una.",
+    "Por qué el mismo número guardado en memoria puede funcionar como dato o como instrucción, y qué riesgo trae eso."
+  ],
+  "construir": {
+    "que": "Trazas en papel de la cuenta regresiva y del programa de la cantina, un programa propio que suma tres números y la versión corregida de la cantina, que ejecutaba sus propios datos.",
+    "comprobar": "Antes de correr cada programa en el simulador, anotá la salida y la cantidad de instrucciones que esperás, y después comparalas con tu traza. Si la traza no avanza el contador de programa después de buscar cada instrucción, el simulador va a mostrar otra salida o un orden distinto."
+  },
+  "objetivos": [
+    "Seguir a mano el ciclo de búsqueda y ejecución y registrar el contador de programa, el acumulador y la memoria después de cada instrucción.",
+    "Distinguir en una instrucción la dirección del operando del valor guardado en esa dirección.",
+    "Explicar con una traza por qué un número guardado como dato puede ejecutarse como instrucción y qué cambia en el programa.",
+    "Corregir un programa que ejecuta sus propios datos y comprobar la corrección con una entrada que muestre la diferencia."
+  ],
+  "requiere": [
+    "programacion/05"
+  ],
+  "minutos": 300,
+  "bibliografia": [
+    {
+      "ref": "lmc",
+      "grupo": "base",
+      "para_que": "En castellano. De acá sale la máquina de la clase: las cajas, el ciclo de ejecución, las instrucciones y el ejemplo del 600 de la sección «Etiquetas»."
+    },
+    {
+      "ref": "lmc-en",
+      "grupo": "base",
+      "para_que": "En inglés. De acá salen la tabla de instrucciones con sus notas y la cuenta regresiva del primer tramo de la práctica."
+    },
+    {
+      "ref": "cpu",
+      "grupo": "base",
+      "para_que": "En inglés, unidad 9, diapositivas anotadas. En el segundo tramo de la práctica, buscá de dónde sale la dirección de LD y ST en otra CPU y comparala con la de la clase."
+    },
+    {
+      "ref": "simulador-lmc",
+      "grupo": "base",
+      "para_que": "En inglés, gratis y sin cuenta. Corré tus programas después de anotar qué esperás y compará la salida con tu traza."
+    },
+    {
+      "ref": "bit-nx",
+      "grupo": "base",
+      "para_que": "En castellano. Fuente del último bloque: cómo separan hoy las CPU la memoria de código de la de datos."
+    },
+    {
+      "ref": "ostep",
+      "grupo": "profundizar",
+      "para_que": "En inglés, capítulo 2 («Introduction to Operating Systems»), primeros párrafos. Compará el ciclo que describe con el de la clase y anotá qué agrega el sistema operativo, que es el tema de las clases que siguen."
+    }
+  ],
+  "decision": { "paso": "chequeo-3", "pregunta": "c3-1" },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "Un texto en un formulario (10 min)",
+      "texto": "Caso ficticio. La página del club tiene un formulario donde cualquiera escribe su nombre, y el programa guarda ese texto en la memoria de la computadora. ¿Podría lo que alguien escribe en el formulario terminar ejecutándose como parte del programa? Contestá sí, no o depende y explicá por qué, sin buscar. Anotá también qué prueba te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que traés de Programación (5 min)"
+    },
+    {
+      "id": "apertura",
+      "tipo": "recurso",
+      "ref": "apertura-bair",
+      "titulo": "Un clic, adentro de la computadora (4 min)",
+      "desde": "00:00",
+      "hasta": "03:10",
+      "para_que": "Mirá hasta que dice que cada instrucción del programa del ratón se busca y se ejecuta (en los subtítulos, la frase termina justo antes de 03:10). Anotá dos cosas: cuál dice que es todo el trabajo de la CPU y qué le pide la CPU a la memoria para atender el clic. El video no explica cómo sabe la CPU cuál es la instrucción siguiente: eso es lo que vas a seguir a mano en esta clase.\nAlternativa en texto, si no podés ver el video: al hacer clic, el ratón manda una señal a la computadora, y esa señal hace que empiece a correr un programa que atiende al ratón. Ese programa está guardado en la memoria como unos y ceros, igual que los datos que usa. Con eso, anotá qué parte de la computadora creés que hace correr ese programa y qué tendría que sacar de la memoria para hacerlo. Lo vas a confirmar o corregir en la primera lectura."
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Cien buzones y un contador (10 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "El contador del club (8 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "¿Dirección o valor? (8 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Lo que hay en cada buzón (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "El mismo buzón, dos lecturas (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "La instrucción que nadie escribió (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "Trazas en papel (160 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, buscá la fila de tu traza que la confirma o la contradice.",
+      "titulo": "La explicación del comparador (20 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (25 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (30 min)"
+    }
+  ]
+}
