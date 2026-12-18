@@ -1,0 +1,66 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un programa ocupa los buzones 00 a 04: 506, 307, 107, 902, 000. El buzón 06 contiene 021 y el 07 contiene 005. ¿Qué número sale?",
+      "tipo": "opcion",
+      "opciones": [
+        "26",
+        "42",
+        "21"
+      ],
+      "correcta": 1,
+      "explicacion": "Sale 42. LDA 06 carga 21. STA 07 guarda ese 21 en el buzón 07 y pisa el 5 que había. ADD 07 suma el contenido actual del buzón 07, que ya es 21: $21 + 21 = 42$. Quien elige 26 sumó el 5 original, como si STA no hubiera cambiado nada. Quien elige 21 pensó que STA vacía el acumulador; STA solo cambia el buzón de destino."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Una memoria tiene 4096 lugares, y cada uno necesita su propia dirección en binario. ¿Cuántos bits tiene que tener una dirección, como mínimo?",
+      "tipo": "opcion",
+      "opciones": [
+        "11",
+        "12",
+        "13"
+      ],
+      "correcta": 1,
+      "explicacion": "12, porque $2^{12} = 4096$: con 12 bits hay exactamente una dirección para cada lugar, de 0 a 4095. Con 11 bits hay $2^{11} = 2048$ direcciones y la mitad de los lugares quedaría sin nombre. 13 bits alcanzan, pero sobra uno: darían 8192 direcciones. Pensar que hace falta uno más porque se llega a 4096 es el error más común: la última dirección es 4095."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. En un programa de la LMC, el buzón 15 contiene 710. En un momento la CPU ejecuta LDA 15. Más tarde, el contador de programa llega al buzón 15 cuando el acumulador vale 0. ¿Qué hace la CPU con el 710 en cada momento?",
+      "tipo": "abierta",
+      "respuesta_modelo": "Con LDA 15, el 710 es un dato: se copia al acumulador, que pasa a valer 710, y el programa sigue con el buzón siguiente. Cuando el contador de programa llega al 15, el 710 es una instrucción: BRZ 10. Como el acumulador vale 0, salta y la próxima instrucción es la del buzón 10.",
+      "explicacion": "Con LDA 15, el 710 es un dato: se copia al acumulador, que pasa a valer 710, y el programa sigue con el buzón que sigue a la instrucción LDA. Cuando el contador de programa llega al 15, el 710 es una instrucción: BRZ 10. Como el acumulador vale 0, salta y la próxima instrucción es la del buzón 10. Es el mismo número en el mismo buzón: lo que cambia es cómo llega la CPU a él. Si la respuesta dice que en los dos casos «salta» o que en los dos «carga», falta distinguir la lectura de un dato de la búsqueda de una instrucción."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. En el tablero de cinco por cinco (columnas A a E de izquierda a derecha, filas 1 a 5 de arriba abajo), una ficha sale de E5 mirando arriba. La tira dice: «Girá a tu izquierda. Avanzá. Avanzá. Girá a tu derecha. Avanzá». ¿Dónde termina?",
+      "tipo": "opcion",
+      "opciones": [
+        "En C5, mirando arriba",
+        "En D4, mirando arriba",
+        "En C4, mirando arriba"
+      ],
+      "correcta": 2,
+      "explicacion": "En C4, mirando arriba. Al girar a su izquierda queda mirando a la izquierda de la hoja; avanza a D5 y a C5; gira a su derecha y vuelve a mirar arriba; avanza a C4. C5 sale de saltear el último avance. D4 sale de contar un solo avance a la izquierda. Es lo mismo que una traza: anotar el estado después de cada orden, sin saltear filas."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. Una compañera corre un programa en el simulador. La máquina no muestra nada y no se detiene. Ella dice: «Se quedó esperando que le escriba un número». El buzón 05 contiene 605 y el contador de programa marca 05 cada vez que mira. ¿Tiene razón? ¿Qué evidencia usás para decidirlo?",
+      "tipo": "abierta",
+      "respuesta_modelo": "No tiene razón: la máquina está en un bucle, no esperando. 605 es BRA 05, un salto al mismo buzón. En cada vuelta la CPU busca el 605, el contador pasa a 06 y el salto lo devuelve a 05. Esperar un número sería estar en una instrucción 901 (INP), y en el buzón 05 no hay un 901.",
+      "explicacion": "No tiene razón: la máquina está en un bucle, no esperando. 605 es BRA 05, un salto al mismo buzón. En cada vuelta la CPU busca el 605, el contador pasa a 06 y el salto lo devuelve a 05: por eso siempre se lo ve en 05. Esperar un número sería estar detenida en una instrucción 901 (INP), y en el buzón 05 no hay un 901. La evidencia es el contenido del buzón que señala el contador de programa, no lo que se ve en la pantalla: en los dos casos no aparece nada."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Un programa ocupa los buzones 00 a 03: 901, 303, 902, 000. Quien lo escribió anotó que el buzón 03 «guarda la entrada». El buzón 04 contiene 000. Entra el número 902. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Muestra 902 una vez y se detiene en el buzón 03.",
+        "Muestra 902 una vez y queda esperando otro número.",
+        "Muestra 902 dos veces y se detiene en el buzón 04."
+      ],
+      "correcta": 2,
+      "explicacion": "Muestra 902 dos veces y se detiene en el buzón 04. STA 03 guarda la entrada encima del HLT del buzón 03. OUT muestra 902. El contador de programa llega al 03 y busca el 902 como instrucción: es OUT, que vuelve a mostrar el acumulador. Después llega al 04, que tiene 000, y se detiene. La primera opción confía en el HLT que estaba en la tabla, sin seguir lo que hizo STA 03. La segunda supone una entrada que el programa no pide. Con la entrada 0, en cambio, el programa se detiene en el 03: por eso una sola prueba no alcanza."
+    }
+  ]
+}

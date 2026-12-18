@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Completá la fila que quedó con signos de pregunta en la cantina: ¿qué hace la instrucción 106 ADD 06, cuánto vale el acumulador después y qué número sale al final?",
+      "tipo": "abierta",
+      "respuesta_modelo": "Suma al acumulador el contenido del buzón 06, que es 30. El acumulador pasa de 12 a 42 y la salida es 42.",
+      "explicacion": "Suma al acumulador el contenido del buzón 06, que es 30. El acumulador pasa de 12 a 42 y OUT muestra 42. Las respuestas equivocadas más comunes son 18 (sumar el número 6, como si fuera un valor) y 35 (cargar el número 5 y sumarle 30). En las dos, alguna dirección se leyó como valor. En $\\mathrm{ACC} \\leftarrow \\mathrm{ACC} + M[06]$, lo que se suma es $M[06]$, el contenido."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. El acumulador vale 7. La CPU ejecuta la instrucción 104, y el buzón 04 contiene 050. ¿Cuánto vale el acumulador después?",
+      "tipo": "opcion",
+      "opciones": [
+        "57",
+        "11",
+        "104"
+      ],
+      "correcta": 0,
+      "explicacion": "57. El 1 de 104 es ADD y el 04 es la dirección: se suma el contenido del buzón 04, que es 50, así que $7 + 50 = 57$. Quien elige 11 sumó el número 4, como si la instrucción trajera el valor. Quien elige 104 confundió la instrucción con el dato: 104 es lo que está en el buzón donde la CPU encontró la instrucción, no lo que se suma."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Una computadora usa direcciones de 10 bits. ¿Cuántos lugares distintos de memoria puede nombrar?",
+      "tipo": "opcion",
+      "opciones": [
+        "1024",
+        "20",
+        "100"
+      ],
+      "correcta": 0,
+      "explicacion": "1024. Con $n$ bits hay $2^n$ direcciones, y $2^{10} = 1024$: cada bit que se agrega duplica la cantidad. 20 sale de multiplicar 10 por 2 en vez de elevar. 100 sale de usar la cuenta de las cifras decimales, $10^2$, que vale para dos cifras de 0 a 9, no para diez bits de 0 a 1."
+    }
+  ]
+}

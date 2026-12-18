@@ -29,7 +29,8 @@
     {
       "numero": 1,
       "titulo": "Qué ejecuta la CPU",
-      "practica": "Buscar los operandos de una instrucción en Computation Structures en inglés, unidad 9. Seguir en papel una secuencia y anotar qué cambia en los registros."
+      "practica": "Buscar los operandos de una instrucción en Computation Structures en inglés, unidad 9. Seguir en papel una secuencia y anotar qué cambia en los registros.",
+      "carpeta": "01-que-ejecuta-la-cpu"
     },
     {
       "numero": 2,
