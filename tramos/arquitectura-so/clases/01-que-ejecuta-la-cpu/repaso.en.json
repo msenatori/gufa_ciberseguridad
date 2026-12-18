@@ -1,0 +1,32 @@
+{
+  "original": "644cc027ed1b",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Imagine a five-by-five board with columns A through E from left to right and rows 1 through 5 from top to bottom. A token starts at C3 facing up. Its instructions read “Move forward. Turn right. Move forward. Turn right. Move forward.” Where does it end up and which way is it facing?",
+      "explicacion": "D3, facing down. Trace one command per row. The token moves to C2, turns to face right, moves to D2, turns to face down and moves to D3. You get B3 if you turn toward the left edge of the page when the token should turn right. Stopping at D2 means you skipped the final move. That’s easy to do if you don’t record the state after each command. In this class you’ll follow a CPU the same way, recording the new state in one row per instruction.",
+      "opciones": [
+        "B3, facing down",
+        "D3, facing down",
+        "D2, facing down"
+      ]
+    },
+    "rep-2": {
+      "enunciado": "Suppose a program that should double a number gives the right result for 1, 2 and 3. What can you conclude from these tests?",
+      "explicacion": "It works for those three numbers. You still need to justify the rest. Several successes suggest a pattern, but the program could fail on a number you haven’t tried. The tests do tell you something useful about the inputs you tried. To go further, give an argument that covers every input or choose a test that could expose the fault you suspect.",
+      "opciones": [
+        "It works for every number because three correct results in a row can’t be a coincidence.",
+        "Nothing, because a successful test never tells you anything.",
+        "It works for those three numbers. The other cases still need justification."
+      ]
+    },
+    "rep-3": {
+      "enunciado": "Imagine a log that records a token’s square and direction after every command. You only need to say which squares the token visited. What can you delete and still answer the question?",
+      "explicacion": "The directions, as long as you keep all the squares in order. The final square alone won’t tell you the route because different paths can end at the same place. What you can leave out depends on the question. If someone asked which way the token faced at the end, you’d need its direction. Likewise, to tell which instructions ran from a CPU trace, you need the program counter in every row. The output alone won’t tell you.",
+      "opciones": [
+        "The directions, if you keep every square in order.",
+        "The intermediate squares, if you keep the final square.",
+        "Nothing, because deleting any detail makes the question impossible to answer."
+      ]
+    }
+  }
+}

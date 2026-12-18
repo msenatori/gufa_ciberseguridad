@@ -1,0 +1,37 @@
+{
+  "original": "e3a20a8c5ea5",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "In the video about the mouse click, what does the narrator say the CPU’s entire job is? If you used the text alternative, answer based on what you learned in the first reading.",
+      "explicacion": "The CPU fetches instructions from memory and executes them. To handle the click, it asks memory for the instructions of the mouse program. The first reading breaks this job down into a repeating cycle of fetching, decoding and executing. Storing mouse signals misses what the CPU retrieves from memory. Choosing a program sounds plausible, but in the video the CPU simply carries out the next instruction.",
+      "opciones": [
+        "Store incoming mouse signals in memory",
+        "Fetch instructions from memory and execute them",
+        "Choose a program to run based on what the user does"
+      ]
+    },
+    "c1-2": {
+      "enunciado": "Suppose the club program receives 45 registered members followed by 20 who have paid. What does mailbox 08 hold after the instruction in mailbox 03 runs?",
+      "explicacion": "It holds 45. The instruction in mailbox 01 (308, STA 08) stored the first number there. The instruction in mailbox 03 (309) writes 20 to mailbox 09, leaving 08 alone. It’s tempting to pick 308. That’s the **contents of mailbox 01**, the instruction that writes to 08. Check which mailbox changes in each row and what value goes into it.",
+      "opciones": [
+        "20",
+        "308",
+        "45"
+      ]
+    },
+    "c1-3": {
+      "enunciado": "Imagine another program with 602 (BRA 02) in mailbox 05. The CPU has just fetched this instruction. What values does the program counter take?",
+      "explicacion": "06 as execution begins and 02 when it ends. Right after the fetch, the CPU increments the program counter from 05 to 06. BRA 02 then sets it to 02, so the next cycle fetches the instruction in mailbox 02. Choosing 05 overlooks the increment before execution. Ending at 03 would mean adding 1 after the branch. The branch overwrites 06 with 02, and the counter won’t advance again until the next fetch.",
+      "opciones": [
+        "05 as execution begins and 02 when it ends",
+        "06 as execution begins and 02 when it ends",
+        "02 as execution begins and 03 when it ends"
+      ]
+    },
+    "c1-4": {
+      "enunciado": "Imagine a classmate says, “To work out what a program does, just read the mailboxes in order from 00 to the last one.” When would this approach fail? Give an example using instructions from the table.",
+      "explicacion": "A branch can change the order. If mailbox 05 holds 602 (BRA 02), the CPU goes back to 02 after 05 and repeats 02, 03 and 04. With BRZ the order also depends on whether the accumulator holds zero, which can vary with the input. The program counter determines execution order, so we record it in every row. Saying “there could be errors” leaves out the key detail. Identify the instruction that changes the path.",
+      "respuesta_modelo": "This fails when a branch is taken. If mailbox 05 holds 602 (BRA 02), the CPU goes back to 02 after 05 and repeats 02, 03 and 04. With BRZ the order also depends on whether the accumulator is zero. The program counter determines the order in which the CPU visits the mailboxes."
+    }
+  }
+}

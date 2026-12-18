@@ -1,0 +1,51 @@
+{
+  "original": "af7af3ad3f0f",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Suppose mailboxes 00 through 04 hold the program 506, 307, 107, 902, 000. Mailbox 06 holds 021 and mailbox 07 holds 005. What number does the program output?",
+      "explicacion": "42. LDA 06 loads 21. STA 07 stores that 21 in mailbox 07, overwriting the 5. ADD 07 adds the current contents of mailbox 07, now 21, so $21 + 21 = 42$. You get 26 by adding the original 5 as if STA had changed nothing. You might get 21 if you think STA clears the accumulator. STA changes only the destination mailbox.",
+      "opciones": [
+        "26",
+        "42",
+        "21"
+      ]
+    },
+    "final-2": {
+      "enunciado": "Imagine a memory with 4096 locations, each needing a unique binary address. What’s the minimum number of bits per address?",
+      "explicacion": "12, because $2^{12} = 4096$. With 12 bits there’s exactly one address per location, from 0 through 4095. With 11 bits you get $2^{11} = 2048$ addresses, leaving half the locations unreachable. With 13 bits you’d have 8192 addresses, so one bit is unnecessary. It’s easy to think you need another bit to reach 4096. Remember that the last address is 4095.",
+      "opciones": [
+        "11",
+        "12",
+        "13"
+      ]
+    },
+    "final-3": {
+      "enunciado": "Suppose mailbox 15 holds 710 in an LMC program. The CPU executes LDA 15. Later the program counter reaches mailbox 15 when the accumulator holds 0. What does the CPU do with 710 each time?",
+      "explicacion": "LDA 15 reads 710 as data. The CPU copies it into the accumulator and proceeds to the mailbox after the LDA instruction. When the program counter reaches 15, the CPU reads 710 as BRZ 10. The accumulator is zero, so the branch takes the CPU to mailbox 10 for its next instruction. The same number is in the same mailbox. What changes is how the CPU reaches it. If you said it branches both times or loads both times, look again at the difference between reading data and fetching an instruction.",
+      "respuesta_modelo": "LDA 15 copies 710 into the accumulator as data and execution continues after the LDA instruction. When the program counter reaches 15, the CPU executes 710 as BRZ 10. Since the accumulator is zero, the CPU branches and fetches its next instruction from mailbox 10."
+    },
+    "final-4": {
+      "enunciado": "Imagine a five-by-five board with columns A through E from left to right and rows 1 through 5 from top to bottom. A token starts at B4 facing up. Its instructions read “Repeat three times: move forward and then turn right.” Where does it end up and which way is it facing?",
+      "explicacion": "C4, facing left. Write one row per iteration. First the token moves to B3 and faces right. Next it moves to C3 and faces down. Finally it moves to C4 and faces left. Ending at C4 facing down skips the final turn, but the loop includes both commands. Ending at B4 facing up takes an extra iteration. Four iterations complete a square and return the token to the start. Trace a loop as you would a CPU branch, recording each pass through the loop body and counting how often you return to the start.",
+      "opciones": [
+        "C4, facing left",
+        "C4, facing down",
+        "B4, facing up"
+      ]
+    },
+    "final-5": {
+      "enunciado": "Imagine a classmate runs a program in the simulator. The machine displays nothing and never halts. She says, “It’s waiting for me to type a number.” Mailbox 05 holds 605 and the program counter reads 05 every time she looks. Is she right? What evidence helps you decide?",
+      "explicacion": "No. The machine is looping. Instruction 605 means BRA 05, a branch back to the same mailbox. Each time the CPU fetches 605, the counter advances to 06 and the branch returns it to 05. That’s why she keeps seeing 05. Waiting for a number would require 901 (INP), which mailbox 05 doesn’t contain. Check the contents of the mailbox the program counter points to. The screen would be blank in either case.",
+      "respuesta_modelo": "No. The machine is in a loop. Instruction 605 means BRA 05, a branch to the same mailbox. Each fetch advances the counter to 06 and the branch returns it to 05. Waiting for input would require 901 (INP), and mailbox 05 holds 605."
+    },
+    "final-6": {
+      "enunciado": "Suppose mailboxes 00 through 03 hold the program 901, 303, 902, 000. The programmer wrote that mailbox 03 “stores the input.” Mailbox 04 contains 000. What happens when the input is 902?",
+      "explicacion": "It displays 902 twice and halts at mailbox 04. STA 03 stores the input over HLT in mailbox 03. OUT displays 902. At 03 the CPU fetches 902 as an instruction, another OUT, so it displays the accumulator again. It then reaches 04, finds 000 and halts. The first option relies on the original HLT and overlooks the write by STA 03. The second assumes the program asks for another input. With input 0 the machine would halt at 03, which shows why one test isn’t enough.",
+      "opciones": [
+        "It displays 902 once and halts at mailbox 03.",
+        "It displays 902 once and waits for another number.",
+        "It displays 902 twice and halts at mailbox 04."
+      ]
+    }
+  }
+}

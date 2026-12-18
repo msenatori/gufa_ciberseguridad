@@ -1,0 +1,86 @@
+{
+  "original": "945ad5e577d7",
+  "titulo": "What the CPU executes: instructions and data in memory",
+  "objetivos": [
+    "Trace the fetch–decode–execute cycle by hand and record the program counter, accumulator and memory contents after each instruction.",
+    "Distinguish an operand’s address in an instruction from the value stored at that address.",
+    "Use a trace to explain how a number stored as data can run as an instruction and how that affects the program.",
+    "Fix a program that executes its own data and test the fix with input that reveals the difference."
+  ],
+  "saber_antes": [
+    "Follow a sequence of commands exactly and record the state after each one, as in Programming class 5.",
+    "Distinguish what a few tests show from what holds in every case, as in Programming class 4."
+  ],
+  "entender": [
+    "How the CPU determines which instruction comes next and what each instruction changes in the accumulator and memory.",
+    "How the same number in memory can serve as data or as an instruction, and why that can be risky."
+  ],
+  "construir": {
+    "que": "Paper traces of the countdown and snack bar programs, your own program to add three numbers, and a fix for the snack bar program that was executing its own data.",
+    "comprobar": "Before running each program in the simulator, predict the output and the number of instructions the CPU will execute. Compare the results with your trace. If you forget to advance the program counter after each fetch, the simulator will produce different output or execute the instructions in a different order."
+  },
+  "bibliografia": {
+    "lmc": {
+      "para_que": "In Spanish. This article introduces the machine we’ll use, its mailboxes, execution cycle and instructions. Look for the example with 600 under “Etiquetas.”"
+    },
+    "lmc-en": {
+      "para_que": "In English. See the instruction table and its notes, along with the countdown used in part 1 of the practice exercise."
+    },
+    "cpu": {
+      "para_que": "In English. In part 2 of the practice exercise, use the annotated slides for unit 9 to find out how another CPU gets the address for LD and ST. Compare it with the machine in this class."
+    },
+    "simulador-lmc": {
+      "para_que": "In English. You can test your predictions for free without signing up. Run each program and check the output against your paper trace."
+    },
+    "bit-nx": {
+      "para_que": "In Spanish. The last reading draws on this explanation of how modern CPUs separate memory for code from memory for data."
+    },
+    "ostep": {
+      "para_que": "In English. Read the opening paragraphs of chapter 2, “Introduction to Operating Systems.” Compare the cycle described there with ours. What does the operating system add? Jot down your ideas for the next few classes."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Text in a form (10 min)",
+      "texto": "Imagine a club website with a form where anyone can enter their name. The program stores that text in the computer’s memory. Could something a visitor types into the form end up running as part of the program? Without looking anything up, answer yes, no or it depends. Explain why and describe a test that would change your mind. Save your answer to revisit at the end."
+    },
+    "repaso": {
+      "titulo": "What you remember from Programming (5 min)"
+    },
+    "apertura": {
+      "titulo": "Inside the computer after a click (4 min)",
+      "para_que": "Watch the English video until the speaker describes how the computer fetches and executes each instruction in the mouse program. In the captions, the sentence ends just before 03:10. What does she say the CPU’s entire job is? What does the CPU ask memory for when handling the click? Write down both answers. The video leaves one question open for you to trace by hand in this class. How does the CPU know which instruction comes next?\nIf you can’t watch the video, use this description. When you click, the mouse sends the computer a signal that starts a program to handle mouse input. Memory holds both that program and the data it uses as ones and zeros. Which part of the computer do you think runs the program? What would it need to retrieve from memory? Write down your ideas and check them against the first reading."
+    },
+    "lectura": {
+      "titulo": "A hundred mailboxes and a counter (10 min)"
+    },
+    "chequeo-1": {
+      "titulo": "The club’s counter (8 min)"
+    },
+    "lectura-2": {
+      "titulo": "Address or value? (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "What’s in each mailbox? (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "One mailbox, two ways to read it (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "The instruction nobody wrote (6 min)"
+    },
+    "practica": {
+      "titulo": "Tracing programs on paper (160 min)"
+    },
+    "error": {
+      "titulo": "How the comparator works (20 min)",
+      "pista": "For each claim, find the row in your trace that supports or contradicts it."
+    },
+    "final": {
+      "titulo": "New cases (25 min)"
+    },
+    "entrega": {
+      "titulo": "Revisit your decision (30 min)"
+    }
+  }
+}
