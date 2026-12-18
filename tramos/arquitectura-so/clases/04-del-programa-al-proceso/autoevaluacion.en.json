@@ -1,0 +1,46 @@
+{
+  "original": "de3bcd901f40",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Here’s a fictional case, with the model of pages of 10. In North, the virtual machine from class 3, two copies of a program are running: processes 3105 and 3106. Both their tables, built by North’s Linux, put their page 0, the instructions page, in guest frame 3. The hypervisor’s table for North puts guest frame 3 in real frame 21. What real address does virtual address 04 of process 3106 go to?",
+      "opciones": [
+        "To 34: it’s the guest physical address, and for a process in North that’s the real address",
+        "To one different from 3105’s: each process has its own real frames, even if they share instructions",
+        "To 214, the same as 3105’s address 04: both go to guest frame 3, and that one to real frame 21"
+      ],
+      "explicacion": "It goes to 214. Page 0, offset 4; 3106’s table puts page 0 in guest frame 3: guest physical address 34; the hypervisor’s table puts that frame in real frame 21: real $21 \\times 10 + 4 = 214$. Since 3105’s table also leads page 0 to guest frame 3, both processes read their instructions at the same real place. Whoever picks 34 stopped at the guest’s table, as in class 3. Whoever says they’re always different mixes up the instructions with the data: each process’s data goes to different frames, but the instructions can be shared because nobody writes them."
+    },
+    "final-2": {
+      "enunciado": "In the simulator, with `-P i,c1:c5 -L 2` and the default rules, the whole thing takes 8 ticks: process 1 runs in ticks 2 to 6 and process 0 does `io_done` in tick 7 and its `cpu` in tick 8. What changes if you add `-I IO_RUN_IMMEDIATE`?",
+      "opciones": [
+        "Nothing: both runs take 8 ticks and the CPU is always working, so the rule changes nothing",
+        "The total stays at 8, but process 0 finishes in tick 5 instead of 8, and process 1 in tick 8 instead of 6",
+        "The total drops to 6, because process 0 no longer has to wait for its turn after the input and output"
+      ],
+      "explicacion": "The total doesn’t change, but who finishes when does. Process 0’s input and output takes ticks 2 and 3; in tick 4 it’s ready. With IO_RUN_IMMEDIATE it runs right away: `io_done` in tick 4 and `cpu` in tick 5, and it finishes. Process 1, which had run in ticks 2 and 3, goes on from 6 to 8. There are 8 instructions and the CPU never goes unused, so it can’t take less than 8: that’s why it doesn’t drop to 6. But “changes nothing” only looks at the total: the rule decides how long each process waits. You can check it with `process-run.py -P i,c1:c5 -L 2 -I IO_RUN_IMMEDIATE -c -p`."
+    },
+    "final-3": {
+      "enunciado": "Here’s a fictional case. In a virtual machine with 2 virtual CPUs you measure, with `time`, a program that only calculates. A single copy gives about 10 s of `real` and 10 s of `user`. Then you launch four copies at once, and each gives about 20 s of `real` and 10 s of `user`. A classmate concludes: “With four copies, each one has twice the work: they get in each other’s way.” What explains the numbers? How many copies were running at each moment, and what state were the others in the rest of the time? What would you expect with two copies?",
+      "respuesta_modelo": "Each copy’s work didn’t change: `user`, the CPU time it used, is still 10 s. What doubled is `real`, the clock time. With 2 CPUs, at most two copies are running at each moment; the other two are ready, waiting for their turn, and the operating system takes turns among them with context switches. Each copy spends roughly half the time running and the other half ready: that’s why 10 s of CPU take 20 s of clock time. With two copies, one per CPU, I’d expect about 10 s of `real` for each. If it came out quite a bit higher, I’d suspect the host: virtual CPUs are time on its real CPUs.",
+      "explicacion": "You have to keep two times apart. `user` is the CPU the process used, and it doesn’t change: each copy does the same calculation. `real` is what passed on the clock, and it grows because four processes that only calculate share 2 CPUs: at each moment two are running and two are ready. If the copies had more work, `user` would grow, not only `real`. With two copies nobody has to take turns, and each should go back to about 10 s. And there’s one more level, the one from class 3: the hypervisor shares the real CPUs among virtual machines, so if the host is busy `real` can grow even more. An answer that only looks at `real` confuses waiting for the CPU with doing more work."
+    },
+    "final-4": {
+      "enunciado": "Here’s a fictional case, on the Little Man Computer from class 1. The operating system interrupts a program right after it executed the instruction in mailbox 04, to give another one its turn. To resume it later without errors, what does it have to save about the interrupted program, besides its mailboxes?",
+      "opciones": [
+        "Nothing else: the registers can be recalculated when it resumes, by reading the mailboxes",
+        "The number 04, to run the last instruction again when it resumes",
+        "The program counter, which says which mailbox comes next, and the accumulator, with whatever value it holds"
+      ],
+      "explicacion": "The program counter and the accumulator: the registers. When fetching the instruction in 04, the machine already added 1 to the program counter, so the counter says which instruction comes next; and the accumulator has the result of the last thing done. The other program is going to use both registers, so they have to be saved and loaded again: that’s the context switch, on the simplest machine. Running 04 again would repeat an instruction: if it was an ADD, it would add twice. And the accumulator’s value can’t be recalculated from the mailboxes: it may come from an input that’s no longer there."
+    },
+    "final-5": {
+      "enunciado": "Here’s a fictional case. A process copying a large file shows up in `ps` with STAT `D` for several seconds, and the machine’s CPU is almost unused. Someone proposes giving the virtual machine more CPU so the copy finishes sooner. Does it help?",
+      "opciones": [
+        "No: it’s waiting for an input and output, and a free CPU doesn’t move it forward",
+        "Yes: it’s in the queue waiting for the CPU, and with more CPU its turn will come sooner",
+        "Yes: D means the process is stopped, and with more CPU it resumes"
+      ],
+      "explicacion": "It doesn’t help. According to the `ps` man page, D is sleeping without being interruptible, almost always because of input and output: the process is blocked waiting for the disk, not ready waiting for the CPU. The CPU being almost unused confirms it: there’s nobody to give it to. What would move it forward is a faster disk or less disk work. Being in the CPU queue is R, and stopped by a signal is T: the other two options read the wrong letter."
+    }
+  }
+}

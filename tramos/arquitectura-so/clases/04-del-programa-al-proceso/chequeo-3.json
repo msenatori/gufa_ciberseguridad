@@ -34,7 +34,7 @@
         "Ninguno: si los programas estuvieran ejecutando, `ps` no podría correr"
       ],
       "correcta": 0,
-      "explicacion": "Uno: el propio `ps`, que es el que está corriendo cuando saca la foto. Según el manual, R es «en ejecución o en condiciones de ejecutarse»: junta los dos estados de la segunda lectura, en ejecución y listo. Con una CPU, en cada momento corre un proceso; las dos copias que calculan están listas, esperando que el planificador las elija. El error más común es leer R como «corriendo». Y que los programas estén listos no impide que corra `ps`: el sistema los turna."
+      "explicacion": "Uno: el propio `ps`, que es el que está corriendo cuando saca la foto. Según el manual, R marca a un proceso que corre o que está en la cola para correr: junta los dos estados de la segunda lectura, en ejecución y listo. Con una CPU, en cada momento corre un proceso; las dos copias que calculan están listas, esperando que el planificador las elija. El error más común es leer R como «corriendo». Y que los programas estén listos no impide que corra `ps`: el sistema los turna."
     }
   ]
 }

@@ -21,15 +21,15 @@ ps -o pid,ppid,stat,rss,cmd
 - `RSS`: la memoria residente (*resident set size*), en KiB: la memoria física que usa el proceso y no está en el disco.
 - `CMD`: el comando con sus argumentos.
 
-La primera letra de `STAT` es el estado. Las que más vas a ver, según la página de manual de `ps`:
+La primera letra de `STAT` es el estado. Estas son las que más vas a ver, contadas con palabras propias a partir de la página de manual de `ps`:
 
-| Letra | Qué dice el manual |
+| Letra | Qué quiere decir |
 | --- | --- |
-| `R` | en ejecución o en condiciones de ejecutarse (en la cola de ejecución) |
-| `S` | durmiendo, a la espera de que termine un evento; se lo puede interrumpir |
-| `D` | durmiendo sin que se lo pueda interrumpir (casi siempre, entrada y salida) |
-| `T` | detenido por una señal de control de trabajos |
-| `Z` | difunto (*zombie*): terminó, pero su padre todavía no recogió el resultado |
+| `R` | El proceso está corriendo, o está en la cola de los que pueden correr: junta en ejecución y listo |
+| `S` | Duerme hasta que pase algo que espera, y una señal lo puede despertar antes |
+| `D` | Duerme y no atiende señales hasta que termine lo que espera, que en general es una entrada y salida |
+| `T` | Lo frenó una señal del control de trabajos de la shell, como la que manda Ctrl+Z |
+| `Z` | Ya terminó, pero su padre todavía no levantó el resultado: es un proceso zombi (*zombie*) |
 
 Las letras que siguen agregan detalles: `s` marca al líder de una sesión, como la shell con la que entraste, y `+`, a un proceso del grupo que tiene la terminal en primer plano.
 
@@ -79,4 +79,4 @@ Decidilo solo, sin ayuda: el chequeo pregunta por estos puntos.
 - Para sacar un proceso de la CPU y retomarlo, el sistema guarda sus registros en el bloque de control del proceso y los vuelve a cargar cuando le toca.
 - En Linux, `ps` y `/proc/<PID>` muestran el PID, el padre, el estado, la memoria y los archivos abiertos de cada proceso.
 
-> **Fuente:** que la shell pide un proceso nuevo para cada comando sale del capítulo 4 de [Operating Systems: Three Easy Pieces](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf), de Remzi y Andrea Arpaci-Dusseau, §4.2, que solo se enlaza (sin licencia abierta). La creación con `fork` se adaptó de [Proceso (informática)](https://es.wikipedia.org/w/index.php?title=Proceso_%28inform%C3%A1tica%29&oldid=163215043), de colaboradores de Wikipedia, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). `$$` y `PPID` salen de la página de manual [bash(1)](https://manpages.debian.org/trixie/bash/bash.1.en.html), secciones «Special Parameters» y «Shell Variables», que solo se enlaza. La selección por omisión de `ps`, sus columnas y los códigos de estado salen de [ps(1)](https://man7.org/linux/man-pages/man1/ps.1.html); los archivos de `/proc`, de [proc_pid_status(5)](https://man7.org/linux/man-pages/man5/proc_pid_status.5.html), [proc_pid_fd(5)](https://man7.org/linux/man-pages/man5/proc_pid_fd.5.html) y [proc_pid_maps(5)](https://man7.org/linux/man-pages/man5/proc_pid_maps.5.html); las cuatro páginas solo se enlazan. Cambios: recorte y traducción de las páginas de manual; el caso de Iván, su script y la salida de `ps` son propios.
+> **Fuente:** que la shell pide un proceso nuevo para cada comando sale del capítulo 4 de [Operating Systems: Three Easy Pieces](https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf), de Remzi y Andrea Arpaci-Dusseau, §4.2, que solo se enlaza (sin licencia abierta). La creación con `fork` se adaptó de [Proceso (informática)](https://es.wikipedia.org/w/index.php?title=Proceso_%28inform%C3%A1tica%29&oldid=163215043), de colaboradores de Wikipedia, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). `$$` y `PPID` salen de la página de manual [bash(1)](https://manpages.debian.org/trixie/bash/bash.1.en.html), secciones «Special Parameters» y «Shell Variables», que solo se enlaza. La selección por omisión de `ps`, sus columnas y los códigos de estado salen de [ps(1)](https://man7.org/linux/man-pages/man1/ps.1.html); los archivos de `/proc`, de [proc_pid_status(5)](https://man7.org/linux/man-pages/man5/proc_pid_status.5.html), [proc_pid_fd(5)](https://man7.org/linux/man-pages/man5/proc_pid_fd.5.html) y [proc_pid_maps(5)](https://man7.org/linux/man-pages/man5/proc_pid_maps.5.html); las cuatro páginas solo se enlazan. Cambios: las páginas de manual se resumen con palabras propias, sin traducir su texto; el caso de Iván, su script y la salida de `ps` son propios.

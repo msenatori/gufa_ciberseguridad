@@ -1,6 +1,6 @@
 # Dos copias de tu programa
 
-**Ayuda permitida: documentación** en los tramos 1 a 3: el libro, las páginas de manual de `ps` y de `/proc`, y el README del simulador. En el tramo 4, **sin ayuda**: papel, lápiz, el simulador y las reglas de la clase. Todo es gratis y sin cuenta: el libro y el simulador se bajan de los sitios de sus autores.
+**Ayuda permitida: documentación** en los tramos 1 a 3: el libro, las páginas de manual de `ps` y de `/proc`, y el README y el código del simulador. En el tramo 4, **sin ayuda**: papel, lápiz, el simulador y las reglas de la clase. Todo es gratis y sin cuenta: el libro y el simulador se bajan de los sitios de sus autores.
 
 **Antes de comprobar** escribí qué esperás: qué muestra un comando, cómo queda una traza, cuánto tarda un caso. **Después** compará y explicá la diferencia. Cerrá cada tramo con algo que tu evidencia demuestra y algo que no. Lo del tramo 2 suma al registro del servidor del tramo: guardalo.
 
@@ -56,7 +56,7 @@ Arrancá la máquina virtual con Debian de la clase 3 y entrá con tu usuario.
    python3 process-run.py -h
    ```
 
-   Con `-P`, cada proceso se escribe como una lista: `c3` son tres instrucciones de CPU, `i` es una entrada y salida (que el simulador completa con su `io_done`), y los procesos se separan con `:`. Por ejemplo, `-P c2,i,c1:c4` es el caso resuelto de la segunda lectura.
+   Con `-P`, cada proceso se escribe como una lista: `c3` son tres instrucciones de CPU, `i` es una entrada y salida (que el simulador completa con su `io_done`), y los procesos se separan con `:`. Por ejemplo, `-P c2,i,c1:c4` es el caso resuelto de la segunda lectura. Esta forma de escribir los procesos no está en el README: sale del propio `process-run.py`: del comentario de la función que carga cada proceso y del código que separa los procesos por `:`.
 2. Para cada caso, escribí **primero** la traza completa en papel, el total de ticks y el uso de la CPU. **Después** corré el mismo comando con `-c -p` y compará. Si no coincide, encontrá el tick donde te separaste y qué regla aplicaste mal.
    - a. `python3 process-run.py -P c3:i,c1 -L 3` y después `python3 process-run.py -P i,c1:c3 -L 3`: los mismos trabajos, en el otro orden.
    - b. `python3 process-run.py -P i,i:c4 -L 2`.
@@ -75,4 +75,4 @@ Decidí si firmarías el informe. **Antes de simular**, escribí tu predicción.
 
 **Para retomar:** guardá tu predicción, las salidas y el dictamen antes de abrir la solución.
 
-> **Fuente:** la definición citada en el tramo 1 es de [Proceso (informática)](https://es.wikipedia.org/w/index.php?title=Proceso_%28inform%C3%A1tica%29&oldid=163215043), de colaboradores de Wikipedia, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). El libro y el simulador, de Remzi y Andrea Arpaci-Dusseau, solo se enlazan (sin licencia abierta). El caso de Julián es propio.
+> **Fuente:** la definición citada en el tramo 1 es de [Proceso (informática)](https://es.wikipedia.org/w/index.php?title=Proceso_%28inform%C3%A1tica%29&oldid=163215043), de colaboradores de Wikipedia, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). El libro y el simulador, de Remzi y Andrea Arpaci-Dusseau, solo se enlazan (sin licencia abierta); la sintaxis de `-P` se resume con palabras propias a partir del código de `process-run.py`. El caso de Julián es propio.

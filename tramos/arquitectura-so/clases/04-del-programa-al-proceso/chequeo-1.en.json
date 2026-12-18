@@ -1,0 +1,32 @@
+{
+  "original": "ed8271e1fb2e",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "In the video, what did the Apollo computer’s software do during the overload, before the landing? If you used the text alternative, answer with what you confirmed in the first reading.",
+      "opciones": [
+        "It stopped all jobs and waited for Mission Control to restart the computer",
+        "It kept going with the jobs in the fixed order they were programmed in, until the queue was done",
+        "It let only the highest-priority jobs be processed, among them the ones needed to land"
+      ],
+      "explicacion": "It let only the highest-priority jobs be processed, including the landing programs. The rendezvous radar, switched on by mistake, was using up computing resources; since each job had a priority and the important ones could interrupt the less important ones, the computer kept going with what was essential. Following a fixed order is what early software did, according to the video, and it’s exactly what Hamilton changed. And nobody restarted the computer by hand: Mission Control decided whether to land. Choosing which job runs is a decision for the system; in this class you’ll see what it has to keep about each one to be able to interrupt it and resume it."
+    },
+    "c1-2": {
+      "enunciado": "You open the same program twice. Each copy keeps a counter at the same virtual address. One of the copies adds 1 to its counter. What happens to the other one’s counter?",
+      "opciones": [
+        "It changes too: it’s the same program, so the same address is the same data",
+        "It doesn’t change: each process has its own data memory, even if the addresses match",
+        "It changes only if both copies are running at the same moment, on two CPUs"
+      ],
+      "explicacion": "It doesn’t change. Each copy is a process, with its own page table: the same virtual address leads, in each one, to a different data frame, like address 15 in `counter`, which goes to 055 in one process and to 085 in the other. The most common mistake is thinking that “same program” means “same memory”: what gets shared, when it’s useful, is the instructions, which don’t change and can’t be written. Whether they run at the same time doesn’t matter: the frames don’t depend on when each one runs."
+    },
+    "c1-3": {
+      "enunciado": "Here’s a fictional case, with the `counter` tables from the reading. Because of a bug in the program, process 2302 tries to write to its virtual address 07. What happens?",
+      "opciones": [
+        "The MMU doesn’t do the write: page 0 has no write permission, and it jumps to the operating system",
+        "It writes to physical address 127 and also changes the instructions of process 2301, which uses that frame",
+        "It writes to a copy of the instructions that’s its own, because each process has its own frame"
+      ],
+      "explicacion": "The MMU doesn’t do it. Address 07 is on page 0, the instructions page, which is in frame 12 with permission to read and execute, but not to write: the MMU jumps to the operating system, as in class 2. If the write went through, it would change 2301’s instructions, because frame 12 belongs to both: that’s why that frame has no write permission. And there’s no private copy of the instructions: both tables lead page 0 to the same frame."
+    }
+  }
+}
