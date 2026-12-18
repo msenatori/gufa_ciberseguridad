@@ -1,5 +1,5 @@
 {
-  "original": "529adf4df62c",
+  "original": "5dfae3589fa5",
   "recursos": {
     "cpu": {
       "titulo": "Computation Structures (MIT 6.004, 2017)",
@@ -60,6 +60,38 @@
     "paginacion-wiki": {
       "titulo": "Paginación de memoria",
       "por_que": "Describes pages and frames, each process’s page table, splitting an address into page number and offset, and the steps for handling a page fault."
+    },
+    "apertura-ibm": {
+      "titulo": "Containers vs VMs: What's the difference? (2020)",
+      "por_que": "An eight-minute explanation of where virtualization happens in a virtual machine and in a container, what each one isolates, and type 1 and type 2 hypervisors. A YouTube video under the standard license: it’s only shown in the official player. The Spanish (es-419 and es-ES) and English captions aren’t automatic."
+    },
+    "hipervisor-wiki": {
+      "titulo": "Hipervisor",
+      "por_que": "In Spanish. Defines the hypervisor, tells type 1 from type 2 with examples, explains full virtualization, paravirtualization and emulation, and names virtual machine escape. The English article “Hypervisor” doesn’t cover all of this, which is why the Spanish one is used."
+    },
+    "virtualizacion-x86-wiki": {
+      "titulo": "Virtualización x86",
+      "por_que": "In Spanish. Explains why the x86 architecture was hard to virtualize and which extensions Intel and AMD added to solve it."
+    },
+    "popek-goldberg-wiki": {
+      "titulo": "Popek and Goldberg virtualization requirements",
+      "por_que": "Summarizes Popek and Goldberg’s 1974 work: a hypervisor’s three properties, the classification of privileged and sensitive instructions, and the trap and emulate technique."
+    },
+    "slat-wiki": {
+      "titulo": "Second Level Address Translation",
+      "por_que": "Explains the double address translation in a virtual machine, shadow page tables and second level translation in hardware (EPT, RVI and ARM’s stage 2 tables)."
+    },
+    "virtualbox-manual": {
+      "titulo": "Oracle VirtualBox User Guide, version 7.2",
+      "por_que": "The manual for the hypervisor in the practice exercise: how to create a virtual machine, what base memory and the number of CPUs mean, and which host and guest combinations it supports. The VirtualBox base program is licensed under the GPL 3; the manual isn’t, so we only link to it."
+    },
+    "debian-instalacion": {
+      "titulo": "Guía de instalación de Debian GNU/Linux (Debian 13)",
+      "por_que": "The official guide to installing Debian, in Spanish and English: hardware requirements, installation images and every step of the installer. This link goes to the Spanish edition for amd64; the English edition (index.en.html) and the arm64 edition are on the same site, and the readings in English link to the English edition."
+    },
+    "paginas-man": {
+      "titulo": "Linux man pages: nproc(1), free(1), systemd-detect-virt(1) and proc_meminfo(5)",
+      "por_que": "The man pages for the three commands used to check from inside what CPU and memory a virtual machine got, and what each one counts, plus the one for /proc/meminfo, which says what the memory total is. On man7.org only nproc(1) shows its license, GPL 3 or later; free(1) and systemd-detect-virt(1) don’t show one, so you have to look it up in procps-ng and systemd, and the source of proc_meminfo(5) in the Linux man-pages project says GPL 3 or later. That’s why we only link to them."
     }
   }
 }

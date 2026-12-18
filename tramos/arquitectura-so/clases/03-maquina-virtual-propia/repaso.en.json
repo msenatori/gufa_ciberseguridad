@@ -1,0 +1,32 @@
+{
+  "original": "09b7bf183c02",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Here’s a fictional case, with the decimal model from the previous class: pages of 10, and the first digit of the virtual address is the page. A program’s page table puts its page 6 in frame 14. Which physical address does its virtual address 63 go to?",
+      "opciones": [
+        "203",
+        "143",
+        "063"
+      ],
+      "explicacion": "It goes to 143: page 6, offset 3, frame 14, and $14 \\times 10 + 3 = 143$. Choosing 203 means adding the whole virtual address to the start of the frame ($140 + 63$): only the offset carries over to the physical address. Choosing 063 means not translating at all. In this class you’ll do this calculation twice in a row for every access."
+    },
+    "rep-2": {
+      "enunciado": "Here’s a fictional case. A computer has 4 GB of main memory. The open programs keep using pages that add up to about 6 GB, and the disk never stops working. What’s going on?",
+      "opciones": [
+        "The programs read their data from the disk, without going through memory, which is why they’re slower",
+        "The disk works as extra main memory, and the programs run almost as fast as before",
+        "The operating system evicts pages that are requested again right away: there are page faults nonstop"
+      ],
+      "explicacion": "It’s thrashing. What the programs use at the same time doesn’t fit in memory: the operating system evicts a page, soon it’s needed, there’s a page fault, the system brings it from the disk and evicts another, and it spends more time moving pages than running programs. The CPU doesn’t read data from the disk in the middle of an instruction: the whole page is copied to a frame. And the disk isn’t free “extra memory”: every page needed from there has to be waited for. In this class you’ll see how a virtual machine with too much memory can push the host into this."
+    },
+    "rep-3": {
+      "enunciado": "Here’s a fictional case. In the Little Man Computer, mailboxes 00 to 03 hold INP, OUT, HLT and OUT. The number 7 comes in. How many times is 7 shown?",
+      "opciones": [
+        "Once",
+        "Twice",
+        "Never"
+      ],
+      "explicacion": "Once. INP stores the 7, OUT shows it and HLT stops the machine: the OUT in 03 never runs. Answering twice means reading the table without following the fetch–execute cycle; answering never means thinking HLT undoes what came before. In this class you’ll see what happens when a system inside a virtual machine tries something that would affect the whole real computer."
+    }
+  }
+}
