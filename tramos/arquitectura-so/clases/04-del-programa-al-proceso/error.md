@@ -11,7 +11,7 @@ Caso ficticio. Para el informe del laboratorio, alguien juntó tres cosas de est
 Pidió una explicación y recibió esta, ordenada y segura. **Tiene tres afirmaciones equivocadas.**
 
 1. El archivo `contador` que está en el disco no es un proceso: pasa a ser uno cuando el sistema operativo carga lo que necesita, le arma la pila, le abre los tres archivos estándar y salta a su primera instrucción.
-2. La dirección virtual 15 del proceso 2302 va a la física 055, la misma que la del 2301, porque los dos procesos ejecutan el mismo programa.
+2. La dirección virtual 24 del proceso 2302 va a la física 174, la misma que la del 2301, porque los dos procesos ejecutan el mismo programa.
 3. La dirección virtual 03 de los dos procesos va a la física 123: comparten el marco de las instrucciones, y ninguno de los dos puede escribir ahí.
 4. Con `-P c3:i,c1 -L 3`, todo tarda 9 ticks y la CPU queda sin uso en 3 de ellos, porque cuando el proceso 1 inicia su entrada y salida no queda otro proceso listo.
 5. Con `-P i,c1:c3 -L 3`, que tiene los mismos trabajos en el otro orden, todo tarda 6 ticks.
