@@ -91,7 +91,7 @@
       "idioma": "es",
       "por_que": "Describe la computadora de juguete de la clase: cien cajas de memoria, el acumulador, el contador de programa, el ciclo de ejecución y el ejemplo del 600 que pisa la instrucción de parada.",
       "tipo": "articulo",
-      "revisado": "2026-12-18"
+      "revisado": null
     },
     {
       "id": "lmc-en",
@@ -102,7 +102,7 @@
       "idioma": "en",
       "por_que": "La edición en inglés del mismo artículo. Trae la tabla de instrucciones con sus notas y la cuenta regresiva que pregunta por el cero antes de restar.",
       "tipo": "articulo",
-      "revisado": "2026-12-18"
+      "revisado": null
     },
     {
       "id": "simulador-lmc",
@@ -113,7 +113,7 @@
       "idioma": "en",
       "por_que": "Simulador gratuito en el navegador, sin cuenta. Muestra la memoria, el contador de programa y el acumulador mientras corre un programa, así que sirve para comprobar una traza hecha en papel. Solo enlace.",
       "tipo": "practica",
-      "revisado": "2026-12-18"
+      "revisado": null
     },
     {
       "id": "bit-nx",
@@ -124,7 +124,7 @@
       "idioma": "es",
       "por_que": "Explica cómo las CPU actuales marcan zonas de memoria para separar el código de los datos.",
       "tipo": "articulo",
-      "revisado": "2026-12-18"
+      "revisado": null
     }
   ]
 }

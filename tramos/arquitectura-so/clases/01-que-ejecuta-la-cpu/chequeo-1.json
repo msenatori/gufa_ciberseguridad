@@ -2,6 +2,18 @@
   "preguntas": [
     {
       "id": "c1-1",
+      "enunciado": "En el video del clic, ¿cuál dice la narradora que es todo el trabajo de la CPU? Si usaste la alternativa en texto, contestá con lo que confirmaste en la primera lectura.",
+      "tipo": "opcion",
+      "opciones": [
+        "Guardar en la memoria las señales que llegan del ratón",
+        "Buscar instrucciones en la memoria y ejecutarlas",
+        "Elegir qué programa corre según lo que hace el usuario"
+      ],
+      "correcta": 1,
+      "explicacion": "Buscar instrucciones en la memoria y ejecutarlas. El video lo dice así: «its whole job, is fetching instructions from memory and executing them», y por eso la CPU, para atender el clic, le pide a la memoria las instrucciones del programa del ratón. La primera lectura muestra el mismo trabajo como un ciclo que se repite: buscar, decodificar, ejecutar. Guardar las señales del ratón no es lo que hace la CPU con el clic: lo que saca de la memoria son instrucciones. Elegir el programa suena razonable, pero el video no le da a la CPU ninguna decisión propia: ejecuta la instrucción que le toca."
+    },
+    {
+      "id": "c1-2",
       "enunciado": "Caso ficticio. En el programa del club entran 45 inscriptos y después 20 que ya pagaron. ¿Qué hay en el buzón 08 después de ejecutar la instrucción del buzón 03?",
       "tipo": "opcion",
       "opciones": [
@@ -13,7 +25,7 @@
       "explicacion": "Hay 45. La instrucción del buzón 01 (308, STA 08) guardó ahí el primer número, y la del buzón 03 (309) escribe en el buzón 09, no en el 08. El 20 queda en el buzón 09. El error más probable es elegir 308: ese número es el **contenido del buzón 01**, la instrucción que escribe en el 08, no lo que hay en el 08. Para no confundirlos, mirá en cada fila qué buzón cambia y con qué valor."
     },
     {
-      "id": "c1-2",
+      "id": "c1-3",
       "enunciado": "Caso ficticio. En otro programa, el buzón 05 contiene 602, que es BRA 02. La CPU acaba de buscar esa instrucción. ¿Qué valores toma el contador de programa?",
       "tipo": "opcion",
       "opciones": [
@@ -25,7 +37,7 @@
       "explicacion": "06 mientras la ejecuta y 02 al terminar. Apenas busca la instrucción, la CPU suma 1 al contador de programa: pasa de 05 a 06. Después ejecuta BRA 02, que pone el contador en 02, así que la próxima vuelta del ciclo busca la instrucción del buzón 02. Quien elige 05 olvida que el contador avanza antes de ejecutar. Quien elige «03 al terminar» le suma 1 después del salto: el salto es justamente lo que reemplaza ese avance."
     },
     {
-      "id": "c1-3",
+      "id": "c1-4",
       "enunciado": "Caso ficticio. Una compañera dice: «Para saber qué hace un programa, alcanza con leer los buzones de arriba abajo, del 00 al último». ¿En qué caso falla esa forma de leerlo? Dá un ejemplo con instrucciones de la tabla.",
       "tipo": "abierta",
       "respuesta_modelo": "Falla cuando hay un salto. Si el buzón 05 tiene 602 (BRA 02), después del 05 la CPU vuelve al 02 y repite el 02, el 03 y el 04. Con BRZ, el orden depende además de si el acumulador vale 0. El orden lo decide el contador de programa, no la posición en la tabla.",
