@@ -1,5 +1,5 @@
 {
-  "original": "5dfae3589fa5",
+  "original": "ee88ed505e4a",
   "recursos": {
     "cpu": {
       "titulo": "Computation Structures (MIT 6.004, 2017)",
@@ -92,6 +92,42 @@
     "paginas-man": {
       "titulo": "Linux man pages: nproc(1), free(1), systemd-detect-virt(1) and proc_meminfo(5)",
       "por_que": "The man pages for the three commands used to check from inside what CPU and memory a virtual machine got, and what each one counts, plus the one for /proc/meminfo, which says what the memory total is. On man7.org only nproc(1) shows its license, GPL 3 or later; free(1) and systemd-detect-virt(1) don’t show one, so you have to look it up in procps-ng and systemd, and the source of proc_meminfo(5) in the Linux man-pages project says GPL 3 or later. That’s why we only link to them."
+    },
+    "apertura-hamilton": {
+      "titulo": "NASA’s first software engineer: Margaret Hamilton (TED-Ed, 2020)",
+      "por_que": "A less-than-five-minute animation about the software of the Apollo guidance computer: jobs with priorities that interrupt less important ones, and the overload before the Apollo 11 landing. The CC BY-NC-ND 4.0 license comes from §6.1 of the ted.com Terms of Use, which declares it, unless otherwise indicated, for published TED Talks and TED-Ed videos. We only link to the complete work in TED’s player, with no cuts or copies. Spanish subtitles by Patricio Perretta, reviewed by Florencia Bracamonte, according to TED’s API. Terms of Use: https://www.ted.com/about/our-organization/our-policies-terms/ted-com-terms-of-use"
+    },
+    "process-run": {
+      "titulo": "process-run.py, the simulator for chapter 4 of Operating Systems: Three Easy Pieces",
+      "por_que": "A Python simulator of process states: it shows tick by tick which process runs, which is ready and which is blocked, and calculates CPU use with the rules you choose. The repository doesn’t declare a license: we only link to it and download it to use it."
+    },
+    "proceso-wiki": {
+      "titulo": "Proceso (informática)",
+      "por_que": "In Spanish. The definition of a process, Tanenbaum’s recipe analogy, what a process is made of, the code shared by two runs of the same program, and the running, blocked and ready states. The English article “Process (computing)” doesn’t have the analogy or the shared code, which is why the Spanish one is used."
+    },
+    "cambio-contexto-wiki": {
+      "titulo": "Cambio de contexto",
+      "por_que": "In Spanish. Why a CPU alternates between processes, the four steps of a context switch, when it happens and why it’s costly. The English article “Context switch” describes the steps in prose and doesn’t say that the CPU does no useful work during the switch."
+    },
+    "bcp-wiki": {
+      "titulo": "Bloque de control del proceso",
+      "por_que": "In Spanish. What information the operating system keeps about each process: identifier, state, program counter, registers, memory, priority and open resources. The English article “Process control block” doesn’t name open files among the block’s fields."
+    },
+    "pid-wiki": {
+      "titulo": "Identificador de proceso",
+      "por_que": "In Spanish. What the PID is and how the kernel assigns it with a counter that starts over when it reaches a limit. The English article “Process identifier” says the same, and the readings in English link to it."
+    },
+    "estado-proceso-en-wiki": {
+      "titulo": "Process state",
+      "por_que": "The states of a process in more detail than in the class: created, ready, running, blocked and terminated, and those of a process the system sent to disk."
+    },
+    "paginas-man-procesos": {
+      "titulo": "Linux man pages: ps(1), proc_pid_status(5), proc_pid_fd(5) and proc_pid_maps(5)",
+      "por_que": "The man pages for ps, with its columns and state codes, and for the /proc files where Linux shows each process’s state, open files and memory regions. The licenses are each project’s own and not all of them are open in the sense of this repo’s table: we only link to them."
+    },
+    "bash-manual": {
+      "titulo": "bash(1), the Bash man page (Debian 13)",
+      "por_que": "The Bash man page, the same one `man bash` shows in the virtual machine: under “Special Parameters,” what $$ holds, and under “Shell Variables,” what PPID holds. The page doesn’t declare a license for its text: we only link to it."
     }
   }
 }

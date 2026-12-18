@@ -1,0 +1,96 @@
+{
+  "original": "33b92ab68626",
+  "titulo": "From program to process: what each running program has of its own",
+  "objetivos": [
+    "Identify which part of a process’s state is its own (identifier, registers, data memory, open files) and what it can share with another copy of the same program.",
+    "Translate the same virtual address in two processes and explain why one reaches the same frame and another doesn’t.",
+    "Trace the running, ready and blocked states of two processes by hand and calculate how long the CPU works.",
+    "Check on Linux, with ps and /proc, the identifiers, parent, state and resources of two copies of a program of your own.",
+    "Decide which order and which switching rule make better use of the CPU when a process waits for input and output."
+  ],
+  "saber_antes": [
+    "Translate a virtual address with a page table and read each page’s permissions, as in class 2 of this stage.",
+    "Use the Debian virtual machine from class 3 and explain that a virtual CPU is time on a real CPU that gets shared out."
+  ],
+  "entender": [
+    "What tells a program stored on disk apart from a process, and what each process has of its own even when two run the same program.",
+    "How a process goes from running to ready or to blocked, and what the operating system saves so it can resume it where it left off."
+  ],
+  "construir": {
+    "que": "A log of two copies of a script of your own running in the virtual machine, with their identifiers, states, open files and memory regions, plus state traces done by hand and checked with the book’s simulator.",
+    "comprobar": "Before running each command, write down what you expect it to show for each copy, and compare. Before asking the simulator for the answer, write out the whole trace. If your trace says the CPU works in a tick where both processes are blocked or done, there’s a mistake: find it before you look."
+  },
+  "bibliografia": {
+    "ostep": {
+      "para_que": "In English, chapter 4, “The Abstraction: The Process”: the definition (§4.1), creation (§4.3), states (§4.4) and the process list (§4.5)."
+    },
+    "process-run": {
+      "para_que": "In English. The chapter 4 state simulator, with its README; in the practice exercise, for checking your traces."
+    },
+    "proceso-wiki": {
+      "para_que": "In Spanish. Program versus process, what a process is made of, the code shared by two runs and the three states. The English article “Process (computing)” doesn’t have Tanenbaum’s analogy or the shared code."
+    },
+    "cambio-contexto-wiki": {
+      "para_que": "In Spanish. The four steps of a context switch and when it happens."
+    },
+    "bcp-wiki": {
+      "para_que": "In Spanish. What the operating system keeps about each process in its control block."
+    },
+    "pid-wiki": {
+      "para_que": "In Spanish; the readings link to the English article “Process identifier,” which says the same. What the process identifier is and how the kernel assigns it."
+    },
+    "paginas-man-procesos": {
+      "para_que": "In English. What ps and the files /proc/[pid]/status, /proc/[pid]/fd and /proc/[pid]/maps show."
+    },
+    "bash-manual": {
+      "para_que": "In English. The $$ and PPID variables your script uses."
+    },
+    "estado-proceso-en-wiki": {
+      "para_que": "In English. The created and terminated states, and those of a process the system sent to disk."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Two windows of the same program (10 min)",
+      "texto": "Here’s a fictional case. You open the same calculator twice on your computer. In one you type 2 + 2; in the other, 7 × 3. How many copies of the program are on the disk? And in memory? What does each window have that the other doesn’t, and what could they share? If your computer has a single CPU, how do both move forward at once? Answer without looking anything up and explain why. Also write down what evidence would change your mind. Save your answer to revisit at the end."
+    },
+    "repaso": {
+      "titulo": "What you bring from the previous classes (5 min)"
+    },
+    "apertura": {
+      "titulo": "One computer, many jobs (4 min)",
+      "para_que": "Watch from where Draper splits the lab into two teams, one for hardware and one for software, until Mission Control gives the order to land. The alarms mentioned in this part are the ones the video introduces at the start: minutes before the landing, an emergency alarm warned that something was overloading the computer. Write down what early software could do with its jobs, what Margaret Hamilton changed and what the Apollo computer did during the overload. The video doesn’t say what the computer keeps about a job it interrupts so it can resume it: that’s what this class covers.\nIf you can’t watch the video, use this description. During the Apollo 11 moon landing, the guidance computer had more jobs than it could handle. Its software gave each job a priority, and the more important ones could interrupt the less important ones. Write down what you think the computer did with the jobs during the overload. You’ll confirm or correct your idea in the first reading."
+    },
+    "lectura": {
+      "titulo": "One program, two processes (10 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What belongs to each process (7 min)"
+    },
+    "lectura-2": {
+      "titulo": "Running, ready or blocked (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "The trace of two processes (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "The processes on your Linux (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Iván’s output (6 min)"
+    },
+    "practica": {
+      "titulo": "Two copies of your program (160 min)"
+    },
+    "error": {
+      "titulo": "The report on the counter (20 min)",
+      "pista": "For each claim, do the translation, the trace or the reading of the state table before you decide: the class’s tables and the simulator’s rules are all you need."
+    },
+    "final": {
+      "titulo": "New cases (25 min)"
+    },
+    "entrega": {
+      "titulo": "Revisit your decision (30 min)"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "original": "f9c8b45b3e76",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "In Iván’s `ps` output, who is the parent of process 849, and who is that one’s parent?",
+      "opciones": [
+        "845, because it’s the first copy of `bash espera.sh`, and its parent is 812",
+        "848, the copy of `bash espera.sh` that created it, and its parent is 812, Iván’s shell",
+        "812, the shell where Iván typed everything, and its parent is 790"
+      ],
+      "explicacion": "848, and 848’s parent is 812. The PPID column for 849 says 848: the `sleep 600` was created by the second copy of the script when it reached that line. Each copy of `bash espera.sh` was created by Iván’s shell, 812, when he typed the command. The most common mistake is thinking that everything you see in the terminal is a direct child of the shell: the `sleep` is a grandchild. Another is pairing them by order: 845 is the parent of 846, not of 849. And each copy showed its own PID and the same parent in its `echo`: “Copy with PID 845; my parent is 812” and “Copy with PID 848; my parent is 812.”"
+    },
+    "c3-2": {
+      "enunciado": "The two copies of `bash espera.sh` have 3640 and 3652 KiB of resident memory. Can you say that together they take up 7292 KiB of physical memory?",
+      "opciones": [
+        "Yes: each process has its own memory, so one’s resident memory never includes anything of the other’s",
+        "No: RSS counts virtual memory, which is larger than physical memory, so the sum comes out too high",
+        "No: both run the same program, `bash`, and the memory for its instructions can be the same"
+      ],
+      "explicacion": "You can’t. Both copies run the same program, `/usr/bin/bash`, and as with `counter`, the system can store its instructions only once and lead both tables to the same frame. That frame counts in each one’s RSS: the sum counts it twice. What the output doesn’t say is how much they share, so 7292 KiB is an upper bound, not the memory in use. What belongs to each process is the data and the stack, not everything resident. And according to the manual, RSS is physical memory, the part that isn’t on disk: it isn’t virtual memory."
+    },
+    "c3-3": {
+      "enunciado": "Here’s a fictional case. In another virtual machine, with a single CPU, `ps` shows three processes with STAT `R`: two copies of a program that calculates nonstop and `ps` itself. How many of those processes are executing instructions on the CPU at the moment of the snapshot?",
+      "opciones": [
+        "One: there’s a single CPU, and R includes ready processes waiting for their turn",
+        "Three: R means the process is running, and all three have R",
+        "None: if the programs were running, `ps` couldn’t run"
+      ],
+      "explicacion": "One: `ps` itself, which is the one running when it takes the snapshot. According to the manual, R marks a process that’s running or that’s in the queue to run: it lumps together two states from the second reading, running and ready. With one CPU, one process runs at each moment; the two copies that calculate are ready, waiting for the scheduler to choose them. The most common mistake is reading R as “running.” And the programs being ready doesn’t stop `ps` from running: the system takes turns among them."
+    }
+  }
+}

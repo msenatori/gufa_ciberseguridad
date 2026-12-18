@@ -1,0 +1,28 @@
+{
+  "original": "803ad03d0508",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Finish what was left pending in the reading: with `-L 4`, process 0 does `cpu`, `io`, `io_done`, `cpu` and process 1, two `cpu`. Write the trace tick by tick. How many ticks does the whole thing take? In which ticks does the CPU go unused, and why? What fraction of the time did the CPU work?",
+      "respuesta_modelo": "Tick 1: 0 RUN:cpu, 1 READY. Tick 2: 0 RUN:io, 1 READY. Ticks 3 and 4: 0 BLOCKED, 1 RUN:cpu. Ticks 5 and 6: 0 BLOCKED, 1 DONE, CPU unused. Tick 7: 0 RUN:io_done. Tick 8: 0 RUN:cpu. Total: 8 ticks. The CPU goes unused in ticks 5 and 6: process 1 has already finished and process 0 is still blocked. CPU use: 6 out of 8, 75 %.",
+      "explicacion": "It takes 8 ticks and the CPU works for 6: 75 %. Process 0’s input and output takes up ticks 3 to 6. In the first two, process 1 makes use of the CPU; then it finishes, and in ticks 5 and 6 there’s no ready process left: the CPU has nothing to run. In tick 7 process 0 becomes ready and, since there’s no other, it runs its `io_done` right away. The most common mistake is putting process 0 in running in tick 6: the input and output lasts 4 ticks, from 3 to 6. Another is counting the `io` as a tick without CPU: starting the input and output uses the CPU. You can check it with `process-run.py -P c1,i,c1:c2 -L 4 -c -p`."
+    },
+    "c2-2": {
+      "enunciado": "The same two processes, but with `-S SWITCH_ON_END`: the system doesn’t switch processes until the running one finishes. Process 0 runs first. How long does the whole thing take?",
+      "opciones": [
+        "10 ticks: while process 0 is blocked the CPU goes unused, and process 1 only runs at the end",
+        "8 ticks, same as before: both processes have the same instructions, in the same order",
+        "6 ticks: while the input and output lasts, both processes run at once"
+      ],
+      "explicacion": "10 ticks. Process 0 does its `cpu` and its `io`; during the 4 ticks of the input and output process 1 is ready, but the rule doesn’t allow switching, so the CPU goes unused. Then process 0 does `io_done` and `cpu`, and only in ticks 9 and 10 does process 1 run. CPU use: 6 out of 10, 60 %. The instructions are the same, but the switching rule decides whether one process’s wait is used by the other. And with a single CPU, two processes never run in the same tick: what overlaps is one process’s input and output with the other’s CPU."
+    },
+    "c2-3": {
+      "enunciado": "Here’s a fictional case. The operating system takes process 2301 off the CPU to give 2302 its turn. What happens to the value the program counter had while 2301 was running?",
+      "opciones": [
+        "It’s thrown away: when 2301’s turn comes again, the program starts over from the first instruction",
+        "It stays in the register: 2302 uses another program counter, because each process has its own CPU",
+        "It’s saved in 2301’s control block, and loaded back into the register when its turn comes again"
+      ],
+      "explicacion": "It’s saved in 2301’s control block. That’s the first step of the context switch: copying the registers of the one leaving, including the program counter. When the scheduler chooses 2301 again, the system loads those values and the process goes on at the instruction it had pending, without noticing the pause. If it were thrown away, no process could share the CPU without starting over. And with one CPU there’s a single real program counter: that’s why it has to be saved; each process’s “own CPU” is the illusion that time sharing builds."
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "original": "aed3e0f569db",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Here’s a fictional case, with pages of 10. The table of a program P puts its page 7 in guest frame 2, and the hypervisor’s table puts guest frame 2 in real frame 16. What real address does P’s virtual address 79 go to?",
+      "opciones": [
+        "239",
+        "29",
+        "169"
+      ],
+      "explicacion": "It goes to 169: page 7, offset 9; guest physical address $2 \\times 10 + 9 = 29$; real $16 \\times 10 + 9 = 169$. Whoever picks 29 stopped at the guest’s table; whoever picks 239 added the whole virtual address to the start of the real frame ($160 + 79$). In this class you’ll translate the same virtual address in two different processes."
+    },
+    "rep-2": {
+      "enunciado": "Here’s a fictional case, with pages of 10. Two programs keep a piece of data at their virtual address 72. The first one’s table puts page 7 in frame 14, with permission to read and write; the second one’s, also in frame 14, but with permission to read only. What can the second one do with what the first one writes?",
+      "opciones": [
+        "Read it and change it, because both addresses lead to the same physical address, 142",
+        "Read it, but not change it: it reaches physical address 142, but its table doesn’t give it write access",
+        "Nothing: each program has its own table, so their data never cross"
+      ],
+      "explicacion": "Read it, yes: both reach physical address 142, so the second one sees what the first one writes. Change it, no: its table doesn’t give it write permission, and the MMU jumps to the operating system if it tries. Isolation is decided by each table’s frames and permissions, not by there being two tables: two tables can lead to the same frame. In this class you’ll see what that’s good for with two copies of the same program."
+    },
+    "rep-3": {
+      "enunciado": "Here’s a fictional case. A host has 8 physical cores with one thread each, so it shows 8 logical processors. If you follow both rules in the VirtualBox manual, what’s the most virtual CPUs you give a virtual machine?",
+      "opciones": [
+        "4, because half the threads gives 4 and following both rules means keeping the lower one",
+        "8, because there are 8 physical cores and each one can run a virtual CPU",
+        "16, because each core can run two virtual CPUs at once"
+      ],
+      "explicacion": "4 at most. The physical-cores rule gives 8 and the half-the-threads rule gives 4; with one thread per core they don’t match, and meeting both means keeping 4. 16 meets neither: a virtual CPU is time on a real CPU that the hypervisor shares out. In this class you’ll see that an operating system does the same with its programs: it shares out the CPU’s time among processes."
+    }
+  }
+}
