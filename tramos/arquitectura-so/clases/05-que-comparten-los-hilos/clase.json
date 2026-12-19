@@ -1,0 +1,159 @@
+{
+  "id": "arquitectura-so/05",
+  "titulo": "Qué comparten los hilos: un proceso, varias líneas de ejecución",
+  "version": "0.1.0",
+  "estado": "borrador",
+  "saber_antes": [
+    "Traducir una dirección virtual con una tabla de páginas y leer sus permisos, como en las clases 2 y 4 de este tramo.",
+    "Explicar qué tiene propio un proceso y qué guarda el sistema operativo en un cambio de contexto, y mirar procesos con ps y /proc en la máquina virtual, como en la clase 4."
+  ],
+  "entender": [
+    "Qué comparten los hilos de un mismo proceso y qué tiene propio cada uno, y en qué se diferencia eso de dos procesos del mismo programa.",
+    "Por qué dos hilos que actualizan la misma variable pueden perder una actualización, y por qué una prueba que sale bien no demuestra que el error no esté."
+  ],
+  "construir": {
+    "que": "Un registro de un programa propio de dos hilos corriendo en la máquina virtual, con sus resultados, sus identificadores, sus archivos abiertos y sus regiones de memoria, más trazas de intercalaciones hechas a mano y comprobadas con el simulador del libro.",
+    "comprobar": "Antes de correr cada comando, anotá qué esperás que muestre para cada hilo y compará. Antes de pedirle al simulador la respuesta, escribí la traza entera. Si tu traza dice que un hilo carga un valor que el otro todavía no guardó, o que un hilo usa el registro del otro, hay un error: buscalo antes de mirar."
+  },
+  "objetivos": [
+    "Identificar qué comparten los hilos de un proceso (instrucciones, datos globales, montón, archivos abiertos y PID) y qué tiene propio cada uno (registros, contador de programa y pila).",
+    "Traducir direcciones de dos hilos con la tabla de su proceso y explicar por qué una variable global llega al mismo marco y una local no.",
+    "Trazar a mano la intercalación de dos hilos que suman en una variable compartida y calcular cuántas sumas se pierden.",
+    "Comprobar en Linux, con ps -L y /proc/[pid]/task, los hilos, los archivos abiertos y las regiones de memoria de un programa propio.",
+    "Decidir entre hilos y procesos según qué datos tienen que compartir las tareas y qué riesgo trae compartirlos."
+  ],
+  "requiere": [
+    "arquitectura-so/04"
+  ],
+  "minutos": 300,
+  "bibliografia": [
+    {
+      "ref": "ostep",
+      "grupo": "base",
+      "para_que": "En inglés, capítulo 26, «Concurrency: An Introduction»: qué es un hilo y qué tiene propio (introducción y figura 26.1), para qué sirven (§26.1), la suma que pierde valores (§26.3 y §26.4) y los cuatro términos del recuadro «Key Concurrency Terms»."
+    },
+    {
+      "ref": "x86-sim",
+      "grupo": "base",
+      "para_que": "En inglés. El simulador de hilos del capítulo 26, con su README y sus programas; en la práctica, para comprobar tus trazas."
+    },
+    {
+      "ref": "hilo-wiki",
+      "grupo": "base",
+      "para_que": "En castellano. Qué comparten los hilos de un proceso, qué es propio de cada uno y en qué se diferencian de los procesos."
+    },
+    {
+      "ref": "paginas-man-hilos",
+      "grupo": "base",
+      "para_que": "En inglés. Qué atributos comparten los hilos (pthreads(7)), cómo se crean y terminan (pthread_create(3)), su identificador (gettid(2)), la carpeta /proc/[pid]/task (proc_pid_task(5)) y por qué una señal actúa sobre el proceso entero (signal(7))."
+    },
+    {
+      "ref": "paginas-man-procesos",
+      "grupo": "base",
+      "para_que": "En inglés. Las opciones de ps para ver hilos, las columnas LWP y NLWP, y las líneas Threads y Tgid de /proc/[pid]/status."
+    },
+    {
+      "ref": "condicion-carrera-wiki",
+      "grupo": "profundizar",
+      "para_que": "En castellano. Ejemplos de condiciones de carrera fuera de un programa de prueba, como dos reservas de la misma butaca, y por qué pueden ser un problema de seguridad."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-2"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "La hoja compartida (10 min)",
+      "texto": "Caso ficticio. En un consultorio, dos recepcionistas anotan en la misma hoja cuántos pacientes atendieron. Cada vez, cada una lee el número de la hoja, le suma 1 de cabeza y escribe el resultado encima. Ahora un programa hace lo mismo con dos partes que corren a la vez dentro de un mismo programa. ¿Qué comparten las dos partes y qué tiene cada una? ¿Puede la hoja terminar con un número menor que el de pacientes atendidos? ¿En qué orden tendrían que pasar las cosas? Contestá sin buscar y explicá por qué. Anotá también qué prueba te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que traés de las clases anteriores (5 min)"
+    },
+    {
+      "id": "apertura",
+      "tipo": "recurso",
+      "ref": "apertura-computerphile",
+      "titulo": "Dos hilos, un resultado distinto cada vez (4 min)",
+      "desde": "04:10",
+      "hasta": "06:55",
+      "para_que": "Mirá desde que Steve Bagley dice que lo va a mostrar con un programa en su computadora hasta que se pregunta qué está pasando, antes de que lo explique en papel. El programa suma los números del 1 al millón repartidos en dos hilos: uno suma la primera mitad y otro la segunda, los dos en la misma variable. Anotá qué resultado da cada vez que lo corre, qué esperaba y qué pasa cuando lo vuelve a escribir con un solo hilo. El tramo no dice por qué pasa: eso es lo que sigue esta clase. El video está en inglés y no tiene subtítulos comprobados: el código y los resultados se ven en pantalla.\nAlternativa en texto, si no podés ver el video o no seguís el inglés: el programa suma los números del 1 al 1 000 000 con dos hilos, que guardan la suma en la misma variable, `a`. Lo corre cuatro veces y da cuatro números distintos. Después lo escribe con un solo hilo, y da el mismo número cada vez. Anotá qué creés que pasa con la variable. Lo vas a confirmar o corregir en la segunda lectura."
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Un proceso, dos hilos (10 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Qué es de cada hilo (7 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Cuando dos hilos tocan la misma variable (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "La suma que se pierde (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Los hilos de tu Linux (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "La salida de Ana (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "Dos hilos en tu programa (160 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, hacé la traducción, la traza o la lectura de la salida antes de decidir: la tabla de `sumador`, las reglas del simulador y lo que comparten los hilos alcanzan.",
+      "titulo": "El informe sobre el sumador (20 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (25 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (30 min)"
+    }
+  ]
+}

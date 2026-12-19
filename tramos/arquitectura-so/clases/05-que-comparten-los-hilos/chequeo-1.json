@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "En el video, el programa suma los números del 1 al millón con dos hilos que guardan la suma en la misma variable. ¿Qué pasó al correrlo varias veces, y qué pasó cuando lo hizo con un solo hilo? Si usaste la alternativa en texto, contestá con lo que anotaste.",
+      "tipo": "opcion",
+      "opciones": [
+        "Dio siempre el mismo número, más chico que el correcto; con un solo hilo dio el correcto",
+        "Cada corrida dio un número distinto; con un solo hilo dio el mismo número cada vez",
+        "Los números se acercaban al correcto en cada corrida; con un solo hilo tardó el doble"
+      ],
+      "correcta": 1,
+      "explicacion": "Cada corrida dio un número distinto, y con un solo hilo, el mismo número cada vez. Bagley se pregunta si los resultados convergen al correcto y responde que no: un programa que suma siempre los mismos números tendría que dar siempre lo mismo. Que el resultado cambie de una corrida a otra es la pista: no depende solo del programa, sino de cómo se intercalaron los dos hilos. Quien elige «siempre el mismo número, más chico» se imagina un error fijo, que se repite igual; el del video no se repite. Y el video no compara cuánto tardaba cada versión en ese tramo. La segunda lectura explica qué pasa con la variable."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Un programa crea dos hilos. Los dos usan un contador guardado en la misma dirección virtual, en una variable global. Uno de los hilos le suma 1. ¿Qué valor ve el otro hilo cuando lo lee después?",
+      "tipo": "opcion",
+      "opciones": [
+        "El de antes: cada hilo tiene su propia memoria de datos, igual que dos procesos del mismo programa",
+        "El de antes, salvo que los dos hilos se estén ejecutando en la misma CPU",
+        "El nuevo: los hilos de un proceso comparten la memoria de datos"
+      ],
+      "correcta": 2,
+      "explicacion": "El nuevo. Los dos hilos son del mismo proceso y traducen con la misma tabla de páginas: la misma dirección virtual lleva al mismo marco, como la 15 de `sumador`, que va a la 055 en los dos hilos. El error más común es trasladar lo de la clase 4: dos procesos del mismo programa tienen cada uno su tabla y sus datos, y ahí el otro no ve el cambio. Con hilos, lo que es de cada uno son los registros, el contador de programa y la pila, no los datos globales. Y la CPU donde corre cada hilo no cambia a qué marco llega la dirección."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio, con la tabla de `sumador` de la lectura. Por un error en el programa, el hilo 2 escribe en la dirección virtual 24, donde está la variable `propias` del hilo 1. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "La escritura se hace: la 24 va a la 174, en una página con permiso de escribir, y cambia la variable del hilo 1",
+        "La MMU la frena y salta al sistema operativo, porque la página 2 es la pila de otro hilo",
+        "Escribe en la 234, su propia variable, porque cada hilo traduce con su propia tabla"
+      ],
+      "correcta": 0,
+      "explicacion": "La escritura se hace. Hay una sola tabla, la del proceso: la 24 está en la página 2, en el marco 17, con permiso de leer y escribir, así que llega a la 174 y pisa la variable del hilo 1. La MMU solo mira la tabla y sus permisos, y la tabla no dice de qué hilo es cada página: que la página 2 sea la pila del hilo 1 es una forma de usarla, no una protección. Por eso no hay salto al sistema operativo. Y no hay una tabla por hilo: la 24 lleva al mismo marco para los dos. Entre procesos, la tabla de cada uno separa los datos; entre hilos de un proceso, nada los separa."
+    }
+  ]
+}

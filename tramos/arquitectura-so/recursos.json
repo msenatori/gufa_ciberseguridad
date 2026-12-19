@@ -371,6 +371,62 @@
       "por_que": "La página de manual de Bash, la misma que muestra `man bash` en la máquina virtual: en «Special Parameters», qué vale $$, y en «Shell Variables», qué vale PPID. La página no declara una licencia para el texto: solo se enlaza.",
       "tipo": "documento",
       "revisado": null
+    },
+    {
+      "id": "apertura-computerphile",
+      "titulo": "Multithreading Code - Computerphile (2018)",
+      "autor": "Steve Bagley, Universidad de Nottingham, en Computerphile; filmado y editado por Sean Riley",
+      "url": "https://www.youtube.com/watch?v=7ENFeb-J75k",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Video de casi dieciséis minutos en el que Steve Bagley explica qué es un hilo y muestra en su computadora un programa que suma con dos hilos en la misma variable y da un resultado distinto en cada corrida; después lo explica en papel y lo arregla con exclusión mutua. Video de YouTube con la licencia estándar: solo se muestra con el reproductor oficial. Tiene una pista de subtítulos en inglés que no es automática, pero no dice siempre lo que se oye (hay palabras mal transcritas y, al final, texto de otro video), y una en turco; no tiene pista en castellano. Por eso no se declaran subtítulos y la clase trae una alternativa en texto.",
+      "tipo": "video",
+      "embebible": true,
+      "revisado": null
+    },
+    {
+      "id": "x86-sim",
+      "titulo": "x86.py, simulador del capítulo 26 de Operating Systems: Three Easy Pieces",
+      "autor": "Remzi H. Arpaci-Dusseau y Andrea C. Arpaci-Dusseau",
+      "url": "https://github.com/remzi-arpacidusseau/ostep-homework/tree/master/threads-intro",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Simulador en Python de varios hilos que ejecutan un lenguaje de máquina x86 simplificado, con registros propios de cada hilo y una memoria compartida: muestra paso por paso cómo se intercalan y qué valor queda en cada dirección. Trae programas de ejemplo como looping-race-nolock.s. El repositorio no declara licencia: solo se enlaza y se baja para usarlo.",
+      "tipo": "practica",
+      "revisado": null
+    },
+    {
+      "id": "hilo-wiki",
+      "titulo": "Hilo (informática)",
+      "autor": "Colaboradores de Wikipedia",
+      "url": "https://es.wikipedia.org/wiki/Hilo_(inform%C3%A1tica)",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "es",
+      "por_que": "Qué comparten los hilos de un proceso (la memoria, los archivos abiertos), qué es propio de cada uno (contador de programa, pila y registros), en qué se diferencian de los procesos y por qué hay que sincronizarlos.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "condicion-carrera-wiki",
+      "titulo": "Condición de carrera",
+      "autor": "Colaboradores de Wikipedia",
+      "url": "https://es.wikipedia.org/wiki/Condici%C3%B3n_de_carrera",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "es",
+      "por_que": "Qué es una condición de carrera, ejemplos como dos personas que reservan la misma butaca o una cuenta con dos movimientos a la vez, y por qué puede terminar en un problema de seguridad.",
+      "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "paginas-man-hilos",
+      "titulo": "Páginas de manual de Linux: pthreads(7), pthread_create(3), gettid(2), proc_pid_task(5) y signal(7)",
+      "autor": "Proyecto Linux man-pages; publicadas por Michael Kerrisk en man7.org",
+      "url": "https://man7.org/linux/man-pages/man7/pthreads.7.html",
+      "licencia": "varias, una por página (solo enlace)",
+      "idioma": "en",
+      "por_que": "Las páginas de manual sobre hilos en Linux: qué atributos comparten los hilos de un proceso y cuáles tiene cada uno, cómo se crea y termina un hilo, qué es el identificador de hilo, la carpeta /proc/[pid]/task y cómo actúan las señales en un proceso con varios hilos. Cada página tiene la licencia que le pusieron sus autores, y no son todas abiertas en el sentido de la tabla de este repo: solo se enlazan.",
+      "tipo": "documento",
+      "revisado": null
     }
   ]
 }

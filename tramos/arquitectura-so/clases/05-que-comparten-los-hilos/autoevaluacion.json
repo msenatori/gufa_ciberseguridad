@@ -1,0 +1,59 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio, con el modelo de páginas de 10. El programa `planilla` corre como un proceso con dos hilos. La tabla del proceso pone la página 1, la de los datos globales, en el marco 08; la página 4, la pila del hilo 1, en el marco 26; y la página 5, la pila del hilo 2, en el marco 11, todas con permiso de leer y escribir. Los dos hilos leen la variable global de la dirección virtual 18, y cada uno guarda una variable local a 4 posiciones del comienzo de su pila. ¿A qué física van esas direcciones?",
+      "tipo": "opcion",
+      "opciones": [
+        "La 18 va a la 088 en el hilo 1 y a otra física en el hilo 2; las locales, a la 264 y a la 114",
+        "La 18 va a la 088 en los dos hilos; las locales, a la 264 en el hilo 1 y a la 114 en el hilo 2",
+        "La 18 va a la 088 en los dos hilos, y las dos locales a la 264, porque la tabla es una sola"
+      ],
+      "correcta": 1,
+      "explicacion": "La 18 va a la 088 en los dos: página 1, desplazamiento 8, marco 08, $8 \\times 10 + 8 = 88$, con la única tabla del proceso. Las locales están en pilas distintas: la del hilo 1 en la virtual 44, página 4, $26 \\times 10 + 4 = 264$; la del hilo 2 en la 54, página 5, $11 \\times 10 + 4 = 114$. Quien da otra física a la 18 en cada hilo piensa en dos procesos, que tendrían dos tablas. Quien manda las dos locales a la 264 confunde «una sola tabla» con «una sola pila»: la tabla es una, pero cada hilo usa su propia página de pila, porque cada uno tiene su puntero de pila."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. El programa de un consultorio, en una computadora de una sola CPU, tiene que leer del disco las historias clínicas, una entrada y salida lenta, y mientras tanto seguir respondiendo a lo que se escribe en la pantalla. Hoy lo hace con un solo hilo. ¿Qué gana si usa dos hilos del mismo proceso, uno para el disco y otro para la pantalla?",
+      "tipo": "opcion",
+      "opciones": [
+        "Mientras el hilo del disco está bloqueado esperando la lectura, el de la pantalla puede usar la CPU",
+        "Nada con una sola CPU: dos hilos sirven solo si cada uno tiene su propia CPU",
+        "Que el disco lea más rápido, porque dos hilos piden la entrada y salida a la vez"
+      ],
+      "correcta": 0,
+      "explicacion": "Mientras un hilo espera al disco, el otro usa la CPU: es la segunda razón del libro para usar hilos, no quedar trabado por una entrada y salida lenta. Es la misma idea que en la clase 4, cuando la entrada y salida de un proceso se superponía con la CPU de otro, pero dentro de un programa. Con un solo hilo, el programa entero queda bloqueado hasta que termina la lectura. «Nada con una sola CPU» mira solo el paralelismo, la primera razón; la segunda funciona con una CPU. Y los hilos no aceleran el disco: lo que cambia es que la espera no deja a la CPU sin uso."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Un programa convierte fotos de a muchas por vez. Cada conversión usa una biblioteca de terceros que, con algunas fotos dañadas, escribe fuera de sus propios datos. El programa lleva además un contador global de fotos convertidas. ¿Harías cada conversión en un hilo o en un proceso aparte? Justificá con lo que comparten hilos y procesos, qué arriesga cada opción con esa biblioteca y con el contador, y qué evidencia te haría cambiar de idea.",
+      "tipo": "abierta",
+      "respuesta_modelo": "Haría cada conversión en un proceso aparte. Con hilos, todas las conversiones usan la misma tabla de páginas: una escritura de la biblioteca fuera de sus datos puede pisar la pila o los datos de otro hilo, sin que la MMU la frene, porque las páginas tienen permiso de escribir. Y si el error termina el programa, se lleva todos los hilos. Con procesos, cada uno tiene su tabla: la escritura mala solo daña los datos de su propio proceso. El costo es el contador: como los procesos no comparten datos, cada uno tiene que avisar al programa principal cuántas fotos convirtió, y ese avisa en un solo lugar. Con hilos el contador sería compartido, pero necesitaría exclusión mutua para no perder sumas. Cambiaría de idea si comprobara que la biblioteca nunca escribe fuera de sus datos, o si medir mostrara que crear un proceso por foto cuesta demasiado.",
+      "explicacion": "Lo que decide es el aislamiento, no la velocidad. Los hilos comparten el espacio de direcciones: lo que es una ventaja para el contador es un riesgo con una biblioteca que escribe donde no debe, porque entre hilos no hay permisos que separen una pila de otra. Los procesos tienen cada uno su tabla, y el libro los recomienda para tareas separadas que comparten pocos datos, como estas conversiones. Una respuesta que elige hilos «porque comparten el contador» se queda con la mitad del caso; una que elige procesos sin decir qué pasa con el contador olvida que los procesos no comparten sus datos. La evidencia que haría cambiar tiene que tocar uno de los dos lados: que la biblioteca sea segura o que el costo de los procesos pese."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio, en la computadora del hombrecito de la clase 1. Ahora hay dos hombrecitos en la misma sala, con los mismos buzones, y cada uno tiene su propio acumulador y su propio contador de programa. Los dos ejecutan 520 (LDA 20), 199 (ADD 99) y 320 (STA 20). El buzón 99 vale 1 y el 20 vale 40. Si los dos hacen su LDA antes de que alguno haga su STA, ¿cuánto vale el buzón 20 cuando terminan?",
+      "tipo": "opcion",
+      "opciones": [
+        "42: cada uno suma 1, así que el buzón sube dos veces",
+        "40: las dos sumas se pisan y el buzón queda como estaba",
+        "41: los dos cargan 40, los dos llegan a 41 en su acumulador y los dos guardan 41"
+      ],
+      "correcta": 2,
+      "explicacion": "Vale 41. Cada hombrecito copia el 40 a su acumulador, le suma el 1 del buzón 99 y guarda su acumulador en el 20: los dos guardan 41, y el segundo STA pisa el primero con el mismo número. Es la condición de carrera de la segunda lectura en la máquina más simple: dos hilos con sus registros propios, el acumulador y el contador de programa, y una memoria compartida, los buzones. 42 sería el resultado si uno hiciera sus tres instrucciones antes de que el otro haga LDA. Y no queda en 40: cada uno guarda su suma, lo que se pierde es una de las dos."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. `ps -L` muestra dos procesos del mismo programa, `servidor`: el 1210, con NLWP 4, y el 1215, con NLWP 1. ¿Qué afirmación es correcta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Los cuatro hilos del 1210 ven los mismos datos globales; el 1215 tiene los suyos, aunque ejecute el mismo programa",
+        "Los cinco hilos ven los mismos datos globales, porque todos ejecutan el mismo programa",
+        "Cada hilo del 1210 tiene sus datos globales, y el 1215 comparte los suyos con el hilo principal del 1210"
+      ],
+      "correcta": 0,
+      "explicacion": "Los cuatro hilos del 1210 comparten el espacio de direcciones de su proceso, y con él los datos globales; el 1215 es otro proceso, con su tabla y sus datos, como las dos copias de la clase 4. Lo que une a los hilos es pertenecer al mismo proceso, no ejecutar el mismo programa: por eso «los cinco» está mal. Y el hilo principal del 1210 es un hilo más de ese proceso: no comparte nada con otro proceso por ser el primero. Lo que sí pueden compartir los dos procesos son las instrucciones, que nadie escribe."
+    }
+  ]
+}
