@@ -17,9 +17,9 @@
       "enunciado": "¿Por qué `du -sh /var/log` dice 41M si el archivo de 18 GB sigue ocupando el disco?",
       "tipo": "opcion",
       "opciones": [
-        "Porque `du` no cuenta los archivos de root, y `caja` corre como root",
-        "Porque `du` recorre los directorios y suma lo que encuentra por sus nombres, y el archivo ya no tiene ningún nombre",
-        "Porque `du` redondea hacia abajo los archivos muy grandes"
+        "Porque `du` no cuenta los archivos que son de root, y `caja` corre como root y es dueño del registro",
+        "Porque `du` suma lo que encuentra recorriendo directorios, y el archivo ya no tiene ningún nombre",
+        "Porque `du` redondea los tamaños, y con archivos tan grandes el redondeo se come los gigas"
       ],
       "correcta": 1,
       "explicacion": "`du` llega a cada archivo recorriendo directorios: lee las entradas de `/var/log` y sus subdirectorios y suma lo que ocupa cada inodo que encuentra. El inodo 131090 ya no está en ninguna entrada de ningún directorio, así que `du` no tiene cómo llegar a él. `df`, en cambio, pregunta al sistema de archivos cuántos bloques tiene ocupados, y esos bloques siguen ocupados. Por eso, cuando `df` y `du` no coinciden por mucho, una causa posible es un archivo borrado que sigue abierto. `du` corrió con `sudo`, así que pudo leer todas las carpetas: no es un problema de permisos, y tampoco de redondeo."

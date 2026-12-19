@@ -7,7 +7,7 @@
       "opciones": [
         "`ferreteria` 4, `pedidos` 5 y `lista.txt` 0: al borrar `atajo` se borró el último nombre de la lista",
         "`ferreteria` 6, `pedidos` 5 y `lista.txt` 1: cada carpeta nueva suma uno a todas las de arriba",
-        "`ferreteria` 3, `pedidos` 5 y `lista.txt` 1"
+        "`ferreteria` 3, `pedidos` 5 y `lista.txt` 1: cada subdirectorio suma uno solo, al directorio que lo contiene"
       ],
       "correcta": 2,
       "explicacion": "3, 5 y 1. Con la fórmula $\\text{enlaces} = 2 + s$: `ferreteria` se quedó con un solo subdirectorio, `pedidos`, así que tiene $2 + 1 = 3$; `pedidos` tiene tres, `enero`, `febrero` y `marzo`, así que tiene $2 + 3 = 5$. La prueba propia dio exactamente esos números. Un subdirectorio suma uno solo al directorio que lo contiene, con su `..`: no le suma nada al de más arriba. Y `lista.txt` sigue con 1, el nombre que tiene en `pedidos`: el enlace simbólico `atajo` apuntaba al nombre `../pedidos/lista.txt`, no al inodo, así que nunca entró en la cuenta y borrarlo no la cambia."

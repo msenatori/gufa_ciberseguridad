@@ -1,5 +1,5 @@
 {
-  "original": "3087f64262ae",
+  "original": "3ef88e6ba633",
   "recursos": {
     "cpu": {
       "titulo": "Computation Structures (MIT 6.004, 2017)",
@@ -188,6 +188,30 @@
     "procmon": {
       "titulo": "Process Monitor v4.21 (Sysinternals)",
       "por_que": "The page for Process Monitor, a free tool, with no account needed, that shows in real time the activity on files, on the Windows registry and on processes and threads. The page is published under a CC BY 4.0 license in the MicrosoftDocs/sysinternals repository on GitHub; the tool itself has the Sysinternals license, which isn’t open, and is downloaded from Microsoft’s site."
+    },
+    "paginas-man-archivos": {
+      "titulo": "Linux man pages: path_resolution(7), unlink(2), link(2), symlink(7), inode(7), rename(2), getdents(2) and proc_pid_fd(5)",
+      "por_que": "The man pages on names and files in Linux: how the kernel resolves a path, component by component, and which errors it gives; what unlink does with a file that is still open; what a hard link and a symbolic link are and why a hard link doesn’t cross from one file system to another; what an inode’s link count counts; what happens to open descriptors when a file is renamed; how a directory’s entries are read, and the links in /proc/<PID>/fd. The licenses are those of each page: they’re only linked."
+    },
+    "paginas-man-coreutils": {
+      "titulo": "GNU coreutils man pages: ls(1), stat(1), ln(1), rm(1), mv(1), df(1) and du(1)",
+      "por_que": "The pages for the class’s commands, in the GNU coreutils version: ls with -i and -a, stat with -c and -L, ln with and without -s, rm, mv, df and du. They’re the same ones man shows in the Debian virtual machine. They’re only linked."
+    },
+    "logrotate": {
+      "titulo": "logrotate(8), the logrotate man page",
+      "por_que": "The man page for logrotate, the tool that rotates logs in many Linux distributions. The copytruncate option explains why it exists: a program that can’t close its log keeps writing to the old file after it’s renamed. It’s only linked."
+    },
+    "apertura-redhat": {
+      "titulo": "How to find and free up Linux disk space | RHEL Field Guide (2026)",
+      "por_que": "A video of almost seven minutes in which a person shows in the terminal how to find what filled a Linux disk: confirms with df that a file system is at 100 %, finds a 36 GB log file with du and sort, removes it and sees with df that usage drops to 10 %; then shows two other searches, with du and with find. A YouTube video under the standard license: it’s only shown with the official player. The English subtitle track isn’t automatic; there’s no Spanish track that isn’t automatic."
+    },
+    "pwn-college-luminarium": {
+      "titulo": "Linux Luminarium (pwn.college)",
+      "por_que": "A free dojo to practice the Linux terminal on a machine in the browser, with modules on paths (“Pondering Paths”) and file commands (“Comprehending Commands”: ls -a, mv, rm, ln -s). It asks you to create a free account, so it’s optional in the class. The dojo’s content is published under the BSD 2-Clause license at github.com/pwncollege/linux-luminarium; it’s only linked, without copying its challenges."
+    },
+    "crashcourse-archivos": {
+      "titulo": "Files & File Systems: Crash Course Computer Science #20 (2017)",
+      "por_que": "A twelve-minute video that explains how a file system stores names, metadata and blocks on a disk, from a flat system to a hierarchical one with folders. A YouTube video under the standard license: it’s only linked. The English subtitle track isn’t automatic."
     }
   }
 }

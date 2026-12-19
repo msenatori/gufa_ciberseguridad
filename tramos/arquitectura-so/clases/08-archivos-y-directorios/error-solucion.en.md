@@ -1,0 +1,20 @@
+---
+original: a447184b88a3
+---
+# The three wrong statements
+
+The wrong ones are 3, 5 and 9.
+
+**3. “`pedidos` has 3 links because it holds three entries besides `..`: `.`, `enero` and `lista.txt`.”** An inode’s link count doesn’t count the entries **inside** the directory, but how many entries, in any directory, point **to it**. Three name `pedidos`: `pedidos` in the list of `ferreteria`, its own `.` and the `..` of `enero`. `lista.txt` adds nothing to `pedidos`: it’s an entry that points to another inode, 10812067. With the formula, $2 + 1 = 3$ because it has one subdirectory. That the number matches the wrong count is a coincidence: to notice, you had to look at `ferreteria`, which has 4 links and five entries inside. **What I’d sign:** “`pedidos` has 3 links: its name in `ferreteria`, its own `.` and the `..` of `enero`.” Minimal test: `touch pedidos/otro.txt` and `stat -c %h pedidos` still gives 3; `mkdir pedidos/febrero` raises it to 4.
+
+**5. “`precios/atajo` takes 20 bytes because it stores a copy of the first 20 bytes of `lista.txt`.”** A symbolic link stores as data the path it points to. The path is `../pedidos/lista.txt`, which has exactly 20 characters. It stores nothing from the list: if the name moves, the link is left dangling and opening it gives `ENOENT`, as statement 6 says. To notice, it was enough to count the characters of the path, or to remember the example in §39.15 of the book, where a link to `file` takes 4 bytes. **What I’d sign:** “`precios/atajo` takes 20 bytes because it stores the path `../pedidos/lista.txt`.” Minimal test: `readlink precios/atajo` shows the path, and a link to a longer path takes more bytes even if it points to the same file.
+
+**9. “From `pedidos`, opening `lista.txt/../enero` reaches `enero`.”** The kernel doesn’t cross out components of the path before walking it: it resolves them one by one, in order. `lista.txt` is in `pedidos`, but it’s a regular file and the path goes on, so the walk stops there with `ENOTDIR`. For `..` to work, the component before it has to be a directory, because `..` is an entry that lives inside it. **What I’d sign:** “From `pedidos`, opening `lista.txt/../enero` fails with `ENOTDIR`, because `lista.txt` isn’t a directory.” Minimal test: `strace -e trace=openat cat lista.txt/../enero` from `pedidos`; our own test gave `openat(AT_FDCWD, "lista.txt/../enero", O_RDONLY) = -1 ENOTDIR (Not a directory)`.
+
+**The correct ones that look like mistakes.**
+- 1 and 8 also talk about `..` and they’re right. In 1, both `..` show 10812063, the `.` of `ferreteria`. In 8, each component before a `..` is a directory: `..` leads to `ferreteria`, `precios` is a directory, the other `..` goes back to `ferreteria` and `stock.txt`, 10812064, is there. That’s exactly the difference with 9.
+- 2 counts correctly what 3 counts wrongly: who points to `ferreteria`, not what’s inside it.
+- 4 and 6 talk about the symbolic link and both are right: it points to a name, which is why it doesn’t add to the list’s link count and why it dangles when the name changes, even though the inode is still the same.
+- 7 is right because it meets both conditions: it’s the last name and nobody has the file open. If a process had it open, the inode would keep existing until it’s closed.
+
+> **Source:** the link count, from [inode(7)](https://man7.org/linux/man-pages/man7/inode.7.html); the content of a symbolic link and the dangling reference, from §39.15, “Symbolic Links,” in [Operating Systems: Three Easy Pieces](https://pages.cs.wisc.edu/~remzi/OSTEP/file-intro.pdf), which is only linked (no open license), and from [symlink(7)](https://man7.org/linux/man-pages/man7/symlink.7.html); the one-component-at-a-time walk and `ENOTDIR`, from [path_resolution(7)](https://man7.org/linux/man-pages/man7/path_resolution.7.html), “Step 2”; freeing the file, from [unlink(2)](https://man7.org/linux/man-pages/man2/unlink.2.html). The man pages are only linked and summarized in our own words. The outputs come from our own tests and the explanation is our own.
