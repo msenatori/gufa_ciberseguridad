@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Un archivo de Linux les da permiso de lectura y escritura a su dueña, Marta, ninguno a las cuentas de su grupo, `ferreteria`, y de lectura a todas las demás cuentas. Tomás es del grupo `ferreteria`; Lucía no. ¿Quién puede leer el archivo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Solo Marta: si al grupo no le dan nada, a las demás cuentas, que están más lejos, tampoco les puede tocar más",
+        "Marta y Lucía: a Tomás le tocan los permisos del grupo, sin lectura, aunque los de las demás cuentas la tengan",
+        "Las tres: a Tomás le alcanza con que una de sus dos clases, el grupo o las demás cuentas, le dé la lectura"
+      ],
+      "correcta": 1,
+      "explicacion": "Marta y Lucía. El archivo es `-rw----r--`, 604 en octal. El núcleo elige una sola clase, en orden: si la cuenta es la dueña, los permisos del dueño; si no, si alguno de sus grupos es el del archivo, los del grupo; si no, los de las demás. Tomás está en `ferreteria`, así que le tocan los del grupo, `---`, y el núcleo no sigue buscando: no le sirve que las demás cuentas tengan `r--`. Lucía no es dueña ni del grupo: le toca `r--`. En la prueba propia, con `-rw----r-- 1 marta ferreteria aviso.txt`, `cat` dio «Permission denied» para Tomás y mostró el contenido para Lucía. El error más probable es pensar que los permisos se suman, o que siempre van de más a menos del dueño a los demás: los números son independientes y quien los pone puede dejar a las demás cuentas con más que el grupo."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. En la ferretería, `stock.txt` es de Marta, del grupo `ferreteria`. Marta quiere que puedan modificarlo ella y Tomás, que es del grupo, y que Lucía, que no es del grupo, solo pueda leerlo. Su sobrino propone `chmod 646 stock.txt`. ¿Qué puede hacer después cada cuenta con el archivo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Marta y Tomás escriben y Lucía solo lee, que es lo pedido: el 646 es la forma en octal de `rw-rw-r--`",
+        "Las tres escriben: a Tomás le alcanza con el 6 de las demás, que vale para toda cuenta que no es la dueña",
+        "Marta y Lucía escriben y Tomás solo lee: a él le toca el 4 del grupo, aunque el 6 de las demás sea mayor"
+      ],
+      "correcta": 2,
+      "explicacion": "Marta y Lucía escriben, y Tomás solo lee. Cada dígito es una clase, en orden: dueño, grupo y demás. El 6 es `rw-` (4 + 2) y el 4 es `r--`, así que 646 es `rw-r--rw-`. Marta es la dueña y usa el primer 6. Tomás es del grupo, así que le toca el 4 del medio, y el núcleo no sigue buscando: no le sirve el 6 de las demás. Lucía no es dueña ni del grupo: le toca el último 6 y puede escribir. En la prueba propia, con `-rw-r--rw- 1 marta ferreteria stock.txt`, agregar una línea funcionó para Marta y Lucía y dio «Permission denied» para Tomás; las tres pudieron leer. Lo que Marta pedía es `rw-rw-r--`, 664, como estaba el archivo en la lectura: quien elige la primera opción confunde el orden de los dígitos. Quien elige la segunda cree que una cuenta puede usar más de una clase."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. `planilla.txt` está en `-rw-rw-r-- 1 marta ferreteria`. Marta quiere que Tomás, del grupo `ferreteria`, pueda leerla pero no modificarla, y que Lucía, que no es del grupo, no pueda ni leerla. Ella tiene que seguir pudiendo leer y escribir. ¿Qué comando deja exactamente eso?",
+      "tipo": "opcion",
+      "opciones": [
+        "`chmod g-w,o-r planilla.txt`, que le saca la escritura al grupo y la lectura a las demás: `rw-r-----`",
+        "`chmod 064 planilla.txt`, que le da al grupo lectura y escritura y deja a las demás cuentas con lectura",
+        "`chmod o-r planilla.txt`, que deja `rw-rw----`, porque sacarle la lectura a las demás alcanza para todo"
+      ],
+      "correcta": 0,
+      "explicacion": "`chmod g-w,o-r` le saca la escritura al grupo y la lectura a las demás, y no toca lo de la dueña: queda `rw-r-----`, que en octal es 6, 4 y 0. Marta lee y escribe con los permisos del dueño, Tomás solo lee con los del grupo y Lucía no tiene nada. `chmod 064` es un error de orden: el primer dígito es el de la dueña, así que Marta quedaría sin ningún permiso, el grupo con `rw-` y las demás con `r--`, lo contrario de lo pedido. `chmod o-r` deja a Lucía afuera, pero el grupo conserva la `w` y Tomás podría modificar la planilla."
+    }
+  ]
+}
