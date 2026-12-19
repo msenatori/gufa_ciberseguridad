@@ -59,7 +59,8 @@
     {
       "numero": 6,
       "titulo": "Procesos en Windows y Linux",
-      "practica": "Identificar procesos, hilos y memoria en el índice en inglés de Windows Internals, capítulos 3 a 5. Comparar cómo aparecen en dos listados de ejemplo de Windows y Linux."
+      "practica": "Identificar procesos, hilos y memoria en el índice en inglés de Windows Internals, capítulos 3 a 5. Comparar cómo aparecen en dos listados de ejemplo de Windows y Linux.",
+      "carpeta": "06-procesos-en-windows-y-linux"
     },
     {
       "numero": 7,

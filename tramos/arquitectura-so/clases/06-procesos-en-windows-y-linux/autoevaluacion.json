@@ -1,0 +1,59 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. En Windows, el programa de turnos de un consultorio tiene dos hilos, uno por mostrador, y los dos hacen `turno = turno + 1` sobre una variable global. Alguien dice que en Windows no se puede perder un turno, porque cada hilo tiene su propio contexto, con sus registros. ¿Tiene razón?",
+      "tipo": "opcion",
+      "opciones": [
+        "No: los hilos comparten el espacio de direcciones del proceso, y la suma son varias instrucciones; si el sistema cambia de hilo en el medio, se pierde una",
+        "Sí: el contexto de cada hilo incluye su copia de los datos globales, así que cada mostrador suma en la suya",
+        "Sí, pero solo con una CPU: con varias, cada hilo corre en la suya y las sumas no se pisan"
+      ],
+      "correcta": 0,
+      "explicacion": "No tiene razón. El contexto de un hilo en Windows son sus registros, sus pilas y su bloque de entorno, no los datos globales: esos están en el espacio de direcciones del proceso, que todos sus hilos comparten. Es la condición de carrera de la clase 5: cargar, sumar y guardar son tres instrucciones, y que cada hilo tenga sus registros es justamente lo que permite que dos hilos carguen el mismo valor y guarden el mismo resultado. Con varias CPU no se arregla, se agrava: los dos hilos pueden estar en la sección crítica al mismo tiempo. Lo que falta, en Windows y en Linux, es exclusión mutua."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. En Windows, el proceso 8020, `planilla.exe`, tiene cuatro hilos y creó al proceso 8344, otro programa. Un tercer programa termina el 8020 con `TerminateProcess`. ¿Qué queda corriendo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: terminan los cuatro hilos del 8020 y también el 8344, porque es su hijo",
+        "Los tres hilos que no eran el principal, que pasan a depender del 8344",
+        "El 8344, con sus hilos; del 8020 no queda ningún hilo"
+      ],
+      "correcta": 2,
+      "explicacion": "Sigue el 8344. Con `TerminateProcess`, todos los hilos del proceso terminan enseguida, sin ejecutar más código: del 8020 no queda nada. Pero el sistema no termina a los procesos hijos que creó: el 8344 sigue, y su `ParentProcessId` sigue diciendo 8020. Quien espera que termine el hijo piensa en un árbol en el que el padre arrastra a los hijos; ni Windows ni Linux funcionan así. Y un hilo no pasa de un proceso a otro: los hilos son del proceso que los tiene, y terminan con él."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. En una investigación, un analista ve en Windows que un `powershell.exe` tiene `ParentProcessId` 7128, y que hoy el proceso 7128 es `winword.exe`. Escribe en su informe que un documento de Word lanzó PowerShell. ¿Firmarías esa conclusión? Justificá con lo que guarda `ParentProcessId`, decí qué dato pedirías para confirmarla o descartarla y qué resultado te haría cambiar de idea.",
+      "tipo": "abierta",
+      "respuesta_modelo": "No la firmaría todavía. `ParentProcessId` guarda el identificador del proceso que creó a `powershell.exe`, tal como era cuando lo creó. Ese proceso puede haber terminado, y los identificadores se reutilizan: el 7128 puede ser hoy un Word que se abrió después. Pediría la fecha de creación (`CreationDate` en `Win32_Process`) de los dos procesos. Si `winword.exe` se creó después que `powershell.exe`, no puede ser su padre, y la conclusión cae. Si se creó antes y sigue vivo desde entonces, cuando se creó PowerShell el 7128 era ese Word, porque un identificador es único mientras su proceso vive: ahí la conclusión se sostiene. Cambiaría de idea en un sentido o en el otro según ese orden de fechas.",
+      "explicacion": "Lo que decide es que el identificador del padre es un número guardado, no un vínculo con un proceso vivo. La documentación de `Win32_Process` lo advierte con estas palabras: el proceso de `ParentProcessId` puede haber terminado, y el número puede corresponder a otro proceso que lo recibió después; para saberlo, sugiere comparar las fechas de creación. Una respuesta que firma porque «el padre es Word» toma el número como si fuera el `PPID` de Linux de un padre vivo. Una que descarta sin mirar las fechas también se apura: el padre puede ser Word. Y la regla que cierra el caso es la de la unicidad: mientras un proceso vive, nadie más tiene su identificador."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. En Linux, la shell `bash` con PID 1302 ejecuta el comando `./copias`. Justo después del `fork` y antes del `exec`, ¿qué hay?",
+      "tipo": "opcion",
+      "opciones": [
+        "Un solo proceso, el 1302, que ya ejecuta `copias` en un hilo nuevo",
+        "Dos procesos que ejecutan `bash`: el 1302 y un hijo con otro PID, que enseguida reemplaza su programa por `copias`",
+        "Dos procesos: el 1302, que ejecuta `bash`, y un hijo que ya ejecuta `copias`, porque `fork` recibe el programa que hay que correr"
+      ],
+      "correcta": 1,
+      "explicacion": "Dos procesos que ejecutan `bash`. `fork` duplica al que la llama: el hijo tiene otro PID, su `PPID` es 1302 y su memoria es una copia de la de la shell, así que sigue ejecutando `bash`. Recién con `exec` el hijo reemplaza su programa por `copias`, sin cambiar de PID. Ese momento entre los dos pasos es el que, según el libro, aprovecha la shell para preparar cosas como mandar la salida a un archivo. La tercera opción describe a `CreateProcess` de Windows, que sí recibe el programa y crea el proceso con él en un solo paso. Y `fork` no crea un hilo: crea un proceso, con un solo hilo, el que llamó a `fork`."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. El mismo programa, con cinco hilos, muestra `HandleCount` 210 en Windows, y en Linux `ls /proc/<PID>/fd | wc -l` da 9. ¿Qué conclusión se sostiene?",
+      "tipo": "opcion",
+      "opciones": [
+        "La versión de Windows tiene 201 archivos abiertos de más: es una fuga de archivos que hay que corregir",
+        "Los dos números son por hilo: en Windows hay 42 handles por hilo y en Linux habría que multiplicar 9 por cinco",
+        "No se comparan directamente: un handle puede ser de un archivo, pero también de un hilo, un proceso o un evento"
+      ],
+      "correcta": 2,
+      "explicacion": "No se comparan directamente. `HandleCount` cuenta todos los handles abiertos del proceso, a cualquier objeto del sistema, y la lista de tipos de handle de Windows incluye archivos, procesos, hilos, eventos y más; `/proc/<PID>/fd` muestra descriptores de archivo. Para hablar de archivos de más habría que ver de qué es cada handle. Tampoco son números por hilo: la documentación de `Win32_Process` explica que `HandleCount` ya suma los handles de todos los hilos del proceso, y en Linux los descriptores de archivo son del proceso, compartidos por todos sus hilos, como viste en la clase 5: multiplicar cuenta varias veces lo mismo."
+    }
+  ]
+}

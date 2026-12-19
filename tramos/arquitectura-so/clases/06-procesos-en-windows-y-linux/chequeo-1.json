@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Un programa que trabaja con tres hilos corre en Windows y en Linux. ¿Cuántos procesos es en cada sistema?",
+      "tipo": "opcion",
+      "opciones": [
+        "Uno en Windows; en Linux, tres, porque el núcleo trata a cada hilo como una tarea con su propio identificador",
+        "Tres en cada sistema: cada hilo es un proceso liviano, con su propio identificador y su propia pila",
+        "Uno en cada sistema, con tres hilos que comparten el mismo espacio de direcciones"
+      ],
+      "correcta": 2,
+      "explicacion": "Uno en cada sistema. En Windows, el proceso reúne los recursos (el espacio de direcciones, los handles, el identificador de proceso) y los hilos son lo que se ejecuta adentro: `ThreadCount` 3 en una sola fila de `Win32_Process`. En Linux, los tres hilos forman un grupo que comparte un PID, el TGID, y `getpid` devuelve ese número en los tres: `ps` sin `-L` muestra una fila y con `-L`, tres filas con el mismo PID. El error más probable es tomar al pie de la letra que la página de `clone` llame «procesos» a los hilos de un grupo, o que `ps` llame `LWP`, proceso liviano, al identificador de cada hilo: cada hilo tiene su TID, pero lo que define al proceso es el PID compartido. Y tener pila propia no hace de un hilo un proceso: en los dos sistemas la pila de cada hilo está dentro del espacio de direcciones del proceso."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. El programa `visor` corre en los dos sistemas. En Linux, `ps -L` muestra dos filas con PID 2050, con `LWP` 2050 y 2057. En Windows, `Win32_Process` da `ProcessId` 3012, y la lista de hilos de `Get-Process -Id 3012` muestra los identificadores 3016 y 2988. ¿Cuál es el hilo principal en cada sistema?",
+      "tipo": "opcion",
+      "opciones": [
+        "En Linux, el 2050, porque su TID es igual al PID; en Windows, la lista de identificadores no alcanza para saberlo",
+        "En los dos, el de número más bajo: el 2050 en Linux y el 2988 en Windows, porque se crearon primero",
+        "En Windows, el 3016, porque es el más cercano al `ProcessId`; en Linux, cualquiera de los dos, porque comparten el PID"
+      ],
+      "correcta": 0,
+      "explicacion": "En Linux, el 2050: el primer hilo de un grupo tiene un TID igual al PID, y el 2057 es uno que se creó después. En Windows, cada hilo tiene su propio identificador, único en el sistema, y la documentación no lo relaciona con el del proceso ni con el orden en que se crearon los hilos: con la lista de identificadores sola no se sabe cuál es el principal. El error más probable es trasladar la regla de Linux a Windows, buscando el hilo que se parece al PID, o suponer que los números se dan en orden. En Linux el número más bajo coincide acá con el principal, pero por la regla del TID, no por el orden."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. En Windows, `Get-CimInstance Win32_Process -Filter \"Name='visor.exe'\" | Format-Table ProcessId, ParentProcessId, ThreadCount, HandleCount, Name` muestra dos filas: `4720 3312 5 210 visor.exe` y `5108 4720 2 64 visor.exe`. ¿Cuántos procesos y cuántos hilos hay, y qué relación tienen?",
+      "tipo": "opcion",
+      "opciones": [
+        "Un solo proceso, `visor.exe`, con siete hilos: las dos filas son el mismo programa",
+        "Dos procesos: el 4720, con cinco hilos, y el 5108, con dos; el 4720 creó al 5108",
+        "Dos hilos del proceso 3312, el 4720 y el 5108, con cinco y dos tareas cada uno"
+      ],
+      "correcta": 1,
+      "explicacion": "Dos procesos. `Win32_Process` da una fila por proceso, y cada fila tiene su `ProcessId`: el 4720 tiene cinco hilos y el 5108, dos. El `ParentProcessId` del 5108 es 4720: lo creó el otro `visor.exe`. Tener el mismo nombre no los hace un proceso, como las dos copias de `bash` de la clase 4: lo que importa es el identificador. Quien suma siete hilos lee las filas como si fueran las de `ps -L`, que muestra una por hilo. Y el 3312 no es un proceso con dos hilos: es el padre del 4720, el que lo creó. En Linux, el equivalente sería `ps` sin `-L`, con una fila por proceso, su `NLWP` y su `PPID`."
+    }
+  ]
+}
