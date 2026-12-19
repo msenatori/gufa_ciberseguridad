@@ -427,6 +427,50 @@
       "por_que": "Las páginas de manual sobre hilos en Linux: qué atributos comparten los hilos de un proceso y cuáles tiene cada uno, cómo se crea y termina un hilo, qué es el identificador de hilo, la carpeta /proc/[pid]/task y cómo actúan las señales en un proceso con varios hilos. Cada página tiene la licencia que le pusieron sus autores, y no son todas abiertas en el sentido de la tabla de este repo: solo se enlazan.",
       "tipo": "documento",
       "revisado": null
+    },
+    {
+      "id": "procesos-windows",
+      "titulo": "Processes and Threads (documentación de la API Win32)",
+      "autor": "Microsoft, en Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/procthread/about-processes-and-threads",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "La documentación oficial de procesos e hilos en Windows: qué tiene un proceso y qué tiene un hilo («About Processes and Threads»), sus identificadores («Process Handles and Identifiers» y «Thread Handles and Identifiers»), cómo se crea un proceso («Create processes»), qué heredan los hijos y qué tipos de handle hay («Inheritance»), qué termina un proceso o un hilo («Terminating a Process» y «Terminating a Thread») y qué es el conjunto de trabajo («Process Working Set»). El texto se publica con licencia CC BY 4.0 en el repositorio MicrosoftDocs/win32 de GitHub, y los ejemplos de código, con licencia MIT.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "listados-windows",
+      "titulo": "Get-Process, la clase Win32_Process y el comando start",
+      "autor": "Microsoft, en Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/windows/win32/cimwin32prov/win32-process",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Las tres páginas con las que se arman los listados de Windows de la clase: las propiedades de la clase Win32_Process, entre ellas ProcessId, ParentProcessId (con la advertencia sobre los identificadores que se reutilizan), ThreadCount, HandleCount y CreationDate; las columnas de Get-Process (https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-process?view=powershell-7.5), en su sección «Notes»; y las opciones del comando start (https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/start). Las tres se publican con licencia CC BY 4.0 en los repositorios MicrosoftDocs/win32, MicrosoftDocs/PowerShell-Docs y MicrosoftDocs/windowsserverdocs de GitHub.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "paginas-man-creacion",
+      "titulo": "Páginas de manual de Linux: fork(2), execve(2), _exit(2), exit(3), clone(2), pthread_exit(3) y PR_SET_CHILD_SUBREAPER(2const)",
+      "autor": "Proyecto Linux man-pages; publicadas por Michael Kerrisk en man7.org",
+      "url": "https://man7.org/linux/man-pages/man2/fork.2.html",
+      "licencia": "varias, una por página (solo enlace)",
+      "idioma": "en",
+      "por_que": "Las páginas de manual sobre cómo nace y cómo termina un proceso en Linux: fork duplica al que la llama, execve reemplaza el programa y conserva el proceso, _exit y exit dicen quién hereda a los hijos y a quién se le manda SIGHUP, clone define el grupo de hilos que comparte un PID, pthread_exit dice que el proceso termina con su último hilo y PR_SET_CHILD_SUBREAPER explica qué es un subreaper. Cada página tiene la licencia que le pusieron sus autores, y no son todas abiertas en el sentido de la tabla de este repo: solo se enlazan.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "pslist",
+      "titulo": "PsList v1.42 (Sysinternals)",
+      "autor": "Mark Russinovich, Sysinternals, en Microsoft Learn",
+      "url": "https://learn.microsoft.com/en-us/sysinternals/downloads/pslist",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "La página de PsList, una herramienta de línea de comandos gratuita, sin cuenta, que lista los procesos de Windows con sus hilos (Thd), handles (Hnd) y conjunto de trabajo (WS); con -d muestra cada hilo y con -t, el árbol de procesos. La página se publica con licencia CC BY 4.0 en el repositorio MicrosoftDocs/sysinternals de GitHub; la herramienta en sí tiene la licencia de Sysinternals, que no es abierta, y se baja del sitio de Microsoft.",
+      "tipo": "documento",
+      "revisado": null
     }
   ]
 }

@@ -1,0 +1,160 @@
+{
+  "id": "arquitectura-so/06",
+  "titulo": "Procesos en Windows y Linux: el mismo programa, dos listados",
+  "version": "0.1.0",
+  "estado": "borrador",
+  "saber_antes": [
+    "Explicar qué tiene propio un proceso y mirar procesos con ps y /proc en la máquina virtual, como en la clase 4 de este tramo.",
+    "Explicar qué comparten los hilos de un proceso y qué tiene cada uno, y mirarlos con ps -L y /proc/[pid]/task, como en la clase 5."
+  ],
+  "entender": [
+    "Qué es un proceso y qué es un hilo en Windows y en Linux, y cómo se reconocen en los listados de cada sistema.",
+    "Qué pasa con los hilos y con los procesos hijos cuando termina un hilo, un proceso o su padre, y qué columnas de memoria se pueden comparar o sumar."
+  ],
+  "construir": {
+    "que": "Una tabla que compara, columna por columna, un proceso con hilos en Linux y en Windows (identificadores, hilos, padre, lo abierto y la memoria), con las salidas de tu máquina virtual y un listado de Windows, más las pruebas de qué le pasa a un proceso cuyo padre terminó.",
+    "comprobar": "Antes de correr cada comando, anotá qué esperás ver y compará. Si tu tabla pone el identificador del hilo principal de Windows igual al PID, o suma la memoria de los hilos de un proceso, hay un error: buscá qué documento lo contradice antes de seguir."
+  },
+  "objetivos": [
+    "Identificar en un listado de Windows y en uno de Linux qué número es el proceso, cuáles son sus hilos y cuál es su padre.",
+    "Relacionar lo que la documentación de Windows dice que tiene un proceso y un hilo con lo que tienen en Linux.",
+    "Predecir qué pasa con los hilos y con los procesos hijos cuando termina un hilo, un proceso o el proceso padre, en Windows y en Linux.",
+    "Explicar por qué el conjunto de trabajo de Windows y el RSS de Linux no se pueden sumar entre hilos ni entre procesos que comparten páginas.",
+    "Comprobar en la máquina virtual qué padre recibe un proceso huérfano y qué PID conserva un proceso que cambia de programa con exec."
+  ],
+  "requiere": [
+    "arquitectura-so/05"
+  ],
+  "minutos": 300,
+  "bibliografia": [
+    {
+      "ref": "windows",
+      "grupo": "base",
+      "para_que": "En inglés, solo el índice, que Microsoft Press muestra gratis: dónde trata el libro la creación y el fin de un proceso (capítulo 3), lo que tiene un hilo (capítulo 4) y la pila y el conjunto de trabajo (capítulo 5). En la práctica, para ubicar cada tema."
+    },
+    {
+      "ref": "procesos-windows",
+      "grupo": "base",
+      "para_que": "En inglés. Qué tiene un proceso y qué tiene un hilo en Windows, sus identificadores, cómo se crea un proceso, qué lo termina, qué pasa con sus hijos y qué es el conjunto de trabajo. Es de donde salen las tres lecturas."
+    },
+    {
+      "ref": "listados-windows",
+      "grupo": "base",
+      "para_que": "En inglés. Las columnas de Get-Process y las propiedades de la clase Win32_Process (ProcessId, ParentProcessId, ThreadCount y HandleCount) con las que se arman los listados de Windows de la clase."
+    },
+    {
+      "ref": "paginas-man-creacion",
+      "grupo": "base",
+      "para_que": "En inglés. Cómo nace un proceso en Linux (fork(2) y execve(2)), cómo termina y quién adopta a sus hijos (_exit(2)), qué es un grupo de hilos (clone(2)) y cuándo termina un proceso al terminar sus hilos (pthread_exit(3))."
+    },
+    {
+      "ref": "paginas-man-hilos",
+      "grupo": "base",
+      "para_que": "En inglés. El identificador de hilo y su relación con el PID (gettid(2)) y qué termina todos los hilos de un proceso (pthread_create(3))."
+    },
+    {
+      "ref": "paginas-man-procesos",
+      "grupo": "base",
+      "para_que": "En inglés. La columna RSS de ps(1) y la línea VmRSS de /proc/[pid]/status, con lo que suma (proc_pid_status(5))."
+    },
+    {
+      "ref": "ostep",
+      "grupo": "base",
+      "para_que": "En inglés, capítulo 5, «Interlude: Process API»: fork (§5.1), exec (§5.3) y por qué Unix los separa (§5.4)."
+    },
+    {
+      "ref": "pslist",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Otra forma de listar procesos en Windows, con una herramienta gratuita de Sysinternals: con -d muestra cada hilo y con -t, el árbol de procesos. Sirve para repetir la práctica con otra herramienta."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "El mismo programa en dos computadoras (10 min)",
+      "texto": "Caso ficticio. Una ferretería de barrio usa un programa de copias de seguridad que hace tres tareas a la vez. Corre en la computadora del mostrador, con Windows, y en una máquina virtual con Linux. En las dos, un script lo lanza cada noche y termina enseguida, mientras el programa sigue copiando. ¿Esperás que el listado de procesos de cada sistema muestre lo mismo: cuántos procesos, cuántos hilos, qué número identifica a cada uno y quién figura como padre? ¿Qué le pasa al programa cuando termina el script que lo lanzó, en cada sistema? Contestá sin buscar y explicá por qué. Anotá también qué prueba te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que traés de las clases anteriores (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Un proceso para Windows, un proceso para Linux (12 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Qué número es cada cosa (8 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Cómo nace y cómo termina un proceso (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Cuando el padre se va (7 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Las columnas de la memoria (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Las dos copias de la ferretería (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "Dos sistemas, una tabla (160 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, buscá qué columna del listado o qué documento la decide: lo que tiene un hilo en Windows, qué termina un proceso, qué guarda ParentProcessId y qué cuenta RSS.",
+      "titulo": "El informe sobre `copias` (20 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (25 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (30 min)"
+    }
+  ]
+}

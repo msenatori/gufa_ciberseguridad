@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio, con páginas de 10. Un proceso tiene dos hilos. Su tabla pone la página 1 (datos globales) en el marco 07, la página 2 (pila del hilo 1) en el 14 y la página 3 (pila del hilo 2) en el 26, todas con permiso de leer y escribir. ¿A qué física va la dirección virtual 13 en cada hilo? ¿Qué pasa si el hilo 1 escribe por error en la 35?",
+      "tipo": "opcion",
+      "opciones": [
+        "La 13 va a la 073 en un hilo y a otra física en el otro; la MMU frena la escritura en la 35",
+        "La 13 va a la 073 en los dos hilos; la 35 va a la 265 y la escritura se hace, sobre la pila del hilo 2",
+        "La 13 va a la 073 en los dos hilos; la MMU frena la escritura en la 35, porque es la pila del otro hilo"
+      ],
+      "correcta": 1,
+      "explicacion": "La 13 está en la página 1, desplazamiento 3, y hay una sola tabla, la del proceso: $7 \\times 10 + 3 = 73$ en los dos hilos. La 35 está en la página 3, desplazamiento 5: $26 \\times 10 + 5 = 265$, una página con permiso de escribir, así que la escritura se hace y pisa la pila del hilo 2. Quien da otra física a la 13 en cada hilo piensa en dos procesos, cada uno con su tabla. Quien cree que la MMU frena la escritura supone que la pila de un hilo está protegida del otro: la tabla no dice de qué hilo es cada página, y entre hilos de un proceso no hay permisos que los separen. En esta clase vas a ver que Windows dice lo mismo de sus hilos: todos comparten el espacio de direcciones del proceso."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio, con el simulador `process-run.py` de la clase 4, entradas y salidas de 2 ticks (`-L 2`) y las reglas por omisión. Un proceso solo calcula durante 3 ticks (`c3`) y otro hace una entrada y salida (`i`). ¿Cuál conviene que empiece, y cuántos ticks tarda todo en cada orden?",
+      "tipo": "opcion",
+      "opciones": [
+        "Conviene que empiece el de la entrada y salida: así tarda 5 ticks; si empieza el que calcula, tarda 7",
+        "Da lo mismo: en los dos órdenes tarda 5 ticks, porque el trabajo total es el mismo",
+        "Conviene que empiece el que calcula, para que termine antes lo más largo: así tarda 5 ticks; al revés, 7"
+      ],
+      "correcta": 0,
+      "explicacion": "Conviene que empiece el de la entrada y salida. Con `-P i:c3`, el proceso 0 lanza su entrada y salida en el tick 1 y queda bloqueado en los ticks 2 y 3; mientras tanto, el otro calcula en los ticks 2, 3 y 4, y en el 5 el primero termina su entrada y salida: 5 ticks, con la CPU ocupada el 100 %. Con `-P c3:i`, el que calcula usa los ticks 1 a 3, el otro lanza su entrada y salida en el 4 y la CPU queda sin uso en los ticks 5 y 6, porque ya no queda nadie que la aproveche: 7 ticks. El trabajo total es el mismo, pero no da lo mismo: lo que cambia es si la espera se superpone con el cálculo de otro. Lo comprobás con `python3 process-run.py -P i:c3 -L 2 -c -p` y con `-P c3:i`."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Desde una shell con PID 905 lanzás dos veces el mismo script en segundo plano. `ps` muestra los procesos 2610 y 2611, los dos con `PPID` 905. ¿Qué afirmación es correcta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Son dos hilos del proceso 905: tienen el mismo `PPID` porque son parte del mismo proceso",
+        "Son un solo proceso con dos copias del script en memoria, porque ejecutan el mismo programa",
+        "Son dos procesos, hijos de la misma shell, cada uno con su PID y sus datos, aunque ejecuten el mismo programa"
+      ],
+      "correcta": 2,
+      "explicacion": "Son dos procesos. Cada fila de `ps` sin `-L` es un proceso, con su PID: el 2610 y el 2611 tienen cada uno sus registros, sus datos y sus archivos abiertos, como las dos copias de `espera.sh` de la clase 4. El `PPID` dice quién los creó: la misma shell, el 905. Si fueran hilos de un proceso compartirían el PID, no el `PPID`, como los hilos que viste con `ps -L` en la clase 5. Y ejecutar el mismo programa no los junta en un proceso: a lo sumo comparten las páginas de las instrucciones. En esta clase vas a ver qué pasa con ese `PPID` cuando el padre termina, en Linux y en Windows."
+    }
+  ]
+}
