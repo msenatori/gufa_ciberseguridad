@@ -14,15 +14,15 @@
     },
     {
       "id": "c1-2",
-      "enunciado": "En el video, el ejemplo termina con `chmod 764 filename`. ¿Qué permisos le quedan a cada clase, y qué parte de la regla de esta clase el video no muestra?",
+      "enunciado": "Caso ficticio. En la ferretería, `stock.txt` es de Marta, del grupo `ferreteria`. Marta quiere que puedan modificarlo ella y Tomás, que es del grupo, y que Lucía, que no es del grupo, solo pueda leerlo. Su sobrino propone `chmod 646 stock.txt`. ¿Qué puede hacer después cada cuenta con el archivo?",
       "tipo": "opcion",
       "opciones": [
-        "Dueño `rwx`, grupo `rw-` y demás `r--`; no muestra que el dueño siempre conserva todos los permisos, diga lo que diga el número",
-        "Dueño `rwx`, grupo `r-x` y demás `r--`; no muestra cómo se pasan las letras a octal, que es lo que usa `chmod`",
-        "Dueño `rwx`, grupo `rw-` y demás `r--`; no muestra que cada cuenta tiene una sola clase: el dueño podría tener menos"
+        "Marta y Tomás escriben y Lucía solo lee, que es lo pedido: el 646 es la forma en octal de `rw-rw-r--`",
+        "Las tres escriben: a Tomás le alcanza con el 6 de las demás, que vale para toda cuenta que no es la dueña",
+        "Marta y Lucía escriben y Tomás solo lee: a él le toca el 4 del grupo, aunque el 6 de las demás sea mayor"
       ],
       "correcta": 2,
-      "explicacion": "El 7 es `rwx` (4 + 2 + 1), el 6 es `rw-` (4 + 2) y el 4 es `r--`, como dice el video. Lo que no muestra es que el núcleo aplica una sola clase a cada cuenta: con `chmod 464`, la dueña queda con `r--` y no puede escribir, aunque el grupo tenga `rw-`, como le pasó a Marta en la lectura. El video dice que el dueño es quien más control tiene, y es cierto en otro sentido: puede cambiar los permisos con `chmod` cuando quiera, aunque en ese momento no tenga ninguno. Quien elige `r-x` para el grupo confunde el 6 con el 5. Y el video sí muestra la notación octal: es justamente cómo llega a 764."
+      "explicacion": "Marta y Lucía escriben, y Tomás solo lee. Cada dígito es una clase, en orden: dueño, grupo y demás. El 6 es `rw-` (4 + 2) y el 4 es `r--`, así que 646 es `rw-r--rw-`. Marta es la dueña y usa el primer 6. Tomás es del grupo, así que le toca el 4 del medio, y el núcleo no sigue buscando: no le sirve el 6 de las demás. Lucía no es dueña ni del grupo: le toca el último 6 y puede escribir. En la prueba propia, con `-rw-r--rw- 1 marta ferreteria stock.txt`, agregar una línea funcionó para Marta y Lucía y dio «Permission denied» para Tomás; las tres pudieron leer. Lo que Marta pedía es `rw-rw-r--`, 664, como estaba el archivo en la lectura: quien elige la primera opción confunde el orden de los dígitos. Quien elige la segunda cree que una cuenta puede usar más de una clase."
     },
     {
       "id": "c1-3",

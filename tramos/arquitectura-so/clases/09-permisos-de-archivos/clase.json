@@ -45,7 +45,7 @@
     {
       "ref": "paginas-man-comandos-permisos",
       "grupo": "base",
-      "para_que": "En inglés. Las páginas de los comandos de la clase: `chmod`, `chown`, `id` y `stat` de GNU coreutils, `namei` de util-linux y `adduser` de Debian 13."
+      "para_que": "En inglés. Las páginas de los comandos de la clase: `chmod`, `chown`, `id`, `stat` e `install` de GNU coreutils, `namei` y `runuser` de util-linux y `adduser` de Debian 13."
     },
     {
       "ref": "strace-manual",
@@ -53,14 +53,14 @@
       "para_que": "En inglés. Cómo se lee cada línea de una traza; la clase la usa para ver qué llamada falla con `EACCES` o `EPERM` y en qué ruta."
     },
     {
-      "ref": "apertura-bytebytego",
-      "grupo": "base",
-      "para_que": "En inglés, con subtítulos en inglés. El video de la apertura: el tramo de 00:00 a 01:55 presenta las tres clases de cuentas, los tres permisos y la notación octal con `chmod 764`. El resto muestra los bits especiales, que la clase no usa salvo la `t` de `/tmp`."
-    },
-    {
       "ref": "pwn-college-luminarium",
       "grupo": "profundizar",
       "para_que": "En inglés. Los módulos «Perceiving Permissions» y «Untangling Users» del Linux Luminarium practican `chmod`, `chown`, grupos y root en una máquina en el navegador. Es gratis, pero pide crear una cuenta: es optativo y nada de la clase depende de él."
+    },
+    {
+      "ref": "apertura-bytebytego",
+      "grupo": "profundizar",
+      "para_que": "En inglés, con subtítulos solo en inglés (no hay pista en castellano que no sea automática). Un repaso animado para después de la lectura 1: el tramo de 00:00 a 01:55 presenta las tres clases de cuentas, los tres permisos y la notación octal con `chmod 764`, sin decir que cada cuenta usa una sola clase ni qué pasa con las carpetas. El resto muestra los bits especiales, que la clase no usa salvo la `t` de `/tmp`."
     }
   ],
   "decision": {
@@ -83,19 +83,10 @@
       "titulo": "Lo que traés de las clases anteriores (6 min)"
     },
     {
-      "id": "apertura",
-      "tipo": "recurso",
-      "ref": "apertura-bytebytego",
-      "desde": "00:00",
-      "hasta": "01:55",
-      "para_que": "Mirá el tramo con subtítulos en inglés. Anotá tres cosas: qué tres clases de cuentas nombra, qué permite cada letra en un archivo y cómo calcula el 764 del ejemplo. Anotá también qué dice del dueño del archivo y fijate que no dice nada de las carpetas: la clase vuelve sobre las dos cosas.\nAlternativa en texto, si no podés ver el video: una animación explica que cada archivo tiene un dueño (*user*), un grupo (*group*) y los demás (*others*), y que el dueño es quien más control tiene. Los permisos son leer (*read*), escribir (*write*) y ejecutar (*execute*): leer el contenido, modificarlo y correrlo como programa. Cada grupo de tres se puede escribir en binario (111), en octal (7, porque lectura vale 4, escritura 2 y ejecución 1) o con letras (`rwx`). En el ejemplo, el dueño tiene `rwx` (7), el grupo `rw-` (6) y los demás `r--` (4): `chmod 764 filename`.",
-      "titulo": "Tres clases de cuentas (2 min)"
-    },
-    {
       "id": "lectura",
       "tipo": "lectura",
       "archivo": "lectura-1.md",
-      "titulo": "Diez caracteres y una sola regla (11 min)"
+      "titulo": "Diez caracteres y una sola regla (13 min)"
     },
     {
       "id": "chequeo-1",
