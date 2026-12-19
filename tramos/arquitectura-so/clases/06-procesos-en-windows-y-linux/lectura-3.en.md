@@ -21,10 +21,10 @@ Fictional case, with `copias`. Another night, the owner of the hardware store la
 
 ```text
 PS> Get-Process -Name copias |
->>   Format-Table Id, @{n='WS(K)';e={[int]($_.WorkingSet64/1KB)}}, @{n='Hilos';e={$_.Threads.Count}}
+>>   Format-Table Id, @{n='WS(K)';e={[int]($_.WorkingSet64/1KB)}}, @{n='Threads';e={$_.Threads.Count}}
 
-  Id WS(K) Hilos
-  -- ----- -----
+  Id WS(K) Threads
+  -- ----- -------
 6248  5832     3
 6904  5740     3
 ```

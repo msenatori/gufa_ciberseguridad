@@ -32,13 +32,13 @@ Throughout the practice you’ll fill in this table. Copy it into your notebook 
 
 ## 2. Processes on your Linux (55 min)
 
-Start the Debian virtual machine from class 3 and log in with your user. You’ll use `hilos`, the two-thread program from class 5. If you don’t have it, write it and compile it again as in part 2 of that practice.
+Start the Debian virtual machine from class 3 and log in with your user. You’ll use `threads`, the two-thread program from class 5. If you don’t have it, write it and compile it again as in part 2 of that practice.
 
 1. **Before running it**, fill in the “Linux: which column or file” column of the table and write what value you expect in each row, except the two about the parent.
-2. Run `./hilos 1000 600 &` and, while it waits, copy the output of:
+2. Run `./threads 1000 600 &` and, while it waits, copy the output of:
 
    ```sh
-   ps -L -o pid,ppid,lwp,nlwp,stat,rss,cmd -C hilos
+   ps -L -o pid,ppid,lwp,nlwp,stat,rss,cmd -C threads
    grep -E '^(Tgid|Pid|PPid|Threads|VmRSS)' /proc/<PID>/status
    ls /proc/<PID>/fd | wc -l
    ```
@@ -47,8 +47,8 @@ Start the Debian virtual machine from class 3 and log in with your user. You’l
 3. **An orphan.** Before running it, write what `PPID` you expect the child to have after its parent ends. Then:
 
    ```sh
-   bash -c 'sleep 600 & echo "hijo $!"; echo "padre $$"'
-   ps -o pid,ppid,stat,cmd -p <hijo>
+   bash -c 'sleep 600 & echo "child $!"; echo "parent $$"'
+   ps -o pid,ppid,stat,cmd -p <child>
    ```
 
    The `bash` you launched creates a `sleep` in the background, shows the two numbers and ends. If the child’s `PPID` is neither the parent’s nor 1, find out who it is with `ps -o pid,cmd -p <PPID>` and look up what a *subreaper* is in the [PR_SET_CHILD_SUBREAPER(2const)](https://man7.org/linux/man-pages/man2/PR_SET_CHILD_SUBREAPER.2const.html) man page. Fill in the row “Parent, after it ends.”
@@ -60,7 +60,7 @@ Start the Debian virtual machine from class 3 and log in with your user. You’l
    ```
 
    Which row is this `sleep`? What number did the `bash` show and what number does the `sleep` have? Explain it with the “Effect on process attributes” section of [execve(2)](https://man7.org/linux/man-pages/man2/execve.2.html).
-5. End what you left running: `kill <PID of hilos> <hijo> <PID of sleep 601>`, and check with `ps` that nothing is left.
+5. End what you left running: `kill <PID of threads> <child> <PID of sleep 601>`, and check with `ps` that nothing is left.
 
 **To pick up later:** keep the outputs, the table with what you expected and what you observed, and your explanations.
 
