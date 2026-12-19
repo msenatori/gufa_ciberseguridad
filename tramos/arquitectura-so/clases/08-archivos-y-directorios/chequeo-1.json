@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "En un sistema de archivos de Linux como ext4, ¿dónde se guarda el nombre de un archivo?",
+      "tipo": "opcion",
+      "opciones": [
+        "En el inodo del archivo, junto con su tamaño, su dueño y sus fechas",
+        "En los primeros bytes del archivo, antes de los datos, como un encabezado",
+        "En el directorio que lo contiene, como una entrada que une el nombre con el número de inodo"
+      ],
+      "correcta": 2,
+      "explicacion": "En el directorio. Un directorio es una lista de pares (nombre, número de inodo); el inodo guarda el tamaño, el dueño, las fechas, dónde están los bytes y cuántos nombres apuntan a él, pero no el nombre. El error más probable es pensar que el nombre es una propiedad más del archivo, como el tamaño: si fuera así, un archivo no podría tener dos nombres, y en el bloque siguiente vas a ver que puede. Tampoco está en los bytes del archivo: `stock.txt` tiene 24 bytes, y son los 24 de `tornillos 40` y `tuercas 25`. Por eso renombrar un archivo no toca sus datos: cambia una entrada de un directorio."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "En el video, `df -hP` mostraba un sistema de archivos al 100 %. ¿Qué hizo después para encontrar qué lo ocupaba, y por qué no alcanzaba con `df`?",
+      "tipo": "opcion",
+      "opciones": [
+        "Corrió `du` desde `/`, que recorre las carpetas y suma lo que ocupa cada una: `df` dice cuánto está usado en total, no qué lo usa",
+        "Corrió `df` con otras opciones, que muestran el tamaño de cada carpeta: la primera vez le faltaba la opción `-P`",
+        "Miró con `ls -l` todas las carpetas de la raíz una por una, porque `du` no puede entrar en `/var/log`"
+      ],
+      "correcta": 0,
+      "explicacion": "`df` informa cuánto espacio hay usado y libre en cada sistema de archivos montado: dice que está lleno, no qué lo llena. Para saber qué, usó `du /`, que arranca en la raíz, recorre cada carpeta y suma lo que ocupan los archivos que encuentra en ellas; ordenó con `sort -rn` y vio arriba `/var` y `/var/log`. Recién ahí usó `ls -l` en `/var/log` y encontró `biglog`, de 36 GB. La opción `-P` de `df` solo cambia el formato de la tabla. Guardá esta diferencia: `du` encuentra los archivos recorriendo directorios, es decir, por sus nombres."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. En la carpeta `ferreteria`, `stock.txt` es un archivo común y `pedidos` es un directorio vacío. Desde `ferreteria`, un programa intenta abrir `pedidos/../stock.txt/enero`. ¿Qué devuelve `openat`?",
+      "tipo": "opcion",
+      "opciones": [
+        "-1 con `ENOENT`, porque en `pedidos` no hay ningún archivo llamado `enero`",
+        "-1 con `ENOTDIR`, porque `stock.txt` existe pero no es un directorio y la ruta sigue después",
+        "Un descriptor, el 3: el núcleo ignora lo que sigue a un archivo común y abre `stock.txt`"
+      ],
+      "correcta": 1,
+      "explicacion": "`ENOTDIR`. Recorré la ruta de a un componente: `pedidos` está en `ferreteria` y es un directorio; `..` dentro de `pedidos` vuelve a `ferreteria`; `stock.txt` está en `ferreteria`, pero es un archivo común y todavía queda un componente, `enero`, que habría que buscar adentro. Un archivo no tiene lista de nombres: el recorrido se corta con «Not a directory». Quien elige `ENOENT` busca `enero` en `pedidos`, pero `..` ya había vuelto a `ferreteria`; además, `ENOENT` sería el error si un componente no existiera. Y el núcleo no ignora componentes: si sobra algo, falla."
+    }
+  ]
+}

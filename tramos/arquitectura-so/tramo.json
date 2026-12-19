@@ -71,7 +71,8 @@
     {
       "numero": 8,
       "titulo": "Archivos y directorios en Linux",
-      "practica": "Consultar cómo se representa una ruta en Operating Systems: Three Easy Pieces en inglés, §39.1. Practicar con archivos en la máquina virtual propia o en los primeros dojos gratuitos de pwn.college de Arizona State University."
+      "practica": "Consultar cómo se representa una ruta en Operating Systems: Three Easy Pieces en inglés, §39.1. Practicar con archivos en la máquina virtual propia o en los primeros dojos gratuitos de pwn.college de Arizona State University.",
+      "carpeta": "08-archivos-y-directorios"
     },
     {
       "numero": 9,

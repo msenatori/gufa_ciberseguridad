@@ -541,6 +541,80 @@
       "por_que": "La página de Process Monitor, una herramienta gratuita, sin cuenta, que muestra en tiempo real la actividad de archivos, del registro de Windows y de procesos e hilos. La página se publica con licencia CC BY 4.0 en el repositorio MicrosoftDocs/sysinternals de GitHub; la herramienta en sí tiene la licencia de Sysinternals, que no es abierta, y se baja del sitio de Microsoft.",
       "tipo": "documento",
       "revisado": null
+    },
+    {
+      "id": "paginas-man-archivos",
+      "titulo": "Páginas de manual de Linux: path_resolution(7), unlink(2), link(2), symlink(7), inode(7), rename(2), getdents(2) y proc_pid_fd(5)",
+      "autor": "Proyecto Linux man-pages; publicadas por Michael Kerrisk en man7.org",
+      "url": "https://man7.org/linux/man-pages/man7/path_resolution.7.html",
+      "licencia": "varias, una por página (solo enlace)",
+      "idioma": "en",
+      "por_que": "Las páginas de manual sobre nombres y archivos en Linux: cómo resuelve el núcleo una ruta, componente por componente, y qué errores da; qué hace unlink con un archivo que sigue abierto; qué son un enlace duro y uno simbólico y por qué el duro no cruza de un sistema de archivos a otro; qué cuenta el número de enlaces de un inodo; qué pasa con los descriptores abiertos cuando se renombra un archivo; cómo se leen las entradas de un directorio, y los enlaces de /proc/<PID>/fd. Las licencias son las de cada página: solo se enlazan.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "paginas-man-coreutils",
+      "titulo": "Páginas de manual de GNU coreutils: ls(1), stat(1), ln(1), rm(1), mv(1), df(1) y du(1)",
+      "autor": "Proyecto GNU coreutils; publicadas por Michael Kerrisk en man7.org",
+      "url": "https://man7.org/linux/man-pages/man1/ls.1.html",
+      "licencia": "varias (solo enlace)",
+      "idioma": "en",
+      "por_que": "Las páginas de los comandos de la clase, en la versión de GNU coreutils: ls con -i y -a, stat con -c y -L, ln con y sin -s, rm, mv, df y du. Son las mismas que muestra man en la máquina virtual con Debian. Solo se enlazan.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "logrotate",
+      "titulo": "logrotate(8), página de manual de logrotate",
+      "autor": "Los desarrolladores de logrotate; publicada por Michael Kerrisk en man7.org",
+      "url": "https://man7.org/linux/man-pages/man8/logrotate.8.html",
+      "licencia": "GPL-2.0 (programa; solo enlace)",
+      "idioma": "en",
+      "por_que": "La página de manual de logrotate, la herramienta que rota los registros en muchas distribuciones de Linux. La opción copytruncate explica por qué existe: un programa que no puede cerrar su registro sigue escribiendo en el archivo viejo después de renombrarlo. Solo se enlaza.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "apertura-redhat",
+      "titulo": "How to find and free up Linux disk space | RHEL Field Guide (2026)",
+      "autor": "Scott McBrien, Red Hat",
+      "url": "https://www.youtube.com/watch?v=ZjqF6aJBAKc",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "subtitulos": [
+        "en"
+      ],
+      "por_que": "Video de casi siete minutos en el que una persona muestra en la terminal cómo encontrar qué llenó un disco de Linux: confirma con df que un sistema de archivos está al 100 %, encuentra con du y sort un archivo de registro de 36 GB, lo borra y ve con df que el uso baja al 10 %; después muestra otras dos búsquedas, con du y con find. Video de YouTube con la licencia estándar: solo se muestra con el reproductor oficial. La pista de subtítulos en inglés no es automática; no tiene pista en castellano que no sea automática.",
+      "tipo": "video",
+      "embebible": true,
+      "revisado": null
+    },
+    {
+      "id": "pwn-college-luminarium",
+      "titulo": "Linux Luminarium (pwn.college)",
+      "autor": "pwn.college, Arizona State University",
+      "url": "https://pwn.college/linux-luminarium/",
+      "licencia": "BSD-2-Clause (repositorio del dojo; solo enlace)",
+      "idioma": "en",
+      "por_que": "Un dojo gratuito para practicar la terminal de Linux en una máquina en el navegador, con módulos sobre rutas («Pondering Paths») y comandos de archivos («Comprehending Commands»: ls -a, mv, rm, ln -s). Pide crear una cuenta gratuita, así que en la clase es optativo. El contenido del dojo se publica con licencia BSD 2-Clause en github.com/pwncollege/linux-luminarium; solo se enlaza, sin copiar sus retos.",
+      "tipo": "practica",
+      "revisado": null
+    },
+    {
+      "id": "crashcourse-archivos",
+      "titulo": "Files & File Systems: Crash Course Computer Science #20 (2017)",
+      "autor": "Carrie Anne Philbin, Crash Course",
+      "url": "https://www.youtube.com/watch?v=KN8YgJnShPM",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "subtitulos": [
+        "en"
+      ],
+      "por_que": "Video de doce minutos que explica cómo guarda un sistema de archivos nombres, metadatos y bloques en un disco, desde un sistema plano hasta uno jerárquico con carpetas. Video de YouTube con la licencia estándar: solo se enlaza. La pista de subtítulos en inglés no es automática.",
+      "tipo": "video",
+      "embebible": true,
+      "revisado": null
     }
   ]
 }
