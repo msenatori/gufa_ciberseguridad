@@ -1,0 +1,32 @@
+{
+  "original": "56920f602cae",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "A program needs to read a file that’s on the disk. On an operating system like Linux or Windows, how does it get it?",
+      "explicacion": "It asks the kernel. In user mode, an instruction that gives orders to a device raises an exception: if any program could do it, it could read the whole disk and permissions would be useless. The system call uses the trap instruction (`syscall` on x86-64), which raises the CPU to kernel mode and jumps to the address the kernel set up when it booted. The most likely mistake is to think that, since the program runs directly on the CPU, it can do anything: it runs directly, but in a limited mode. The C library doesn’t read the disk: it wraps the call, copies the arguments into registers and runs the trap, and the kernel always does the work, not only when something fails.",
+      "opciones": [
+        "It gives the disk the orders itself, because its instructions run directly on the CPU, with no go-between",
+        "It asks the kernel with a special instruction that switches the CPU to kernel mode and jumps to a point the kernel set",
+        "The C library reads the disk in user mode, and the kernel steps in only when a read error shows up"
+      ]
+    },
+    "c1-2": {
+      "enunciado": "In the video, the C program called `printf` to write to the screen, but `strace` showed `write`. What does that show?",
+      "explicacion": "`strace` shows system calls, the boundary between the program and the kernel. `printf` is a C library function: it builds the text with its formats and, to send it to the screen, ends up making the `write` system call on standard output, file descriptor 1. That’s why `write` shows up in the trace and not `printf`. They aren’t the same function with two names: `printf` does work of its own before calling the kernel. And there’s no need to assume the compiler changed anything: in the video the library code is followed down to the `syscall` instruction. The same happens with `open`, which on Linux ends in the `openat` call.",
+      "opciones": [
+        "That `printf` and `write` are the same C library function with two names, and `strace` uses the shorter one",
+        "That the compiler replaced `printf` with `write` in the program, because the text being written had no format",
+        "That `strace` shows system calls, and `printf` is a library function that ends up in `write`"
+      ]
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A program in user mode tries to run the instruction that sets where the CPU jumps on `syscall`, so that every system call jumps to its own code. What happens?",
+      "explicacion": "The CPU doesn’t run it. Setting up the trap table, or the register that says where `syscall` jumps as in the video, is a privileged instruction: it can only be done in kernel mode, and the kernel does it at boot, before switching to user mode. If a program tries it, the CPU raises an exception and the operating system will probably end it. If it could run it, it would take control of every system call on the machine: that’s why it’s restricted. The most likely mistake is to confuse the CPU mode with the user account: a root process also runs in user mode. Root has more permissions for what the kernel decides, such as opening other people’s files, but it doesn’t run privileged instructions.",
+      "opciones": [
+        "The CPU doesn’t run it in user mode: it raises an exception and the kernel will probably end the process",
+        "It runs it, and from then on every system call from any process jumps to the program’s code",
+        "It runs it only if the program runs as root, because that account has all the permissions on the system"
+      ]
+    }
+  }
+}

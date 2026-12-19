@@ -1,0 +1,93 @@
+{
+  "original": "412823c7a110",
+  "titulo": "System calls: how a program asks the kernel for something",
+  "objetivos": [
+    "Explain why a program in user mode needs a system call to read a file and what the CPU does when it runs one.",
+    "Identify in a `strace` log the call, its arguments and what it returned, and relate each line to an instruction in the program.",
+    "Predict which file descriptor a file being opened gets and how many reads it takes to read it whole with a given size.",
+    "Tell apart in a trace an error that explains a failure from the expected errors, and say what the trace doesn’t prove.",
+    "Check in the virtual machine which calls a program of your own makes when it opens, reads and closes a file of your own, also when the file is missing or has no permission."
+  ],
+  "saber_antes": [
+    "Explain what a process has of its own, which states it can be in and what happens when it waits for input and output, as in class 4 of this track.",
+    "Write and compile a small C program in the virtual machine, like `hilos` in class 5, and recognize how a process is born with `fork` and `exec`, as in class 6."
+  ],
+  "entender": [
+    "What a system call is, why a program can’t do input and output on its own and how the CPU goes from user mode to kernel mode and back.",
+    "How to read a `strace` log: which call was made, with which arguments, what it returned and which line explains a failure."
+  ],
+  "construir": {
+    "que": "The `strace` log of a program of your own that opens, reads and closes a file of your own, with each line related to what the program does, the count of reads you expected and what happens when the file is missing or can’t be read.",
+    "comprobar": "Before each trace, write down which calls you expect, in what order and what number each one will return. If your prediction says the first file you open gets file descriptor 0, or that the last read returns -1 when it reaches the end, there’s a mistake: find which man page contradicts it before going on."
+  },
+  "bibliografia": {
+    "ostep": {
+      "para_que": "In English. Chapter 6, “Mechanism: Limited Direct Execution,” §6.2: user mode and kernel mode, the trap instruction and the trap table. Chapter 39, “Interlude: Files and Directories,” §39.3 to §39.7: the file descriptor, `strace` on `cat`, the offset and `fsync`. Chapter 4, §4.4: the blocked state. Chapter 26, §26.1: a thread that waits doesn’t hold up the others."
+    },
+    "paginas-man-llamadas": {
+      "para_que": "In English. What a system call is and what the library function that wraps it does (syscalls(2) and intro(2)), what open, read and close return, what ENOENT and EACCES mean (errno(3)), what close doesn’t guarantee, why root opens files without permission (capabilities(7)) and why some calls don’t show up in a trace (vdso(7))."
+    },
+    "strace-manual": {
+      "para_que": "In English. How to read each line of a trace, how an error is marked and what the options -e trace, -o, -f, -P and -T used in the class do."
+    },
+    "paginas-man-creacion": {
+      "para_que": "In English. In fork(2), why clone shows up in a trace where the program called fork; in execve(2), which errors changing program can give, EACCES among them."
+    },
+    "modos-windows": {
+      "para_que": "In English. User mode and kernel mode on Windows: what a process in user mode gets and why it can’t touch the operating system’s addresses."
+    },
+    "apertura-liveoverflow": {
+      "para_que": "In English, with English subtitles. The opening video: the segment from 00:46 to 05:20 goes from `printf` to `write` in `strace` and to the `syscall` instruction, and explains why the program doesn’t choose where it jumps. After the segment, the video goes through kernel code; it’s worth watching it whole after the first reading."
+    },
+    "ldd3": {
+      "para_que": "In English. The other side of `read` and `write`: in chapter 3, the section “read and write” explains how the kernel code copies the data from and to the process’s address space. It’s the book the opening video cites."
+    },
+    "procmon": {
+      "para_que": "In English. A free Sysinternals tool to look at which files and keys a process opens on Windows, to repeat the idea of the practice on Windows."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Who reads the file? (10 min)",
+      "texto": "Fictional case. At the hardware store from the previous class, the owner types `cat stock.txt` in the virtual machine and the list of screws and nuts appears on the screen. The `cat` program is in memory, running on the CPU; the file is on the disk. Who reads the disk: `cat`’s instructions or someone else? Why do you think so? If the file didn’t exist, who would notice first and how would they tell `cat`? Answer without looking anything up and explain why. Also write down what evidence would make you change your mind. Save your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you bring from earlier classes (6 min)"
+    },
+    "apertura": {
+      "titulo": "From printf to the syscall instruction (5 min)",
+      "para_que": "Watch the segment with English subtitles. Write down three things: what `strace` shows instead of `printf`, what the `syscall` instruction does and why a program in user mode can’t choose where it jumps. The debugger part (02:29 to 03:20) shows the path from the library to that instruction: you don’t need to follow every step.\nText alternative, if you can’t watch the video: a C program calls `printf` to write to the screen, but the `strace` tool, which shows a program’s system calls, doesn’t show `printf`: it shows `write`. Following the C library’s code, at the end there’s a CPU instruction called `syscall`, which jumps to an address the kernel chose when the machine booted. Write down why you think the program can’t choose that address on its own. You’ll confirm or correct it in the first reading."
+    },
+    "lectura": {
+      "titulo": "What the program can’t do on its own (11 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Who does the work (7 min)"
+    },
+    "lectura-2": {
+      "titulo": "File descriptors, bytes and errors (10 min)"
+    },
+    "chequeo-2": {
+      "titulo": "What each call returns (7 min)"
+    },
+    "lectura-3": {
+      "titulo": "A trace to find the failure (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Sofía’s configuration (6 min)"
+    },
+    "practica": {
+      "titulo": "Your file in Linux’s log (155 min)"
+    },
+    "error": {
+      "titulo": "The explanation of `leer`’s trace (20 min)",
+      "pista": "For each statement, find which line of the trace or which man page decides it: what `read` returns at the end, which file descriptor a file gets, what each error means and what the trap instruction does."
+    },
+    "final": {
+      "titulo": "New cases (25 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (30 min)"
+    }
+  }
+}

@@ -53,6 +53,11 @@
       "para_que": "En inglés. Los modos usuario y núcleo en Windows: qué recibe un proceso en modo usuario y por qué no puede tocar las direcciones del sistema operativo."
     },
     {
+      "ref": "apertura-liveoverflow",
+      "grupo": "base",
+      "para_que": "En inglés, con subtítulos en inglés. El video de la apertura: el tramo de 00:46 a 05:20 va de `printf` a `write` en `strace` y a la instrucción `syscall`, y explica por qué el programa no elige adónde salta. Después del tramo, el video recorre código del núcleo; sirve para volver a verlo entero después de la primera lectura."
+    },
+    {
       "ref": "ldd3",
       "grupo": "profundizar",
       "para_que": "En inglés. El otro lado de `read` y `write`: en el capítulo 3, la sección «read and write» explica cómo el código del núcleo copia los datos desde y hacia el espacio de direcciones del proceso. Es el libro que cita el video de la apertura."

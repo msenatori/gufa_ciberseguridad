@@ -1,0 +1,32 @@
+{
+  "original": "ac4bcded4a08",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "The case to complete: `precios.txt` has 45 bytes and you read it with `./leer precios.txt 16`. How many times does `read` appear in the trace, what does each one return and which file descriptor does the file get?",
+      "explicacion": "Four times. $\\lceil 45/16 \\rceil + 1 = 3 + 1 = 4$: the first and the second bring 16 bytes each (offset 16 and 32), the third brings the 13 that are left (45) and the fourth returns 0, which is how `read` says “end of file.” Our test gave exactly that: `read(3, \"martillo 9800\\npi\", 16) = 16`, `read(3, \"nza 4500\\ndestorn\", 16) = 16`, `read(3, \"illador 3200\\n\", 16) = 13` and `read(3, \"\", 16) = 0`. The file descriptor is 3, the lowest free one. The most likely mistake is to stop at the third: a shorter read isn’t a signal of the end, because `read` can also return fewer bytes on a terminal or a pipe, and `leer`’s `while` only ends when it gets 0. And asking for more than is left isn’t an error: the kernel returns what there is.",
+      "opciones": [
+        "Three times: 16, 16 and 13; since the third brings less than it asked for, the program already knows it reached the end",
+        "Four times: 16, 16, 13 and 0, with the offset at 16, 32, 45 and 45; the file descriptor is 3",
+        "Four times: 16, 16, 16 and -1, because the last one asks for more bytes than are left and the kernel gives an error"
+      ]
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A process has only file descriptors 0, 1 and 2 open. It opens `informe.txt` and then `notas.txt`. It closes `informe.txt` and opens `clientes.txt`. Which file descriptor does `clientes.txt` get?",
+      "explicacion": "3. `informe.txt` got 3 and `notas.txt`, 4. When `informe.txt` was closed, 3 became free, and the `open` page says a successful `open` returns the lowest-numbered file descriptor not open in the process: 3. Whoever picks 5 is thinking of a counter that only goes up, like the PIDs you saw in class 4; file descriptors aren’t like that. And it can be known: the rule is fixed. Chapter 5 of the book from class 6 (§5.4) shows how a shell uses this rule to send a program’s output to a file: between `fork` and `exec` it closes 1 and opens the file, which gets 1.",
+      "opciones": [
+        "It can’t be known in advance: the kernel picks any number that isn’t open at that moment",
+        "5, because file descriptors are handed out in order and a number that was already used isn’t given again",
+        "3, because when `informe.txt` was closed it became free and it’s the lowest free number"
+      ]
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. You run a program with `strace -T`. The last line says `read(0, ` and nothing else appears for a minute. In another terminal, `ps -o pid,stat,cmd` shows the process with state `S`. What’s going on?",
+      "explicacion": "It’s waiting for data. File descriptor 0 is standard input, which here is the terminal: `read` doesn’t return until data arrives or the input is closed, and meanwhile the process is blocked. `strace` shows the line half-written because the call hasn’t returned anything yet; when it does, `-T` will say how many seconds it spent inside. The `S` state in `ps` is the one from class 4: a sleeping process waiting for an event. An error doesn’t leave the call open: `read` returns -1 right away and `strace` shows it with the error’s name. And if the process were copying data it would use the CPU: `ps` would show `R`, not `S`.",
+      "opciones": [
+        "It’s waiting for data from standard input: it’s blocked inside `read` and meanwhile it doesn’t use the CPU",
+        "It failed: `read` returned -1, the program got stuck on the error and `strace` can’t show the result",
+        "It’s reading a very large file: the CPU is copying the data and `strace` shows the result when it finishes"
+      ]
+    }
+  }
+}
