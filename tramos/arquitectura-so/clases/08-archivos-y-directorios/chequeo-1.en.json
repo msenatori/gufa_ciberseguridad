@@ -1,0 +1,32 @@
+{
+  "original": "be06aab557b5",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "In a Linux file system such as ext4, where is a file’s name stored?",
+      "opciones": [
+        "In the file’s inode, together with its size, its owner and its timestamps",
+        "In the first bytes of the file, before the data, as a header",
+        "In the directory that contains it, as an entry that joins the name to the inode number"
+      ],
+      "explicacion": "In the directory. A directory is a list of (name, inode number) pairs; the inode stores the size, the owner, the timestamps, where the bytes are and how many names point to it, but not the name. The most likely mistake is to think the name is one more property of the file, like its size: if it were, a file couldn’t have two names, and in the next block you’ll see that it can. Nor is it in the file’s bytes: `stock.txt` has 24 bytes, and they are the 24 of `tornillos 40` and `tuercas 25`. That’s why renaming a file doesn’t touch its data: it changes an entry in a directory."
+    },
+    "c1-2": {
+      "enunciado": "In the video, `df -hP` showed a file system at 100 %. What was done next to find what was filling it, and why wasn’t `df` enough?",
+      "opciones": [
+        "`du` was run from `/`, which walks the directories and adds up what each takes: `df` says how much is used in total, not what uses it",
+        "`df` was run with other options, which show the size of each directory: the first time it lacked the `-P` option",
+        "Every directory under the root was checked one by one with `ls -l`, because `du` can’t get into `/var/log`"
+      ],
+      "explicacion": "`df` reports how much space is used and free on each mounted file system: it says it’s full, not what fills it. To find out what, the video used `du /`, which starts at the root, walks each directory and adds up what the files it finds there take; sorting with `sort -rn` put `/var` and `/var/log` at the top. Only then did `ls -l` in `/var/log` find `biglog`, at 36 GB. The `-P` option of `df` only changes the table’s format. Keep this difference in mind: `du` finds files by walking directories, that is, by their names."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. In the `ferreteria` folder, `stock.txt` is a regular file and `pedidos` is an empty directory. From `ferreteria`, a program tries to open `pedidos/../stock.txt/enero`. What does `openat` return?",
+      "opciones": [
+        "-1 with `ENOENT`, because there is no file called `enero` in `pedidos`",
+        "-1 with `ENOTDIR`, because `stock.txt` exists but isn’t a directory and the path goes on after it",
+        "A descriptor, 3: the kernel ignores whatever follows a regular file and opens `stock.txt`"
+      ],
+      "explicacion": "`ENOTDIR`. Walk the path one component at a time: `pedidos` is in `ferreteria` and is a directory; `..` inside `pedidos` goes back to `ferreteria`; `stock.txt` is in `ferreteria`, but it’s a regular file and there’s still one component left, `enero`, which would have to be looked up inside it. A file has no list of names: the walk stops with “Not a directory.” Whoever picks `ENOENT` looks for `enero` in `pedidos`, but `..` had already gone back to `ferreteria`; besides, `ENOENT` would be the error if a component didn’t exist. And the kernel doesn’t ignore components: if something is left over, it fails."
+    }
+  }
+}

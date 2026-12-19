@@ -5,8 +5,8 @@
       "enunciado": "Caso ficticio. Un proceso tiene abiertos solo los descriptores 0, 1 y 2. Abre `a.txt` y después `b.txt`, cierra `a.txt` y abre `c.txt`, que tiene 250 bytes, solo para leer. Después llama cuatro veces a `read(fd, buf, 100)` sobre `c.txt`. ¿Qué descriptor recibe `c.txt` y qué devuelve cada `read`?",
       "tipo": "opcion",
       "opciones": [
-        "El 5; devuelve 100, 100 y 50, y el cuarto da -1 porque ya no quedaban bytes",
-        "El 3; devuelve 100, 100, 50 y 0",
+        "El 5; devuelve 100, 100 y 50, y el cuarto da -1 porque ya no quedaban bytes en el archivo",
+        "El 3; devuelve 100, 100, 50 y 0, porque después de los 50 que quedaban `read` llegó al final",
         "El 3; devuelve 100, 100, 100 y 0, porque el núcleo completa la última lectura hasta los 100 bytes pedidos"
       ],
       "correcta": 1,

@@ -1,0 +1,93 @@
+{
+  "original": "3eb288f3f895",
+  "titulo": "Files and directories in Linux: names, inodes and links",
+  "objetivos": [
+    "Explain what a directory stores and what an inode stores, and why the same file can have several names.",
+    "Resolve an absolute or relative path by hand, component by component, and predict which error the kernel returns if it fails.",
+    "Predict how many links a file or a directory has after creating or removing names, and check it with `stat`.",
+    "Tell a hard link from a symbolic link by what happens when the original is moved or removed.",
+    "Diagnose why removing a file didn’t free space, with the evidence from `df`, `du` and `/proc/<PID>/fd`, and say what that evidence doesn’t prove."
+  ],
+  "saber_antes": [
+    "Read a `strace` line, recognize a file descriptor and tell `ENOENT` apart from other errors, as in class 7 of this track.",
+    "Look at a process’s open files in `/proc/<PID>/fd`, as in class 6, and work in the terminal of the Debian virtual machine from class 3."
+  ],
+  "entender": [
+    "What a file name is for Linux: an entry in a directory that points to an inode number, and how the kernel resolves a path component by component.",
+    "Why removing a name doesn’t always remove the file or free its space, and what evidence tells you."
+  ],
+  "construir": {
+    "que": "A log, in your own virtual machine, of a directory tree with the inode number and the link count of each name, predicted and measured, and of a removed file that keeps taking up space until the process that has it open closes it.",
+    "comprobar": "Before each command, write down which inode number and how many links you expect. If your prediction says that a directory’s `..` has an inode different from the directory above it, or that `rm` immediately frees the space of a file another process has open, there’s a mistake: find which output of `ls -ai`, `stat` or `df` contradicts it before going on."
+  },
+  "bibliografia": {
+    "ostep": {
+      "para_que": "In English. Chapter 39, “Interlude: Files and Directories”: §39.1, what a file is, what a directory is and how an absolute path is written; §39.8 to §39.15, `rename`, `stat`, `unlink`, `mkdir`, reading a directory, `rmdir`, and hard and symbolic links. Chapter 40, “File System Implementation,” §40.6, “Reading A File From Disk”: how a path is walked from the root inode."
+    },
+    "paginas-man-archivos": {
+      "para_que": "In English. How the kernel resolves a path and which errors it gives (path_resolution(7)); what `unlink` does with a file that is open (unlink(2)); what a hard link and a symbolic link are (link(2), symlink(7)); what the link count counts (inode(7)); what happens to an open descriptor when the file is renamed (rename(2)); how a directory is read (getdents(2))."
+    },
+    "paginas-man-coreutils": {
+      "para_que": "In English. The pages for the class’s commands: `ls -i`, `stat -c`, `ln` and `ln -s`, `rm`, `df` and `du`, in the GNU coreutils version that ships with Debian."
+    },
+    "strace-manual": {
+      "para_que": "In English. How to read each line of a trace; the class uses it to see which call `rm`, `ln`, `mv` and `ls` make."
+    },
+    "logrotate": {
+      "para_que": "In English. The `copytruncate` option, which exists because a program that doesn’t close its log keeps writing to the old file after an `mv`: the case in part 4 of the practice."
+    },
+    "apertura-redhat": {
+      "para_que": "In English, with English subtitles. The opening video: the segment from 00:00 to 03:48 uses `df` and `du` to find the file that filled a disk, and removes it. The rest shows two other ways to look for large files."
+    },
+    "pwn-college-luminarium": {
+      "para_que": "In English. The “Pondering Paths” and “Comprehending Commands” modules of the Linux Luminarium practice paths, `ls -a`, `mv`, `rm` and `ln -s` on a machine in the browser. It’s free, but it asks you to create an account: it’s optional and nothing in the class depends on it."
+    },
+    "crashcourse-archivos": {
+      "para_que": "In English, with English subtitles. Twelve minutes on how a file system stores names, metadata and blocks on a disk, without going into Linux. In the video’s simple model, the directory also stores each file’s metadata: compare with Linux, where the inode stores them and the directory only joins names with numbers."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "A copy that takes no space? (10 min)",
+      "texto": "Fictional case. In the hardware store’s virtual machine, the owner wants to keep a copy of `stock.txt` before adding products to it. Her nephew tells her to use `ln stock.txt respaldo.txt` instead of `cp`, because “it’s instant and takes no space.” She does, then adds a line with `echo 'clavos 70' >> stock.txt`, and at the end removes `stock.txt` with `rm`. What does `cat respaldo.txt` show after the line is added? And after the `rm`? Is it a copy? Answer without looking anything up and explain why. Also write down what evidence would make you change your mind. Save your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you bring from earlier classes (6 min)"
+    },
+    "apertura": {
+      "titulo": "A full disk (4 min)",
+      "para_que": "Watch the segment with English subtitles. Write down three things: which command shows that the disk is full, which command finds what is filling it and how it walks the disk, and what `df` shows after the file is removed. At the end of the class you’ll see a case where that last step doesn’t turn out the same.\nText alternative, if you can’t watch the video: a person from Red Hat sees the error “No space left on device.” `df -hP` confirms that a file system is at 100 %. `du /` walks every directory from the root and adds up what each one takes; sorting the result with `sort -rn` shows that the biggest thing is in `/var/log`. There, `ls -l` shows a 36 GB file, `biglog`. After removing it, a new run of `df -hP` shows usage dropping from 100 % to 10 %."
+    },
+    "lectura": {
+      "titulo": "Names and numbers (11 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Where the name is (7 min)"
+    },
+    "lectura-2": {
+      "titulo": "Two names, one file (10 min)"
+    },
+    "chequeo-2": {
+      "titulo": "How many links are left (7 min)"
+    },
+    "lectura-3": {
+      "titulo": "The disk that won’t empty (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "The hardware store’s log (6 min)"
+    },
+    "practica": {
+      "titulo": "Your file tree, name by name (156 min)"
+    },
+    "error": {
+      "titulo": "The explanation of the hardware store’s tree (20 min)",
+      "pista": "For each statement, find which number in the output decides it: each name’s inode, the link count or what each call returned. Remember which entries every directory has and what a symbolic link stores."
+    },
+    "final": {
+      "titulo": "New cases (25 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (30 min)"
+    }
+  }
+}

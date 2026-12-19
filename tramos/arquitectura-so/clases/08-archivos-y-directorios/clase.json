@@ -148,7 +148,7 @@
       "tipo": "error_plantado",
       "archivo": "error.md",
       "solucion": "error-solucion.md",
-      "pista": "Para cada afirmación, buscá qué número de la salida la decide: el inodo de cada nombre, la cantidad de enlaces o lo que devolvió cada llamada. Acordate de qué entradas tiene todo directorio y de qué cuenta `du`.",
+      "pista": "Para cada afirmación, buscá qué número de la salida la decide: el inodo de cada nombre, la cantidad de enlaces o lo que devolvió cada llamada. Acordate de qué entradas tiene todo directorio y de qué guarda un enlace simbólico.",
       "titulo": "La explicación del árbol de la ferretería (20 min)"
     },
     {
