@@ -1,0 +1,89 @@
+{
+  "original": "defc0546866d",
+  "titulo": "Processes on Windows and Linux: the same program, two listings",
+  "objetivos": [
+    "Identify in a Windows listing and in a Linux one which number is the process, which are its threads and which is its parent.",
+    "Relate what the Windows documentation says a process and a thread have to what they have on Linux.",
+    "Predict what happens to the threads and to the child processes when a thread, a process or the parent process ends, on Windows and on Linux.",
+    "Explain why the Windows working set and the Linux RSS can’t be added up across threads or across processes that share pages.",
+    "Check in the virtual machine which parent an orphaned process gets and which PID a process keeps when it changes program with exec."
+  ],
+  "saber_antes": [
+    "Explain what a process has of its own and look at processes with ps and /proc in the virtual machine, as in class 4 of this track.",
+    "Explain what the threads of a process share and what each one has, and look at them with ps -L and /proc/[pid]/task, as in class 5."
+  ],
+  "entender": [
+    "What a process is and what a thread is on Windows and on Linux, and how to recognize them in each system’s listings.",
+    "What happens to the threads and to the child processes when a thread, a process or its parent ends, and which memory columns can be compared or added up."
+  ],
+  "construir": {
+    "que": "A table that compares, column by column, a process with threads on Linux and on Windows (identifiers, threads, parent, what’s open and memory), with the outputs from your virtual machine and a Windows listing, plus the tests of what happens to a process whose parent ended.",
+    "comprobar": "Before running each command, write down what you expect to see and compare. If your table puts the Windows main thread’s identifier equal to the PID, or adds up the memory of a process’s threads, there’s a mistake: find which document contradicts it before going on."
+  },
+  "bibliografia": {
+    "windows": {
+      "para_que": "In English, only the table of contents, which Microsoft Press shows for free: where the book covers the creation and end of a process (chapter 3), what a thread has (chapter 4) and the stack and the working set (chapter 5). In the practice, to locate each topic."
+    },
+    "procesos-windows": {
+      "para_que": "In English. What a process has and what a thread has on Windows, their identifiers, how a process is created, what ends it, what happens to its children and what the working set is. It’s where the three readings come from."
+    },
+    "listados-windows": {
+      "para_que": "In English. The columns of Get-Process and the properties of the Win32_Process class (ProcessId, ParentProcessId, ThreadCount and HandleCount) used to build the class’s Windows listings."
+    },
+    "paginas-man-creacion": {
+      "para_que": "In English. How a process is born on Linux (fork(2) and execve(2)), how it ends and who adopts its children (_exit(2)), what a thread group is (clone(2)) and when a process ends as its threads end (pthread_exit(3))."
+    },
+    "paginas-man-hilos": {
+      "para_que": "In English. The thread identifier and how it relates to the PID (gettid(2)) and what ends all the threads of a process (pthread_create(3))."
+    },
+    "paginas-man-procesos": {
+      "para_que": "In English. The RSS column of ps(1) and the VmRSS line of /proc/[pid]/status, with what it adds up (proc_pid_status(5))."
+    },
+    "ostep": {
+      "para_que": "In English, chapter 5, “Interlude: Process API”: fork (§5.1), exec (§5.3) and why Unix separates them (§5.4)."
+    },
+    "pslist": {
+      "para_que": "In English. Another way to list processes on Windows, with a free Sysinternals tool: with -d it shows each thread and with -t, the process tree. Useful to repeat the practice with another tool."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The same program on two computers (10 min)",
+      "texto": "Fictional case. A neighborhood hardware store uses a backup program that does three tasks at once. It runs on the front-counter computer, with Windows, and in a virtual machine with Linux. On both, a script launches it every night and ends right away, while the program keeps copying. Do you expect each system’s process listing to show the same thing: how many processes, how many threads, what number identifies each one and who appears as the parent? What happens to the program when the script that launched it ends, on each system? Answer without looking anything up and explain why. Also write down what evidence would make you change your mind. Save your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you bring from earlier classes (5 min)"
+    },
+    "lectura": {
+      "titulo": "A process for Windows, a process for Linux (12 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Which number is which (8 min)"
+    },
+    "lectura-2": {
+      "titulo": "How a process is born and how it ends (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "When the parent leaves (7 min)"
+    },
+    "lectura-3": {
+      "titulo": "The memory columns (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "The hardware store’s two copies (6 min)"
+    },
+    "practica": {
+      "titulo": "Two systems, one table (160 min)"
+    },
+    "error": {
+      "titulo": "The report on `copias` (20 min)",
+      "pista": "For each statement, find which column of the listing or which document decides it: what a thread has on Windows, what ends a process, what ParentProcessId keeps and what RSS counts."
+    },
+    "final": {
+      "titulo": "New cases (25 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (30 min)"
+    }
+  }
+}

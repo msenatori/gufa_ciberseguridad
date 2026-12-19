@@ -1,0 +1,32 @@
+{
+  "original": "23c2519d5d4f",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "In the case from the reading, the two copies of `copias` on Windows show 5832 and 5740 KiB in the `WS(K)` column. Do the two of them use 11 572 KiB of physical memory between them?",
+      "explicacion": "Not necessarily. The working set includes shared data, and among it the instructions of the program and of the DLLs: if the two copies use the same physical pages for those instructions, like the two copies of the same program in class 4, those pages are counted in both the 5832 and the 5740. The sum gives an upper bound, not the memory used. The most likely mistake is to think separate processes never share pages: their data belongs to each one, but the instructions, which no one writes, can be shared. And `WS` isn’t a thread’s: the threads share the process’s address space, so the number is already the whole process’s, like the RSS that `ps -L` repeated in each row in class 5.",
+      "opciones": [
+        "Yes: each copy is a separate process, with its own address space, so their working sets don’t overlap",
+        "Not necessarily: both run the same program and the same DLLs, and those shared pages go into both working sets",
+        "No: each number has to be multiplied by its three threads, because `WS` is the memory of a single thread"
+      ]
+    },
+    "c3-2": {
+      "enunciado": "The owner closes copy 6904, which showed 5740 KiB in `WS(K)`, while 6248 keeps copying. How much do you expect the physical memory in use on the front-counter computer to drop?",
+      "explicacion": "Less than 5740 KiB, probably. When a process ends its resources are freed, but a shared physical page isn’t freed while another process is using it: the instructions of `copias.exe` and its DLLs are still in the working set of 6248. What’s certainly freed is what was private to 6904: its data, its stacks. Whoever expects exactly 5740 KiB reads the working set as if it were all its own. And the working set minimum is something the system tries to keep while the process is active, not after it ends. With the information in the two listings there’s no knowing exactly how much: that would take measuring how much is private and how much is shared.",
+      "opciones": [
+        "Exactly 5740 KiB: that’s what that process took up, and when it ends everything is freed",
+        "Nothing: Windows keeps the process’s minimum working set until the computer restarts",
+        "Less than 5740 KiB, probably: the pages it shared with 6248, like those of the program and its DLLs, are still in use"
+      ]
+    },
+    "c3-3": {
+      "enunciado": "Someone compares the 5832 KiB of `WS(K)` of copy 6248 on Windows with the 2216 KiB of `RSS` of copy 1310 on Linux and concludes that the Windows version wastes memory. Are those two numbers enough to say so?",
+      "explicacion": "They’re not enough. Both columns count physical pages, but both include shared pages: on Windows, those of the program and the system DLLs; on Linux, those of mapped files, like the libraries, in `RssFile`. Each system has its own libraries, and what they take up isn’t spent by the program alone: other processes may be using those same pages. To talk about waste you’d have to compare each version’s private memory, under the same workload. Whoever says yes takes two numbers that name the same idea, physical memory, as if they counted the same pages. And `RSS` does count the stacks: they’re in the process’s address space, within the anonymous memory.",
+      "opciones": [
+        "No: both count shared pages, like those of each system’s libraries, and those pages don’t belong to the program alone",
+        "Yes: both measure the physical memory of the whole process, so the difference is what the Windows version spends in excess",
+        "No, because `RSS` doesn’t count the threads’ stacks and `WS` does, so each thread’s stack would have to be added to Linux"
+      ]
+    }
+  }
+}
