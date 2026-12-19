@@ -1,0 +1,164 @@
+{
+  "id": "arquitectura-so/07",
+  "titulo": "Llamadas al sistema: cómo un programa le pide algo al núcleo",
+  "version": "0.1.0",
+  "estado": "borrador",
+  "saber_antes": [
+    "Explicar qué tiene propio un proceso, en qué estados puede estar y qué pasa cuando espera una entrada y salida, como en la clase 4 de este tramo.",
+    "Escribir y compilar un programa chico en C en la máquina virtual, como `hilos` en la clase 5, y reconocer cómo nace un proceso con `fork` y `exec`, como en la clase 6."
+  ],
+  "entender": [
+    "Qué es una llamada al sistema, por qué un programa no puede hacer entrada y salida por su cuenta y cómo pasa la CPU de modo usuario a modo núcleo y vuelve.",
+    "Cómo se lee un registro de `strace`: qué llamada se hizo, con qué argumentos, qué devolvió y qué línea explica una falla."
+  ],
+  "construir": {
+    "que": "El registro de `strace` de un programa propio que abre, lee y cierra un archivo propio, con cada línea relacionada con lo que hace el programa, la cuenta de lecturas que esperabas y lo que pasa cuando el archivo falta o no se puede leer.",
+    "comprobar": "Antes de cada traza, anotá qué llamadas esperás, en qué orden y qué número va a devolver cada una. Si tu predicción dice que el primer archivo que abrís recibe el descriptor 0, o que la última lectura devuelve -1 al llegar al final, hay un error: buscá qué página de manual lo contradice antes de seguir."
+  },
+  "objetivos": [
+    "Explicar por qué un programa en modo usuario necesita una llamada al sistema para leer un archivo y qué hace la CPU cuando la ejecuta.",
+    "Identificar en un registro de `strace` la llamada, sus argumentos y lo que devolvió, y relacionar cada línea con una instrucción del programa.",
+    "Predecir qué descriptor recibe un archivo que se abre y cuántas lecturas hacen falta para leerlo entero con un tamaño dado.",
+    "Distinguir en una traza un error que explica una falla de los errores esperables, y decir qué no prueba la traza.",
+    "Comprobar en la máquina virtual qué llamadas hace un programa propio al abrir, leer y cerrar un archivo propio, también cuando el archivo falta o no tiene permiso."
+  ],
+  "requiere": [
+    "arquitectura-so/06"
+  ],
+  "minutos": 300,
+  "bibliografia": [
+    {
+      "ref": "ostep",
+      "grupo": "base",
+      "para_que": "En inglés. Capítulo 6, «Mechanism: Limited Direct Execution», §6.2: los modos usuario y núcleo, la instrucción de trampa y la tabla de trampas. Capítulo 39, «Interlude: Files and Directories», §39.3 a §39.7: el descriptor de archivo, `strace` sobre `cat`, el desplazamiento y `fsync`. Capítulo 4, §4.4: el estado bloqueado. Capítulo 26, §26.1: un hilo que espera no frena a los demás."
+    },
+    {
+      "ref": "paginas-man-llamadas",
+      "grupo": "base",
+      "para_que": "En inglés. Qué es una llamada al sistema y qué hace la función de la biblioteca que la envuelve (syscalls(2) e intro(2)), qué devuelven open, read y close, qué significan ENOENT y EACCES (errno(3)), qué no garantiza close, por qué root abre archivos sin permiso (capabilities(7)) y por qué algunas llamadas no aparecen en una traza (vdso(7))."
+    },
+    {
+      "ref": "strace-manual",
+      "grupo": "base",
+      "para_que": "En inglés. Cómo se lee cada línea de una traza, cómo se marca un error y qué hacen las opciones -e trace, -o, -f, -P y -T que usa la clase."
+    },
+    {
+      "ref": "paginas-man-creacion",
+      "grupo": "base",
+      "para_que": "En inglés. En fork(2), por qué en una traza aparece clone donde el programa llamó a fork; en execve(2), qué errores puede dar el cambio de programa, entre ellos EACCES."
+    },
+    {
+      "ref": "modos-windows",
+      "grupo": "base",
+      "para_que": "En inglés. Los modos usuario y núcleo en Windows: qué recibe un proceso en modo usuario y por qué no puede tocar las direcciones del sistema operativo."
+    },
+    {
+      "ref": "ldd3",
+      "grupo": "profundizar",
+      "para_que": "En inglés. El otro lado de `read` y `write`: en el capítulo 3, la sección «read and write» explica cómo el código del núcleo copia los datos desde y hacia el espacio de direcciones del proceso. Es el libro que cita el video de la apertura."
+    },
+    {
+      "ref": "procmon",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Una herramienta gratuita de Sysinternals para mirar en Windows qué archivos y claves abre un proceso, para repetir en Windows la idea de la práctica."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "¿Quién lee el archivo? (10 min)",
+      "texto": "Caso ficticio. En la ferretería de la clase anterior, la dueña escribe `cat stock.txt` en la máquina virtual y en la pantalla aparece la lista de tornillos y tuercas. El programa `cat` está en la memoria, ejecutándose en la CPU; el archivo está en el disco. ¿Quién lee el disco: las instrucciones de `cat` o alguien más? ¿Por qué creés que es así? Si el archivo no existiera, ¿quién se daría cuenta primero y cómo se lo diría a `cat`? Contestá sin buscar y explicá por qué. Anotá también qué prueba te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que traés de las clases anteriores (6 min)"
+    },
+    {
+      "id": "apertura",
+      "tipo": "recurso",
+      "ref": "apertura-liveoverflow",
+      "desde": "00:46",
+      "hasta": "05:20",
+      "para_que": "Mirá el tramo con subtítulos en inglés. Anotá tres cosas: qué muestra `strace` en lugar de `printf`, qué hace la instrucción `syscall` y por qué un programa en modo usuario no puede elegir adónde salta. La parte del depurador (02:29 a 03:20) muestra el camino de la biblioteca hasta esa instrucción: no hace falta seguir cada paso.\nAlternativa en texto, si no podés ver el video: un programa en C llama a `printf` para escribir en la pantalla, pero la herramienta `strace`, que muestra las llamadas al sistema de un programa, no muestra `printf`: muestra `write`. Siguiendo el código de la biblioteca de C, al final aparece una instrucción de la CPU llamada `syscall`, que salta a una dirección que el núcleo eligió al arrancar la máquina. Anotá por qué creés que el programa no puede elegir esa dirección por su cuenta. Lo vas a confirmar o corregir en la primera lectura.",
+      "titulo": "Del printf a la instrucción syscall (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Lo que el programa no puede hacer solo (11 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Quién hace el trabajo (7 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Descriptores, bytes y errores (10 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Qué devuelve cada llamada (7 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Una traza para encontrar la falla (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "La configuración de Sofía (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "Tu archivo en el registro de Linux (155 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, buscá qué línea de la traza o qué página de manual la decide: qué devuelve `read` al final, qué descriptor recibe un archivo, qué significa cada error y qué hace la instrucción de trampa.",
+      "titulo": "La explicación de la traza de `leer` (20 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (25 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (30 min)"
+    }
+  ]
+}

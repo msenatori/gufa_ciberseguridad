@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En Linux, un script con PID 4120 lanza `./indexador` en segundo plano y termina enseguida. `indexador` tiene el PID 4127 y trabaja con dos hilos. ¿Qué muestra después `ps -o pid,ppid,nlwp -p 4127`?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: cuando termina el script, el núcleo termina también a los procesos que creó",
+        "`4127 4120 2`: el `PPID` sigue guardando el número del que lo creó, aunque ya no exista",
+        "`4127 1 2`, o en lugar del 1 el PID de un *subreaper*: otro padre, el mismo proceso y sus dos hilos"
+      ],
+      "correcta": 2,
+      "explicacion": "Sigue el mismo proceso, con sus dos hilos y otro padre. Ningún sistema termina a los hijos cuando termina el padre. En Linux, a un huérfano lo adopta `init`, el PID 1, o el *subreaper* más cercano, así que el `PPID` cambia. Quien elige `4120` aplica la regla de Windows, donde `ParentProcessId` guarda el número del creador aunque ya no exista: en Linux, `PPID` dice quién es el padre ahora. Y los hilos son de `indexador`, no del script: terminó otro proceso, así que `NLWP` sigue en 2. En esta clase vas a ver cómo crea un proceso la shell desde adentro, con las llamadas al sistema `clone` y `execve`."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio, con el simulador `x86.py` de la clase 5 y `looping-race-nolock.s`. Dos hilos, cada uno con `bx=2` (suma dos veces), y un cambio de hilo cada 4 instrucciones (`-i 4`). La dirección 2000 empieza en 0. ¿En cuánto termina?",
+      "tipo": "opcion",
+      "opciones": [
+        "En 3: en la segunda vuelta los dos hilos cargan 2 antes de que alguno guarde, y los dos guardan 3",
+        "En 4: con 4 instrucciones por turno, cada hilo alcanza a cargar, sumar y guardar sin que lo corten",
+        "En 2: cada hilo pisa todas las sumas del otro, así que al final queda solo lo que sumó uno de ellos"
+      ],
+      "correcta": 0,
+      "explicacion": "Termina en 3 y tendría que valer 4. En la primera vuelta no se pierde nada: el hilo 0 carga, suma y guarda 1 antes del cambio, y el hilo 1 carga ese 1 y guarda 2. Pero la vuelta tiene seis instrucciones, no tres, así que los cortes se van corriendo: en la segunda vuelta, el hilo 0 carga 2 y suma, viene el cambio, el hilo 1 carga el mismo 2 y suma, y después cada uno guarda su 3. Se pierde una suma. Que en cuatro instrucciones entre «cargar, sumar y guardar» no alcanza: importa dónde cae cada corte. Lo comprobás con `python3 x86.py -p looping-race-nolock.s -t 2 -a bx=2 -M 2000 -i 4 -c`."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio, con el simulador `process-run.py` de la clase 4, entradas y salidas de 3 ticks (`-L 3`) y las reglas por omisión. Un proceso hace una lectura de un archivo del disco (`i`) y otro calcula durante 4 ticks (`c4`). ¿Cuántos ticks tarda todo si empieza el que lee, y cuántos si empieza el que calcula?",
+      "tipo": "opcion",
+      "opciones": [
+        "6 en los dos órdenes: el trabajo total es el mismo y la CPU lo reparte igual",
+        "6 si empieza el que lee y 9 si empieza el que calcula: la espera de la lectura se superpone con el cálculo",
+        "9 si empieza el que lee y 6 si empieza el que calcula: conviene terminar primero lo más largo"
+      ],
+      "correcta": 1,
+      "explicacion": "6 y 9. Con `-P i:c4 -L 3`, el que lee lanza su lectura en el tick 1 y queda bloqueado en los ticks 2, 3 y 4; mientras tanto, el otro calcula en los ticks 2 a 5, y en el tick 6 el primero termina su entrada y salida: 6 ticks, con la CPU ocupada siempre. Con `-P c4:i -L 3`, el que calcula usa los ticks 1 a 4, el otro lanza su lectura en el 5 y la CPU queda sin uso en los ticks 6, 7 y 8: 9 ticks. El trabajo es el mismo, pero no da lo mismo: lo que cambia es si alguien usa la CPU mientras otro espera. En esta clase vas a ver que esa lectura es una llamada al sistema, `read`, y que el proceso espera adentro de ella."
+    }
+  ]
+}
