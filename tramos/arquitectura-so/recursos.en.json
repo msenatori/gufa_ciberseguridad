@@ -1,5 +1,5 @@
 {
-  "original": "3ef88e6ba633",
+  "original": "a04d58d151a7",
   "recursos": {
     "cpu": {
       "titulo": "Computation Structures (MIT 6.004, 2017)",
@@ -207,11 +207,27 @@
     },
     "pwn-college-luminarium": {
       "titulo": "Linux Luminarium (pwn.college)",
-      "por_que": "A free dojo to practice the Linux terminal on a machine in the browser, with modules on paths (“Pondering Paths”) and file commands (“Comprehending Commands”: ls -a, mv, rm, ln -s). It asks you to create a free account, so it’s optional in the class. The dojo’s content is published under the BSD 2-Clause license at github.com/pwncollege/linux-luminarium; it’s only linked, without copying its challenges."
+      "por_que": "A free dojo to practice the Linux terminal on a machine in the browser, with modules on paths (“Pondering Paths”), file commands (“Comprehending Commands”: ls -a, mv, rm, ln -s), permissions (“Perceiving Permissions”) and accounts and groups (“Untangling Users”). It asks you to create a free account, so it’s optional in the class. The dojo’s content is published under the BSD 2-Clause license at github.com/pwncollege/linux-luminarium; it’s only linked, without copying its challenges."
     },
     "crashcourse-archivos": {
       "titulo": "Files & File Systems: Crash Course Computer Science #20 (2017)",
       "por_que": "A twelve-minute video that explains how a file system stores names, metadata and blocks on a disk, from a flat system to a hierarchical one with folders. A YouTube video under the standard license: it’s only linked. The English subtitle track isn’t automatic."
+    },
+    "apertura-bytebytego": {
+      "titulo": "Linux Crash Course - Understanding File Permissions (2024)",
+      "por_que": "A four-and-a-half-minute animated video that presents the three classes of accounts of a file (owner, group and others), the read, write and execute permissions, their three notations (binary, octal and letters) with the chmod 764 example, and then the setuid, setgid and sticky bits. A YouTube video under the standard license: it’s only shown with the official player. The English (United States) subtitle track was uploaded by the channel and isn’t automatic; it has no Spanish track that isn’t automatic."
+    },
+    "debian-handbook-permisos": {
+      "titulo": "The Debian Administrator’s Handbook, §9.3, “Managing Rights” (edition for Debian 11)",
+      "por_que": "The Debian handbook’s section on permissions: the three classes and the three permissions, what they mean on a directory, setuid, setgid and the t on /tmp, chown, chgrp and chmod with letters and with numbers, umask and, in §9.3.2, access control lists. It’s available in Spanish and in English (debian-handbook.info/browse/stable/sect.rights-management.html), under CC BY-SA 3.0 or GPL 2 or later, at your choice: it can be adapted with attribution."
+    },
+    "paginas-man-permisos": {
+      "titulo": "Linux manual pages: path_resolution(7), open(2), unlink(2), rename(2), chmod(2), chown(2), inode(7), credentials(7) and capabilities(7)",
+      "por_que": "The manual pages on permissions in Linux: which group of three bits the kernel uses depending on the process’s account and groups, and what root bypasses; when open, unlink and rename return EACCES or EPERM, including because of a directory’s t; who can change permissions, owner and group; where the inode stores the mode and the sticky bit; which account and groups a process runs with and how they are inherited, and which capabilities bypass the checks. The licenses are those of each page: they’re only linked."
+    },
+    "paginas-man-comandos-permisos": {
+      "titulo": "Manual pages: chmod(1), chown(1), id(1), stat(1), install(1), namei(1), runuser(1) and adduser(8)",
+      "por_que": "The pages for the class’s commands: chmod with numbers and with letters, chown, id with and without an account, stat with %A, %a, %U and %G, install with -o, -g and -m, namei -l, runuser, and adduser with --disabled-password and --comment, in the Debian 13 version (manpages.debian.org/trixie/adduser/adduser.8.en.html). They’re only linked."
     }
   }
 }

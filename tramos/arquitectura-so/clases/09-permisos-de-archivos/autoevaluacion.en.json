@@ -1,0 +1,46 @@
+{
+  "original": "c709a25bb7b9",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. `stock.txt` is `-rw-rw-r-- 1 marta ferreteria`. Marta creates a hard link with `ln stock.txt respaldo.txt` and, so that nobody touches the backup, runs `chmod 600 respaldo.txt`. Then Tomás, in the `ferreteria` group, tries `cat stock.txt`. What happens?",
+      "opciones": [
+        "It fails: the permissions are in the inode, which is a single one for both names, so `stock.txt` also ended up as `-rw-------`",
+        "It works: `chmod` changed only the name `respaldo.txt`, and `stock.txt` is still `-rw-rw-r--` as it was before the link",
+        "It works, but read-only: the kernel combines the two sets of permissions and gives each name the more open of the two"
+      ],
+      "explicacion": "It fails. In class 8 you saw that a hard link is another entry that points to the same inode, and in this class, that the permissions, the owner and the group are stored in the inode, not in the directory entry. A `chmod` on either name changes the one inode. In our own test, `ls -li` showed the same inode for both names, 28707775, with `-rw-------` and 2 links, and `cat stock.txt` gave Tomás “Permission denied.” Whoever picks “`stock.txt` stays the same” thinks of the link as a copy. And the kernel doesn’t combine permissions of names: there are no per-name permissions. For a backup with different permissions you need a copy, with `cp`."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. Root writes a script, `respaldo.sh`, which ends up as `-rw-r--r-- 1 root root`. From the script’s folder, root first runs `./respaldo.sh` and then `bash respaldo.sh`. What happens?",
+      "opciones": [
+        "Both of them run: root doesn’t go through any permission check, so the missing `x` on the script doesn’t stop it",
+        "Both fail with “Permission denied”: if no class has `x`, nobody, not even root, can use the file as a program",
+        "The first fails, the second runs: executing needs an `x`, and with `bash` the program is `bash`, which just reads the script"
+      ],
+      "explicacion": "`./respaldo.sh` asks the kernel, with `execve`, to execute the file. Root bypasses the read and write checks, but path_resolution(7) says that to execute it needs at least one of the three classes to have `x`, and here there’s none: “Permission denied,” like the `execve` `EACCES` you saw in class 7. `bash respaldo.sh` executes `/usr/bin/bash`, which does have `x`, and `bash` opens the script to read it, something root can always do. In our own test it gave exactly that: `./respaldo.sh: Permission denied` and then `respaldo listo`. For the same reason, removing the `x` from a script doesn’t stop whoever can read it from reading it and running it."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. Lucía runs `/opt/herramientas/respaldo.sh` and `strace -f` shows `execve(\"/opt/herramientas/respaldo.sh\", ...) = -1 EACCES (Permission denied)`. `ls -l` shows the script as `-rwxr-xr-x 1 root root`, and `/opt/herramientas` is `drwxr--r-- root root`. Why does it fail?",
+      "opciones": [
+        "Because the script belongs to root, and a file of root’s can only be executed by root, whatever its permissions",
+        "Because Lucía gets `r--` on `/opt/herramientas`: she can see the script exists, but without `x` she can’t get to it",
+        "Because the script has no `x` for the other accounts: the `r-x` at the end means they can read it, but not run it"
+      ],
+      "explicacion": "The script is fine: `r-x` for the others means Lucía could read it and execute it. What fails is the path. On `/opt/herramientas` she gets the others’ class, `r--`: she can read the list of names (in our own test, `ls /opt/herramientas` showed `respaldo.sh`), but without `x` she can’t look up that name and get to the file. That’s why `execve` gives `EACCES`, the same cause execve(2) lists alongside a missing `x` on the file, as in class 7. The owner being root changes nothing: with `x` on the folder, any account could run it. The fix is `chmod o+x /opt/herramientas`, if the other accounts need to use it."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. At the hardware store, the `caja` program runs with its own account, `caja`, and appends each sale to the end of `/var/log/caja.log`. Tomás and Marta have to be able to read that log; Lucía doesn’t, and nobody but `caja` should be able to write it. `/var/log` is `drwxr-xr-x root root`. Propose an owner, a group and permissions for `caja.log`, say which commands you would use to set it up that way and how you would check each condition. What would make you change your mind?",
+      "respuesta_modelo": "Owner `caja`, group `ferreteria` and 640 (`-rw-r-----`): `caja` reads and writes with the owner’s class, Marta and Tomás read with the group’s, and Lucía, who is one of the others, has nothing. Since `caja` has no `w` on `/var/log`, it can’t create the file: I create it beforehand as root, with `sudo install -o caja -g ferreteria -m 640 /dev/null /var/log/caja.log` (or `touch`, `chown caja:ferreteria` and `chmod 640`). I don’t touch `/var/log`. I would check each condition with the matching account, writing down first what I expect: `sudo -u caja bash -c 'echo prueba >> /var/log/caja.log'` has to work; `sudo -u tomas cat /var/log/caja.log`, and the same with `marta`, has to show the line; `sudo -u lucia cat /var/log/caja.log`, “Permission denied”; `sudo -u tomas bash -c 'echo x >> /var/log/caja.log'`, “Permission denied.” And `namei -l /var/log/caja.log` to see the whole path. I would change my mind if `caja` doesn’t actually run with the `caja` account (I would check with `ps -o user,cmd -C caja`), or if something rotates the log at night, as in class 8: the new file could be born with another owner and other permissions, and the rotation would have to be configured to create it the same way. Also if Lucía joins the `ferreteria` group tomorrow: she would start reading the log.",
+      "explicacion": "What decides it is applying the single-class rule to each account and separating writing the file from creating it. An answer with 664 lets Tomás and Marta write; one with 644 lets Lucía read; one with `chmod 777 /var/log` fixes the creation by opening the logs to every account. And checking “that it works” with a single account isn’t enough: each condition in the request, including the ones that say “not,” needs its own test with the matching account."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. Tomás created `pedidos/p1.txt`, which is `-rw-rw-r-- 1 tomas tomas`, and, from `/srv/ferreteria`, wants to move it up one level with `mv pedidos/p1.txt /srv/ferreteria/p1.txt`. `pedidos` is `drwxrwx--- marta ferreteria` and `/srv/ferreteria`, `drwxr-x--x marta ferreteria`. What happens?",
+      "opciones": [
+        "It works: within the same file system, `mv` only changes the entries of folders, and Tomás is the owner of `p1.txt`",
+        "It fails because Tomás has no `w` on `p1.txt`, and moving a file to another folder is a way of modifying it",
+        "It fails with `EACCES`: moving also changes `/srv/ferreteria`, where the group has `r-x`, no `w` to add the entry"
+      ],
+      "explicacion": "It fails. `mv` uses `renameat2`, which removes the entry from `pedidos` and adds it in `/srv/ferreteria`: it changes both lists, so it requires `w` and `x` on both folders. On `pedidos`, Tomás has `rwx` through the group; on `/srv/ferreteria`, `r-x`. In our own test: `renameat2(AT_FDCWD, \"pedidos/p1.txt\", AT_FDCWD, \"/srv/ferreteria/p1.txt\", RENAME_NOREPLACE) = -1 EACCES (Permission denied)`. The first option is right that `mv` doesn’t copy, as you saw in class 8, but for that very reason the folder decides, not the file. And Tomás does have `w` on `p1.txt`, `rw-` as the owner: that isn’t what’s missing."
+    }
+  }
+}

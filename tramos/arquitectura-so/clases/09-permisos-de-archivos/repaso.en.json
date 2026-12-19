@@ -1,0 +1,32 @@
+{
+  "original": "1ad27e5c9ebb",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. `strace` shows `openat(AT_FDCWD, \"/srv/datos/informe.txt\", O_RDONLY) = -1 EACCES (Permission denied)`. Does `informe.txt` exist? Which fix is the right one?",
+      "opciones": [
+        "It doesn’t exist: `EACCES` is what the kernel answers when it can’t find the requested file, so creating it is enough",
+        "It exists, but it’s empty: `EACCES` warns that there were no bytes left to read, so something has to be written to it",
+        "You can’t tell yet: a permission is missing, on the file or a folder on the path; fix it with permissions, not by creating it"
+      ],
+      "explicacion": "A permission is missing, and that’s where the fix goes. If the kernel hadn’t found some component of the path, the trace would say `ENOENT`, as in class 7. `EACCES` says something didn’t let it through: it may be the file, which exists but can’t be read with that account, or a folder on the path, `/srv` or `/srv/datos`, that doesn’t allow searching inside it. In the second case the kernel didn’t even get to look up `informe.txt`, so the trace alone doesn’t prove it exists. In this class you’ll see how to tell one case from the other. And an empty file doesn’t give an error: `read` returns 0."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. From `/srv/datos`, a script opens `informes/../config/app.ini` and `strace` shows `-1 ENOTDIR`. In `/srv/datos`, `informes` is a regular file and `config` is a folder with `app.ini` inside it. Where does the path stop? Which error would it give if `informes` didn’t exist?",
+      "opciones": [
+        "It stops at `informes`, which exists but isn’t a directory, and the path goes on: `ENOTDIR`; if it didn’t exist, `ENOENT`",
+        "It stops at `config`, because `..` goes back to `/srv` and there’s no `config` folder there; without `informes`, it would be the same",
+        "It doesn’t stop on the path: `..` cancels `informes`, `/srv/datos/config/app.ini` is opened and the `ENOTDIR` belongs to `app.ini`"
+      ],
+      "explicacion": "It stops at `informes`. The kernel walks the path one component at a time, as in class 8: it looks up `informes` in `/srv/datos`, finds it, sees that it’s a regular file and that there are still components left. A file has no list of names in which to look up `..`, so the walk ends there with `ENOTDIR`. If `informes` didn’t exist, the error would be `ENOENT`. The `..` doesn’t cross out the previous component before walking: it’s an entry inside a directory, and to use it you have to have reached that directory. In this class you’ll add a third reason for the walk to stop."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. On Linux, Tomás types `cat stock.txt` in his shell, `bash`, which runs with PID 1302. Which process does the `openat` of `stock.txt`?",
+      "opciones": [
+        "Process 1302: the shell itself opens the file and passes the bytes to `cat`, which only displays them",
+        "A child of the shell, with another PID, created with `fork`, which replaced its program with `cat` via `exec`",
+        "A kernel process, which opens the files on behalf of every program so that they don’t have to do it"
+      ],
+      "explicacion": "A child of the shell. For an ordinary command, `bash` calls `fork`, which creates a child with another PID and a copy of the shell, and the child calls `exec` to replace its program with `cat`, as you saw in class 6. That process, now turned into `cat`, does the `openat`. The shell just waits. There’s one more fact you’ll use today: the child inherits from its parent the account it runs as. That’s why, when the kernel decides whether `stock.txt` can be opened, it will look at Tomás’s account, his shell’s, and not at the owner of `/usr/bin/cat`. And the kernel has no process that opens files for the others: it handles the call from the same process that makes it."
+    }
+  }
+}
