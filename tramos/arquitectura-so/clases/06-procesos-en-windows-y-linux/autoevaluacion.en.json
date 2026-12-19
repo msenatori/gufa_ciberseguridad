@@ -1,0 +1,46 @@
+{
+  "original": "4e22e737b001",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. On Windows, a clinic’s queue-number program has two threads, one per front desk, and both do `turno = turno + 1` on a global variable. Someone says that on Windows a number can’t be lost, because each thread has its own context, with its registers. Are they right?",
+      "explicacion": "They’re not right. A thread’s context on Windows is its registers, its stacks and its environment block, not the global data: that’s in the process’s address space, which all its threads share. It’s the race condition from class 5: loading, adding and storing are three instructions, and each thread having its own registers is exactly what lets two threads load the same value and store the same result. Several CPUs don’t fix it, they make it worse: the two threads can be in the critical section at the same time. What’s missing, on Windows and on Linux, is mutual exclusion.",
+      "opciones": [
+        "No: the threads share the process’s address space, and the addition is several instructions; if the system switches threads in the middle, one is lost",
+        "Yes: each thread’s context includes its copy of the global data, so each desk adds in its own",
+        "Yes, but only with one CPU: with several, each thread runs on its own and the additions don’t step on each other"
+      ]
+    },
+    "final-2": {
+      "enunciado": "Fictional case. On Windows, process 8020, `planilla.exe`, has four threads and created process 8344, another program. A third program ends 8020 with `TerminateProcess`. What is left running?",
+      "explicacion": "8344 goes on. With `TerminateProcess`, all the threads of the process end right away, without running any more code: nothing is left of 8020. But the system doesn’t end the child processes it created: 8344 goes on, and its `ParentProcessId` still says 8020. Whoever expects the child to end is thinking of a tree in which the parent drags the children along; neither Windows nor Linux works that way. And a thread doesn’t move from one process to another: threads belong to the process that has them, and they end with it.",
+      "opciones": [
+        "Nothing: the four threads of 8020 end and so does 8344, because it’s its child",
+        "The three threads that weren’t the main one, which now depend on 8344",
+        "8344, with its threads; no thread of 8020 is left"
+      ]
+    },
+    "final-3": {
+      "enunciado": "Fictional case. During an investigation, an analyst sees on Windows that a `powershell.exe` has `ParentProcessId` 7128, and that process 7128 today is `winword.exe`. They write in their report that a Word document launched PowerShell. Would you sign that conclusion? Justify it with what `ParentProcessId` keeps, say what piece of data you’d ask for to confirm or rule it out and what result would make you change your mind.",
+      "explicacion": "What decides it is that the parent’s identifier is a stored number, not a link to a living process. The `Win32_Process` documentation warns of it in these words: the `ParentProcessId` process may have ended, and the number may belong to another process that got it later; to find out, it suggests comparing the creation dates. An answer that signs because “the parent is Word” takes the number as if it were the Linux `PPID` of a living parent. One that rules it out without looking at the dates is also hasty: the parent may be Word. And the rule that settles the case is uniqueness: while a process lives, no one else has its identifier.",
+      "respuesta_modelo": "I wouldn’t sign it yet. `ParentProcessId` keeps the identifier of the process that created `powershell.exe`, as it was when it created it. That process may have ended, and identifiers are reused: 7128 may today be a Word that was opened later. I’d ask for the creation date (`CreationDate` in `Win32_Process`) of both processes. If `winword.exe` was created after `powershell.exe`, it can’t be its parent, and the conclusion falls. If it was created before and has been alive since then, when PowerShell was created 7128 was that Word, because an identifier is unique while its process lives: then the conclusion holds. I’d change my mind one way or the other depending on that order of dates."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. On Linux, the `bash` shell with PID 1302 runs the command `./copias`. Right after the `fork` and before the `exec`, what is there?",
+      "explicacion": "Two processes running `bash`. `fork` duplicates the one that calls it: the child has another PID, its `PPID` is 1302 and its memory is a copy of the shell’s, so it keeps running `bash`. Only with `exec` does the child replace its program with `copias`, without changing PID. That moment between the two steps is the one that, according to the book, the shell uses to prepare things like sending the output to a file. The third option describes Windows’ `CreateProcess`, which does receive the program and creates the process with it in a single step. And `fork` doesn’t create a thread: it creates a process, with a single thread, the one that called `fork`.",
+      "opciones": [
+        "A single process, 1302, which already runs `copias` in a new thread",
+        "Two processes running `bash`: 1302 and a child with another PID, which right away replaces its program with `copias`",
+        "Two processes: 1302, which runs `bash`, and a child that already runs `copias`, because `fork` receives the program to run"
+      ]
+    },
+    "final-5": {
+      "enunciado": "Fictional case. The same program, with five threads, shows `HandleCount` 210 on Windows, and on Linux `ls /proc/<PID>/fd | wc -l` gives 9. Which conclusion holds?",
+      "explicacion": "They don’t compare directly. `HandleCount` counts all the process’s open handles, to any system object, and the Windows list of handle types includes files, processes, threads, events and more; `/proc/<PID>/fd` shows file descriptors. To talk about extra files you’d have to see what each handle is. Nor are they per-thread numbers: the `Win32_Process` documentation explains that `HandleCount` already adds up the handles of all the process’s threads, and on Linux file descriptors belong to the process, shared by all its threads, as you saw in class 5: multiplying counts the same thing several times.",
+      "opciones": [
+        "The Windows version has 201 extra open files: it’s a file leak that needs fixing",
+        "Both numbers are per thread: on Windows there are 42 handles per thread and on Linux 9 would have to be multiplied by five",
+        "They don’t compare directly: a handle can be to a file, but also to a thread, a process or an event"
+      ]
+    }
+  }
+}

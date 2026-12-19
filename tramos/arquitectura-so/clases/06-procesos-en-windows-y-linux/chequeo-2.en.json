@@ -1,0 +1,28 @@
+{
+  "original": "3c5868b8c777",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Complete what was left pending in the reading. On Windows, `noche.cmd` launched `copias.exe`, 6248, and its `cmd.exe`, 5904, ended. What number does `ParentProcessId` show in the row for 6248? What would you conclude if `Get-Process -Id 5904` showed a process called `notepad`? How would you check it? Compare it with what happened on Linux.",
+      "explicacion": "It stays at 5904. `ParentProcessId` is the identifier of the one that created the process, kept when it was created, and the `Win32_Process` documentation warns of exactly this: the parent may have ended, and that number may now belong to another process, because identifiers are reused. That’s why the number alone isn’t enough to say who launched a program: you have to compare the creation dates. The most likely mistake is to carry over what happens on Linux and expect a new parent, like `init`’s 1; or to read `ParentProcessId` as if it named a living process. On both systems the child keeps running: what changes is how each one shows its parent.",
+      "respuesta_modelo": "`ParentProcessId` still shows 5904: it keeps the identifier of the process that created `copias.exe`, and it doesn’t change because that process ended. Windows doesn’t end `copias.exe` or give it another parent. If `Get-Process -Id 5904` shows `notepad`, I don’t conclude that Notepad launched `copias.exe`: the `cmd.exe` ended, and its number was reused for a new process. I check it as the `Win32_Process` documentation suggests, with `CreationDate`: if the `notepad` was created after `copias.exe`, it can’t be its parent. On Linux, instead, the `PPID` of `copias` changed from 1302 to 1, because `init` adopted it."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. On Linux, a C program has four threads. The main thread does `return` from `main` while the other three keep copying files. What happens?",
+      "explicacion": "The whole process ends. The main thread returning from `main` is equivalent to calling `exit`, and that ends all the threads in the process, even if they’re in the middle of a copy. The last-thread rule exists, but it applies when the threads end each on their own: if the main thread ends with `pthread_exit` instead of returning from `main`, the other three go on, and the process ends with the last one. On Windows it’s similar: some C libraries call `ExitProcess` when the main thread returns. And a thread never becomes a separate process: adoption by `init` is for child processes whose parent ended, not for threads.",
+      "opciones": [
+        "The other three go on until they finish their copies; the process ends when the last one ends",
+        "The three remaining threads become separate processes, adopted by `init`, and keep copying",
+        "The process ends with its four threads: returning from `main` is equivalent to calling `exit`"
+      ]
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. On Linux, a `bash` script runs with PID 2210 and its last line is `exec ./copias`. With what PID does `copias` run?",
+      "explicacion": "With 2210. `exec` calls `execve`, which replaces the program of the calling process, with a new stack, heap and data, but keeps the process and its attributes, except for the exceptions in its man page, and the PID isn’t among them. No process is created: that’s what `fork` does. Whoever expects a child of 2210 is thinking of an ordinary shell command, which first does `fork` and then `exec` in the child. And the script doesn’t end like a parent that leaves an orphan: it stops being `bash` and becomes `copias`. On Windows, `CreateProcess` always creates a new process, with its own identifier.",
+      "opciones": [
+        "With 2210: `exec` replaces the process’s program, but the process is the same",
+        "With a new PID, a child of 2210, which waits for `copias` to end",
+        "With a new PID, a child of `init`, because the script ends when it does `exec`"
+      ]
+    }
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "original": "f2556a1fb4fc",
+  "original": "cd95e84642e0",
   "recursos": {
     "cpu": {
       "titulo": "Computation Structures (MIT 6.004, 2017)",
@@ -148,6 +148,22 @@
     "paginas-man-hilos": {
       "titulo": "Linux man pages: pthreads(7), pthread_create(3), gettid(2), proc_pid_task(5) and signal(7)",
       "por_que": "The man pages about threads on Linux: which attributes the threads of a process share and which each one has, how a thread is created and ends, what the thread identifier is, the /proc/[pid]/task folder and how signals act on a process with several threads. Each page has the license its authors gave it, and not all of them are open in the sense of this repo’s table: we only link to them."
+    },
+    "procesos-windows": {
+      "titulo": "Processes and Threads (Win32 API documentation)",
+      "por_que": "The official documentation on processes and threads in Windows: what a process has and what a thread has (“About Processes and Threads”), their identifiers (“Process Handles and Identifiers” and “Thread Handles and Identifiers”), how a process is created (“Create processes”), what children inherit and what types of handle there are (“Inheritance”), what ends a process or a thread (“Terminating a Process” and “Terminating a Thread”) and what the working set is (“Process Working Set”). The text is published under a CC BY 4.0 license in the MicrosoftDocs/win32 repository on GitHub, and the code samples, under an MIT license."
+    },
+    "listados-windows": {
+      "titulo": "Get-Process, the Win32_Process class and the start command",
+      "por_que": "The three pages used to build the class’s Windows listings: the properties of the Win32_Process class, among them ProcessId, ParentProcessId (with the warning about reused identifiers), ThreadCount, HandleCount and CreationDate; the columns of Get-Process (https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-process?view=powershell-7.5), in its “Notes” section; and the options of the start command (https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/start). All three are published under a CC BY 4.0 license in the MicrosoftDocs/win32, MicrosoftDocs/PowerShell-Docs and MicrosoftDocs/windowsserverdocs repositories on GitHub."
+    },
+    "paginas-man-creacion": {
+      "titulo": "Linux man pages: fork(2), execve(2), _exit(2), exit(3), clone(2), pthread_exit(3) and PR_SET_CHILD_SUBREAPER(2const)",
+      "por_que": "The man pages about how a process is born and how it ends on Linux: fork duplicates the one that calls it, execve replaces the program and keeps the process, _exit and exit say who inherits the children and who is sent SIGHUP, clone defines the thread group that shares a PID, pthread_exit says the process ends with its last thread and PR_SET_CHILD_SUBREAPER explains what a subreaper is. Each page has the license its authors gave it, and not all of them are open in the sense of this repo’s table: we only link to them."
+    },
+    "pslist": {
+      "titulo": "PsList v1.42 (Sysinternals)",
+      "por_que": "The page for PsList, a free command-line tool, with no account needed, that lists Windows processes with their threads (Thd), handles (Hnd) and working set (WS); with -d it shows each thread and with -t, the process tree. The page is published under a CC BY 4.0 license in the MicrosoftDocs/sysinternals repository on GitHub; the tool itself has the Sysinternals license, which isn’t open, and is downloaded from Microsoft’s site."
     }
   }
 }

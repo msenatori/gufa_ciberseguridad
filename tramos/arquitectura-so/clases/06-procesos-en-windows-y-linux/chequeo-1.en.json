@@ -1,0 +1,32 @@
+{
+  "original": "2de0c0e325a5",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "A program that works with three threads runs on Windows and on Linux. How many processes is it on each system?",
+      "explicacion": "One on each system. On Windows, the process brings together the resources (the address space, the handles, the process identifier) and the threads are what runs inside: `ThreadCount` 3 in a single `Win32_Process` row. On Linux, the three threads form a group that shares one PID, the TGID, and `getpid` returns that number in all three: `ps` without `-L` shows one row and with `-L`, three rows with the same PID. The most likely mistake is to take literally that the `clone` page calls the threads in a group “processes,” or that `ps` calls each thread’s identifier `LWP`, lightweight process: each thread has its TID, but what defines the process is the shared PID. And having its own stack doesn’t make a thread a process: on both systems each thread’s stack is inside the process’s address space.",
+      "opciones": [
+        "One on Windows; on Linux, three, because the kernel treats each thread as a task with its own identifier",
+        "Three on each system: each thread is a lightweight process, with its own identifier and its own stack",
+        "One on each system, with three threads that share the same address space"
+      ]
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. The `visor` program runs on both systems. On Linux, `ps -L` shows two rows with PID 2050, with `LWP` 2050 and 2057. On Windows, `Win32_Process` gives `ProcessId` 3012, and the thread list of `Get-Process -Id 3012` shows identifiers 3016 and 2988. Which is the main thread on each system?",
+      "explicacion": "On Linux, 2050: the first thread in a group has a TID equal to the PID, and 2057 is one created later. On Windows, each thread has its own identifier, unique in the system, and the documentation doesn’t relate it to the process’s or to the order in which the threads were created: from the list of identifiers alone there’s no telling which is the main one. The most likely mistake is to carry the Linux rule over to Windows, looking for the thread that resembles the PID, or to assume the numbers are handed out in order. On Linux the lowest number matches the main thread here, but because of the TID rule, not because of the order.",
+      "opciones": [
+        "On Linux, 2050, because its TID equals the PID; on Windows, the list of identifiers isn’t enough to tell",
+        "On both, the lowest number: 2050 on Linux and 2988 on Windows, because they were created first",
+        "On Windows, 3016, because it’s the closest to the `ProcessId`; on Linux, either of the two, because they share the PID"
+      ]
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. On Windows, `Get-CimInstance Win32_Process -Filter \"Name='visor.exe'\" | Format-Table ProcessId, ParentProcessId, ThreadCount, HandleCount, Name` shows two rows: `4720 3312 5 210 visor.exe` and `5108 4720 2 64 visor.exe`. How many processes and how many threads are there, and how are they related?",
+      "explicacion": "Two processes. `Win32_Process` gives one row per process, and each row has its `ProcessId`: 4720 has five threads and 5108, two. The `ParentProcessId` of 5108 is 4720: the other `visor.exe` created it. Having the same name doesn’t make them one process, like the two copies of `bash` in class 4: what matters is the identifier. Whoever adds up seven threads reads the rows as if they were those of `ps -L`, which shows one per thread. And 3312 isn’t a process with two threads: it’s the parent of 4720, the one that created it. On Linux, the equivalent would be `ps` without `-L`, with one row per process, its `NLWP` and its `PPID`.",
+      "opciones": [
+        "A single process, `visor.exe`, with seven threads: the two rows are the same program",
+        "Two processes: 4720, with five threads, and 5108, with two; 4720 created 5108",
+        "Two threads of process 3312, 4720 and 5108, with five and two tasks each"
+      ]
+    }
+  }
+}

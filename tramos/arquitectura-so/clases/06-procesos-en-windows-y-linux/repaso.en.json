@@ -1,0 +1,32 @@
+{
+  "original": "3341e409b7c6",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case, with pages of 10. A process has two threads. Its table puts page 1 (global data) in frame 07, page 2 (thread 1’s stack) in 14 and page 3 (thread 2’s stack) in 26, all with read and write permission. Which physical address does virtual address 13 go to in each thread? What happens if thread 1 writes to 35 by mistake?",
+      "explicacion": "13 is on page 1, offset 3, and there’s a single table, the process’s: $7 \\times 10 + 3 = 73$ in both threads. 35 is on page 3, offset 5: $26 \\times 10 + 5 = 265$, a page with write permission, so the write goes through and overwrites thread 2’s stack. Whoever gives 13 a different physical address in each thread is thinking of two processes, each with its own table. Whoever believes the MMU stops the write assumes one thread’s stack is protected from the other: the table doesn’t say which thread each page belongs to, and between threads of one process there are no permissions separating them. In this class you’ll see that Windows says the same about its threads: they all share the process’s address space.",
+      "opciones": [
+        "13 goes to 073 in one thread and to another physical address in the other; the MMU stops the write to 35",
+        "13 goes to 073 in both threads; 35 goes to 265 and the write goes through, onto thread 2’s stack",
+        "13 goes to 073 in both threads; the MMU stops the write to 35, because it’s the other thread’s stack"
+      ]
+    },
+    "rep-2": {
+      "enunciado": "Fictional case, with the `process-run.py` simulator from class 4, I/O lasting 2 ticks (`-L 2`) and the default rules. One process only computes for 3 ticks (`c3`) and another does one I/O (`i`). Which one should start, and how many ticks does everything take in each order?",
+      "explicacion": "The one doing I/O should start. With `-P i:c3`, process 0 issues its I/O at tick 1 and stays blocked at ticks 2 and 3; meanwhile, the other computes at ticks 2, 3 and 4, and at 5 the first one finishes its I/O: 5 ticks, with the CPU 100 % busy. With `-P c3:i`, the one that computes uses ticks 1 to 3, the other issues its I/O at 4 and the CPU sits unused at ticks 5 and 6, because there’s no one left to use it: 7 ticks. The total work is the same, but the result isn’t: what changes is whether the waiting overlaps with someone else’s computing. You can check it with `python3 process-run.py -P i:c3 -L 2 -c -p` and with `-P c3:i`.",
+      "opciones": [
+        "The one doing I/O should start: that way it takes 5 ticks; if the one that computes starts, it takes 7",
+        "It makes no difference: both orders take 5 ticks, because the total work is the same",
+        "The one that computes should start, so the longest part finishes first: that way it takes 5 ticks; the other way around, 7"
+      ]
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. From a shell with PID 905 you launch the same script twice in the background. `ps` shows processes 2610 and 2611, both with `PPID` 905. Which statement is correct?",
+      "explicacion": "They’re two processes. Each row of `ps` without `-L` is a process, with its PID: 2610 and 2611 each have their own registers, data and open files, like the two copies of `espera.sh` in class 4. The `PPID` says who created them: the same shell, 905. If they were threads of one process they’d share the PID, not the `PPID`, like the threads you saw with `ps -L` in class 5. And running the same program doesn’t merge them into one process: at most they share the pages with the instructions. In this class you’ll see what happens to that `PPID` when the parent ends, on Linux and on Windows.",
+      "opciones": [
+        "They’re two threads of process 905: they have the same `PPID` because they’re part of the same process",
+        "They’re a single process with two copies of the script in memory, because they run the same program",
+        "They’re two processes, children of the same shell, each with its own PID and data, even though they run the same program"
+      ]
+    }
+  }
+}
