@@ -65,7 +65,8 @@
     {
       "numero": 7,
       "titulo": "Llamadas al sistema",
-      "practica": "Reconocer las llamadas al sistema del capítulo 39 de Operating Systems: Three Easy Pieces en inglés. Relacionar la apertura, lectura y cierre de un archivo propio con el registro de Linux."
+      "practica": "Reconocer las llamadas al sistema del capítulo 39 de Operating Systems: Three Easy Pieces en inglés. Relacionar la apertura, lectura y cierre de un archivo propio con el registro de Linux.",
+      "carpeta": "07-llamadas-al-sistema"
     },
     {
       "numero": 8,

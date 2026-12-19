@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "El caso para completar: `precios.txt` tiene 45 bytes y lo leés con `./leer precios.txt 16`. ¿Cuántas veces aparece `read` en la traza, qué devuelve cada una y qué descriptor recibe el archivo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Tres veces: 16, 16 y 13; como la tercera trae menos de lo que pidió, el programa ya sabe que llegó al final",
+        "Cuatro veces: 16, 16, 13 y 0, con el desplazamiento en 16, 32, 45 y 45; el descriptor es el 3",
+        "Cuatro veces: 16, 16, 16 y -1, porque la última pide más bytes de los que quedan y el núcleo da un error"
+      ],
+      "correcta": 1,
+      "explicacion": "Cuatro veces. $\\lceil 45/16 \\rceil + 1 = 3 + 1 = 4$: la primera y la segunda traen 16 bytes cada una (desplazamiento 16 y 32), la tercera trae los 13 que quedan (45) y la cuarta devuelve 0, que es como `read` dice «final del archivo». La prueba propia dio exactamente eso: `read(3, \"martillo 9800\\npi\", 16) = 16`, `read(3, \"nza 4500\\ndestorn\", 16) = 16`, `read(3, \"illador 3200\\n\", 16) = 13` y `read(3, \"\", 16) = 0`. El descriptor es el 3, el libre más bajo. El error más probable es cortar en la tercera: una lectura más corta no es un aviso de final, porque `read` puede devolver menos también en una terminal o una tubería, y el `while` de `leer` solo termina cuando recibe 0. Y pedir más de lo que queda no es un error: el núcleo devuelve lo que hay."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Un proceso tiene abiertos solo los descriptores 0, 1 y 2. Abre `informe.txt` y después `notas.txt`. Cierra `informe.txt` y abre `clientes.txt`. ¿Qué descriptor recibe `clientes.txt`?",
+      "tipo": "opcion",
+      "opciones": [
+        "No se puede saber de antemano: el núcleo elige cualquier número que no esté abierto en ese momento",
+        "El 5, porque los descriptores se dan en orden y un número que ya se usó no se vuelve a dar",
+        "El 3, porque al cerrar `informe.txt` quedó libre y es el número libre más bajo"
+      ],
+      "correcta": 2,
+      "explicacion": "El 3. `informe.txt` recibió el 3 y `notas.txt`, el 4. Al cerrar `informe.txt`, el 3 quedó libre, y la página de `open` dice que un `open` exitoso devuelve el descriptor de número más bajo que no esté abierto en el proceso: el 3. Quien elige el 5 piensa en un contador que solo sube, como el de los PID que viste en la clase 4; con los descriptores no es así. Y sí se puede saber: la regla es fija. El capítulo 5 del libro de la clase 6 (§5.4) muestra cómo una shell aprovecha esta regla para mandar la salida de un programa a un archivo: entre `fork` y `exec` cierra el 1 y abre el archivo, que recibe el 1."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Corrés un programa con `strace -T`. La última línea dice `read(0, ` y no aparece nada más durante un minuto. En otra terminal, `ps -o pid,stat,cmd` muestra el proceso con estado `S`. ¿Qué está pasando?",
+      "tipo": "opcion",
+      "opciones": [
+        "Espera datos de la entrada estándar: está bloqueado dentro de `read` y mientras tanto no usa la CPU",
+        "Falló: `read` devolvió -1, el programa quedó colgado en el error y `strace` no puede mostrar el resultado",
+        "Lee un archivo muy grande: la CPU está copiando los datos y `strace` muestra el resultado cuando termina"
+      ],
+      "correcta": 0,
+      "explicacion": "Espera datos. El descriptor 0 es la entrada estándar, que acá es la terminal: `read` no vuelve hasta que lleguen datos o se cierre la entrada, y mientras tanto el proceso está bloqueado. `strace` muestra la línea a medias porque la llamada todavía no devolvió nada; cuando vuelva, `-T` va a decir cuántos segundos estuvo adentro. El estado `S` de `ps` es el de la clase 4: un proceso dormido que espera un evento. Un error no deja la llamada abierta: `read` devuelve -1 enseguida y `strace` lo muestra con el nombre del error. Y si el proceso estuviera copiando datos usaría la CPU: `ps` mostraría `R`, no `S`."
+    }
+  ]
+}
