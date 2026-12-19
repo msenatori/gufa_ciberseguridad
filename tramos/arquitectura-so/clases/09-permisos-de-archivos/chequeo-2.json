@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "El caso para completar: Marta cambia `precios` a `drwxr-x---` (750). Lucía intenta `cat /srv/ferreteria/precios/lista.txt`; Tomás intenta `cat` de la misma lista y después `rm -f /srv/ferreteria/precios/lista.txt`. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lucía sigue leyendo la lista, porque el archivo conserva `r` para las demás cuentas; Tomás puede leerla y también borrarla",
+        "Ninguno de los dos puede leer la lista, porque `precios` ya no les da `r` a todos; y Tomás tampoco puede borrarla",
+        "Lucía ya no puede leer la lista; Tomás puede leerla, pero no borrarla, porque el grupo tiene `r-x` en `precios`, sin `w`"
+      ],
+      "correcta": 2,
+      "explicacion": "Recorré la ruta de cada uno. Lucía es de las demás: pasa por `/`, `srv` y `ferreteria` con su `x`, pero en `precios` le toca `---` y no puede buscar `lista.txt` ahí. La `r` del archivo no le sirve, porque nunca llega a él: `cat` da «Permission denied». Tomás es del grupo: en `precios` tiene `r-x`, así que pasa y lee la lista con el `r--` que el archivo le da al grupo `ferreteria`. Pero borrar cambia la lista de `precios`, y ahí no tiene `w`: `rm` falla. Es lo que dio la prueba propia, en las tres operaciones. Quien elige la segunda opción cree que hace falta `r` en la carpeta para abrir lo que hay adentro: alcanza con `x`."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Marta deja `precios` en `drwxr-xr--` (754): las demás cuentas tienen `r` pero no `x`. Lucía corre `ls precios`, `ls -l precios` y `cat precios/lista.txt`. ¿Qué ve?",
+      "tipo": "opcion",
+      "opciones": [
+        "`ls` muestra el nombre `lista.txt`, pero `ls -l` no da sus datos y `cat` falla: sin `x` no puede usar ningún nombre",
+        "Las tres fallan con «Permission denied»: sin la `x` de la carpeta, tampoco se puede leer la lista de nombres",
+        "Las tres funcionan: `lista.txt` tiene `r` para las demás cuentas, y eso alcanza aunque la carpeta no tenga `x`"
+      ],
+      "correcta": 0,
+      "explicacion": "Con `r`, Lucía puede leer la lista de pares de `precios`, así que `ls` le muestra `lista.txt`. Pero para conocer los datos de ese nombre (tipo, permisos, tamaño) o abrirlo, hay que buscarlo y pasar al inodo, y eso pide `x`. En la prueba propia, `ls precios` mostró `lista.txt`; `ls -l` dio `ls: cannot access 'precios/lista.txt': Permission denied` y una línea con signos de pregunta, `-????????? ? ? ? ?            ? lista.txt`, y `cat` dio «Permission denied». Es lo contrario de `ferreteria`, que con solo `x` deja pasar pero no listar. Quien elige que las tres funcionan mira solo los permisos del archivo, y los de las carpetas del camino cuentan antes."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. `/srv/compartida` es `drwxrwxrwt` y su dueño es root. Tomás deja ahí `turnos.txt`, que es `-rw-r--r-- 1 tomas tomas`. ¿Qué puede hacer Lucía con ese archivo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Leerlo y borrarlo: la carpeta les da `w` a todas las cuentas, y para borrar no cuentan los permisos del archivo",
+        "Leerlo, por la `r` que el archivo les da a las demás, pero no borrarlo: con la `t`, solo pueden Tomás o root",
+        "Ni leerlo ni borrarlo: con la `t` del final, cada archivo de la carpeta queda solo para la cuenta que lo creó"
+      ],
+      "correcta": 1,
+      "explicacion": "Para leer cuentan las carpetas del camino, que le dan `x`, y el archivo, que le da `r--` como a las demás: puede leerlo. Para borrar, sin la `t`, alcanzaría con la `w` y la `x` de la carpeta, como pasó con `proveedor.txt` en `pedidos`. La `t`, el bit pegajoso, agrega una condición: hay que ser el dueño del archivo, el de la carpeta o root. Lucía no es ninguno. En la prueba propia, en `/tmp`, que tiene la misma `t`, Lucía intentó borrar un archivo de Tomás y la traza mostró `unlinkat(AT_FDCWD, \"/tmp/notas-tomas.txt\", 0) = -1 EPERM (Operation not permitted)`. La `t` no cambia quién puede leer: eso lo siguen decidiendo los permisos del archivo."
+    }
+  ]
+}

@@ -77,7 +77,8 @@
     {
       "numero": 9,
       "titulo": "Permisos de archivos",
-      "practica": "Interpretar los permisos del §39.16 de Operating Systems: Three Easy Pieces en inglés. Predecir qué puede leer y modificar cada cuenta de prueba y comprobarlo en la máquina virtual."
+      "practica": "Interpretar los permisos del §39.16 de Operating Systems: Three Easy Pieces en inglés. Predecir qué puede leer y modificar cada cuenta de prueba y comprobarlo en la máquina virtual.",
+      "carpeta": "09-permisos-de-archivos"
     },
     {
       "numero": 10,

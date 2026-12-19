@@ -597,7 +597,7 @@
       "url": "https://pwn.college/linux-luminarium/",
       "licencia": "BSD-2-Clause (repositorio del dojo; solo enlace)",
       "idioma": "en",
-      "por_que": "Un dojo gratuito para practicar la terminal de Linux en una máquina en el navegador, con módulos sobre rutas («Pondering Paths») y comandos de archivos («Comprehending Commands»: ls -a, mv, rm, ln -s). Pide crear una cuenta gratuita, así que en la clase es optativo. El contenido del dojo se publica con licencia BSD 2-Clause en github.com/pwncollege/linux-luminarium; solo se enlaza, sin copiar sus retos.",
+      "por_que": "Un dojo gratuito para practicar la terminal de Linux en una máquina en el navegador, con módulos sobre rutas («Pondering Paths»), comandos de archivos («Comprehending Commands»: ls -a, mv, rm, ln -s), permisos («Perceiving Permissions») y cuentas y grupos («Untangling Users»). Pide crear una cuenta gratuita, así que en la clase es optativo. El contenido del dojo se publica con licencia BSD 2-Clause en github.com/pwncollege/linux-luminarium; solo se enlaza, sin copiar sus retos.",
       "tipo": "practica",
       "revisado": null
     },
@@ -614,6 +614,54 @@
       "por_que": "Video de doce minutos que explica cómo guarda un sistema de archivos nombres, metadatos y bloques en un disco, desde un sistema plano hasta uno jerárquico con carpetas. Video de YouTube con la licencia estándar: solo se enlaza. La pista de subtítulos en inglés no es automática.",
       "tipo": "video",
       "embebible": true,
+      "revisado": null
+    },
+    {
+      "id": "apertura-bytebytego",
+      "titulo": "Linux Crash Course - Understanding File Permissions (2024)",
+      "autor": "ByteByteGo",
+      "url": "https://www.youtube.com/watch?v=4N4Q576i3zA",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "subtitulos": [
+        "en"
+      ],
+      "por_que": "Video animado de cuatro minutos y medio que presenta las tres clases de cuentas de un archivo (dueño, grupo y demás), los permisos de lectura, escritura y ejecución, sus tres notaciones (binaria, octal y con letras) con el ejemplo chmod 764, y después los bits setuid, setgid y sticky. Video de YouTube con la licencia estándar: solo se muestra con el reproductor oficial. La pista de subtítulos en inglés (Estados Unidos) la subió el canal y no es automática; no tiene pista en castellano que no sea automática.",
+      "tipo": "video",
+      "embebible": true,
+      "revisado": null
+    },
+    {
+      "id": "debian-handbook-permisos",
+      "titulo": "El manual del Administrador de Debian, §9.3, «Administración de permisos» (edición para Debian 11)",
+      "autor": "Raphaël Hertzog y Roland Mas",
+      "url": "https://debian-handbook.info/browse/es-ES/stable/sect.rights-management.html",
+      "licencia": "CC-BY-SA-3.0",
+      "idioma": "es",
+      "por_que": "La sección del manual de Debian sobre permisos: las tres clases y los tres permisos, qué significan en un directorio, setuid, setgid y la t de /tmp, chown, chgrp y chmod con letras y con números, umask y, en §9.3.2, las listas de control de acceso. Está en castellano y en inglés (debian-handbook.info/browse/stable/sect.rights-management.html), con licencia CC BY-SA 3.0 o GPL 2 o posterior, a elección: se puede adaptar con atribución.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "paginas-man-permisos",
+      "titulo": "Páginas de manual de Linux: path_resolution(7), open(2), unlink(2), rename(2), chmod(2), chown(2), inode(7), credentials(7) y capabilities(7)",
+      "autor": "Proyecto Linux man-pages; publicadas por Michael Kerrisk en man7.org",
+      "url": "https://man7.org/linux/man-pages/man7/path_resolution.7.html",
+      "licencia": "varias, una por página (solo enlace)",
+      "idioma": "en",
+      "por_que": "Las páginas de manual sobre permisos en Linux: qué grupo de tres bits usa el núcleo según la cuenta y los grupos del proceso y qué saltea root; cuándo open, unlink y rename devuelven EACCES o EPERM, también por la t de un directorio; quién puede cambiar permisos, dueño y grupo; dónde guarda el inodo el modo y el bit pegajoso; con qué cuenta y grupos corre un proceso y cómo se heredan, y qué capacidades saltean los controles. Las licencias son las de cada página: solo se enlazan.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "paginas-man-comandos-permisos",
+      "titulo": "Páginas de manual: chmod(1), chown(1), id(1), stat(1), install(1), namei(1), runuser(1) y adduser(8)",
+      "autor": "Proyectos GNU coreutils, util-linux y adduser de Debian; publicadas en man7.org y manpages.debian.org",
+      "url": "https://man7.org/linux/man-pages/man1/chmod.1.html",
+      "licencia": "varias (solo enlace)",
+      "idioma": "en",
+      "por_que": "Las páginas de los comandos de la clase: chmod con números y con letras, chown, id con y sin cuenta, stat con %A, %a, %U y %G, install con -o, -g y -m, namei -l, runuser y adduser con --disabled-password y --comment, en la versión de Debian 13 (manpages.debian.org/trixie/adduser/adduser.8.en.html). Solo se enlazan.",
+      "tipo": "documento",
       "revisado": null
     }
   ]

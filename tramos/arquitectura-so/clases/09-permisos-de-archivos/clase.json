@@ -1,0 +1,164 @@
+{
+  "id": "arquitectura-so/09",
+  "titulo": "Permisos de archivos: quién puede leer, escribir y entrar",
+  "version": "0.1.0",
+  "estado": "borrador",
+  "saber_antes": [
+    "Resolver una ruta componente por componente y explicar que borrar o renombrar un archivo cambia una entrada de un directorio, como en la clase 8 de este tramo.",
+    "Leer una línea de `strace` y distinguir `ENOENT` de `EACCES`, como en la clase 7, y trabajar en la terminal de la máquina virtual con Debian de la clase 3."
+  ],
+  "entender": [
+    "Cómo decide el núcleo si una cuenta puede leer, escribir o ejecutar un archivo, o entrar en un directorio: qué clase de permisos le toca y qué bit mira en cada componente de la ruta.",
+    "Por qué escribir un archivo y borrarlo dependen de permisos distintos, y cómo se arregla un «Permission denied» con el cambio más chico, sin abrir todo."
+  ],
+  "construir": {
+    "que": "Un registro, en la máquina virtual propia, de tres cuentas de prueba y un árbol de carpetas con sus permisos, con una tabla de qué puede hacer cada cuenta, predicha antes y comprobada después con `sudo -u`, `namei -l` y `strace`.",
+    "comprobar": "Antes de cada comando, anotá si esperás que funcione y, si no, qué error y en qué componente de la ruta. Si tu tabla dice que una cuenta puede borrar un archivo porque tiene `w` sobre el archivo, o que una cuenta del grupo puede leer porque los demás pueden, hay un error: buscá qué salida de `ls -l`, `namei -l` o `strace` lo contradice antes de seguir."
+  },
+  "objetivos": [
+    "Leer los diez caracteres de permisos de `ls -l` y pasarlos a octal y de vuelta.",
+    "Predecir qué puede hacer una cuenta con un archivo, eligiendo la única clase de permisos que le toca: dueño, grupo o demás.",
+    "Explicar qué permiten `r`, `w` y `x` en un directorio y comprobar con `namei -l` dónde se corta una ruta con `EACCES`.",
+    "Distinguir lo que pide escribir un archivo de lo que pide crearlo, borrarlo o renombrarlo, incluido el efecto de la `t` de `/tmp`.",
+    "Elegir el arreglo más chico para un «Permission denied», comprobarlo y decir qué no prueba esa evidencia."
+  ],
+  "requiere": [
+    "arquitectura-so/08"
+  ],
+  "minutos": 300,
+  "bibliografia": [
+    {
+      "ref": "ostep",
+      "grupo": "base",
+      "para_que": "En inglés. Capítulo 39, «Interlude: Files and Directories», §39.16, «Permission Bits And Access Control Lists» (páginas 22 a 24 del PDF del capítulo): los diez caracteres de `ls -l`, las tres clases, `chmod 600`, el bit de ejecución en archivos y en directorios, el recuadro «Superuser For File Systems» y las listas de control de acceso. Para después de la clase, el recuadro «Be Wary Of TOCTTOU», en §39.17, cuenta cómo un programa que corre como root puede terminar escribiendo un archivo que no debía."
+    },
+    {
+      "ref": "debian-handbook-permisos",
+      "grupo": "base",
+      "para_que": "En inglés y en castellano. §9.3.1, «Propietarios y permisos»: las tres clases y los tres permisos, qué significan en un directorio, la `t` de `/tmp`, `chown`, `chgrp` y `chmod` con letras y con números, y la máscara `umask`."
+    },
+    {
+      "ref": "paginas-man-permisos",
+      "grupo": "base",
+      "para_que": "En inglés. Qué clase de permisos elige el núcleo y qué hace root (path_resolution(7), «Permissions» y «Bypassing permission checks»); cuándo `open`, `unlink` y `rename` dan `EACCES` o `EPERM` (open(2), unlink(2), rename(2)); quién puede cambiar permisos y dueños (chmod(2), chown(2)); qué hace la `t` en un directorio (inode(7), «The file type and mode»); con qué cuenta y grupos corre un proceso (credentials(7), «User and group identifiers»), y qué capacidades saltean los controles (capabilities(7))."
+    },
+    {
+      "ref": "paginas-man-comandos-permisos",
+      "grupo": "base",
+      "para_que": "En inglés. Las páginas de los comandos de la clase: `chmod`, `chown`, `id` y `stat` de GNU coreutils, `namei` de util-linux y `adduser` de Debian 13."
+    },
+    {
+      "ref": "strace-manual",
+      "grupo": "base",
+      "para_que": "En inglés. Cómo se lee cada línea de una traza; la clase la usa para ver qué llamada falla con `EACCES` o `EPERM` y en qué ruta."
+    },
+    {
+      "ref": "apertura-bytebytego",
+      "grupo": "base",
+      "para_que": "En inglés, con subtítulos en inglés. El video de la apertura: el tramo de 00:00 a 01:55 presenta las tres clases de cuentas, los tres permisos y la notación octal con `chmod 764`. El resto muestra los bits especiales, que la clase no usa salvo la `t` de `/tmp`."
+    },
+    {
+      "ref": "pwn-college-luminarium",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Los módulos «Perceiving Permissions» y «Untangling Users» del Linux Luminarium practican `chmod`, `chown`, grupos y root en una máquina en el navegador. Es gratis, pero pide crear una cuenta: es optativo y nada de la clase depende de él."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "¿Abrir todo para que no falle más? (10 min)",
+      "texto": "Caso ficticio. En la máquina virtual de la ferretería, la carpeta `/srv/ferreteria` es de Marta, la dueña. Tomás, el empleado, tiene que poder agregar productos a `stock.txt`, pero no debería poder borrarlo ni leer `sueldos.txt`. Cansado de los «Permission denied», el sobrino de Marta propone `chmod -R 777 /srv/ferreteria`. ¿Qué podría hacer después cada cuenta de la máquina con esos dos archivos? ¿Puede alguien borrar un archivo que no puede modificar, o modificar uno que no puede borrar? Contestá sin buscar y explicá por qué. Anotá también qué prueba te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que traés de las clases anteriores (6 min)"
+    },
+    {
+      "id": "apertura",
+      "tipo": "recurso",
+      "ref": "apertura-bytebytego",
+      "desde": "00:00",
+      "hasta": "01:55",
+      "para_que": "Mirá el tramo con subtítulos en inglés. Anotá tres cosas: qué tres clases de cuentas nombra, qué permite cada letra en un archivo y cómo calcula el 764 del ejemplo. Anotá también qué dice del dueño del archivo y fijate que no dice nada de las carpetas: la clase vuelve sobre las dos cosas.\nAlternativa en texto, si no podés ver el video: una animación explica que cada archivo tiene un dueño (*user*), un grupo (*group*) y los demás (*others*), y que el dueño es quien más control tiene. Los permisos son leer (*read*), escribir (*write*) y ejecutar (*execute*): leer el contenido, modificarlo y correrlo como programa. Cada grupo de tres se puede escribir en binario (111), en octal (7, porque lectura vale 4, escritura 2 y ejecución 1) o con letras (`rwx`). En el ejemplo, el dueño tiene `rwx` (7), el grupo `rw-` (6) y los demás `r--` (4): `chmod 764 filename`.",
+      "titulo": "Tres clases de cuentas (2 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Diez caracteres y una sola regla (11 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Qué clase le toca (7 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Los permisos de una carpeta (10 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Pasar, listar y borrar (7 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "El registro que no se crea (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "El arreglo más chico (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "Tres cuentas y un árbol de permisos (158 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, decidí primero qué cuenta hace qué operación y sobre qué: el archivo, la carpeta que lo contiene o las carpetas del camino. Después buscá la única clase de permisos que le toca a esa cuenta y la letra que decide.",
+      "titulo": "La explicación de los permisos de la ferretería (20 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (25 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (30 min)"
+    }
+  ]
+}
