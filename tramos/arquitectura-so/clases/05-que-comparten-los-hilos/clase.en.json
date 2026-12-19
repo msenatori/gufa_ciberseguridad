@@ -1,0 +1,86 @@
+{
+  "original": "a8b83fe690fb",
+  "titulo": "What threads share: one process, several lines of execution",
+  "objetivos": [
+    "Identify what the threads of a process share (instructions, global data, heap, open files and PID) and what each one has of its own (registers, program counter and stack).",
+    "Translate addresses for two threads with their process’s table and explain why a global variable reaches the same frame and a local one doesn’t.",
+    "Trace by hand the interleaving of two threads that add to a shared variable and calculate how many additions are lost.",
+    "Check on Linux, with ps -L and /proc/[pid]/task, the threads, open files and memory regions of a program of your own.",
+    "Decide between threads and processes based on what data the tasks have to share and what risk sharing it brings."
+  ],
+  "saber_antes": [
+    "Translate a virtual address with a page table and read its permissions, as in classes 2 and 4 of this stage.",
+    "Explain what a process has of its own and what the operating system saves in a context switch, and look at processes with ps and /proc in the virtual machine, as in class 4."
+  ],
+  "entender": [
+    "What the threads of the same process share and what each one has of its own, and how that differs from two processes of the same program.",
+    "Why two threads that update the same variable can lose an update, and why a test that passes doesn’t show the bug isn’t there."
+  ],
+  "construir": {
+    "que": "A log of a two-thread program of your own running in the virtual machine, with its results, identifiers, open files and memory regions, plus interleaving traces done by hand and checked with the book’s simulator.",
+    "comprobar": "Before running each command, write down what you expect it to show for each thread, and compare. Before asking the simulator for the answer, write out the whole trace. If your trace says a thread loads a value the other one hasn’t stored yet, or that a thread uses the other one’s register, there’s a mistake: find it before you look."
+  },
+  "bibliografia": {
+    "ostep": {
+      "para_que": "In English, chapter 26, “Concurrency: An Introduction”: what a thread is and what it has of its own (introduction and figure 26.1), what threads are for (§26.1), the sum that loses values (§26.3 and §26.4) and the four terms in the “Key Concurrency Terms” box."
+    },
+    "x86-sim": {
+      "para_que": "In English. The chapter 26 thread simulator, with its README and its programs; in the practice exercise, for checking your traces."
+    },
+    "hilo-wiki": {
+      "para_que": "In Spanish; the first reading links to the English article “Thread (computing),” which says the same about what threads share and what each one has. What the threads of a process share, what belongs to each one and how they differ from processes."
+    },
+    "paginas-man-hilos": {
+      "para_que": "In English. Which attributes threads share (pthreads(7)), how they’re created and end (pthread_create(3)), their identifier (gettid(2)), the /proc/[pid]/task folder (proc_pid_task(5)) and why a signal acts on the whole process (signal(7))."
+    },
+    "paginas-man-procesos": {
+      "para_que": "In English. The ps options for seeing threads, the LWP and NLWP columns, and the Threads and Tgid lines in /proc/[pid]/status."
+    },
+    "condicion-carrera-wiki": {
+      "para_que": "In Spanish. Examples of race conditions outside a test program, such as two bookings of the same seat, and why they can be a security problem. The English article “Race condition” covers security, but not those everyday examples."
+    },
+    "multithreading-computerphile": {
+      "para_que": "In English, with no checked subtitles. Steve Bagley, from the University of Nottingham, runs on his computer the program that adds with two threads into the same variable, explains on paper why it loses additions and fixes it with mutual exclusion. It’s the case the first reading starts with."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The shared sheet (10 min)",
+      "texto": "Here’s a fictional case. At a clinic, two receptionists write down on the same sheet how many patients they’ve seen. Each time, each of them reads the number on the sheet, adds 1 in her head and writes the result over it. Now a program does the same with two parts that run at the same time inside one program. What do the two parts share and what does each one have? Can the sheet end up with a number lower than the number of patients seen? In what order would things have to happen? Answer without looking anything up and explain why. Also write down what evidence would make you change your mind. Keep your answer: you’ll revisit it at the end."
+    },
+    "repaso": {
+      "titulo": "What you bring from earlier classes (5 min)"
+    },
+    "lectura": {
+      "titulo": "One process, two threads (12 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What belongs to each thread (9 min)"
+    },
+    "lectura-2": {
+      "titulo": "When two threads touch the same variable (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "The lost addition (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "The threads on your Linux (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Ana’s output (6 min)"
+    },
+    "practica": {
+      "titulo": "Two threads in your program (160 min)"
+    },
+    "error": {
+      "titulo": "The report on the adder (20 min)",
+      "pista": "For each statement, do the translation, the trace or the reading of the output before deciding: the table for `adder`, the simulator’s rules and what threads share are enough."
+    },
+    "final": {
+      "titulo": "New cases (25 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (30 min)"
+    }
+  }
+}

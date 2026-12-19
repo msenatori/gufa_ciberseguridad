@@ -1,0 +1,20 @@
+---
+original: cec090138411
+---
+# Solution: the report on the adder
+
+The wrong ones are **4**, **5** and **6**.
+
+- **4 is wrong.** A switch between threads of the same process saves the registers of the one leaving in its thread control block and loads those of the one coming in, but it **doesn’t switch page tables**: there isn’t one table per thread, but a single one, the process’s, and both threads translate with it. That’s why 13 goes to 053 in both, as statement 1 says. Switching tables is what happens between two processes, like 2301 and 2302 in class 4. The one I’d sign: “When the operating system goes from thread 1 to thread 2 of `adder`, it saves thread 1’s registers in its thread control block and loads thread 2’s, without switching page tables: both use the process’s.”
+- **5 is wrong.** With `-a bx=2 -i 2`, 2000 ends at **2**, not 4. On the first lap, thread 0 loads 0 and adds (its `%ax` holds 1) and the switch comes; thread 1 loads 2000, which is still 0, and adds (its `%ax` holds 1); then each one stores 1. On the second lap the same thing happens: both load 1, add and store 2. One addition is lost per lap. Each thread having its own `%ax` protects nothing: what gets overwritten is 2000, and there’s only one. The one I’d sign: “With `-a bx=2 -i 2`, 2000 ends at 2: on each lap both threads load the same value before either one stores, and two additions are lost.” Checked with `python3 x86.py -p looping-race-nolock.s -t 2 -a bx=2 -M 2000 -R ax -i 2 -c`.
+- **6 is wrong.** That 2000 ends at 2 with `-a bx=1 -i 3` is true, but it doesn’t prove there’s no race condition: with `-i 3`, the switches fall right after each store or outside the critical section, because of how the interval lines up with this program. With another interleaving the same program loses additions: with `-a bx=1 -i 2` it ends at 1, as in the worked case in the second reading, and with `-a bx=2 -i 2`, at 2, as statement 5 shows. The race condition is in the program, which has no mutual exclusion; whether it shows depends on where the switches fall. The one I’d sign: “With `-a bx=1 -i 3` 2000 ends at 2, but with other intervals the same program loses additions: the critical section isn’t protected.”
+
+The correct ones and what backs them up:
+
+- **1:** 13 is on page 1, offset 3; page 1 is in frame 05: $5 \times 10 + 3 = 53$. There’s a single table, so it holds for both threads.
+- **2:** 33, page 3, frame 23: $23 \times 10 + 3 = 233$; 23, page 2, frame 17: $17 \times 10 + 3 = 173$. With a single table, the result doesn’t depend on which thread uses the address.
+- **3:** the write to 33 reaches 233 and goes through even though thread 1 does it: page 3 has read and write permission, and the MMU only looks at the table and its permissions. Page 3 being thread 2’s stack is a way of using it, not a protection: there are no permissions that separate the threads of a process from each other.
+- **7:** with `ps -L`, rows of the same process have the same PID and an LWP for each thread; 941 is also the main thread’s LWP.
+- **8:** open files belong to the process, not to each thread: according to the pthreads(7) man page, open file descriptors are shared by all threads. If thread B closes standard output, it closes it for the process, and A can no longer write through it. `/proc/941/task` having an `fd` folder for each thread doesn’t mean they’re different: what threads share looks the same in all of them.
+
+> **Sources.** The switch between threads comes from the introduction to chapter 26 of [Operating Systems: Three Easy Pieces](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf), and the traces, from [x86.py](https://github.com/remzi-arpacidusseau/ostep-homework/tree/master/threads-intro), both by Remzi and Andrea Arpaci-Dusseau, which we only link to. That threads share open file descriptors comes from the “Description” section of [pthreads(7)](https://man7.org/linux/man-pages/man7/pthreads.7.html), and the `ps -L` columns, from [ps(1)](https://man7.org/linux/man-pages/man1/ps.1.html); we only link to both. The report and its statements are our own.

@@ -1,0 +1,46 @@
+{
+  "original": "606a14cf35b6",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Here’s a fictional case, with the pages-of-10 model. The `ledger` program runs as a process with two threads. The process’s table puts page 1, the global data page, in frame 08; page 4, thread 1’s stack, in frame 26; and page 5, thread 2’s stack, in frame 11, all with read and write permission. Both threads read the global variable at virtual address 18, and each one keeps a local variable 4 positions from the start of its stack. Which physical addresses do those addresses go to?",
+      "opciones": [
+        "18 goes to 088 in thread 1 and to another physical address in thread 2; the locals, to 264 and 114",
+        "18 goes to 088 in both threads; the locals, to 264 in thread 1 and to 114 in thread 2",
+        "18 goes to 088 in both threads, and both locals to 264, because there’s only one table"
+      ],
+      "explicacion": "18 goes to 088 in both: page 1, offset 8, frame 08, $8 \\times 10 + 8 = 88$, with the process’s only table. The locals are on different stacks: thread 1’s at virtual 44, page 4, $26 \\times 10 + 4 = 264$; thread 2’s at 54, page 5, $11 \\times 10 + 4 = 114$. Whoever gives 18 a different physical address in each thread is thinking of two processes, which would have two tables. Whoever sends both locals to 264 confuses “a single table” with “a single stack”: the table is one, but each thread uses its own stack page, because each one has its own stack pointer."
+    },
+    "final-2": {
+      "enunciado": "Here’s a fictional case. A clinic’s program, on a computer with a single CPU, has to read medical records from disk, a slow input and output, and meanwhile keep responding to what’s typed on the screen. Today it does it with a single thread. What does it gain if it uses two threads of the same process, one for the disk and another for the screen?",
+      "opciones": [
+        "While the disk thread is blocked waiting for the read, the screen thread can use the CPU",
+        "Nothing with a single CPU: two threads only help if each one has its own CPU",
+        "The disk reads faster, because two threads request input and output at the same time"
+      ],
+      "explicacion": "While one thread waits for the disk, the other uses the CPU: it’s the book’s second reason for using threads, not getting stuck on slow input and output. It’s the same idea as in class 4, when one process’s input and output overlapped with another’s CPU, but inside one program. With a single thread, the whole program stays blocked until the read finishes. “Nothing with a single CPU” looks only at parallelism, the first reason; the second works with one CPU. And threads don’t speed up the disk: what changes is that the wait doesn’t leave the CPU unused."
+    },
+    "final-3": {
+      "enunciado": "Here’s a fictional case. A program converts photos many at a time. Each conversion uses a third-party library that, with some damaged photos, writes outside its own data. The program also keeps a global counter of converted photos. Would you do each conversion in a thread or in a separate process? Justify it with what threads and processes share, what each option risks with that library and with the counter, and what evidence would make you change your mind.",
+      "respuesta_modelo": "I’d do each conversion in a separate process. With threads, all the conversions use the same page table: a write by the library outside its data can overwrite another thread’s stack or data, without the MMU stopping it, because the pages have write permission. And if the bug ends the program, it takes all the threads with it. With processes, each one has its table: the bad write only damages its own process’s data. The cost is the counter: since processes don’t share data, each one has to tell the main program how many photos it converted, and that one keeps count in a single place. With threads the counter would be shared, but it would need mutual exclusion so as not to lose additions. I’d change my mind if I verified that the library never writes outside its data, or if measuring showed that creating a process per photo costs too much.",
+      "explicacion": "What decides it is isolation, not speed. Threads share the address space: what’s an advantage for the counter is a risk with a library that writes where it shouldn’t, because between threads there are no permissions that separate one stack from another. Processes each have their own table, and the book recommends them for separate tasks that share little data, like these conversions. An answer that picks threads “because they share the counter” covers only half the case; one that picks processes without saying what happens to the counter forgets that processes don’t share their data. The evidence that would change the decision has to touch one of the two sides: that the library is safe or that the cost of processes matters."
+    },
+    "final-4": {
+      "enunciado": "Here’s a fictional case, on the Little Man Computer from class 1. Now there are two little men in the same room, with the same mailboxes, and each one has his own accumulator and his own program counter. Both run 520 (LDA 20), 199 (ADD 99) and 320 (STA 20). Mailbox 99 holds 1 and mailbox 20 holds 40. If both do their LDA before either does his STA, what does mailbox 20 hold when they finish?",
+      "opciones": [
+        "42: each one adds 1, so the mailbox goes up twice",
+        "40: the two additions overwrite each other and the mailbox stays as it was",
+        "41: both load 40, both get to 41 in their accumulator and both store 41"
+      ],
+      "explicacion": "It holds 41. Each little man copies the 40 into his accumulator, adds the 1 from mailbox 99 and stores his accumulator in mailbox 20: both store 41, and the second STA overwrites the first with the same number. It’s the race condition from the second reading on the simplest machine: two threads with their own registers, the accumulator and the program counter, and a shared memory, the mailboxes. 42 would be the result if one did his three instructions before the other did LDA. And it doesn’t stay at 40: each one stores his addition; what’s lost is one of the two."
+    },
+    "final-5": {
+      "enunciado": "Here’s a fictional case. `ps -L` shows two processes of the same program, `server`: 1210, with NLWP 4, and 1215, with NLWP 1. Which statement is correct?",
+      "opciones": [
+        "The four threads of 1210 see the same global data; 1215 has its own, even though it runs the same program",
+        "All five threads see the same global data, because they all run the same program",
+        "Each thread of 1210 has its own global data, and 1215 shares its data with 1210’s main thread"
+      ],
+      "explicacion": "The four threads of 1210 share their process’s address space, and with it the global data; 1215 is another process, with its own table and data, like the two copies in class 4. What ties threads together is belonging to the same process, not running the same program: that’s why “all five” is wrong. And 1210’s main thread is one more thread of that process: it doesn’t share anything with another process by being the first. What the two processes can share is the instructions, which nobody writes."
+    }
+  }
+}

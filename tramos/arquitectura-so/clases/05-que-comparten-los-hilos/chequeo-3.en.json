@@ -1,0 +1,32 @@
+{
+  "original": "9fe53a314838",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "In Ana’s `ps` output, how many processes and how many threads does `threads` have?",
+      "opciones": [
+        "One process, 941, with three threads: 941, which started the program, and 943 and 944, which it created afterward",
+        "Three processes, children of shell 920: there’s a row for each one and all three say PPID 920",
+        "One process with two threads, 943 and 944: row 941 is the process, not a thread"
+      ],
+      "explicacion": "One process, 941, with three threads. The three rows have the same PID, and NLWP says 3. 941 also appears in the LWP column because the first thread has an identifier equal to the PID: it’s the one that runs `main` and created A and B, 943 and 944. Whoever counts three processes reads the rows of `ps -L` as if they were those of `ps` without `-L`: with `-L` there’s one row per thread, and what says whether they’re the same process is the PID column. And the main thread is one more thread: that’s why NLWP says 3 and not 2."
+    },
+    "c3-2": {
+      "enunciado": "The three rows for `threads` say 1480 in the RSS column. Can you say the program takes up 4440 KiB of physical memory?",
+      "opciones": [
+        "Yes: each thread has its own resident memory, and the program’s is the sum of the three",
+        "No: you have to add only rows 943 and 944, because row 941 is already the whole process",
+        "No: the three threads use a single address space, and each row repeats the process’s memory"
+      ],
+      "explicacion": "No. Threads share the process’s address space, so the resident memory is a single one, the process’s, and `ps -L` repeats it on each row: that’s why all three say 1480. Adding them counts the same thing three times. It’s a mistake similar to the one in class 4, with a nuance: there, two `bash` processes could share the instructions and the sum was an upper bound; here the threads share the whole address space, the data and the stacks too, and the program’s memory is 1480 KiB. What tells each thread apart in that output is the LWP column, not the memory."
+    },
+    "c3-3": {
+      "enunciado": "Ana compares `/proc/941/task/943/maps` with `/proc/941/task/944/maps`, the memory regions as seen from each thread. What does she expect to find?",
+      "opciones": [
+        "Different ones: each file shows only its thread’s stack, and that’s why the addresses of `mine` are different",
+        "The same regions: there’s a single address space, and the stacks of A and B appear in both",
+        "The same files at different addresses, like the two copies of `bash` in class 4"
+      ],
+      "explicacion": "The same regions. `maps` shows the address space, and the threads of a process have just one: each thread’s folder shows the same as `/proc/941/maps`, with both stacks inside. `mine` having different addresses in A and B means each stack is a different region of the same space, not that each thread has a space of its own. The copies of `bash` in class 4 were two processes: each had its own space, and that’s why the addresses might not match. And the `&total` line confirms it: the same address in A and in B, the same variable."
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "original": "956c360548e8",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Here’s a fictional case. A library program handles loan requests that arrive at the same time. Each request is handled by a separate task, and all of them read and change the same list of borrowed books, which is in memory. Is it better to set up the tasks as threads of one process or as separate processes of the same program?",
+      "opciones": [
+        "Processes: since they run the same program, the list is at the same virtual addresses and each one sees what the others change",
+        "Threads: they share the process’s memory and there’s a single list, which all of them see; in exchange, you have to make sure two don’t change it at the same time",
+        "Threads: since each one has its stack and its registers, each thread works on its own copy of the list and none overwrites another’s changes"
+      ],
+      "explicacion": "Threads. The tasks have to share a lot of data, the list, and the threads of a process translate with the same page table: the list is there only once and a change made by one thread is seen by the other, like `total` in `adder`. The price is the one from the summing program: if two threads change it at the same time, changes can be lost, and that has to be taken care of separately. Whoever picks processes carries class 4 over wrongly: two processes of the same program use the same virtual addresses, but each one has its table, and the same address leads to different frames, like `counter`’s 15, which went to 055 in one and 085 in the other. Whoever thinks each thread has its own copy confuses the stack, which does belong to each thread and holds its local variables, with the process’s data, which belong to all of them. For separate tasks that share little, the book prefers processes."
+    },
+    "c1-2": {
+      "enunciado": "A program creates two threads. Both use a counter stored at the same virtual address, in a global variable. One of the threads adds 1 to it. What value does the other thread see when it reads it afterward?",
+      "opciones": [
+        "The old one: each thread has its own data memory, just like two processes of the same program",
+        "The old one, unless both threads are running on the same CPU",
+        "The new one: the threads of a process share the data memory"
+      ],
+      "explicacion": "The new one. Both threads belong to the same process and translate with the same page table: the same virtual address leads to the same frame, like `adder`’s 15, which goes to 055 in both threads. The most common mistake is carrying over class 4: two processes of the same program each have their own table and data, and there the other one doesn’t see the change. With threads, what belongs to each one is the registers, the program counter and the stack, not the global data. And the CPU each thread runs on doesn’t change which frame the address reaches."
+    },
+    "c1-3": {
+      "enunciado": "Here’s a fictional case, with the table for `adder` from the reading. Because of a bug in the program, thread 2 writes to virtual address 24, where thread 1’s `mine` variable is. What happens?",
+      "opciones": [
+        "The write goes through: 24 goes to 174, on a page with write permission, and changes thread 1’s variable",
+        "The MMU stops it and jumps to the operating system, because page 2 is another thread’s stack",
+        "It writes to 234, its own variable, because each thread translates with its own table"
+      ],
+      "explicacion": "The write goes through. There’s a single table, the process’s: 24 is on page 2, in frame 17, with read and write permission, so it reaches 174 and overwrites thread 1’s variable. The MMU only looks at the table and its permissions, and the table doesn’t say which thread each page belongs to: page 2 being thread 1’s stack is a way of using it, not a protection. That’s why there’s no jump to the operating system. And there isn’t one table per thread: 24 leads to the same frame for both. Between processes, each one’s table separates the data; between threads of a process, nothing separates them."
+    }
+  }
+}
