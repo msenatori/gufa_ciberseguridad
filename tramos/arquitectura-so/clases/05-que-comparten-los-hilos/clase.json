@@ -56,6 +56,11 @@
       "ref": "condicion-carrera-wiki",
       "grupo": "profundizar",
       "para_que": "En castellano. Ejemplos de condiciones de carrera fuera de un programa de prueba, como dos reservas de la misma butaca, y por qué pueden ser un problema de seguridad."
+    },
+    {
+      "ref": "multithreading-computerphile",
+      "grupo": "profundizar",
+      "para_que": "En inglés, sin subtítulos comprobados. Steve Bagley, de la Universidad de Nottingham, corre en su computadora el programa que suma con dos hilos en la misma variable, explica en papel por qué pierde sumas y lo arregla con exclusión mutua. Es el caso con el que empieza la primera lectura."
     }
   ],
   "decision": {
@@ -78,26 +83,17 @@
       "titulo": "Lo que traés de las clases anteriores (5 min)"
     },
     {
-      "id": "apertura",
-      "tipo": "recurso",
-      "ref": "apertura-computerphile",
-      "titulo": "Dos hilos, un resultado distinto cada vez (4 min)",
-      "desde": "04:10",
-      "hasta": "06:55",
-      "para_que": "Mirá desde que Steve Bagley dice que lo va a mostrar con un programa en su computadora hasta que se pregunta qué está pasando, antes de que lo explique en papel. El programa suma los números del 1 al millón repartidos en dos hilos: uno suma la primera mitad y otro la segunda, los dos en la misma variable. Anotá qué resultado da cada vez que lo corre, qué esperaba y qué pasa cuando lo vuelve a escribir con un solo hilo. El tramo no dice por qué pasa: eso es lo que sigue esta clase. El video está en inglés y no tiene subtítulos comprobados: el código y los resultados se ven en pantalla.\nAlternativa en texto, si no podés ver el video o no seguís el inglés: el programa suma los números del 1 al 1 000 000 con dos hilos, que guardan la suma en la misma variable, `a`. Lo corre cuatro veces y da cuatro números distintos. Después lo escribe con un solo hilo, y da el mismo número cada vez. Anotá qué creés que pasa con la variable. Lo vas a confirmar o corregir en la segunda lectura."
-    },
-    {
       "id": "lectura",
       "tipo": "lectura",
       "archivo": "lectura-1.md",
-      "titulo": "Un proceso, dos hilos (10 min)"
+      "titulo": "Un proceso, dos hilos (12 min)"
     },
     {
       "id": "chequeo-1",
       "tipo": "autoevaluacion",
       "archivo": "chequeo-1.json",
       "sin_ia": true,
-      "titulo": "Qué es de cada hilo (7 min)"
+      "titulo": "Qué es de cada hilo (9 min)"
     },
     {
       "id": "lectura-2",

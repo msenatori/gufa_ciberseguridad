@@ -373,13 +373,13 @@
       "revisado": null
     },
     {
-      "id": "apertura-computerphile",
+      "id": "multithreading-computerphile",
       "titulo": "Multithreading Code - Computerphile (2018)",
       "autor": "Steve Bagley, Universidad de Nottingham, en Computerphile; filmado y editado por Sean Riley",
       "url": "https://www.youtube.com/watch?v=7ENFeb-J75k",
       "licencia": "sin-licencia-abierta",
       "idioma": "en",
-      "por_que": "Video de casi dieciséis minutos en el que Steve Bagley explica qué es un hilo y muestra en su computadora un programa que suma con dos hilos en la misma variable y da un resultado distinto en cada corrida; después lo explica en papel y lo arregla con exclusión mutua. Video de YouTube con la licencia estándar: solo se muestra con el reproductor oficial. Tiene una pista de subtítulos en inglés que no es automática, pero no dice siempre lo que se oye (hay palabras mal transcritas y, al final, texto de otro video), y una en turco; no tiene pista en castellano. Por eso no se declaran subtítulos y la clase trae una alternativa en texto.",
+      "por_que": "Video de casi dieciséis minutos en el que Steve Bagley explica qué es un hilo y muestra en su computadora un programa que suma con dos hilos en la misma variable y da un resultado distinto en cada corrida; después lo explica en papel y lo arregla con exclusión mutua. Video de YouTube con la licencia estándar: solo se muestra con el reproductor oficial. Tiene una pista de subtítulos en inglés que no es automática, pero no dice siempre lo que se oye (hay palabras mal transcritas y, al final, texto de otro video), y una en turco; no tiene pista en castellano. Por eso no se declaran subtítulos y no va como paso de la clase: queda en la bibliografía, para profundizar, y la primera lectura cuenta su caso con palabras propias.",
       "tipo": "video",
       "embebible": true,
       "revisado": null

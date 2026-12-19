@@ -1,6 +1,6 @@
 # Cuando dos hilos tocan la misma variable
 
-Compartir los datos es la ventaja de los hilos y también su problema. En el video, dos hilos sumaban en la misma variable y cada corrida daba otro resultado. Este bloque explica por qué.
+Compartir los datos es la ventaja de los hilos y también su problema. En el programa del principio de la primera lectura, dos hilos sumaban en la misma variable y cada corrida daba otro resultado. Este bloque explica por qué.
 
 ## Una línea, tres instrucciones
 
@@ -19,7 +19,7 @@ El libro sigue este caso. `total` vale 50. El hilo 1 carga 50 en su registro y l
 El libro nombra el problema con cuatro términos, que vienen de Edsger Dijkstra:
 
 - **Condición de carrera** (*race condition*): el resultado depende del momento en que corre cada hilo. Con mala suerte, sale mal.
-- **Indeterminado** (*indeterminate*): un programa con condiciones de carrera puede dar un resultado distinto en cada corrida, como en el video.
+- **Indeterminado** (*indeterminate*): un programa con condiciones de carrera puede dar un resultado distinto en cada corrida, como el programa de la suma de la primera lectura.
 - **Sección crítica** (*critical section*): el pedazo de código que usa un dato compartido y que no tendrían que ejecutar dos hilos a la vez. Acá, las tres instrucciones.
 - **Exclusión mutua** (*mutual exclusion*): la garantía de que, si un hilo está en la sección crítica, ningún otro entra. Es lo que falta.
 
@@ -34,19 +34,7 @@ El capítulo 26 trae otro simulador, `x86.py`, que vas a usar en la práctica. S
 - La memoria es una sola para todos los hilos. **Los registros son de cada hilo**: `-a bx=1` le pone 1 en `%bx` a cada uno.
 - Con `-t 2` corren dos hilos, y con `-i 2` el sistema los cambia cada 2 instrucciones. Con `-M 2000` muestra qué hay en la dirección 2000, y con `-R ax`, el registro `%ax` del hilo que corre. Los valores de cada fila son los que quedan **después** de la instrucción de esa fila.
 
-El programa `looping-race-nolock.s` hace la suma del libro en un ciclo. `%bx` dice cuántas vueltas da cada hilo:
-
-```text
-1000 mov 2000, %ax
-1001 add $1, %ax
-1002 mov %ax, 2000
-1003 sub  $1, %bx
-1004 test $0, %bx
-1005 jgt .top
-1006 halt
-```
-
-Las tres primeras son la sección crítica. Las tres que siguen restan 1 a `%bx` y vuelven al principio si todavía es mayor que 0. `halt` termina el hilo.
+El programa [`looping-race-nolock.s`](https://github.com/remzi-arpacidusseau/ostep-homework/blob/master/threads-intro/looping-race-nolock.s) hace la suma del libro en un ciclo. Abrilo al lado: son siete instrucciones, en las direcciones 1000 a 1006. Las tres primeras son la suma: `mov 2000, %ax`, `add $1, %ax` y `mov %ax, 2000`, la sección crítica. Las tres que siguen, `sub`, `test` y `jgt`, le restan 1 a `%bx` y vuelven al principio mientras `%bx` sea mayor que 0, así que `%bx` dice cuántas vueltas da cada hilo. La última, `halt`, termina el hilo.
 
 ## Un caso resuelto
 
@@ -78,4 +66,4 @@ $$\text{sumas perdidas} = \text{valor esperado} - \text{valor final} = 2 - 1 = 1
 
 Ahora completalo vos, en papel, sin seguir leyendo. El mismo programa y los mismos hilos, con cambio cada 3 instrucciones (`-i 3`). Armá la tabla paso por paso hasta el último `mov %ax, 2000`, con el valor de la 2000 y el `%ax` del hilo que corre, y decí cuál es el valor final. Va al chequeo.
 
-> **Fuente:** las tres instrucciones de la suma, el caso de los dos hilos con `counter` en 50 (figura 26.7), los cuatro términos y su origen en Dijkstra, y el deseo de atomicidad salen de §26.3, §26.4, §26.5 y del recuadro «Key Concurrency Terms» del capítulo 26 de [Operating Systems: Three Easy Pieces](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf), de Remzi y Andrea Arpaci-Dusseau. Las reglas del simulador y el programa `looping-race-nolock.s` salen del [README y los archivos de threads-intro](https://github.com/remzi-arpacidusseau/ostep-homework/tree/master/threads-intro), de los mismos autores. Los dos solo se enlazan (sin licencia abierta) y se resumen con palabras propias; el listado del programa se copia tal como lo muestra el simulador, para poder seguir la traza. La tabla del caso resuelto sale de correr `x86.py` con `-c`; la tabla y su lectura son propias.
+> **Fuente:** las tres instrucciones de la suma, el caso de los dos hilos con `counter` en 50 (figura 26.7), los cuatro términos y su origen en Dijkstra, y el deseo de atomicidad salen de §26.3, §26.4, §26.5 y del recuadro «Key Concurrency Terms» del capítulo 26 de [Operating Systems: Three Easy Pieces](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf), de Remzi y Andrea Arpaci-Dusseau. Las reglas del simulador y el programa `looping-race-nolock.s` salen del [README y los archivos de threads-intro](https://github.com/remzi-arpacidusseau/ostep-homework/tree/master/threads-intro), de los mismos autores. Los dos solo se enlazan (sin licencia abierta) y se resumen con palabras propias; del programa se nombran solo las instrucciones de la suma, para poder seguir la traza. La tabla del caso resuelto sale de correr `x86.py` con `-c`; la tabla y su lectura son propias.
