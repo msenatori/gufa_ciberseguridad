@@ -1,0 +1,32 @@
+{
+  "original": "5d946641434a",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Here’s a fictional case, with pages of 10. Processes 4410 and 4411, of the same program, put their page 0, the instructions page, in frame 03, with read and execute permission. Page 2, the data page, is in frame 06 in 4410 and in frame 19 in 4411. Which physical addresses do virtual addresses 27 and 01 go to in each one?",
+      "opciones": [
+        "27 goes to 067 and 01 to 031, in both processes",
+        "27 goes to 027 and 01 to 001, in both processes",
+        "27 goes to 067 in 4410 and to 197 in 4411; 01, to 031 in both"
+      ],
+      "explicacion": "27 is on page 2, offset 7: in 4410 it goes to frame 06, $6 \\times 10 + 7 = 67$; in 4411, to frame 19, $19 \\times 10 + 7 = 197$. 01 is on page 0: both take it to frame 03, 031. The instructions can be shared because nobody writes them; the data belong to each process. Whoever picks “in both processes” for 27 thinks the same program uses the same memory; whoever picks 027 and 001 didn’t translate. In this class you’ll see what changes when the same program runs in two threads of a single process."
+    },
+    "rep-2": {
+      "enunciado": "Here’s a fictional case. The CPU was running program P and the operating system switches to running program Q. Both use virtual address 15 for their data. What does the system have to change so that Q’s 15 doesn’t reach P’s data?",
+      "opciones": [
+        "The page table the MMU uses: it has to switch to Q’s",
+        "Nothing: the MMU knows on its own which program is running and picks the frame",
+        "Program Q’s addresses: the system adds an offset to each one when it loads it"
+      ],
+      "explicacion": "The table. Each program has its page table, and when the operating system goes from one to another, it points the MMU to the next one’s table, as in class 2. With Q’s table, 15 leads to the frame the system gave Q. The MMU doesn’t know which program is running: it translates with the table it has. And the system doesn’t rewrite Q’s addresses: translation handles them without touching them. In this class you’ll see a switch in which the table doesn’t change."
+    },
+    "rep-3": {
+      "enunciado": "Here’s a fictional case. With a single CPU, process 2510 is running when the operating system decides to give 2511 its turn. A while later it’s 2510’s turn again. How does it know which instruction to continue from and with what values in the registers?",
+      "opciones": [
+        "It doesn’t: the process starts again from the first instruction of its program",
+        "The system saved its registers, program counter included, in its control block, and loads them again",
+        "The registers stayed as they were, because 2511 uses another CPU in the meantime"
+      ],
+      "explicacion": "The system saved them in 2510’s control block when it took it off, and loads them again when its turn comes: it’s the context switch from class 4. That way 2510 continues at the instruction it had pending, without noticing the pause. With a single CPU there’s a single set of real registers, and 2511 uses them while it runs: that’s why they have to be saved. If the process started over, no program could share the CPU. In this class you’ll see that each thread has its registers, and that the system saves them the same way."
+    }
+  }
+}

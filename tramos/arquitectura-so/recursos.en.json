@@ -1,5 +1,5 @@
 {
-  "original": "ee88ed505e4a",
+  "original": "f2556a1fb4fc",
   "recursos": {
     "cpu": {
       "titulo": "Computation Structures (MIT 6.004, 2017)",
@@ -128,6 +128,26 @@
     "bash-manual": {
       "titulo": "bash(1), the Bash man page (Debian 13)",
       "por_que": "The Bash man page, the same one `man bash` shows in the virtual machine: under “Special Parameters,” what $$ holds, and under “Shell Variables,” what PPID holds. The page doesn’t declare a license for its text: we only link to it."
+    },
+    "multithreading-computerphile": {
+      "titulo": "Multithreading Code - Computerphile (2018)",
+      "por_que": "A video of almost sixteen minutes in which Steve Bagley explains what a thread is and shows on his computer a program that adds with two threads into the same variable and gives a different result on each run; then he explains it on paper and fixes it with mutual exclusion. A YouTube video under the standard license: it’s only shown with the official player. It has an English subtitle track that isn’t automatic, but it doesn’t always say what you hear (there are mistranscribed words and, at the end, text from another video), and a Turkish one; it has no Spanish track. That’s why no subtitles are declared and it isn’t a step in the class: it stays in the bibliography, for going further, and the first reading retells its case in our own words."
+    },
+    "x86-sim": {
+      "titulo": "x86.py, the simulator for chapter 26 of Operating Systems: Three Easy Pieces",
+      "por_que": "A Python simulator of several threads running a simplified x86 machine language, with registers of each thread’s own and a shared memory: it shows step by step how they interleave and what value is left at each address. It comes with sample programs such as looping-race-nolock.s. The repository doesn’t declare a license: we only link to it, and you download it to use it."
+    },
+    "hilo-wiki": {
+      "titulo": "Hilo (informática)",
+      "por_que": "In Spanish. What the threads of a process share (memory, open files), what belongs to each one (program counter, stack and registers), how they differ from processes and why they have to be synchronized. The English article “Thread (computing)” says the same about what threads share and what each one has, and the first reading in English links to it; the practice exercise quotes the Spanish one, which also says the process lives on as long as one of its threads does."
+    },
+    "condicion-carrera-wiki": {
+      "titulo": "Condición de carrera",
+      "por_que": "In Spanish. What a race condition is, examples such as two people booking the same seat or an account with two transactions at once, and why it can end up as a security problem. The English article “Race condition” covers security, but doesn’t have those everyday examples, which is why the Spanish one is used."
+    },
+    "paginas-man-hilos": {
+      "titulo": "Linux man pages: pthreads(7), pthread_create(3), gettid(2), proc_pid_task(5) and signal(7)",
+      "por_que": "The man pages about threads on Linux: which attributes the threads of a process share and which each one has, how a thread is created and ends, what the thread identifier is, the /proc/[pid]/task folder and how signals act on a process with several threads. Each page has the license its authors gave it, and not all of them are open in the sense of this repo’s table: we only link to them."
     }
   }
 }

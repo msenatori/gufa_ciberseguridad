@@ -1,0 +1,28 @@
+{
+  "original": "f244d88b21f6",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Finish what was left pending in the reading: `looping-race-nolock.s`, two threads, `-a bx=1` and a switch every 3 instructions (`-i 3`). Write the trace step by step up to the last `mov %ax, 2000`, with the value of 2000 and the `%ax` of the running thread. What is the final value? Why is no addition lost this time?",
+      "respuesta_modelo": "Step 1: thread 0, mov 2000, %ax: 2000 = 0, ax = 0. Step 2: thread 0, add: ax = 1. Step 3: thread 0, mov %ax, 2000: 2000 = 1. Switch. Step 4: thread 1, mov 2000, %ax: ax = 1. Step 5: thread 1, add: ax = 2. Step 6: thread 1, mov %ax, 2000: 2000 = 2. Then each thread does sub, test and jgt, and ends; 2000 doesn’t change any more. Final value: 2. Nothing is lost because the switches fall right after each store: each thread does its three critical-section instructions without the other one getting in between.",
+      "explicacion": "It ends at 2, the correct value. With `-i 3`, the first switch comes after thread 0’s `mov %ax, 2000`, so thread 1 loads a 1, not a 0, and stores 2. Each thread’s three instructions stayed together, as if they were atomic, but by luck: nothing guarantees it. With another interval, or with a loop of more laps, the switch can fall inside the critical section. The most common mistake is starting thread 1’s `%ax` with thread 0’s value: each thread has its own, and thread 1’s holds 1 because it loaded it from 2000. You can check it with `python3 x86.py -p looping-race-nolock.s -t 2 -a bx=1 -M 2000 -R ax -i 3 -c`."
+    },
+    "c2-2": {
+      "enunciado": "The same program, two threads with `-a bx=1`, but the system switches threads after every instruction (`-i 1`). Address 2000 starts at 0. What does it end at?",
+      "opciones": [
+        "At 2: each thread does its whole addition, even though they take turns after every instruction",
+        "At 0: the two additions overwrite each other and 2000 stays as it was",
+        "At 1: both load a 0 before either one stores, and both store a 1"
+      ],
+      "explicacion": "At 1. With one switch per instruction, the order is: thread 0 loads 0, thread 1 loads 0, thread 0 adds (its `%ax` holds 1), thread 1 adds (its own also holds 1), thread 0 stores 1 and thread 1 stores 1. Both loads happened before the first store: it’s the book’s worst case. It doesn’t stay at 0 because each thread does store its register; what’s lost is one addition, not both. And “each thread does its whole addition” forgets that the addition is three instructions and that the switch can fall between them. You can check it with `python3 x86.py -p looping-race-nolock.s -t 2 -a bx=1 -M 2000 -i 1 -c`."
+    },
+    "c2-3": {
+      "enunciado": "The operating system takes a thread off the CPU to give its turn to another thread of the same process. What does it have to do?",
+      "opciones": [
+        "Save the registers of the one leaving, load those of the one coming in and switch to the page table of the one coming in",
+        "Save the registers of the one leaving and load those of the one coming in; the page table is the same",
+        "Change only the program counter: the other registers are shared by the threads of a process"
+      ],
+      "explicacion": "Save the registers of the one leaving in its thread control block and load those of the one coming in, without switching tables: both threads use the process’s address space. Between processes, on the other hand, the system points the MMU to the next one’s table, as in class 2. Whoever thinks of one table per thread confuses having its own stack with having its own memory: each thread’s stack is a part of the same address space. And registers aren’t shared: in the simulator, one thread’s `%ax` doesn’t change when the other does `add`. If they were shared, in the reading’s trace thread 1 would have loaded and added on thread 0’s register."
+    }
+  }
+}
