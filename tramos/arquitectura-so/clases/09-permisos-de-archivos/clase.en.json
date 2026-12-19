@@ -1,0 +1,86 @@
+{
+  "original": "93ba4944a6f8",
+  "titulo": "File permissions: who can read, write and enter",
+  "objetivos": [
+    "Read the ten permission characters of `ls -l` and convert them to octal and back.",
+    "Predict what an account can do with a file, by picking the single class of permissions it gets: owner, group or others.",
+    "Explain what `r`, `w` and `x` allow on a directory and check with `namei -l` where a path stops with `EACCES`.",
+    "Tell what writing a file requires from what creating, removing or renaming it requires, including the effect of the `t` on `/tmp`.",
+    "Choose the smallest fix for a “Permission denied,” check it and say what that evidence doesn’t prove."
+  ],
+  "saber_antes": [
+    "Resolve a path component by component and explain that removing or renaming a file changes an entry in a directory, as in class 8 of this track.",
+    "Read a `strace` line and tell `ENOENT` apart from `EACCES`, as in class 7, and work in the terminal of the Debian virtual machine from class 3."
+  ],
+  "entender": [
+    "How the kernel decides whether an account can read, write or execute a file, or enter a directory: which class of permissions it gets and which bit it checks at each component of the path.",
+    "Why writing a file and removing it depend on different permissions, and how to fix a “Permission denied” with the smallest change, without opening everything up."
+  ],
+  "construir": {
+    "que": "A log, in your own virtual machine, of three test accounts and a tree of folders with their permissions, with a table of what each account can do, predicted beforehand and checked afterwards with `sudo -u`, `namei -l` and `strace`.",
+    "comprobar": "Before each command, write down whether you expect it to work and, if not, which error and at which component of the path. If your table says an account can remove a file because it has `w` on the file, or that an account in the group can read because the others can, there’s a mistake: find which output of `ls -l`, `namei -l` or `strace` contradicts it before going on."
+  },
+  "bibliografia": {
+    "ostep": {
+      "para_que": "In English. Chapter 39, “Interlude: Files and Directories,” §39.16, “Permission Bits And Access Control Lists” (pages 22 to 24 of the chapter’s PDF): the ten characters of `ls -l`, the three classes, `chmod 600`, the execute bit on files and on directories, the box “Superuser For File Systems” and access control lists. For after the class, the box “Be Wary Of TOCTTOU,” in §39.17, tells how a program running as root can end up writing a file it shouldn’t have."
+    },
+    "debian-handbook-permisos": {
+      "para_que": "In English and in Spanish. §9.3.1, “Owners and Permissions”: the three classes and the three permissions, what they mean on a directory, the `t` on `/tmp`, `chown`, `chgrp` and `chmod` with letters and with numbers, and the `umask` mask."
+    },
+    "paginas-man-permisos": {
+      "para_que": "In English. Which class of permissions the kernel picks and what root does (path_resolution(7), “Permissions” and “Bypassing permission checks”); when `open`, `unlink` and `rename` give `EACCES` or `EPERM` (open(2), unlink(2), rename(2)); who can change permissions and owners (chmod(2), chown(2)); what the `t` does on a directory (inode(7), “The file type and mode”); which account and groups a process runs with (credentials(7), “User and group identifiers”), and which capabilities bypass the checks (capabilities(7))."
+    },
+    "paginas-man-comandos-permisos": {
+      "para_que": "In English. The pages for the class’s commands: `chmod`, `chown`, `id`, `stat` and `install` from GNU coreutils, `namei` and `runuser` from util-linux, and `adduser` from Debian 13."
+    },
+    "strace-manual": {
+      "para_que": "In English. How to read each line of a trace; the class uses it to see which call fails with `EACCES` or `EPERM` and on which path."
+    },
+    "pwn-college-luminarium": {
+      "para_que": "In English. The modules “Perceiving Permissions” and “Untangling Users” of the Linux Luminarium practice `chmod`, `chown`, groups and root on a machine in the browser. It’s free, but it asks you to create an account: it’s optional and nothing in the class depends on it."
+    },
+    "apertura-bytebytego": {
+      "para_que": "In English, with subtitles in English only (there’s no Spanish track that isn’t automatic). An animated review for after reading 1: the stretch from 00:00 to 01:55 presents the three classes of accounts, the three permissions and octal notation with `chmod 764`, without saying that each account uses a single class or what happens with folders. The rest shows the special bits, which the class doesn’t use except for the `t` on `/tmp`."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Open everything up so it stops failing? (10 min)",
+      "texto": "Fictional case. On the hardware store’s virtual machine, the folder `/srv/ferreteria` belongs to Marta, the owner of the store. Tomás, the employee, has to be able to add products to `stock.txt`, but shouldn’t be able to remove it or read `sueldos.txt`. Tired of the “Permission denied” errors, Marta’s nephew proposes `chmod -R 777 /srv/ferreteria`. What could each account on the machine do with those two files afterwards? Can someone remove a file they can’t modify, or modify one they can’t remove? Answer without looking anything up and explain why. Also write down what evidence would make you change your mind. Keep your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you bring from earlier classes (6 min)"
+    },
+    "lectura": {
+      "titulo": "Ten characters and a single rule (13 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Which class it gets (7 min)"
+    },
+    "lectura-2": {
+      "titulo": "A folder’s permissions (10 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Going through, listing and removing (7 min)"
+    },
+    "lectura-3": {
+      "titulo": "The log that doesn’t get created (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "The smallest fix (6 min)"
+    },
+    "practica": {
+      "titulo": "Three accounts and a tree of permissions (158 min)"
+    },
+    "error": {
+      "titulo": "The explanation of the hardware store’s permissions (20 min)",
+      "pista": "For each statement, first decide which account does which operation and on what: the file, the folder that contains it or the folders on the path. Then find the single class of permissions that account gets and the letter that decides."
+    },
+    "final": {
+      "titulo": "New cases (25 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (30 min)"
+    }
+  }
+}

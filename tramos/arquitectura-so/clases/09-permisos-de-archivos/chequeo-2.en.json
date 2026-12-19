@@ -1,0 +1,32 @@
+{
+  "original": "07b6fb2d24b2",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "The case to complete: Marta changes `precios` to `drwxr-x---` (750). Lucía tries `cat /srv/ferreteria/precios/lista.txt`; Tomás tries `cat` on the same list and then `rm -f /srv/ferreteria/precios/lista.txt`. What happens?",
+      "opciones": [
+        "Lucía still reads the list, because the file keeps `r` for the other accounts; Tomás can read it and also remove it",
+        "Neither of them can read the list, because `precios` no longer gives everyone `r`; and Tomás can’t remove it either",
+        "Lucía can no longer read the list; Tomás can read it but not remove it: the group has `r-x` on `precios`, without `w`"
+      ],
+      "explicacion": "Walk each one’s path. Lucía is one of the others: she goes through `/`, `srv` and `ferreteria` with her `x`, but on `precios` she gets `---` and can’t look up `lista.txt` there. The file’s `r` doesn’t help her, because she never reaches it: `cat` gives “Permission denied.” Tomás is in the group: on `precios` he has `r-x`, so he goes through and reads the list with the `r--` the file gives the `ferreteria` group. But removing changes the list of `precios`, and there he has no `w`: `rm` fails. That’s what our own test gave, in all three operations. Whoever picks the second option believes you need `r` on the folder to open what’s inside: `x` is enough."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. Marta leaves `precios` at `drwxr-xr--` (754): the others have `r` but not `x`. Lucía runs `ls precios`, `ls -l precios` and `cat precios/lista.txt`. What does she see?",
+      "opciones": [
+        "`ls` shows the name `lista.txt`, but `ls -l` doesn’t give its details and `cat` fails: without `x`, no name can be used",
+        "All three fail with “Permission denied”: without the folder’s `x`, the list of names itself can’t be read either",
+        "All three work: `lista.txt` has `r` for the other accounts, and that’s enough even though the folder has no `x`"
+      ],
+      "explicacion": "With `r`, Lucía can read the list of pairs of `precios`, so `ls` shows her `lista.txt`. But to learn that name’s details (type, permissions, size) or open it, it has to be looked up and followed to the inode, and that requires `x`. In our own test, `ls precios` showed `lista.txt`; `ls -l` gave `ls: cannot access 'precios/lista.txt': Permission denied` and a line with question marks, `-????????? ? ? ? ?            ? lista.txt`, and `cat` gave “Permission denied.” It’s the opposite of `ferreteria`, which with only `x` lets you go through but not list. Whoever picks “all three work” looks only at the file’s permissions, and those of the folders on the path count first."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. `/srv/compartida` is `drwxrwxrwt` and its owner is root. Tomás leaves `turnos.txt` there, which is `-rw-r--r-- 1 tomas tomas`. What can Lucía do with that file?",
+      "opciones": [
+        "Read it and remove it: the folder gives every account `w`, and the file’s permissions don’t count for removing",
+        "Read it, thanks to the `r` the file gives the others, but not remove it: with the `t`, only Tomás or root can",
+        "Neither read it nor remove it: with the `t` at the end, each file in the folder is only for the account that created it"
+      ],
+      "explicacion": "For reading, the folders on the path count, which give her `x`, and the file, which gives her `r--` like the others: she can read it. For removing, without the `t`, the folder’s `w` and `x` would be enough, as happened with `proveedor.txt` in `pedidos`. The `t`, the sticky bit, adds a condition: you have to be the owner of the file, the owner of the folder or root. Lucía is none of them. In our own test, in `/tmp`, which has the same `t`, Lucía tried to remove a file of Tomás’s and the trace showed `unlinkat(AT_FDCWD, \"/tmp/notas-tomas.txt\", 0) = -1 EPERM (Operation not permitted)`. The `t` doesn’t change who can read: that’s still decided by the file’s permissions."
+    }
+  }
+}

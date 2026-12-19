@@ -1,0 +1,28 @@
+{
+  "original": "8a674f6b61e5",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "In the `agenda` case, why did the kernel answer `EACCES` and not `ENOENT`, if `agenda.log` doesn’t exist?",
+      "opciones": [
+        "Because `agenda.log` does exist, but it belongs to root, and Sofía has no `w` on it; `namei` can’t see it for lack of permission",
+        "Because `agenda` asked to create it (`O_CREAT`) and creating a file changes `/var/log`, where Sofía gets `r-x`, without `w`",
+        "Because Sofía is missing the `x` of some folder on the path: without it the kernel can’t even look up the file’s name"
+      ],
+      "explicacion": "`O_CREAT` asks “if it doesn’t exist, create it.” Creating a file means adding an entry to the list of `/var/log`, and that requires `w` on `/var/log`. Sofía isn’t root and isn’t in the `root` group, so she gets the others’ class: `r-x`. She has `x` on `/`, `var` and `log`, so she reaches the end of the path and there’s no `ENOENT` in between: the kernel finds that the name isn’t there and that it can’t add it. The `open` page lists it among the causes of `EACCES`: the file didn’t exist and there’s no write permission on the parent directory. `namei` says “No such file or directory” because the name isn’t in the list, not because of permissions: with `r-x` on `log`, Sofía can search and list. And no `x` is missing: the three folders have `r-x` for the other accounts."
+    },
+    "c3-2": {
+      "enunciado": "Which of the three fixes would you choose for `agenda`?",
+      "opciones": [
+        "Create the file with Sofía as owner and 640: writing to a file that already exists requires its `w`, and `/var/log` doesn’t change",
+        "`chmod 777 /var/log`: it’s the only thing that lets the file be created, and a log folder has nothing that needs protecting",
+        "Run `agenda` with `sudo`: that way it opens the log as root, which skips the permissions, and no file has to be touched"
+      ],
+      "explicacion": "Fix 3 on the list, creating the file beforehand. Once `agenda.log` exists and belongs to Sofía with `rw-r-----`, `agenda` opens it to add lines with the file’s `w`; it doesn’t have to create anything in `/var/log`. In our own test, after the `install`, the same call with `O_CREAT` returned descriptor 3. With `chmod 777`, any account and any program could create, remove or replace everyone’s logs, including the ones that tell you what happened on the machine: it’s the biggest fix possible. With `sudo`, all of `agenda` runs as root: any bug in the program, or any file it opens by mistake, is done without any permission check, and the log would end up belonging to root. You check it by repeating the trace: `openat` has to return a descriptor, and the size shown by `ls -l /var/log/agenda.log` has to grow with each appointment."
+    },
+    "c3-3": {
+      "enunciado": "With the fix you chose, what don’t the case’s outputs prove, what would you look at next and what result would make you change your mind?",
+      "respuesta_modelo": "The outputs prove which account and groups Sofía’s shell runs with (and, by inheritance, `agenda`, if she launches it), that the three folders on the path give her `r-x` and that `agenda.log` doesn’t exist. They don’t prove that `agenda` always runs with Sofía’s account: if another account launches it, for example at boot, Sofía’s file wouldn’t help it. Nor do they prove that nothing else creates or rotates that file: if a rotation program renames it every night and creates a new one, the new one may end up belonging to root and the error comes back. After creating the file, I would repeat the trace (it has to return a descriptor), check that the size grows and verify with `namei -l` that it shows `-rw-r----- sofia sofia agenda.log`. The next day I would look at the owner and permissions again. I would change my mind if, with the file created, `openat` still gave `EACCES`: I would look for another cause, for example that `agenda` doesn’t run as Sofía (I would see it with `ps -o user,pid,cmd`) or a file system mounted read-only, which would give `EROFS`.",
+      "explicacion": "What decides it is separating what the evidence shows from what is assumed. `id` shows the identity of the shell it was run in, not that of any process that may ever launch `agenda`. And a fix that works today can come undone tomorrow if another program touches the file: in class 8 you saw that a log can be renamed at night. An answer that doesn’t repeat the trace doesn’t check the fix; one that doesn’t look at who launches `agenda` may fix Sofía’s case and leave the boot case broken."
+    }
+  }
+}

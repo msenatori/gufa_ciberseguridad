@@ -1,0 +1,32 @@
+{
+  "original": "e2d7f594d7cc",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A Linux file gives read and write permission to its owner, Marta, none to the accounts in its group, `ferreteria`, and read permission to all other accounts. Tomás is in the `ferreteria` group; Lucía isn’t. Who can read the file?",
+      "opciones": [
+        "Only Marta: if the group gets nothing, the other accounts, which are further away, can’t get more either",
+        "Marta and Lucía: Tomás gets the group’s permissions, without read, even though the others’ have it",
+        "All three: for Tomás it’s enough that one of his two classes, the group or the others, gives him read"
+      ],
+      "explicacion": "Marta and Lucía. The file is `-rw----r--`, 604 in octal. The kernel picks a single class, in order: if the account is the owner, the owner’s permissions; if not, if one of its groups is the file’s group, the group’s; if not, the others’. Tomás is in `ferreteria`, so he gets the group’s, `---`, and the kernel stops searching: it doesn’t help him that the others have `r--`. Lucía is neither the owner nor in the group: she gets `r--`. In our own test, with `-rw----r-- 1 marta ferreteria aviso.txt`, `cat` gave “Permission denied” for Tomás and showed the content for Lucía. The most likely mistake is thinking the permissions add up, or that they always go from more to less from the owner to the others: the numbers are independent and whoever sets them can leave the others with more than the group."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. At the hardware store, `stock.txt` belongs to Marta, with the group `ferreteria`. Marta wants herself and Tomás, who is in the group, to be able to modify it, and Lucía, who isn’t in the group, to only be able to read it. Her nephew proposes `chmod 646 stock.txt`. What can each account do with the file afterwards?",
+      "opciones": [
+        "Marta and Tomás write and Lucía only reads, which is what was asked: 646 is the octal form of `rw-rw-r--`",
+        "All three write: for Tomás the others’ 6 is enough, since it applies to every account that isn’t the owner",
+        "Marta and Lucía write and Tomás only reads: he gets the group’s 4, even though the others’ 6 is larger"
+      ],
+      "explicacion": "Marta and Lucía write, and Tomás only reads. Each digit is a class, in order: owner, group and others. The 6 is `rw-` (4 + 2) and the 4 is `r--`, so 646 is `rw-r--rw-`. Marta is the owner and uses the first 6. Tomás is in the group, so he gets the 4 in the middle, and the kernel stops searching: the others’ 6 doesn’t help him. Lucía is neither the owner nor in the group: she gets the last 6 and can write. In our own test, with `-rw-r--rw- 1 marta ferreteria stock.txt`, adding a line worked for Marta and Lucía and gave “Permission denied” for Tomás; all three could read. What Marta wanted is `rw-rw-r--`, 664, as the file was in the reading: whoever picks the first option mixes up the order of the digits. Whoever picks the second believes an account can use more than one class."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. `planilla.txt` is `-rw-rw-r-- 1 marta ferreteria`. Marta wants Tomás, in the `ferreteria` group, to be able to read it but not modify it, and Lucía, who isn’t in the group, not to be able to even read it. She has to keep being able to read and write. Which command leaves exactly that?",
+      "opciones": [
+        "`chmod g-w,o-r planilla.txt`, which removes write from the group and read from the others: `rw-r-----`",
+        "`chmod 064 planilla.txt`, which gives the group read and write and leaves the other accounts with read",
+        "`chmod o-r planilla.txt`, which leaves `rw-rw----`, because removing read from the others is enough for all of it"
+      ],
+      "explicacion": "`chmod g-w,o-r` removes write from the group and read from the others, and doesn’t touch the owner’s: it leaves `rw-r-----`, which in octal is 6, 4 and 0. Marta reads and writes with the owner’s permissions, Tomás only reads with the group’s and Lucía has nothing. `chmod 064` is an order mistake: the first digit is the owner’s, so Marta would be left with no permissions at all, the group with `rw-` and the others with `r--`, the opposite of what was asked. `chmod o-r` leaves Lucía out, but the group keeps the `w` and Tomás could modify the spreadsheet."
+    }
+  }
+}
