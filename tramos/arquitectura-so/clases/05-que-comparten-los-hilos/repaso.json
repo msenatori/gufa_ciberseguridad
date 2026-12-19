@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio, con páginas de 10. Los procesos 4410 y 4411, del mismo programa, ponen su página 0, la de las instrucciones, en el marco 03, con permiso de leer y ejecutar. La página 2, la de los datos, está en el marco 06 en el 4410 y en el 19 en el 4411. ¿A qué física van la dirección virtual 27 y la 01 de cada uno?",
+      "tipo": "opcion",
+      "opciones": [
+        "La 27 va a la 067 y la 01 a la 031, en los dos procesos",
+        "La 27 va a la 027 y la 01 a la 001, en los dos procesos",
+        "La 27 va a la 067 en el 4410 y a la 197 en el 4411; la 01, a la 031 en los dos"
+      ],
+      "correcta": 2,
+      "explicacion": "La 27 está en la página 2, desplazamiento 7: en el 4410 va al marco 06, $6 \\times 10 + 7 = 67$; en el 4411, al 19, $19 \\times 10 + 7 = 197$. La 01 está en la página 0: los dos la llevan al marco 03, la 031. Las instrucciones se pueden compartir porque nadie las escribe; los datos son de cada proceso. Quien elige «en los dos procesos» para la 27 piensa que el mismo programa usa la misma memoria; quien elige 027 y 001 no tradujo. En esta clase vas a ver qué cambia cuando el mismo programa corre en dos hilos de un solo proceso."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. La CPU estaba ejecutando el programa P y el sistema operativo pasa a ejecutar el programa Q. Los dos usan la dirección virtual 15 para sus datos. ¿Qué tiene que cambiar el sistema para que la 15 de Q no llegue a los datos de P?",
+      "tipo": "opcion",
+      "opciones": [
+        "La tabla de páginas que usa la MMU: tiene que pasar a usar la de Q",
+        "Nada: la MMU sabe por sí sola qué programa está corriendo y elige el marco",
+        "Las direcciones del programa Q: el sistema le suma un desplazamiento a cada una al cargarlo"
+      ],
+      "correcta": 0,
+      "explicacion": "La tabla. Cada programa tiene su tabla de páginas, y cuando el sistema operativo pasa de uno a otro, le indica a la MMU la tabla del que sigue, como en la clase 2. Con la tabla de Q, la 15 lleva al marco que el sistema le dio a Q. La MMU no sabe qué programa corre: traduce con la tabla que tiene. Y el sistema no reescribe las direcciones de Q: la traducción las resuelve sin tocarlas. En esta clase vas a ver un cambio en el que la tabla no cambia."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Con una sola CPU, el proceso 2510 está corriendo cuando el sistema operativo decide darle su turno al 2511. Un rato después le vuelve a tocar al 2510. ¿Cómo sabe en qué instrucción seguir y con qué valores en los registros?",
+      "tipo": "opcion",
+      "opciones": [
+        "No lo sabe: el proceso vuelve a empezar desde la primera instrucción de su programa",
+        "El sistema guardó sus registros, contador de programa incluido, en su bloque de control, y los vuelve a cargar",
+        "Los registros quedaron como estaban, porque el 2511 usa otra CPU mientras tanto"
+      ],
+      "correcta": 1,
+      "explicacion": "El sistema los guardó en el bloque de control del 2510 al sacarlo, y los vuelve a cargar cuando le toca: es el cambio de contexto de la clase 4. Así el 2510 sigue en la instrucción que tenía pendiente, sin enterarse de la pausa. Con una sola CPU hay un solo juego de registros reales, y el 2511 los usa mientras corre: por eso hay que guardarlos. Si el proceso empezara de nuevo, ningún programa podría compartir la CPU. En esta clase vas a ver que cada hilo tiene sus registros, y que el sistema los guarda de la misma manera."
+    }
+  ]
+}

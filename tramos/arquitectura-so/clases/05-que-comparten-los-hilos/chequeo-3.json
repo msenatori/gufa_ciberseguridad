@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "En la salida de `ps` de Ana, ¿cuántos procesos y cuántos hilos tiene `hilos`?",
+      "tipo": "opcion",
+      "opciones": [
+        "Un proceso, el 941, con tres hilos: el 941, que arrancó el programa, y el 943 y el 944, que creó después",
+        "Tres procesos, hijos de la shell 920: hay una fila por cada uno y los tres dicen PPID 920",
+        "Un proceso con dos hilos, el 943 y el 944: la fila 941 es el proceso, no un hilo"
+      ],
+      "correcta": 0,
+      "explicacion": "Un proceso, el 941, con tres hilos. Las tres filas tienen el mismo PID, y NLWP dice 3. El 941 aparece también en la columna LWP porque el primer hilo tiene un identificador igual al PID: es el que corre `main` y creó a A y B, el 943 y el 944. Quien cuenta tres procesos lee las filas de `ps -L` como si fueran las de `ps` sin `-L`: con `-L` hay una fila por hilo, y lo que dice si son el mismo proceso es la columna PID. Y el hilo principal es un hilo más: por eso NLWP dice 3 y no 2."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Las tres filas de `hilos` dicen 1480 en la columna RSS. ¿Se puede decir que el programa ocupa 4440 KiB de memoria física?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: cada hilo tiene su propia memoria residente, y la del programa es la suma de los tres",
+        "No: hay que sumar solo las filas 943 y 944, porque la fila 941 ya es el proceso entero",
+        "No: los tres hilos usan un solo espacio de direcciones, y cada fila repite la memoria del proceso"
+      ],
+      "correcta": 2,
+      "explicacion": "No. Los hilos comparten el espacio de direcciones del proceso, así que la memoria residente es una sola, la del proceso, y `ps -L` la repite en cada fila: por eso las tres dicen 1480. Sumarlas cuenta tres veces lo mismo. Es un error parecido al de la clase 4, con un matiz: allá dos procesos de `bash` podían compartir las instrucciones y la suma era un tope; acá los hilos comparten todo el espacio de direcciones, también los datos y las pilas, y la memoria del programa es 1480 KiB. Lo que distingue a cada hilo en esa salida es la columna LWP, no la memoria."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Ana compara `/proc/941/task/943/maps` con `/proc/941/task/944/maps`, las regiones de memoria vistas desde cada hilo. ¿Qué espera encontrar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Distintas: cada archivo muestra solo la pila de su hilo, y por eso las direcciones de `propias` son distintas",
+        "Las mismas regiones: hay un solo espacio de direcciones, y las pilas de A y B aparecen en los dos",
+        "Los mismos archivos en direcciones distintas, como las dos copias de `bash` de la clase 4"
+      ],
+      "correcta": 1,
+      "explicacion": "Las mismas regiones. `maps` muestra el espacio de direcciones, y los hilos de un proceso tienen uno solo: la carpeta de cada hilo muestra lo mismo que `/proc/941/maps`, con las dos pilas adentro. Que `propias` tenga direcciones distintas en A y B quiere decir que cada pila es otra región del mismo espacio, no que cada hilo tenga un espacio aparte. Las copias de `bash` de la clase 4 eran dos procesos: cada uno tenía su espacio, y por eso las direcciones podían no coincidir. Y la línea `&total` lo confirma: la misma dirección en A y en B, la misma variable."
+    }
+  ]
+}

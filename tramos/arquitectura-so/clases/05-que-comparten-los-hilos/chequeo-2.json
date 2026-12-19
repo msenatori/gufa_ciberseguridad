@@ -1,0 +1,35 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Completá lo que quedó pendiente en la lectura: `looping-race-nolock.s`, dos hilos, `-a bx=1` y cambio cada 3 instrucciones (`-i 3`). Escribí la traza paso por paso hasta el último `mov %ax, 2000`, con el valor de la 2000 y el `%ax` del hilo que corre. ¿Cuál es el valor final? ¿Por qué esta vez no se pierde ninguna suma?",
+      "tipo": "abierta",
+      "respuesta_modelo": "Paso 1: hilo 0, mov 2000, %ax: 2000 = 0, ax = 0. Paso 2: hilo 0, add: ax = 1. Paso 3: hilo 0, mov %ax, 2000: 2000 = 1. Cambio. Paso 4: hilo 1, mov 2000, %ax: ax = 1. Paso 5: hilo 1, add: ax = 2. Paso 6: hilo 1, mov %ax, 2000: 2000 = 2. Después cada hilo hace sub, test y jgt, y termina; la 2000 no cambia más. Valor final: 2. No se pierde nada porque los cambios caen justo después de cada guardado: cada hilo hace sus tres instrucciones de la sección crítica sin que el otro entre en el medio.",
+      "explicacion": "Termina en 2, el valor correcto. Con `-i 3`, el primer cambio llega después del `mov %ax, 2000` del hilo 0, así que el hilo 1 carga un 1, no un 0, y guarda 2. Las tres instrucciones de cada hilo quedaron juntas, como si fueran atómicas, pero por suerte: nadie lo garantiza. Con otro intervalo, o con un ciclo de más vueltas, el cambio puede caer adentro de la sección crítica. El error más común es arrancar el `%ax` del hilo 1 con el valor del hilo 0: cada hilo tiene el suyo, y el del hilo 1 vale 1 porque lo cargó de la 2000. Lo comprobás con `python3 x86.py -p looping-race-nolock.s -t 2 -a bx=1 -M 2000 -R ax -i 3 -c`."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "El mismo programa, dos hilos con `-a bx=1`, pero el sistema cambia de hilo después de cada instrucción (`-i 1`). La 2000 empieza en 0. ¿En cuánto termina?",
+      "tipo": "opcion",
+      "opciones": [
+        "En 2: cada hilo hace su suma entera, aunque se turnen después de cada instrucción",
+        "En 0: las dos sumas se pisan y la 2000 queda como estaba",
+        "En 1: los dos cargan un 0 antes de que alguno guarde, y los dos guardan un 1"
+      ],
+      "correcta": 2,
+      "explicacion": "En 1. Con un cambio por instrucción, el orden es: el hilo 0 carga 0, el hilo 1 carga 0, el hilo 0 suma (su `%ax` vale 1), el hilo 1 suma (el suyo también vale 1), el hilo 0 guarda 1 y el hilo 1 guarda 1. Las dos cargas pasaron antes del primer guardado: es el peor caso del libro. No queda en 0 porque cada hilo sí guarda su registro; lo que se pierde es una suma, no las dos. Y «cada hilo hace su suma entera» olvida que la suma son tres instrucciones y que el cambio puede caer entre ellas. Lo comprobás con `python3 x86.py -p looping-race-nolock.s -t 2 -a bx=1 -M 2000 -i 1 -c`."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "El sistema operativo saca de la CPU a un hilo para darle su turno a otro hilo del mismo proceso. ¿Qué tiene que hacer?",
+      "tipo": "opcion",
+      "opciones": [
+        "Guardar los registros del que sale, cargar los del que entra y cambiar a la tabla de páginas del que entra",
+        "Guardar los registros del que sale y cargar los del que entra; la tabla de páginas es la misma",
+        "Cambiar solo el contador de programa: los otros registros los comparten los hilos de un proceso"
+      ],
+      "correcta": 1,
+      "explicacion": "Guardar los registros del que sale en su bloque de control del hilo y cargar los del que entra, sin cambiar de tabla: los dos hilos usan el espacio de direcciones del proceso. Entre procesos, en cambio, el sistema le indica a la MMU la tabla del que sigue, como en la clase 2. Quien piensa en una tabla por hilo confunde la pila propia con una memoria propia: la pila de cada hilo es una parte del mismo espacio de direcciones. Y los registros no se comparten: en el simulador, el `%ax` de un hilo no cambia cuando el otro hace `add`. Si se compartieran, en la traza de la lectura el hilo 1 habría cargado y sumado sobre el registro del hilo 0."
+    }
+  ]
+}

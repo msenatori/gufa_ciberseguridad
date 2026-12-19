@@ -53,7 +53,8 @@
     {
       "numero": 5,
       "titulo": "Qué comparten los hilos",
-      "practica": "Buscar qué memoria comparten los hilos en Operating Systems: Three Easy Pieces en inglés, capítulo 26. Dibujar dos hilos del mismo proceso y marcar los datos compartidos."
+      "practica": "Buscar qué memoria comparten los hilos en Operating Systems: Three Easy Pieces en inglés, capítulo 26. Dibujar dos hilos del mismo proceso y marcar los datos compartidos.",
+      "carpeta": "05-que-comparten-los-hilos"
     },
     {
       "numero": 6,
